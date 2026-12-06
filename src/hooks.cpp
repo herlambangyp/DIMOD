@@ -1,4 +1,3 @@
-
 #include <Windows.h>
 #include <MinHook.h>
 #include <atomic>
@@ -17,51 +16,185 @@ namespace DIMOD
         const void* damageInfo
     );
 
+    using GetPlayerControlObjectFn = void*(__fastcall*)(void* self);
+
     static TakeDamageFn originalTakeDamage = nullptr;
     static std::atomic<unsigned int> damageCallCount{ 0 };
+    static std::atomic<unsigned int> blockedDamageCount{ 0 };
+
+    std::atomic<bool> godModeEnabled{ false };
 
     // --------------------------------------------------
-    // Caller module lookup
+    // Safe memory access helpers
     // --------------------------------------------------
 
-    static bool GetCallerModuleInfo(
-        uintptr_t address,
-        char* moduleName,
-        size_t moduleNameSize,
-        uintptr_t& moduleBase
-    )
+    static bool IsReadableAddress(uintptr_t address, size_t size)
     {
-        HMODULE module = nullptr;
+        if (address == 0 || size == 0)
+            return false;
 
-        if (!GetModuleHandleExA(
-            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
-            GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-            reinterpret_cast<LPCSTR>(address),
-            &module
-        ))
+        MEMORY_BASIC_INFORMATION info{};
+
+        if (VirtualQuery(
+            reinterpret_cast<const void*>(address),
+            &info,
+            sizeof(info)
+        ) != sizeof(info))
         {
             return false;
         }
 
-        char path[MAX_PATH]{};
+        if (info.State != MEM_COMMIT ||
+            (info.Protect & PAGE_GUARD) != 0 ||
+            (info.Protect & 0xff) == PAGE_NOACCESS)
+        {
+            return false;
+        }
 
-        if (!GetModuleFileNameA(module, path, MAX_PATH))
+        const uintptr_t regionStart =
+            reinterpret_cast<uintptr_t>(info.BaseAddress);
+
+        const uintptr_t regionEnd =
+            regionStart + info.RegionSize;
+
+        return address >= regionStart &&
+            address <= regionEnd &&
+            size <= regionEnd - address;
+    }
+
+    static void* SafeReadPointer(uintptr_t address)
+    {
+        if (!IsReadableAddress(address, sizeof(void*)))
+            return nullptr;
+
+        __try
+        {
+            return *reinterpret_cast<void**>(address);
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            return nullptr;
+        }
+    }
+
+    static bool IsExecutableAddress(const void* address)
+    {
+        if (!address)
             return false;
 
-        const char* name = strrchr(path, '\\\\');
+        MEMORY_BASIC_INFORMATION info{};
 
-        name = name ? name + 1 : path;
-
-        if (strcpy_s(moduleName, moduleNameSize, name) != 0)
+        if (VirtualQuery(address, &info, sizeof(info)) != sizeof(info))
             return false;
 
-        moduleBase = reinterpret_cast<uintptr_t>(module);
+        if (info.State != MEM_COMMIT ||
+            (info.Protect & PAGE_GUARD) != 0)
+        {
+            return false;
+        }
 
-        return true;
+        const DWORD protection = info.Protect & 0xff;
+
+        return protection == PAGE_EXECUTE ||
+            protection == PAGE_EXECUTE_READ ||
+            protection == PAGE_EXECUTE_READWRITE ||
+            protection == PAGE_EXECUTE_WRITECOPY;
     }
 
     // --------------------------------------------------
-    // TakeDamage observation hook
+    // Resolve the local player's IControlObject.
+    //
+    // The pointer chain and virtual method offset are based
+    // on the exported gamedll_x64_rwdi.dll analysis.
+    // --------------------------------------------------
+
+    static void* GetLocalPlayerControlObject()
+    {
+        HMODULE gameDll = GetModuleHandleW(
+            L"gamedll_x64_rwdi.dll"
+        );
+
+        if (!gameDll)
+            return nullptr;
+
+        constexpr uintptr_t GAME_SINGLETON_RVA = 0x127C2A8;
+        constexpr uintptr_t PLAYER_MANAGER_OFFSET = 0x4A0;
+        constexpr uintptr_t PLAYER_CONTEXT_OFFSET = 0xC0;
+        constexpr uintptr_t PLAYER_CONTEXT_READY_OFFSET = 0x60;
+        constexpr uintptr_t PLAYER_OBJECT_OFFSET = 0x68;
+        constexpr size_t GET_CONTROL_OBJECT_VTABLE_OFFSET = 0x5C0;
+
+        const uintptr_t gameSingletonAddress =
+            reinterpret_cast<uintptr_t>(gameDll) +
+            GAME_SINGLETON_RVA;
+
+        void* game = SafeReadPointer(gameSingletonAddress);
+        if (!game)
+            return nullptr;
+
+        void* playerManager = SafeReadPointer(
+            reinterpret_cast<uintptr_t>(game) +
+            PLAYER_MANAGER_OFFSET
+        );
+
+        if (!playerManager)
+            return nullptr;
+
+        void* playerContext = SafeReadPointer(
+            reinterpret_cast<uintptr_t>(playerManager) +
+            PLAYER_CONTEXT_OFFSET
+        );
+
+        if (!playerContext)
+            return nullptr;
+
+        // The game checks both fields before using the player object.
+        void* contextReady = SafeReadPointer(
+            reinterpret_cast<uintptr_t>(playerContext) +
+            PLAYER_CONTEXT_READY_OFFSET
+        );
+
+        if (!contextReady)
+            return nullptr;
+
+        void* playerObject = SafeReadPointer(
+            reinterpret_cast<uintptr_t>(playerContext) +
+            PLAYER_OBJECT_OFFSET
+        );
+
+        if (!playerObject)
+            return nullptr;
+
+        void* vtable = SafeReadPointer(
+            reinterpret_cast<uintptr_t>(playerObject)
+        );
+
+        if (!vtable)
+            return nullptr;
+
+        void* method = SafeReadPointer(
+            reinterpret_cast<uintptr_t>(vtable) +
+            GET_CONTROL_OBJECT_VTABLE_OFFSET
+        );
+
+        if (!IsExecutableAddress(method))
+            return nullptr;
+
+        auto getControlObject =
+            reinterpret_cast<GetPlayerControlObjectFn>(method);
+
+        __try
+        {
+            return getControlObject(playerObject);
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            return nullptr;
+        }
+    }
+
+    // --------------------------------------------------
+    // TakeDamage hook
     // --------------------------------------------------
 
     static void __fastcall HookedTakeDamage(
@@ -69,26 +202,69 @@ namespace DIMOD
         const void* damageInfo
     )
     {
+        if (godModeEnabled.load(std::memory_order_relaxed))
+        {
+            void* localPlayer = GetLocalPlayerControlObject();
+
+            if (localPlayer && self == localPlayer)
+            {
+                const unsigned int blocked =
+                    blockedDamageCount.fetch_add(1) + 1;
+
+                if (blocked <= 10)
+                {
+                    char message[192]{};
+
+                    sprintf_s(
+                        message,
+                        "God Mode blocked player damage #%u | player: %p",
+                        blocked,
+                        self
+                    );
+
+                    Log(message);
+                }
+
+                // Do not pass damage to the local player's control object.
+                return;
+            }
+        }
+
         const unsigned int count =
             damageCallCount.fetch_add(1) + 1;
 
-        // Batasi log agar tidak membanjiri file.
+        // Keep the existing observation log for initial diagnostics.
         if (count <= 30)
         {
             const uintptr_t returnAddress =
                 reinterpret_cast<uintptr_t>(_ReturnAddress());
 
+            HMODULE callerModule = nullptr;
             char moduleName[MAX_PATH] = "Unknown";
             uintptr_t moduleBase = 0;
 
+            if (GetModuleHandleExA(
+                GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+                GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                reinterpret_cast<LPCSTR>(returnAddress),
+                &callerModule
+            ))
+            {
+                char path[MAX_PATH]{};
+
+                if (GetModuleFileNameA(callerModule, path, MAX_PATH))
+                {
+                    const char* name = strrchr(path, '\\');
+                    name = name ? name + 1 : path;
+
+                    strcpy_s(moduleName, name);
+                    moduleBase = reinterpret_cast<uintptr_t>(callerModule);
+                }
+            }
+
             char message[512]{};
 
-            if (GetCallerModuleInfo(
-                returnAddress,
-                moduleName,
-                sizeof(moduleName),
-                moduleBase
-            ))
+            if (moduleBase != 0)
             {
                 const uintptr_t callerRVA =
                     returnAddress - moduleBase;
@@ -119,7 +295,6 @@ namespace DIMOD
             Log(message);
         }
 
-        // Selalu teruskan damage ke fungsi asli.
         originalTakeDamage(self, damageInfo);
     }
 
@@ -161,12 +336,9 @@ namespace DIMOD
 
         HMODULE engine = nullptr;
 
-        // Beri waktu engine DLL untuk dimuat.
         for (int i = 0; i < 50; ++i)
         {
-            engine = GetModuleHandleW(
-                L"engine_x64_rwdi.dll"
-            );
+            engine = GetModuleHandleW(L"engine_x64_rwdi.dll");
 
             if (engine)
                 break;
@@ -212,7 +384,6 @@ namespace DIMOD
 
         Log(message);
 
-        // Pastikan RVA dan export menunjuk fungsi yang sama.
         if (reinterpret_cast<void*>(exportedAddress) != rvaAddress)
         {
             Log("ERROR: TakeDamage address validation failed.");
@@ -250,7 +421,7 @@ namespace DIMOD
             return false;
         }
 
-        Log("TakeDamage observation hook installed successfully.");
+        Log("TakeDamage hook installed successfully.");
 
         return true;
     }
