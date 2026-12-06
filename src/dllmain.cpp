@@ -17,7 +17,7 @@ namespace DIMOD
     DWORD WINAPI RuntimeThread(LPVOID)
     {
         Log("Runtime thread started.");
-            
+
         if (!InitializeHooks())
         {
             Log("WARNING: Runtime continuing without hooks.");
@@ -56,7 +56,6 @@ namespace DIMOD
             Sleep(10);
         }
 
-        ShutdownHooks();
         Log("Runtime thread stopped.");
 
         return 0;
