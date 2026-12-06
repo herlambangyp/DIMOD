@@ -4,8 +4,8 @@
 
 int main()
 {
-    const wchar_t* dllPath = L"C:\\DIMOD\\build\\DIMOD.dll";
-
+    const wchar_t* dllPath = L"build\\DIMOD.dll";
+    
     HMODULE dll = LoadLibraryW(dllPath);
 
     if (!dll)

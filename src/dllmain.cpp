@@ -1,14 +1,13 @@
 
 #include <Windows.h>
+#include "logger.h"
 
-// Fungsi sederhana untuk menguji apakah DLL berhasil dimuat
 extern "C" __declspec(dllexport)
 int DIMOD_GetVersion() noexcept
 {
     return 1;
 }
 
-// Entry point DLL
 BOOL APIENTRY DllMain(
     HMODULE hModule,
     DWORD reason,
@@ -19,6 +18,7 @@ BOOL APIENTRY DllMain(
     {
     case DLL_PROCESS_ATTACH:
         DisableThreadLibraryCalls(hModule);
+        DIMOD::Log("DIMOD DLL attached.");
         break;
 
     case DLL_PROCESS_DETACH:
