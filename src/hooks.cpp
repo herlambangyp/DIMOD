@@ -114,6 +114,24 @@ namespace DIMOD
             protection == PAGE_EXECUTE_WRITECOPY;
     }
 
+    // Keep SEH in a small function without C++ objects that need unwinding.
+    static void* SafeCallGetControlObject(
+        GetPlayerControlObjectFn function,
+        void* playerObject,
+        bool* exceptionOccurred
+    )
+    {
+        __try
+        {
+            return function(playerObject);
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            *exceptionOccurred = true;
+            return nullptr;
+        }
+    }
+
     // --------------------------------------------------
     // Resolve the local player's IControlObject.
     //
@@ -195,28 +213,32 @@ namespace DIMOD
         auto getControlObject =
             reinterpret_cast<GetPlayerControlObjectFn>(method);
 
-        __try
-        {
-            void* controlObject = getControlObject(playerObject);
-            if (!controlObject)
-                TraceResolverFailure(9, "virtual method +0x5C0 returned null");
-            else
-            {
-                unsigned int expected = 0;
-                if (resolverTraceStage.compare_exchange_strong(expected, 10))
-                {
-                    char message[192]{};
-                    sprintf_s(message, "God Mode player lookup succeeded | player object: %p | control object: %p", playerObject, controlObject);
-                    Log(message);
-                }
-            }
-            return controlObject;
-        }
-        __except (EXCEPTION_EXECUTE_HANDLER)
+        bool callException = false;
+        void* controlObject = SafeCallGetControlObject(
+            getControlObject,
+            playerObject,
+            &callException
+        );
+
+        if (callException)
         {
             TraceResolverFailure(11, "exception while calling player virtual method");
             return nullptr;
         }
+
+        if (!controlObject)
+            TraceResolverFailure(9, "virtual method +0x5C0 returned null");
+        else
+        {
+            unsigned int expected = 0;
+            if (resolverTraceStage.compare_exchange_strong(expected, 10))
+            {
+                char message[192]{};
+                sprintf_s(message, "God Mode player lookup succeeded | player object: %p | control object: %p", playerObject, controlObject);
+                Log(message);
+            }
+        }
+        return controlObject;
     }
 
     // --------------------------------------------------
