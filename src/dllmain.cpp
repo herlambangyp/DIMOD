@@ -2,6 +2,7 @@
 #include <Windows.h>
 #include <atomic>
 
+#include "hooks.h"
 #include "logger.h"
 
 #pragma comment(lib, "User32.lib")
@@ -15,6 +16,11 @@ namespace DIMOD
     DWORD WINAPI RuntimeThread(LPVOID)
     {
         Log("Runtime thread started.");
+
+        if (!InitializeHooks())
+        {
+            Log("WARNING: Runtime continuing without hooks.");
+        }        
 
         bool previousF1State = false;
 
@@ -42,6 +48,7 @@ namespace DIMOD
             Sleep(10);
         }
 
+        ShutdownHooks();
         Log("Runtime thread stopped.");
 
         return 0;
