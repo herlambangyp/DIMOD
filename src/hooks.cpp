@@ -4,6 +4,7 @@
 #include <atomic>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
 #include <intrin.h>
 
 #include "hooks.h"
@@ -18,6 +19,46 @@ namespace DIMOD
 
     static TakeDamageFn originalTakeDamage = nullptr;
     static std::atomic<unsigned int> damageCallCount{ 0 };
+
+    // --------------------------------------------------
+    // Caller module lookup
+    // --------------------------------------------------
+
+    static bool GetCallerModuleInfo(
+        uintptr_t address,
+        char* moduleName,
+        size_t moduleNameSize,
+        uintptr_t& moduleBase
+    )
+    {
+        HMODULE module = nullptr;
+
+        if (!GetModuleHandleExA(
+            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+            GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+            reinterpret_cast<LPCSTR>(address),
+            &module
+        ))
+        {
+            return false;
+        }
+
+        char path[MAX_PATH]{};
+
+        if (!GetModuleFileNameA(module, path, MAX_PATH))
+            return false;
+
+        const char* name = strrchr(path, '\\\\');
+
+        name = name ? name + 1 : path;
+
+        if (strcpy_s(moduleName, moduleNameSize, name) != 0)
+            return false;
+
+        moduleBase = reinterpret_cast<uintptr_t>(module);
+
+        return true;
+    }
 
     // --------------------------------------------------
     // TakeDamage observation hook
@@ -37,16 +78,43 @@ namespace DIMOD
             const uintptr_t returnAddress =
                 reinterpret_cast<uintptr_t>(_ReturnAddress());
 
-            char message[256]{};
+            char moduleName[MAX_PATH] = "Unknown";
+            uintptr_t moduleBase = 0;
 
-            sprintf_s(
-                message,
-                "TakeDamage #%u | this: %p | damageInfo: %p | caller: %p",
-                count,
-                self,
-                damageInfo,
-                reinterpret_cast<void*>(returnAddress)
-            );
+            char message[512]{};
+
+            if (GetCallerModuleInfo(
+                returnAddress,
+                moduleName,
+                sizeof(moduleName),
+                moduleBase
+            ))
+            {
+                const uintptr_t callerRVA =
+                    returnAddress - moduleBase;
+
+                sprintf_s(
+                    message,
+                    "TakeDamage #%u | this: %p | damageInfo: %p | caller: %p | module: %s | RVA: %llX",
+                    count,
+                    self,
+                    damageInfo,
+                    reinterpret_cast<void*>(returnAddress),
+                    moduleName,
+                    static_cast<unsigned long long>(callerRVA)
+                );
+            }
+            else
+            {
+                sprintf_s(
+                    message,
+                    "TakeDamage #%u | this: %p | damageInfo: %p | caller: %p | module: Unknown",
+                    count,
+                    self,
+                    damageInfo,
+                    reinterpret_cast<void*>(returnAddress)
+                );
+            }
 
             Log(message);
         }
