@@ -12,6 +12,7 @@
 #include <imgui_impl_win32.h>
 
 #include "renderer.h"
+#include "hooks.h"
 #include "logger.h"
 
 #pragma comment(lib, "d3d11.lib")
@@ -300,7 +301,15 @@ namespace DIMOD
 
         ImGui::Spacing();
 
-        ImGui::Text("This is the initial UI test.");
+        ImGui::Text("Gameplay");
+
+        bool godMode = IsGodModeEnabled();
+        if (ImGui::Checkbox("God Mode (experimental)", &godMode))
+        {
+            SetGodModeEnabled(godMode);
+        }
+
+        ImGui::Separator();
 
         ImGui::Checkbox(
             "Show ImGui demo window",
