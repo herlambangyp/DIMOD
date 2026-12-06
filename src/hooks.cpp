@@ -21,6 +21,8 @@ namespace DIMOD
     static TakeDamageFn originalTakeDamage = nullptr;
     static std::atomic<unsigned int> damageCallCount{ 0 };
     static std::atomic<unsigned int> blockedDamageCount{ 0 };
+    static std::atomic<unsigned int> resolverTraceStage{ 0 };
+    static std::atomic<unsigned int> resolverCompareCount{ 0 };
 
     static std::atomic<bool> godModeEnabled{ false };
 
@@ -119,14 +121,20 @@ namespace DIMOD
     // on the exported gamedll_x64_rwdi.dll analysis.
     // --------------------------------------------------
 
+    static void TraceResolverFailure(unsigned int stage, const char* message)
+    {
+        unsigned int expected = 0;
+        if (resolverTraceStage.compare_exchange_strong(expected, stage))
+            Log(std::string("God Mode player lookup: ") + message);
+    }
+
     static void* GetLocalPlayerControlObject()
     {
         HMODULE gameDll = GetModuleHandleW(
             L"gamedll_x64_rwdi.dll"
         );
 
-        if (!gameDll)
-            return nullptr;
+        if (!gameDll) { TraceResolverFailure(1, "game DLL not loaded"); return nullptr; }
 
         constexpr uintptr_t GAME_SINGLETON_RVA = 0x127C2A8;
         constexpr uintptr_t PLAYER_MANAGER_OFFSET = 0x4A0;
@@ -140,24 +148,21 @@ namespace DIMOD
             GAME_SINGLETON_RVA;
 
         void* game = SafeReadPointer(gameSingletonAddress);
-        if (!game)
-            return nullptr;
+        if (!game) { TraceResolverFailure(2, "global game pointer is null/unreadable"); return nullptr; }
 
         void* playerManager = SafeReadPointer(
             reinterpret_cast<uintptr_t>(game) +
             PLAYER_MANAGER_OFFSET
         );
 
-        if (!playerManager)
-            return nullptr;
+        if (!playerManager) { TraceResolverFailure(3, "player manager at +0x4A0 is null"); return nullptr; }
 
         void* playerContext = SafeReadPointer(
             reinterpret_cast<uintptr_t>(playerManager) +
             PLAYER_CONTEXT_OFFSET
         );
 
-        if (!playerContext)
-            return nullptr;
+        if (!playerContext) { TraceResolverFailure(4, "player context at +0xC0 is null"); return nullptr; }
 
         // The game checks both fields before using the player object.
         void* contextReady = SafeReadPointer(
@@ -165,41 +170,51 @@ namespace DIMOD
             PLAYER_CONTEXT_READY_OFFSET
         );
 
-        if (!contextReady)
-            return nullptr;
+        if (!contextReady) { TraceResolverFailure(5, "player context +0x60 is null"); return nullptr; }
 
         void* playerObject = SafeReadPointer(
             reinterpret_cast<uintptr_t>(playerContext) +
             PLAYER_OBJECT_OFFSET
         );
 
-        if (!playerObject)
-            return nullptr;
+        if (!playerObject) { TraceResolverFailure(6, "player object at context +0x68 is null"); return nullptr; }
 
         void* vtable = SafeReadPointer(
             reinterpret_cast<uintptr_t>(playerObject)
         );
 
-        if (!vtable)
-            return nullptr;
+        if (!vtable) { TraceResolverFailure(7, "player object vtable is null"); return nullptr; }
 
         void* method = SafeReadPointer(
             reinterpret_cast<uintptr_t>(vtable) +
             GET_CONTROL_OBJECT_VTABLE_OFFSET
         );
 
-        if (!IsExecutableAddress(method))
-            return nullptr;
+        if (!IsExecutableAddress(method)) { TraceResolverFailure(8, "virtual method at vtable +0x5C0 is not executable"); return nullptr; }
 
         auto getControlObject =
             reinterpret_cast<GetPlayerControlObjectFn>(method);
 
         __try
         {
-            return getControlObject(playerObject);
+            void* controlObject = getControlObject(playerObject);
+            if (!controlObject)
+                TraceResolverFailure(9, "virtual method +0x5C0 returned null");
+            else
+            {
+                unsigned int expected = 0;
+                if (resolverTraceStage.compare_exchange_strong(expected, 10))
+                {
+                    char message[192]{};
+                    sprintf_s(message, "God Mode player lookup succeeded | player object: %p | control object: %p", playerObject, controlObject);
+                    Log(message);
+                }
+            }
+            return controlObject;
         }
         __except (EXCEPTION_EXECUTE_HANDLER)
         {
+            TraceResolverFailure(11, "exception while calling player virtual method");
             return nullptr;
         }
     }
@@ -216,6 +231,13 @@ namespace DIMOD
         if (godModeEnabled.load(std::memory_order_relaxed))
         {
             void* localPlayer = GetLocalPlayerControlObject();
+            const unsigned int compare = resolverCompareCount.fetch_add(1);
+            if (compare < 20)
+            {
+                char message[192]{};
+                sprintf_s(message, "God Mode compare #%u | damage target: %p | resolved player: %p", compare + 1, self, localPlayer);
+                Log(message);
+            }
 
             if (localPlayer && self == localPlayer)
             {
