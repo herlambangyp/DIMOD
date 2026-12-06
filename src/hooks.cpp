@@ -22,7 +22,18 @@ namespace DIMOD
     static std::atomic<unsigned int> damageCallCount{ 0 };
     static std::atomic<unsigned int> blockedDamageCount{ 0 };
 
-    std::atomic<bool> godModeEnabled{ false };
+    static std::atomic<bool> godModeEnabled{ false };
+
+    void SetGodModeEnabled(bool enabled)
+    {
+        godModeEnabled.store(enabled, std::memory_order_relaxed);
+        Log(enabled ? "God Mode enabled." : "God Mode disabled.");
+    }
+
+    bool IsGodModeEnabled()
+    {
+        return godModeEnabled.load(std::memory_order_relaxed);
+    }
 
     // --------------------------------------------------
     // Safe memory access helpers
@@ -257,7 +268,7 @@ namespace DIMOD
                     const char* name = strrchr(path, '\\');
                     name = name ? name + 1 : path;
 
-                    strcpy_s(moduleName, name);
+                    strcpy_s(moduleName, MAX_PATH, name);
                     moduleBase = reinterpret_cast<uintptr_t>(callerModule);
                 }
             }
