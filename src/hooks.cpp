@@ -266,39 +266,28 @@ namespace DIMOD
         const void* damageInfo
     )
     {
+        // TEMPORARY TEST MODE:
+        // When enabled, block every TakeDamage call without resolving
+        // the local player. This verifies that the hook can suppress
+        // damage before the original game function executes.
         if (godModeEnabled.load(std::memory_order_relaxed))
         {
-            void* localPlayer = GetLocalPlayerControlObject();
-            const unsigned int compare = resolverCompareCount.fetch_add(1);
-            if (compare < 20)
+            const unsigned int blocked =
+                blockedDamageCount.fetch_add(1) + 1;
+
+            if (blocked <= 20)
             {
                 char message[192]{};
-                sprintf_s(message, "God Mode compare #%u | damage target: %p | resolved player: %p", compare + 1, self, localPlayer);
+                sprintf_s(
+                    message,
+                    "God Mode TEST blocked TakeDamage #%u | target: %p",
+                    blocked,
+                    self
+                );
                 Log(message);
             }
 
-            if (localPlayer && self == localPlayer)
-            {
-                const unsigned int blocked =
-                    blockedDamageCount.fetch_add(1) + 1;
-
-                if (blocked <= 10)
-                {
-                    char message[192]{};
-
-                    sprintf_s(
-                        message,
-                        "God Mode blocked player damage #%u | player: %p",
-                        blocked,
-                        self
-                    );
-
-                    Log(message);
-                }
-
-                // Do not pass damage to the local player's control object.
-                return;
-            }
+            return;
         }
 
         const unsigned int count =
