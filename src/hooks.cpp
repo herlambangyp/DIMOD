@@ -213,6 +213,22 @@ namespace DIMOD
         auto getControlObject =
             reinterpret_cast<GetPlayerControlObjectFn>(method);
 
+        {
+            char message[512]{};
+            sprintf_s(
+                message,
+                "God Mode resolver trace | game: %p | manager: %p | context: %p | ready: %p | player object: %p | vtable: %p | method: %p",
+                game,
+                playerManager,
+                playerContext,
+                contextReady,
+                playerObject,
+                vtable,
+                method
+            );
+            Log(message);
+        }
+
         bool callException = false;
         void* controlObject = SafeCallGetControlObject(
             getControlObject,
