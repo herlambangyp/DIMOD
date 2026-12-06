@@ -18,6 +18,12 @@
 #pragma comment(lib, "dxgi.lib")
 #pragma comment(lib, "user32.lib")
 
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(
+    HWND hWnd,
+    UINT msg,
+    WPARAM wParam,
+    LPARAM lParam
+);
 namespace DIMOD
 {
     extern std::atomic<bool> menuOpen;
@@ -347,7 +353,7 @@ namespace DIMOD
 
                 ImGui::NewFrame();
 
-                ImGui::GetIO().MouseDrawCursor = true;
+                // ImGui::GetIO().MouseDrawCursor = true;
 
                 RenderMenu();
 
@@ -387,7 +393,7 @@ namespace DIMOD
             }
             else
             {
-                ImGui::GetIO().MouseDrawCursor = false;
+                // ImGui::GetIO().MouseDrawCursor = false;
             }
         }
 
