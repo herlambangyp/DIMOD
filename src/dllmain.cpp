@@ -4,6 +4,7 @@
 
 #include "hooks.h"
 #include "logger.h"
+#include "renderer.h"
 
 #pragma comment(lib, "User32.lib")
 
@@ -16,11 +17,18 @@ namespace DIMOD
     DWORD WINAPI RuntimeThread(LPVOID)
     {
         Log("Runtime thread started.");
-
+            
         if (!InitializeHooks())
         {
             Log("WARNING: Runtime continuing without hooks.");
-        }        
+        }
+        else
+        {
+            if (!InitializeRendererDiscovery())
+            {
+                Log("WARNING: DirectX 11 discovery failed.");
+            }
+        }     
 
         bool previousF1State = false;
 
