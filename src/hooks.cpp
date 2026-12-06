@@ -23,6 +23,7 @@ namespace DIMOD
     static std::atomic<unsigned int> blockedDamageCount{ 0 };
     static std::atomic<unsigned int> resolverTraceStage{ 0 };
     static std::atomic<unsigned int> resolverCompareCount{ 0 };
+    static std::atomic<bool> playerCandidateLogged{ false };
 
     static std::atomic<bool> godModeEnabled{ false };
 
@@ -243,17 +244,41 @@ namespace DIMOD
         }
 
         if (!controlObject)
-            TraceResolverFailure(9, "virtual method +0x5C0 returned null");
-        else
         {
-            unsigned int expected = 0;
-            if (resolverTraceStage.compare_exchange_strong(expected, 10))
+            TraceResolverFailure(9, "virtual method +0x5C0 returned null");
+
+            // The game's own Player1Health check compares TakeDamage's
+            // target against the +0x5C0 method result. In the observed
+            // runtime trace, the player target was exactly playerObject+0x18.
+            // Use this as an experimental fallback while validating in-game.
+            void* candidate = reinterpret_cast<void*>(
+                reinterpret_cast<uintptr_t>(playerObject) + 0x18
+            );
+
+            bool expected = false;
+            if (playerCandidateLogged.compare_exchange_strong(expected, true))
             {
                 char message[192]{};
-                sprintf_s(message, "God Mode player lookup succeeded | player object: %p | control object: %p", playerObject, controlObject);
+                sprintf_s(
+                    message,
+                    "God Mode experimental player candidate | player object: %p | candidate (+0x18): %p",
+                    playerObject,
+                    candidate
+                );
                 Log(message);
             }
+
+            return candidate;
         }
+
+        unsigned int expected = 0;
+        if (resolverTraceStage.compare_exchange_strong(expected, 10))
+        {
+            char message[192]{};
+            sprintf_s(message, "God Mode player lookup succeeded | player object: %p | control object: %p", playerObject, controlObject);
+            Log(message);
+        }
+
         return controlObject;
     }
 
@@ -266,28 +291,45 @@ namespace DIMOD
         const void* damageInfo
     )
     {
-        // TEMPORARY TEST MODE:
-        // When enabled, block every TakeDamage call without resolving
-        // the local player. This verifies that the hook can suppress
-        // damage before the original game function executes.
+        // Experimental selective mode: resolve the local player's
+        // control object and block only matching TakeDamage targets.
         if (godModeEnabled.load(std::memory_order_relaxed))
         {
-            const unsigned int blocked =
-                blockedDamageCount.fetch_add(1) + 1;
+            void* localPlayer = GetLocalPlayerControlObject();
+            const unsigned int compare = resolverCompareCount.fetch_add(1);
 
-            if (blocked <= 20)
+            if (compare < 20)
             {
                 char message[192]{};
                 sprintf_s(
                     message,
-                    "God Mode TEST blocked TakeDamage #%u | target: %p",
-                    blocked,
-                    self
+                    "God Mode compare #%u | damage target: %p | resolved player: %p",
+                    compare + 1,
+                    self,
+                    localPlayer
                 );
                 Log(message);
             }
 
-            return;
+            if (localPlayer && self == localPlayer)
+            {
+                const unsigned int blocked =
+                    blockedDamageCount.fetch_add(1) + 1;
+
+                if (blocked <= 20)
+                {
+                    char message[192]{};
+                    sprintf_s(
+                        message,
+                        "God Mode blocked player damage #%u | player: %p",
+                        blocked,
+                        self
+                    );
+                    Log(message);
+                }
+
+                return;
+            }
         }
 
         const unsigned int count =
