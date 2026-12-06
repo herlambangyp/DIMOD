@@ -24,6 +24,11 @@ namespace DIMOD
         }
         else
         {
+            if (!InitializeDamageHook())
+            {
+                Log("WARNING: TakeDamage hook installation failed.");
+            }
+        
             if (!InitializeRendererDiscovery())
             {
                 Log("WARNING: DirectX 11 discovery failed.");
