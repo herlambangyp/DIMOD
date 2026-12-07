@@ -2,9 +2,7 @@
 #include <MinHook.h>
 #include <atomic>
 #include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <intrin.h>
+#include <string>
 
 #include "hooks.h"
 #include "logger.h"
@@ -230,11 +228,11 @@ namespace DIMOD
         {
             void* localPlayer = GetLocalPlayerObject();
 
-            if (localPlayer && self == localPlayer)
+            if (localPlayer && self == localPlayer && amount > 0.0f)
             {
-                // Skip the drain routine entirely for the player.
-                // Passing zero would still run its depletion checks when
-                // the current stamina is already at or below the minimum.
+                // Ignore stamina consumption, but allow zero/negative
+                // amounts through so the game's recovery and bookkeeping
+                // paths continue to run normally.
                 return;
             }
         }
