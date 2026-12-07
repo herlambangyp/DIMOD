@@ -5,6 +5,7 @@ namespace DIMOD
     bool InitializeHooks();
     bool InitializeDamageHook();
     bool InitializeStaminaHook();
+    bool InitializeFlashlightHook();
     void ShutdownHooks();
 
     void SetGodModeEnabled(bool enabled);
@@ -12,4 +13,7 @@ namespace DIMOD
 
     void SetInfiniteStaminaEnabled(bool enabled);
     bool IsInfiniteStaminaEnabled();
+
+    void SetInfiniteFlashlightEnabled(bool enabled);
+    bool IsInfiniteFlashlightEnabled();
 }
