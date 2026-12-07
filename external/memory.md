@@ -680,3 +680,109 @@ Ketika melanjutkan proyek ini:
 9. Pertahankan fokus pada target akhir: **spawn zombie pertama melalui DIMOD**.
 
 **Titik terakhir investigasi:** `InspectSpawnerRTTIRegistry.java` berhasil dijalankan. Registry constructor berada di `0x18132F830`, allocator di `0x18132F908`, tetapi layout tabel belum dipahami karena pembacaan 64-bit menghasilkan gabungan nilai yang tampak seperti dua DWORD. Langkah berikutnya adalah membuat script pemeriksaan registry 32-bit dan menemukan fungsi engine yang membaca tabel tersebut.
+
+---
+
+# 14. ADDENDUM PROGRES — 7 DESEMBER 2026
+
+Bagian ini memperbarui status berdasarkan analisis file:
+
+`reference/gamedll_x64_rwdi/DIMOD_SpawnerVtableMethods.txt`
+
+**Catatan:** addendum ini memperjelas jalur automatic spawning. Ini belum berarti DIMOD sudah dapat membuat zombie secara manual. Belum ada pemanggilan factory dari mod yang berhasil diuji.
+
+## 14.1 Jalur automatic spawning kini lebih jelas
+
+Fungsi `FUN_18004B530` adalah routine update yang mengatur proses automatic spawn. Dari hasil dekompilasi, fungsi ini memanggil beberapa virtual method pada instance spawner:
+
+1. Virtual offset `+0x5A8`: update/prepare spawn point.
+2. `FUN_18004BC40`: memilih spawn point.
+3. Virtual offset `+0x5C0`: pemeriksaan/filter posisi terhadap objek level.
+4. Virtual offset `+0x380`: pemeriksaan kelayakan posisi.
+5. Virtual offset `+0x590`: menjalankan spawn melalui adapter.
+
+Parameter gabungan untuk virtual method `+0x590` adalah:
+
+```cpp
+(spawnPointIndex << 8) | zombieSlotIndex
+```
+
+Virtual method `+0x590` pada primary vtable mengarah ke `FUN_180054860`, yang kemudian meneruskan proses ke `FUN_18004C000`.
+
+Ini memperkuat pemetaan jalur spawn otomatis yang telah dicatat pada bagian sebelumnya.
+
+## 14.2 Pemrosesan spawn point dan eligibility
+
+### `FUN_18004CD20` — spawn point processing
+
+Fungsi ini:
+- Mengambil daftar objek dari struktur level pada offset `+0xA18` dan `+0xD70`.
+- Memeriksa flag objek melalui `IControlObject::IsFlagSet(..., 8)`.
+- Mengumpulkan objek yang memenuhi flag tersebut dan membersihkan flag dengan `ClearFlag(..., 8)`.
+- Memeriksa jarak dan visibilitas, termasuk penggunaan `IGSObject::Raytest`.
+- Memanggil virtual method `+0x598` pada instance spawner untuk memproses data terkait spawn point.
+
+Caller yang tercatat: `FUN_180052350`.
+
+### `FUN_18004D3C0` — proximity/eligibility check
+
+Fungsi ini memeriksa objek level terhadap area spawn box dan jarak yang relevan. Ia menggunakan posisi objek serta transformasi/inverse transform untuk menentukan kelayakan.
+
+Caller yang tercatat: `FUN_18004B530`.
+
+### `FUN_1800545D0` — registry query dan pengumpulan spawn point
+
+Fungsi ini mengambil level dari spawner, lalu melakukan query melalui global registry manager `DAT_18127B388`, menggunakan virtual method pada offset `+0x90` dan RTTI pointer `DAT_1812803C0`.
+
+Hasil query kemudian diiterasi, posisi objek diperiksa, record disusun, dan hasilnya disimpan pada instance spawner di offset `+0x220`.
+
+Interpretasi: ini merupakan jalur pengumpulan/penyiapan kandidat spawn point melalui registry. Belum diketahui implementasi internal registry manager atau apakah registry ini berhubungan langsung dengan tabel constructor/allocator pada bagian 7.3.
+
+## 14.3 Fungsi tambahan dari laporan vtable
+
+| Alamat | Fungsi | Temuan |
+|---|---|---|
+| `0x18004C8C0` | `FUN_18004C8C0` | Meminta ownership, memperbarui jumlah slot pada `+0x214`, dan memperbarui data array pada `+0x240` |
+| `0x18004CD20` | `FUN_18004CD20` | Pemrosesan objek/flag level, visibility, dan spawn point |
+| `0x18004D3C0` | `FUN_18004D3C0` | Pemeriksaan proximity/eligibility terhadap spawn box |
+| `0x18004B530` | `FUN_18004B530` | Automatic spawning update routine |
+| `0x18004D7B0` | `FUN_18004D7B0` | Pemeriksaan objek dalam radius dan perbandingan network ID; tujuan pastinya belum dipastikan |
+| `0x1800545D0` | `FUN_1800545D0` | Query registry manager berdasarkan level dan RTTI, lalu menyimpan hasil pada `+0x220` |
+| `0x180054500` | `FUN_180054500` | Pemeriksaan objek level dan posisi; dipanggil oleh `FUN_180052350` |
+
+Fungsi virtual tidak selalu memiliki direct caller yang terdeteksi. Ketiadaan direct xref/caller bukan bukti bahwa method tersebut tidak digunakan.
+
+## 14.4 Status investigasi yang diperbarui
+
+| Area | Status |
+|---|---|
+| Class `AISpawnBoxDirectional`, RTTI dan constructor | Teridentifikasi |
+| Allocator dan primary vtable | Teridentifikasi |
+| Factory `IGSObject::ReplCreateObject` | Teridentifikasi |
+| Adapter spawn `FUN_180054860` | Teridentifikasi |
+| Jalur automatic spawning | Terpetakan secara struktural |
+| Pemilihan spawn point dan eligibility | Lebih jelas; fungsi utama teridentifikasi |
+| Query registry untuk spawn point | Teridentifikasi pada level pemanggilan, struktur registry belum dipahami |
+| Registry constructor/allocator pada `0x18132F7D0–0x18132F948` | Layout dan consumer belum diketahui |
+| Cara membuat instance spawner valid dari luar sistem engine | Belum diketahui |
+| Spawn zombie manual dari DIMOD | Belum diimplementasikan dan belum diuji |
+
+## 14.5 Langkah investigasi berikutnya
+
+Jangan kembali mencari factory atau mengulang pemetaan automatic spawn. Langkah berikutnya tetap investigasi registry DWORD, tetapi sekarang harus membedakan dua hal yang mungkin merupakan sistem berbeda:
+
+1. Tabel constructor/allocator pada rentang `0x18132F7D0–0x18132F948`, termasuk slot `0x18132F830` dan `0x18132F908`.
+2. Registry manager global `DAT_18127B388` yang dipanggil oleh `FUN_1800545D0` melalui virtual offset `+0x90`.
+
+Buat script Ghidra yang:
+- Mendump seluruh DWORD pada rentang tabel constructor/allocator.
+- Memeriksa nilai DWORD yang cocok dengan alamat fungsi yang telah diketahui.
+- Memeriksa xref ke rentang tersebut.
+- Mengidentifikasi instruksi/fungsi yang membaca alamat tabel atau membaca nilai dari tabel.
+- Jika ditemukan kandidat pembaca, decompile fungsi tersebut dan ekspor caller serta konteksnya.
+- Menyelidiki virtual method registry manager `+0x90` yang digunakan `FUN_1800545D0`, tanpa menganggapnya otomatis sama dengan tabel constructor/allocator.
+
+Setelah consumer registry dipahami, lanjutkan mencari cara engine membuat dan menginisialisasi instance `AISpawnBoxDirectional` dengan level/lifecycle yang benar. Baru setelah itu evaluasi jalur pemanggilan manual yang aman dari DIMOD.
+
+**Prioritas tetap: spawn zombie pertama melalui DIMOD, bukan sekadar memanggil factory secara langsung.**
+
