@@ -1,0 +1,682 @@
+# DIMOD — DOKUMEN PROGRES REVERSE ENGINEERING
+**Game:** Dead Island Definitive Edition  
+**Target:** Zombie Spawner melalui DIMOD  
+**Repository:** https://github.com/herlambangyp/DIMOD  
+**Branch aktif:** `feature/zombie-spawner`  
+**Game DLL:** `gamedll_x64_rwdi.dll`  
+**Engine DLL:** `engine_x64_rwdi.dll`  
+**Ghidra scripts:** `C:\Users\Lenovo Ideapad\ghidra_scripts\`
+
+---
+
+# 1. TUJUAN UTAMA
+
+Membuat fitur Zombie Spawner di DIMOD.
+
+Target akhirnya:
+- Spawn zombie melalui menu ImGui DIMOD.
+- Pemain bisa menentukan jumlah zombie.
+- Zombie benar-benar dibuat oleh sistem engine game, bukan sekadar objek visual.
+- Spawn bisa dilakukan berulang kali.
+- Tidak merusak sistem AI, level, atau lifecycle objek game.
+- Jika memungkinkan, menyediakan kontrol cleanup untuk zombie yang dibuat DIMOD.
+
+**Target teknis terdekat:** menemukan jalur pembuatan objek `AISpawnBoxDirectional` yang benar melalui sistem object factory/registry engine.
+
+Belum ada implementasi pemanggilan factory dari DIMOD.
+
+---
+
+# 2. PREFERENSI KERJA
+
+Pengguna sepenuhnya menggunakan vibe coding dan tidak memahami:
+- Reverse engineering manual.
+- Assembly/disassembly.
+- C++.
+- Analisis struktur internal game.
+
+Karena itu:
+
+1. Seluruh analisis binary, Ghidra, struktur fungsi, dan reverse engineering adalah tugas ChatGPT.
+2. Jangan meminta pengguna menganalisis assembly, pseudocode, atau struktur memory secara manual.
+3. Jika membutuhkan pemeriksaan Ghidra, buatkan script Java lengkap yang siap dijalankan.
+4. Jika script mengalami error, berikan versi lengkap yang sudah diperbaiki. Jangan hanya menyuruh pengguna mengganti beberapa baris.
+5. Jangan memberikan rencana konseptual sebagai pengganti tindakan.
+6. Selalu berikan tindakan konkret berikutnya.
+7. Jangan mengulang investigasi yang sudah selesai.
+8. Bedakan fakta terkonfirmasi dengan hipotesis.
+9. Jangan mengarang persentase progres.
+
+Pengguna bersedia menjalankan script Ghidra, menguji mod, mengunggah laporan, dan melakukan tindakan teknis lainnya selama tidak membutuhkan analisis reverse engineering manual.
+
+---
+
+# 3. STATUS DIMOD SAAT INI
+
+## Fitur yang sudah bekerja
+
+| Komponen/Fitur | Status |
+|---|---|
+| Ultimate ASI Loader mendeteksi DIMOD | Berhasil |
+| DLL runtime initialization | Berhasil |
+| Runtime thread | Berhasil |
+| MinHook initialization | Berhasil |
+| DirectX 11 discovery | Berhasil |
+| DirectX Present hook | Berhasil |
+| ResizeBuffers hook | Berhasil |
+| ImGui menu dengan F1 | Berhasil |
+| God Mode | Berhasil |
+| Infinite Stamina | Berhasil |
+| Infinite Flashlight | Berhasil |
+
+Infinite Flashlight sudah diuji bahkan ketika baterai berada pada kondisi kritis dan senter mulai berkedip.
+
+God Mode memblokir damage kepada pemain, tetapi tidak menghalangi zombie menerima damage.
+
+## Fitur yang masih dikerjakan
+
+**Zombie Spawner**
+
+Belum berhasil memanggil sistem spawn dari DIMOD.
+
+Belum ada:
+- Pemanggilan factory yang aman.
+- Integrasi ImGui untuk spawn zombie.
+- Pengujian spawn berulang.
+- Pengelolaan zombie hasil spawn.
+- Cleanup zombie hasil spawn.
+
+---
+
+# 4. HASIL INVESTIGASI SPAWNER
+
+## 4.1 Fungsi factory utama
+
+Alamat:
+
+`0x18004C000`
+
+Nama Ghidra:
+
+`FUN_18004C000`
+
+Fungsi ini merupakan factory yang membuat objek AI melalui:
+
+`IGSObject::ReplCreateObject(...)`
+
+Bagian penting pseudocode:
+
+```cpp
+pIVar15 = IGSObject::ReplCreateObject(
+    this,
+    pCVar20,
+    (uint)(param_4 & 0xff),
+    uVar22,
+    false,
+    (string_base<char> *)&puStack_c8
+);
+```
+
+Setelah objek dibuat, fungsi mengonfigurasi objek tersebut:
+- Menghubungkan objek dengan spawner.
+- Mengatur konfigurasi AI.
+- Mengatur posisi dan arah.
+- Mengatur level.
+- Mengatur ownership.
+- Mengatur informasi spawn lainnya.
+
+Fungsi ini bukan entry point yang aman untuk langsung dipanggil dari DIMOD. Ia mengharapkan objek spawner valid dan argumen yang sesuai dengan kondisi engine.
+
+## 4.2 Adapter spawn
+
+Alamat:
+
+`0x180054860`
+
+Nama:
+
+`FUN_180054860`
+
+Pseudocode:
+
+```cpp
+void FUN_180054860(
+    longlong param_1,
+    undefined8 param_2,
+    undefined8 param_3,
+    ushort param_4
+)
+{
+    *(undefined4 *)(param_1 + 700) =
+        *(undefined4 *)(
+            *(longlong *)(
+                *(longlong *)(param_1 + 0x220) +
+                (ulonglong)(param_4 >> 8) * 8
+            ) + 0x20
+        );
+
+    FUN_18004c000();
+}
+```
+
+Temuan:
+- `param_4 >> 8` digunakan sebagai indeks spawn point.
+- `param_4 & 0xff` digunakan sebagai slot/index zombie oleh factory.
+- Spawner menyimpan array spawn point di offset `+0x220`.
+- Adapter menulis nilai spawn point ke offset `+0x2BC`.
+- Adapter kemudian meneruskan proses ke factory utama.
+
+## 4.3 Jalur spawn otomatis
+
+Alamat:
+
+`0x18004B530`
+
+Nama:
+
+`FUN_18004B530`
+
+Fungsi ini merupakan bagian dari jalur automatic spawning.
+
+Alur yang sudah teridentifikasi:
+
+1. Memperbarui dan memvalidasi state spawner.
+2. Memeriksa timer dan jumlah zombie.
+3. Memanggil virtual function pada offset `+0x5A8` untuk memperbarui spawn point.
+4. Memilih spawn point melalui `FUN_18004BC40`.
+5. Menggunakan virtual function `+0x5C0` (`FUN_18004B460`) sebagai filter jarak.
+6. Mendapatkan posisi world spawn point.
+7. Memanggil virtual function `+0x380` untuk memeriksa kelayakan spawn.
+8. Memanggil virtual function `+0x590` dengan parameter:
+
+```cpp
+spawnPointIndex << 8 | zombieSlotIndex
+```
+
+9. Virtual function `+0x590` mengarah ke adapter `FUN_180054860`.
+10. Jika objek berhasil dibuat, timer spawn diperbarui.
+
+**Kesimpulan:** jalur spawn otomatis sudah berhasil dipetakan secara struktural. Jalur tersebut bergantung pada objek spawner hidup, spawn point valid, state level, dan konfigurasi engine.
+
+## 4.4 Fungsi pendukung
+
+| Alamat | Fungsi | Keterangan |
+|---|---|---|
+| `0x18004B530` | `FUN_18004B530` | Automatic spawn caller |
+| `0x18004BC40` | `FUN_18004BC40` | Memilih spawn point |
+| `0x18004C000` | `FUN_18004C000` | Factory utama |
+| `0x1800545D0` | `FUN_1800545D0` | Menyiapkan spawn point |
+| `0x180054860` | `FUN_180054860` | Adapter menuju factory |
+| `0x180054890` | `FUN_180054890` | Memeriksa/memperbarui spawn point |
+| `0x18004B460` | `FUN_18004B460` | Filter jarak |
+| `0x180052350` | `FUN_180052350` | Memanggil update/prepare spawn |
+| `0x1800548E0` | `FUN_1800548E0` | Allocator wrapper |
+| `0x1800520A0` | `FUN_1800520A0` | Constructor cube spawner |
+| `0x180052170` | `FUN_180052170` | Kandidat destructor/cleanup |
+
+---
+
+# 5. STRUKTUR OBJEK SPAWNER
+
+## 5.1 Constructor
+
+Alamat:
+
+`0x1800520A0`
+
+Fungsi:
+
+`FUN_1800520A0`
+
+Pseudocode penting:
+
+```cpp
+undefined8 * FUN_1800520a0(undefined8 *param_1)
+{
+    FUN_18004adb0();
+
+    param_1[2] = &PTR_FUN_180cc2888;
+    param_1[3] = &PTR_LAB_180cc3030;
+    param_1[4] = &PTR_LAB_180cc3058;
+    param_1[8] = &PTR_LAB_180cc3068;
+
+    *param_1 = &PTR_LAB_180cc22b8;
+
+    param_1[9] = &PTR_LAB_180cc3088;
+
+    *(undefined4 *)((longlong)param_1 + 0x15c) = 1;
+
+    param_1[0xc] = &PTR_LAB_180cc30a0;
+    param_1[0xd] = &PTR_LAB_180cc30d8;
+    param_1[0x17] = &PTR_LAB_180cc3120;
+    param_1[0x20] = &PTR_LAB_180cc3148;
+    param_1[0x21] = &PTR_LAB_180cc3188;
+
+    param_1[0x57] = 0;
+
+    FUN_180018240(param_1 + 0x11, "cube_spawner.MSH");
+
+    *(undefined4 *)(param_1 + 0x50) = 0x44898000;
+
+    return param_1;
+}
+```
+
+Constructor mengatur primary vtable:
+
+`0x180CC22B8`
+
+dan secondary table:
+
+`0x180CC2888`.
+
+Model identifier:
+
+`cube_spawner.MSH`
+
+## 5.2 Allocator
+
+Alamat:
+
+`0x1800548E0`
+
+Pseudocode:
+
+```cpp
+longlong FUN_1800548e0(void)
+{
+    void *pvVar1;
+    longlong lVar2;
+
+    pvVar1 = malloc(0x2c0);
+
+    if (pvVar1 != (void *)0x0) {
+        lVar2 = FUN_1800520a0(pvVar1);
+
+        if (lVar2 != 0) {
+            return lVar2 + 0x10;
+        }
+    }
+
+    return 0;
+}
+```
+
+Temuan:
+- Mengalokasikan `0x2C0` byte.
+- Memanggil constructor `FUN_1800520A0`.
+- Mengembalikan pointer constructor ditambah `0x10`.
+
+Jangan mengasumsikan pointer hasil allocator bisa langsung digunakan sebagai objek engine tanpa memahami mekanisme object factory dan lifecycle.
+
+## 5.3 Destructor/cleanup
+
+Alamat:
+
+`0x180052170`
+
+Pseudocode:
+
+```cpp
+void * FUN_180052170(void *param_1, uint param_2)
+{
+    *(undefined4 *)((longlong)param_1 + 0x228) = 0;
+
+    free(*(void **)((longlong)param_1 + 0x220));
+
+    FUN_18001a240(param_1);
+
+    if ((param_2 & 1) != 0)
+        operator_delete(param_1);
+
+    return param_1;
+}
+```
+
+Fungsi ini membersihkan array spawn point dan melakukan cleanup object.
+
+---
+
+# 6. VTABLE SPAWNER
+
+Primary vtable:
+
+`0x180CC22B8`
+
+Slot penting:
+
+| Offset vtable | Alamat fungsi | Fungsi |
+|---|---|---|
+| `+0x590` | `0x180054860` | Spawn adapter |
+| `+0x598` | `0x180054890` | Spawn point update/check |
+| `+0x5A0` | `0x1800545D0` | Prepare spawn points |
+| `+0x5A8` | `0x180052350` | Update/prepare |
+| `+0x5B0` | `0x18004AA60` | Fungsi terkait spawner |
+| `+0x5B8` | `0x1800524A0` | Fungsi terkait spawner |
+| `+0x5C0` | `0x18004B460` | Filter jarak |
+
+Secondary table:
+
+`0x180CC2888`
+
+Secondary table ini bukan primary spawn vtable.
+
+Primary vtable diatur oleh constructor `FUN_1800520A0`.
+
+---
+
+# 7. RTTI DAN REGISTRY
+
+## 7.1 RTTI class
+
+Alamat:
+
+`0x18127FC00`
+
+Nama class:
+
+`AISpawnBoxDirectional`
+
+Ukuran:
+
+`0x2C0`
+
+Fungsi registrasi:
+
+`0x180BE19A0`
+
+Pseudocode hasil dekompilasi:
+
+```cpp
+void FUN_180be19a0(void)
+{
+    if ((DAT_1813223fc & 1) == 0) {
+        DAT_1813223fc = DAT_1813223fc | 1;
+        FUN_1800010b0();
+        DAT_181321490 = &PTR_FUN_180ca10a8;
+        atexit(FUN_180c59ba0);
+    }
+
+    CRTTI::CRTTI(
+        (CRTTI *)&DAT_18127fc00,
+        "AISpawnBoxDirectional",
+        0x283ec,
+        FUN_180a5beb0,
+        (CRTTI *)&DAT_18127f630,
+        (CRTTI *)0x0,
+        (IScriptManager *)&DAT_181321490,
+        false,
+        false,
+        0x2c0,
+        1
+    );
+
+    _DAT_18127fc00 = &PTR_FUN_180cc31b8;
+
+    atexit((_func_5014 *)&LAB_180c5a7c0);
+
+    return;
+}
+```
+
+Temuan:
+- Nama RTTI: `AISpawnBoxDirectional`.
+- Ukuran class: `0x2C0`.
+- Base RTTI: `DAT_18127F630`.
+- Callback registrasi: `FUN_180A5BEB0`.
+- RTTI vtable: `0x180CC31B8`.
+
+`FUN_180A5BEB0` adalah callback generik yang digunakan banyak class, bukan callback khusus spawner.
+
+## 7.2 Fungsi pengembalian RTTI
+
+Alamat:
+
+`0x180052080`
+
+Pseudocode:
+
+```cpp
+undefined * FUN_180052080(void)
+{
+    return &DAT_18127fc00;
+}
+```
+
+Fungsi ini mengembalikan pointer RTTI `AISpawnBoxDirectional`.
+
+## 7.3 Allocator dan constructor registry
+
+Ditemukan referensi DATA berikut:
+
+| Lokasi registry | Nilai target |
+|---|---|
+| `0x18132F830` | `0x1800520A0` — constructor |
+| `0x18132F908` | `0x1800548E0` — allocator |
+
+Hasil `ReferenceManager.getReferencesTo()`:
+- `0x1800520A0` memiliki referensi dari `0x18132F830` dan call dari allocator.
+- `0x1800548E0` memiliki referensi dari `0x18132F908`, `0x180CC31D0`, dan `0x180CC31D8`.
+
+Kedua alamat registry tidak memiliki referensi Ghidra yang terdaftar ketika diperiksa sebagai alamat target. Namun memory dump menunjukkan pointer yang tersimpan di sana.
+
+Ini merupakan petunjuk kuat adanya tabel registrasi fungsi, tetapi mekanisme konsumsi registry belum ditemukan.
+
+**Penting:** belum terbukti bahwa `AISpawnBoxDirectional` dan objek `cube_spawner.MSH` menggunakan jalur runtime yang identik, meskipun ukuran class dan allocator sama-sama `0x2C0`.
+
+---
+
+# 8. HASIL SCRIPT TERBARU: InspectSpawnerRTTIRegistry
+
+Script berhasil dijalankan setelah memperbaiki import dan pemanggilan `disassemble()`.
+
+Output penting:
+
+```text
+ADDRESS: CONSTRUCTOR REGISTRY SLOT
+LOCATION: 18132f830
+TOTAL REFERENCES: 0
+
+ADDRESS: ALLOCATOR REGISTRY SLOT
+LOCATION: 18132f908
+TOTAL REFERENCES: 0
+```
+
+Namun pemeriksaan target menunjukkan:
+
+```text
+ADDRESS: SPAWNER CONSTRUCTOR
+LOCATION: 1800520a0
+
+REFERENCE FROM: 18132f830
+TYPE: DATA
+
+REFERENCE FROM: 1800548f7
+TYPE: UNCONDITIONAL_CALL
+FUNCTION: FUN_1800548e0
+```
+
+Dan:
+
+```text
+ADDRESS: SPAWNER ALLOCATOR
+LOCATION: 1800548e0
+
+REFERENCE FROM: 18132f908
+TYPE: DATA
+
+REFERENCE FROM: 180cc31d0
+TYPE: DATA
+
+REFERENCE FROM: 180cc31d8
+TYPE: DATA
+```
+
+RTTI:
+
+```text
+ADDRESS: SPAWNER RTTI
+LOCATION: 18127fc00
+
+REFERENCE FROM: 180be1a40
+TYPE: WRITE
+FUNCTION: FUN_180be19a0
+
+REFERENCE FROM: 180be1a11
+TYPE: DATA
+FUNCTION: FUN_180be19a0
+
+REFERENCE FROM: 180c5a7c0
+TYPE: DATA
+
+REFERENCE FROM: 180052080
+TYPE: DATA
+FUNCTION: FUN_180052080
+
+REFERENCE FROM: 18000384c
+TYPE: DATA
+```
+
+Fungsi `0x180003840` belum didefinisikan sebagai function oleh Ghidra. Script hanya melaporkan `FUNCTION NOT DEFINED`.
+
+## Catatan penting memory dump
+
+Memory dump dari `0x18132F7D0` sampai `0x18132F948` memperlihatkan nilai pointer yang terlihat tidak sejajar dengan pembacaan 64-bit sederhana.
+
+Contoh:
+
+```text
+18132f830 -> 52168000520a0
+18132f908 -> 54911000548e0
+```
+
+Nilai tersebut tampak seperti dua alamat 32-bit yang berdekatan, bukan satu pointer 64-bit yang valid.
+
+Ini kemungkinan menunjukkan bahwa registry menggunakan struktur pasangan field 32-bit atau layout lain. Jangan menganggap hasil `getLong()` sebagai pointer tunggal yang benar.
+
+Investigasi berikutnya harus membaca registry sebagai data 32-bit dan memetakan struktur record-nya.
+
+---
+
+# 9. KETERBATASAN DAN HAL YANG BELUM TERBUKTI
+
+Belum diketahui:
+- Siapa yang membaca registry constructor/allocator.
+- Struktur record registry secara pasti.
+- Apakah registry tersebut merupakan bagian dari RTTI, object factory, atau sistem registrasi lain.
+- Bagaimana engine meminta object `AISpawnBoxDirectional` dibuat.
+- Bagaimana engine menginisialisasi object tersebut dengan level dan lifecycle yang benar.
+- Apakah `cube_spawner.MSH` dibuat melalui registry RTTI yang sama.
+- Bagaimana mendapatkan instance spawner yang sedang aktif dalam level.
+
+Jangan langsung memanggil `FUN_18004C000` dari DIMOD. Pemanggilan langsung berisiko karena factory mengakses state engine, level, object registry, spawn point, dan virtual function dari instance spawner.
+
+---
+
+# 10. KOMPATIBILITAS SCRIPT GHIDRA
+
+Beberapa masalah kompatibilitas Ghidra yang sudah ditemukan:
+
+1. `Program.getFunctionAt()` tidak tersedia. Gunakan:
+
+```java
+currentProgram.getFunctionManager().getFunctionAt(address);
+```
+
+2. `FunctionManager.getFunctionBefore()` dan `getFunctionAfter()` tidak tersedia.
+
+3. `FunctionManager.getFunctionContaining()` tersedia.
+
+4. `ReferenceManager.getReferencesFrom()` menghasilkan `Reference[]`.
+
+5. `ReferenceManager.getReferencesTo()` menghasilkan `ReferenceIterator`.
+
+6. Import `Instruction` yang benar:
+
+```java
+import ghidra.program.model.listing.Instruction;
+```
+
+7. Import decompiler:
+
+```java
+import ghidra.app.decompiler.DecompInterface;
+import ghidra.app.decompiler.DecompileResults;
+```
+
+8. `disassemble(address)` mengembalikan boolean. Setelah memanggilnya, ambil instruction melalui:
+
+```java
+Instruction instruction =
+    currentProgram.getListing().getInstructionAt(address);
+```
+
+9. Hindari `monitor.checkCancelled()` tanpa menangani `CancelledException`.
+
+10. Hindari `String.format("%u", value)` karena runtime Java Ghidra dapat menghasilkan error `Conversion = 'u'`. Gunakan `Integer.toUnsignedString(value)` atau format hexadecimal.
+
+---
+
+# 11. LANGKAH INVESTIGASI TERAKHIR
+
+**Status: belum dikerjakan.**
+
+Buat script Ghidra berikutnya untuk menyelidiki registry pada rentang:
+
+`0x18132F7D0` sampai `0x18132F948`
+
+Fokus utama:
+1. Baca isi memory sebagai nilai 32-bit, bukan hanya 64-bit.
+2. Dump setiap DWORD dengan alamat dan nilai hexadecimal.
+3. Kelompokkan pasangan DWORD yang tampak berisi alamat fungsi.
+4. Cocokkan nilai DWORD dengan fungsi yang sudah diketahui.
+5. Periksa xref ke alamat sekitar `0x18132F7D0`.
+6. Cari fungsi yang membaca tabel registry tersebut.
+7. Decompile fungsi pengguna registry yang ditemukan.
+8. Cari hubungan antara registry constructor, allocator, RTTI, dan object factory.
+
+Target konkret: menemukan fungsi engine yang mengonsumsi pasangan registry constructor/allocator, sehingga kita dapat mengetahui cara engine membuat instance spawner secara sah.
+
+Jangan berhenti pada dump tabel. Otomatisasi pencarian fungsi pembaca tabel melalui Ghidra jika memungkinkan.
+
+Setelah script selesai, pengguna akan menjalankannya dan mengunggah report ke GitHub branch `feature/zombie-spawner`.
+
+---
+
+# 12. SUMBER DAN FILE REFERENSI
+
+Repository:
+
+https://github.com/herlambangyp/DIMOD
+
+Branch:
+
+`feature/zombie-spawner`
+
+File referensi yang sudah tersedia:
+- `reference/gamedll_x64_rwdi/gamedll_x64_rwdi_Inspect_spawner_creation_path.txt`
+- `reference/gamedll_x64_rwdi/gamedll_x64_rwdi_xref_report.txt`
+- `reference/gamedll_x64_rwdi/gamedll_x64_rwdi_spawner_vtable_context.txt`
+- `reference/engine_x64_rwdi/engine_x64_rwdi_xref_report.txt`
+
+Binary:
+- `gamedll_x64_rwdi.dll`
+- `engine_x64_rwdi.dll`
+
+---
+
+# 13. INSTRUKSI UNTUK CHATGPT BERIKUTNYA
+
+Ketika melanjutkan proyek ini:
+
+1. Baca dokumen ini sebagai konteks progres.
+2. Jangan mengulang penemuan factory, adapter, vtable, allocator, dan RTTI yang sudah dicatat.
+3. Jangan meminta pengguna menganalisis pseudocode atau assembly.
+4. Langsung buat script Ghidra lengkap untuk investigasi registry DWORD dan pencarian fungsi pembacanya.
+5. Perhatikan kompatibilitas API Ghidra yang sudah dicatat.
+6. Setelah laporan diunggah, baca file dari GitHub branch `feature/zombie-spawner`.
+7. Analisis hasilnya dan lanjutkan ke investigasi konkret berikutnya.
+8. Jangan implementasikan pemanggilan factory dari DIMOD sebelum mekanisme pembuatan instance spawner dan lifecycle engine terbukti.
+9. Pertahankan fokus pada target akhir: **spawn zombie pertama melalui DIMOD**.
+
+**Titik terakhir investigasi:** `InspectSpawnerRTTIRegistry.java` berhasil dijalankan. Registry constructor berada di `0x18132F830`, allocator di `0x18132F908`, tetapi layout tabel belum dipahami karena pembacaan 64-bit menghasilkan gabungan nilai yang tampak seperti dua DWORD. Langkah berikutnya adalah membuat script pemeriksaan registry 32-bit dan menemukan fungsi engine yang membaca tabel tersebut.
