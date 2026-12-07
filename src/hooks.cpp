@@ -232,7 +232,9 @@ namespace DIMOD
 
             if (localPlayer && self == localPlayer)
             {
-                originalStaminaDrain(self, 0.0f, flags);
+                // Skip the drain routine entirely for the player.
+                // Passing zero would still run its depletion checks when
+                // the current stamina is already at or below the minimum.
                 return;
             }
         }
