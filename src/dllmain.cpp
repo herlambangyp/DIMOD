@@ -28,7 +28,12 @@ namespace DIMOD
             {
                 Log("WARNING: TakeDamage hook installation failed.");
             }
-        
+
+            if (!InitializeStaminaHook())
+            {
+                Log("WARNING: Stamina hook installation failed.");
+            }
+
             if (!InitializeRendererDiscovery())
             {
                 Log("WARNING: DirectX 11 discovery failed.");
