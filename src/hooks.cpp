@@ -1,6 +1,7 @@
 #include <Windows.h>
 #include <MinHook.h>
 #include <atomic>
+#include <cmath>
 #include <cstdint>
 #include <string>
 
@@ -20,12 +21,20 @@ namespace DIMOD
         char flags
     );
 
+    using FlashlightUpdateFn = void(__fastcall*)(
+        void* self,
+        float deltaTime
+    );
+
     static TakeDamageFn originalTakeDamage = nullptr;
     static StaminaDrainFn originalStaminaDrain = nullptr;
+    static FlashlightUpdateFn originalFlashlightUpdate = nullptr;
 
     static std::atomic<unsigned int> resolverTraceStage{ 0 };
     static std::atomic<bool> godModeEnabled{ false };
     static std::atomic<bool> infiniteStaminaEnabled{ false };
+    static std::atomic<bool> infiniteFlashlightEnabled{ false };
+    static std::atomic<bool> flashlightMatchLogged{ false };
 
     void SetGodModeEnabled(bool enabled)
     {
@@ -47,6 +56,17 @@ namespace DIMOD
     bool IsInfiniteStaminaEnabled()
     {
         return infiniteStaminaEnabled.load(std::memory_order_relaxed);
+    }
+
+    void SetInfiniteFlashlightEnabled(bool enabled)
+    {
+        infiniteFlashlightEnabled.store(enabled, std::memory_order_relaxed);
+        Log(enabled ? "Infinite Flashlight enabled." : "Infinite Flashlight disabled.");
+    }
+
+    bool IsInfiniteFlashlightEnabled()
+    {
+        return infiniteFlashlightEnabled.load(std::memory_order_relaxed);
     }
 
     // --------------------------------------------------
@@ -99,6 +119,38 @@ namespace DIMOD
         __except (EXCEPTION_EXECUTE_HANDLER)
         {
             return nullptr;
+        }
+    }
+
+    static bool SafeReadFloat(uintptr_t address, float& value)
+    {
+        if (!IsReadableAddress(address, sizeof(float)))
+            return false;
+
+        __try
+        {
+            value = *reinterpret_cast<float*>(address);
+            return true;
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            return false;
+        }
+    }
+
+    static bool SafeWriteFloat(uintptr_t address, float value)
+    {
+        if (!IsReadableAddress(address, sizeof(float)))
+            return false;
+
+        __try
+        {
+            *reinterpret_cast<float*>(address) = value;
+            return true;
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            return false;
         }
     }
 
@@ -238,6 +290,44 @@ namespace DIMOD
         }
 
         originalStaminaDrain(self, amount, flags);
+    }
+
+    static void __fastcall HookedFlashlightUpdate(
+        void* self,
+        float deltaTime
+    )
+    {
+        if (infiniteFlashlightEnabled.load(std::memory_order_relaxed) && self)
+        {
+            const uintptr_t flashlight = reinterpret_cast<uintptr_t>(self);
+
+            // The flashlight component stores its owning player object at +0x58.
+            void* owner = SafeReadPointer(flashlight + 0x58);
+            void* localPlayer = GetLocalPlayerObject();
+
+            if (owner && localPlayer && owner == localPlayer)
+            {
+                float maximumCharge = 0.0f;
+
+                // +0x64 is the configured maximum charge and +0x68 is current charge.
+                // Keep the charge full, then pass zero delta time to the original
+                // update so its light/visual update path still executes.
+                if (SafeReadFloat(flashlight + 0x64, maximumCharge) &&
+                    std::isfinite(maximumCharge) &&
+                    maximumCharge > 0.0f &&
+                    SafeWriteFloat(flashlight + 0x68, maximumCharge))
+                {
+                    bool expected = false;
+                    if (flashlightMatchLogged.compare_exchange_strong(expected, true))
+                        Log("Infinite Flashlight matched the local player component.");
+
+                    originalFlashlightUpdate(self, 0.0f);
+                    return;
+                }
+            }
+        }
+
+        originalFlashlightUpdate(self, deltaTime);
     }
 
     // --------------------------------------------------
@@ -429,6 +519,69 @@ namespace DIMOD
         }
 
         Log("Stamina drain hook installed successfully.");
+        return true;
+    }
+
+    // --------------------------------------------------
+    // Flashlight hook installation
+    // --------------------------------------------------
+
+    bool InitializeFlashlightHook()
+    {
+        Log("Starting flashlight hook discovery.");
+
+        HMODULE gameDll = nullptr;
+
+        for (int i = 0; i < 50; ++i)
+        {
+            gameDll = GetModuleHandleW(L"gamedll_x64_rwdi.dll");
+
+            if (gameDll)
+                break;
+
+            Sleep(100);
+        }
+
+        if (!gameDll)
+        {
+            Log("ERROR: gamedll_x64_rwdi.dll not found for flashlight hook.");
+            return false;
+        }
+
+        // FUN_180733f80 drains torch charge and disables its light at zero.
+        constexpr uintptr_t FLASHLIGHT_UPDATE_RVA = 0x733F80;
+
+        void* target = reinterpret_cast<void*>(
+            reinterpret_cast<uintptr_t>(gameDll) +
+            FLASHLIGHT_UPDATE_RVA
+        );
+
+        MH_STATUS status = MH_CreateHook(
+            target,
+            &HookedFlashlightUpdate,
+            reinterpret_cast<void**>(&originalFlashlightUpdate)
+        );
+
+        if (status != MH_OK)
+        {
+            Log("ERROR: Flashlight hook creation failed. Status: " +
+                std::to_string(static_cast<int>(status)));
+            return false;
+        }
+
+        status = MH_EnableHook(target);
+
+        if (status != MH_OK)
+        {
+            Log("ERROR: Flashlight hook enabling failed. Status: " +
+                std::to_string(static_cast<int>(status)));
+
+            MH_RemoveHook(target);
+            originalFlashlightUpdate = nullptr;
+            return false;
+        }
+
+        Log("Flashlight update hook installed successfully.");
         return true;
     }
 
