@@ -1,0 +1,230 @@
+=== SPAWNER ADAPTER INVESTIGATION ===
+
+=== ADAPTER DECOMPILATION ===
+
+Function: FUN_180054860
+Entry: 180054860
+Body: [[180054860, 180054881]]
+
+void FUN_180054860(longlong param_1,undefined8 param_2,undefined8 param_3,ushort param_4)
+
+{
+  *(undefined4 *)(param_1 + 700) =
+       *(undefined4 *)
+        (*(longlong *)(*(longlong *)(param_1 + 0x220) + (ulonglong)(param_4 >> 8) * 8) + 0x20);
+  FUN_18004c000();
+  return;
+}
+
+
+
+=== PREVIOUS FUNCTION ===
+
+Function: FUN_1800545d0
+Entry: 1800545d0
+Body: [[1800545d0, 180054854]]
+
+void FUN_1800545d0(IControlObject *param_1)
+
+{
+  undefined8 *puVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  undefined8 uVar4;
+  char cVar5;
+  ILevel *pIVar6;
+  undefined8 *puVar7;
+  undefined8 *_Memory;
+  void *pvVar8;
+  uint uVar9;
+  longlong *plVar10;
+  IControlObject *this;
+  ulonglong uVar11;
+  uint uVar12;
+  undefined1 auStack_68 [16];
+  vec3 avStack_58 [8];
+  undefined4 uStack_50;
+  longlong *plStack_48;
+  ulonglong uStack_40;
+  undefined4 uStack_38;
+  
+  _Memory = (undefined8 *)0x0;
+  uVar9 = 0;
+  plStack_48 = (longlong *)0x0;
+  uStack_40 = 0;
+  uVar12 = 0;
+  uStack_38 = 0x33;
+  pIVar6 = IGSObject::GetLevel((IGSObject *)(param_1 + 0x10));
+  (**(code **)(*DAT_18127b388 + 0x90))(DAT_18127b388,&plStack_48,pIVar6,&DAT_1812803c0,0);
+  plVar10 = plStack_48;
+  if (plStack_48 != plStack_48 + (uStack_40 & 0xffffffff)) {
+    do {
+      if (*plVar10 == 0) {
+        this = (IControlObject *)0x0;
+      }
+      else {
+        this = (IControlObject *)(*plVar10 + -0x10);
+      }
+      IControlObject::GetWorldPosition(this);
+      cVar5 = FUN_180019130(param_1,auStack_68);
+      if (cVar5 != '\0') {
+        IControlObject::PointWorldToLocal(param_1,avStack_58);
+        puVar7 = malloc(0x28);
+        if (puVar7 == (undefined8 *)0x0) {
+          puVar7 = (undefined8 *)0x0;
+        }
+        else {
+          *puVar7 = this;
+          *(undefined4 *)(puVar7 + 1) = 0xc1f00000;
+          *(undefined1 *)((longlong)puVar7 + 0xc) = 0;
+          *(undefined4 *)(puVar7 + 2) = 0x7f7fffff;
+          *(undefined4 *)((longlong)puVar7 + 0x14) = 0;
+          *(undefined4 *)(puVar7 + 4) = uStack_50;
+          puVar7[3] = 0x7f7fffff;
+        }
+        uVar2 = uVar9 + 1;
+        if (uVar12 < uVar2) {
+          uVar12 = (uVar12 * 10 >> 3) + 0x10 & 0xfffffff0;
+          if (uVar12 < uVar2) {
+            uVar12 = uVar2;
+          }
+          _Memory = realloc(_Memory,(ulonglong)(uVar12 * 8));
+        }
+        if (_Memory + uVar9 != (undefined8 *)0x0) {
+          _Memory[uVar9] = puVar7;
+        }
+        uVar9 = uVar2;
+      }
+      plVar10 = plVar10 + 1;
+    } while (plVar10 != plStack_48 + (uStack_40 & 0xffffffff));
+  }
+  uVar11 = (ulonglong)uVar9;
+  FUN_180054920(_Memory,_Memory + uVar11,FUN_18013aaf0);
+  if (uVar9 != 0) {
+    puVar7 = _Memory;
+    do {
+      uVar4 = *puVar7;
+      uVar9 = *(int *)(param_1 + 0x228) + 1;
+      if (*(uint *)(param_1 + 0x22c) < uVar9) {
+        uVar12 = (*(uint *)(param_1 + 0x22c) * 10 >> 3) + 0x10 & 0xfffffff0;
+        if (uVar12 < uVar9) {
+          uVar12 = uVar9;
+        }
+        *(uint *)(param_1 + 0x22c) = uVar12;
+        pvVar8 = realloc(*(void **)(param_1 + 0x220),(ulonglong)(uVar12 << 3));
+        *(void **)(param_1 + 0x220) = pvVar8;
+      }
+      puVar1 = (undefined8 *)
+               (*(longlong *)(param_1 + 0x220) + (ulonglong)*(uint *)(param_1 + 0x228) * 8);
+      if (puVar1 != (undefined8 *)0x0) {
+        *puVar1 = uVar4;
+      }
+      *(int *)(param_1 + 0x228) = *(int *)(param_1 + 0x228) + 1;
+      puVar7 = puVar7 + 1;
+      uVar11 = uVar11 - 1;
+    } while (uVar11 != 0);
+  }
+  if (*(int *)(param_1 + 0x228) != 0) {
+    uVar3 = *(undefined4 *)(**(longlong **)(param_1 + 0x220) + 0x20);
+    *(undefined4 *)(param_1 + 0x2b8) = uVar3;
+    *(undefined4 *)(param_1 + 700) = uVar3;
+  }
+  uStack_40 = uStack_40 & 0xffffffff00000000;
+  free(plStack_48);
+  free(_Memory);
+  return;
+}
+
+
+
+=== ADAPTER INSTRUCTIONS ===
+180054860 | FUN_180054860 | MOV RAX,qword ptr [RCX + 0x220]
+180054867 | FUN_180054860 | MOVZX R10D,R9W
+18005486b | FUN_180054860 | SHR R10,0x8
+18005486f | FUN_180054860 | MOV R10,qword ptr [RAX + R10*0x8]
+180054873 | FUN_180054860 | MOV EAX,dword ptr [R10 + 0x20]
+180054877 | FUN_180054860 | MOV dword ptr [RCX + 0x2bc],EAX
+18005487d | FUN_180054860 | JMP 0x18004c000
+180054890 | FUN_180054890 | MOV qword ptr [RSP + 0x8],RBX
+180054895 | FUN_180054890 | PUSH RDI
+180054896 | FUN_180054890 | SUB RSP,0x20
+18005489a | FUN_180054890 | MOVZX EBX,DX
+18005489d | FUN_180054890 | MOV RDI,RCX
+1800548a0 | FUN_180054890 | MOVZX EDX,BX
+1800548a3 | FUN_180054890 | CALL 0x18004f090
+1800548a8 | FUN_180054890 | MOV RAX,qword ptr [RDI + 0x220]
+1800548af | FUN_180054890 | MOVSS XMM0,dword ptr [RDI + 0x2b8]
+1800548b7 | FUN_180054890 | MOV RCX,qword ptr [RAX + RBX*0x8]
+1800548bb | FUN_180054890 | COMISS XMM0,dword ptr [RCX + 0x20]
+1800548bf | FUN_180054890 | JA 0x1800548d3
+1800548c1 | FUN_180054890 | MOVSS XMM0,dword ptr [RCX + 0x1c]
+1800548c6 | FUN_180054890 | ADDSS XMM0,dword ptr [0x180ca9918]
+1800548ce | FUN_180054890 | MOVSS dword ptr [RCX + 0x1c],XMM0
+1800548d3 | FUN_180054890 | MOV RBX,qword ptr [RSP + 0x30]
+1800548d8 | FUN_180054890 | ADD RSP,0x20
+1800548dc | FUN_180054890 | POP RDI
+1800548dd | FUN_180054890 | RET
+1800548e0 | FUN_1800548e0 | SUB RSP,0x28
+1800548e4 | FUN_1800548e0 | MOV ECX,0x2c0
+1800548e9 | FUN_1800548e0 | CALL qword ptr [0x180c77470]
+1800548ef | FUN_1800548e0 | TEST RAX,RAX
+1800548f2 | FUN_1800548e0 | JZ 0x18005490a
+1800548f4 | FUN_1800548e0 | MOV RCX,RAX
+1800548f7 | FUN_1800548e0 | CALL 0x1800520a0
+1800548fc | FUN_1800548e0 | TEST RAX,RAX
+1800548ff | FUN_1800548e0 | JZ 0x18005490a
+180054901 | FUN_1800548e0 | ADD RAX,0x10
+180054905 | FUN_1800548e0 | ADD RSP,0x28
+180054909 | FUN_1800548e0 | RET
+18005490a | FUN_1800548e0 | XOR EAX,EAX
+18005490c | FUN_1800548e0 | ADD RSP,0x28
+180054910 | FUN_1800548e0 | RET
+180054920 | FUN_180054920 | MOV qword ptr [RSP + 0x18],R8
+180054925 | FUN_180054920 | MOV qword ptr [RSP + 0x10],RDX
+18005492a | FUN_180054920 | MOV qword ptr [RSP + 0x8],RCX
+18005492f | FUN_180054920 | PUSH RBX
+180054930 | FUN_180054920 | PUSH RBP
+180054931 | FUN_180054920 | PUSH RDI
+180054932 | FUN_180054920 | SUB RSP,0x50
+180054936 | FUN_180054920 | MOV RAX,RDX
+180054939 | FUN_180054920 | MOV RBX,R8
+18005493c | FUN_180054920 | MOV RBP,RDX
+18005493f | FUN_180054920 | SUB RAX,RCX
+180054942 | FUN_180054920 | MOV qword ptr [RSP + 0x88],RDX
+18005494a | FUN_180054920 | MOV RDI,RCX
+18005494d | FUN_180054920 | SAR RAX,0x3
+180054951 | FUN_180054920 | CMP RAX,0x20
+180054955 | FUN_180054920 | JBE 0x1800549e1
+18005495b | FUN_180054920 | NOP dword ptr [RAX + RAX*0x1]
+180054960 | FUN_180054920 | LEA RCX,[RSP + 0x30]
+180054965 | FUN_180054920 | MOV R9,RBX
+180054968 | FUN_180054920 | MOV R8,RBP
+18005496b | FUN_180054920 | MOV RDX,RDI
+18005496e | FUN_180054920 | CALL 0x18003c7e0
+180054973 | FUN_180054920 | MOV RDX,qword ptr [RSP + 0x78]
+180054978 | FUN_180054920 | MOV RBP,qword ptr [RSP + 0x30]
+18005497d | FUN_180054920 | MOV RDI,qword ptr [RSP + 0x38]
+180054982 | FUN_180054920 | MOV RCX,qword ptr [RSP + 0x70]
+180054987 | FUN_180054920 | MOV R8,RDX
+18005498a | FUN_180054920 | SUB R8,RDI
+18005498d | FUN_180054920 | MOV RAX,RBP
+180054990 | FUN_180054920 | SUB RAX,RCX
+180054993 | FUN_180054920 | SAR R8,0x3
+180054997 | FUN_180054920 | SAR RAX,0x3
+18005499b | FUN_180054920 | CMP RAX,R8
+18005499e | FUN_180054920 | MOV R8,RBX
+1800549a1 | FUN_180054920 | JNC 0x1800549b7
+1800549a3 | FUN_180054920 | MOV RDX,RBP
+1800549a6 | FUN_180054920 | CALL 0x180054920
+1800549ab | FUN_180054920 | MOV RBP,qword ptr [RSP + 0x78]
+1800549b0 | FUN_180054920 | MOV qword ptr [RSP + 0x70],RDI
+
+=== REFERENCES TO ADAPTER ===
+180cc2848 | DATA
+
+=== REFERENCES TO FACTORY ===
+18132f32c | DATA
+180cbf998 | DATA
+18005487d | UNCONDITIONAL_CALL
+
+=== END ===

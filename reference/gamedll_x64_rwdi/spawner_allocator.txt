@@ -1,0 +1,162 @@
+=== SPAWNER ALLOCATOR INVESTIGATION ===
+Program: gamedll_x64_rwdi.dll
+
+========================================
+TARGET: CUBE SPAWNER ALLOCATOR FUN_1800548E0
+Address: 1800548e0
+
+Reference from: 18132f908
+Type: DATA
+Caller: NONE
+
+Reference from: 180cc31d0
+Type: DATA
+Caller: NONE
+
+Reference from: 180cc31d8
+Type: DATA
+Caller: NONE
+
+========================================
+TARGET: DUMMYBOX ALLOCATOR FUN_18004FF20
+Address: 18004ff20
+
+Reference from: 18132f65c
+Type: DATA
+Caller: NONE
+
+Reference from: 180cc0320
+Type: DATA
+Caller: NONE
+
+Reference from: 180cc0328
+Type: DATA
+Caller: NONE
+
+========================================
+TARGET: CUBE SPAWNER CONSTRUCTOR FUN_1800520A0
+Address: 1800520a0
+
+Reference from: 18132f830
+Type: DATA
+Caller: NONE
+
+Reference from: 1800548f7
+Type: UNCONDITIONAL_CALL
+Caller: FUN_1800548e0
+Entry: 1800548e0
+Instruction: CALL 0x1800520a0
+
+========================================
+TARGET: SPAWNER FACTORY FUN_18004C000
+Address: 18004c000
+
+Reference from: 18132f32c
+Type: DATA
+Caller: NONE
+
+Reference from: 180cbf998
+Type: DATA
+Caller: NONE
+
+Reference from: 18005487d
+Type: UNCONDITIONAL_CALL
+Caller: FUN_180054860
+Entry: 180054860
+Instruction: JMP 0x18004c000
+
+========================================
+DATA: CUBE SPAWNER REGISTRATION
+Address: 18132f830
+18132f800 | 0x00051BB000051A20
+18132f808 | 0x00051BB001196F90
+18132f810 | 0x01196F9000051CA8
+18132f818 | 0x00051DA400051CB0
+18132f820 | 0x00051DB001196F90
+18132f828 | 0x01196F9000051EB3
+18132f830 | 0x00052168000520A0
+18132f838 | 0x00052170011862FC
+18132f840 | 0x011C18C4000521BA
+18132f848 | 0x00052341000521C0
+18132f850 | 0x00052350011B6AD8
+18132f858 | 0x011862FC0005236B
+18132f860 | 0x0005249500052370
+18132f868 | 0x000524A0011FCD54
+18132f870 | 0x011DE610000544FA
+18132f878 | 0x0005451600054500
+18132f880 | 0x00054516011CB080
+
+========================================
+TARGET: CUBE SPAWNER REGISTRATION DATA ADDRESS
+Address: 18132f830
+
+========================================
+DATA: DUMMYBOX REGISTRATION
+Address: 18132f1dc
+18132f1ac | 0x0004A7E70004A7CA
+18132f1b4 | 0x0004A9C00118F628
+18132f1bc | 0x011C18C40004AA24
+18132f1c4 | 0x0004AA510004AA30
+18132f1cc | 0x0004AAE0011862FC
+18132f1d4 | 0x011906A80004ADAD
+18132f1dc | 0x0004B1CB0004ADB0
+18132f1e4 | 0x0004B1D00118B9B0
+18132f1ec | 0x011798A40004B1EA
+18132f1f4 | 0x0004B3350004B1EA
+18132f1fc | 0x0004B335011DE710
+18132f204 | 0x011DE7000004B3B3
+18132f20c | 0x0004B41F0004B3C0
+18132f214 | 0x0004B460011C18C4
+18132f21c | 0x012119E00004B485
+18132f224 | 0x0004B4FE0004B485
+18132f22c | 0x0004B4FE0118F610
+
+========================================
+TARGET: DUMMYBOX REGISTRATION DATA ADDRESS
+Address: 18132f1dc
+
+=== UNIQUE FUNCTIONS FOUND ===
+1800548e0 | FUN_1800548e0
+180054860 | FUN_180054860
+
+=== CALLER DECOMPILATIONS ===
+
+========================================
+Function: FUN_1800548e0
+Entry: 1800548e0
+
+longlong FUN_1800548e0(void)
+
+{
+  void *pvVar1;
+  longlong lVar2;
+  
+  pvVar1 = malloc(0x2c0);
+  if (pvVar1 != (void *)0x0) {
+    lVar2 = FUN_1800520a0(pvVar1);
+    if (lVar2 != 0) {
+      return lVar2 + 0x10;
+    }
+  }
+  return 0;
+}
+
+
+
+========================================
+Function: FUN_180054860
+Entry: 180054860
+
+void FUN_180054860(longlong param_1,undefined8 param_2,undefined8 param_3,ushort param_4)
+
+{
+  *(undefined4 *)(param_1 + 700) =
+       *(undefined4 *)
+        (*(longlong *)(*(longlong *)(param_1 + 0x220) + (ulonglong)(param_4 >> 8) * 8) + 0x20);
+  FUN_18004c000();
+  return;
+}
+
+
+
+=== END ===
