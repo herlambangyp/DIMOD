@@ -315,7 +315,11 @@ namespace DIMOD
                 SetInfiniteStaminaEnabled(infiniteStamina);
             }
 
-            ImGui::TextDisabled("Infinite Flashlight: not implemented yet");
+            bool infiniteFlashlight = IsInfiniteFlashlightEnabled();
+            if (ImGui::Checkbox("Infinite Flashlight (experimental)", &infiniteFlashlight))
+            {
+                SetInfiniteFlashlightEnabled(infiniteFlashlight);
+            }
         }
 
         ImGui::Separator();
