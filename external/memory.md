@@ -786,3 +786,189 @@ Setelah consumer registry dipahami, lanjutkan mencari cara engine membuat dan me
 
 **Prioritas tetap: spawn zombie pertama melalui DIMOD, bukan sekadar memanggil factory secara langsung.**
 
+
+
+---
+
+# 15. ADDENDUM PROGRES — 8 DESEMBER 2026
+
+Berdasarkan dua laporan terbaru:
+- `reference/gamedll_x64_rwdi/DIMOD_SpawnerRegistryManager.txt`
+- `reference/gamedll_x64_rwdi/DIMOD_SpawnerRegistryTable.txt`
+
+Addendum ini memisahkan dua struktur yang sebelumnya berpotensi tercampur: registry manager runtime dan tabel data/fungsi yang memuat entry terkait spawner.
+
+## 15.1 Registry manager runtime — pemanggilan +0x90 terkonfirmasi
+
+Fungsi `FUN_1800545D0` menggunakan global singleton `DAT_18127B388`. Instruksi penting:
+
+```asm
+18005461B : MOV RCX,qword ptr [0x18127b388]
+180054622 : LEA R9,[0x1812803c0]
+18005462E : MOV R10,qword ptr [RCX]
+180054639 : CALL qword ptr [R10 + 0x90]
+```
+
+Parameter yang diberikan ke virtual method `+0x90`:
+- Output array berada di stack (`plStack_48`).
+- Level diperoleh melalui `IGSObject::GetLevel` dari object spawner.
+- RTTI/filter class adalah `DAT_1812803C0`.
+- Argumen terakhir bernilai `false/0`.
+
+Setelah query, fungsi mengiterasi hasil:
+1. Mengubah pointer hasil menjadi object pointer dengan pengurangan `0x10` jika tidak null.
+2. Mengambil world position.
+3. Memeriksa apakah posisi berada dalam area spawner melalui `FUN_180019130`.
+4. Mengubah posisi ke local space.
+5. Membuat record berukuran `0x28` byte untuk kandidat spawn point.
+6. Menyimpan record ke array spawner pada offset `+0x220`; jumlah berada di `+0x228`, kapasitas di `+0x22C`.
+7. Menginisialisasi nilai pada offset `+0x2B8` dan `+0x2BC` dari record pertama jika ada.
+
+**Kesimpulan terkonfirmasi:** virtual method `+0x90` adalah query registry berdasarkan level dan RTTI yang mengembalikan kumpulan object kandidat. Ini merupakan jalur pengumpulan spawn point, bukan fungsi pembuatan zombie itu sendiri.
+
+## 15.2 Batasan hasil pembacaan global
+
+Script membaca QWORD statis pada `0x18127B388` sebagai nol. Itu hanya menggambarkan isi image saat dianalisis di Ghidra; tidak membuktikan bahwa singleton tersebut null saat game berjalan. Kode mengakses `[DAT_18127B388]` dan melakukan virtual dispatch melalui vtable object yang ditunjuknya. Nilai runtime harus diperiksa saat proses game berjalan sebelum membuat klaim lebih jauh.
+
+Laporan juga menemukan ribuan referensi ke global ini dari banyak subsistem. Itu mengonfirmasi bahwa global tersebut merupakan manager tingkat engine yang dipakai luas, bukan registry khusus zombie spawner.
+
+## 15.3 Tabel sekitar 0x18132F8C0
+
+Laporan `DIMOD_SpawnerRegistryTable.txt` menunjukkan:
+- Entry `0x18132F8C0` menyimpan dua nilai 32-bit yang tampak sebagai RVA fungsi `0x1800545D0` dan `0x1800545DF`.
+- Slot yang sama muncul pada area data `0x1811CBAB8` dan `0x1811CBA74`.
+- Ada data reference dari `0x180CC2858` ke fungsi `FUN_1800545D0`.
+- Area `0x18132F7D0–0x18132F948` memuat banyak pasangan nilai 32-bit yang cocok dengan offset fungsi di sekitar modul, termasuk constructor `FUN_1800520A0` dan allocator `FUN_1800548E0`.
+
+Interpretasi sementara: area ini berisi data terstruktur yang mengemas nilai-nilai 32-bit terkait fungsi/metadata. Dump QWORD yang terlihat seperti alamat gabungan tidak boleh diperlakukan sebagai pointer 64-bit tunggal. Walau beberapa entry cocok dengan fungsi spawner, **consumer dan format record tabel belum teridentifikasi**. Belum terbukti bahwa tabel ini adalah registry manager yang sama dengan `DAT_18127B388`.
+
+## 15.4 Temuan penting dan koreksi arah investigasi
+
+Dua hal sekarang harus diperlakukan sebagai sistem terpisah sampai ada bukti penghubung:
+
+1. **Manager runtime `DAT_18127B388`:** singleton manager dengan banyak virtual method. `FUN_1800545D0` memanggil slot `+0x90` untuk query object berdasarkan level dan RTTI.
+2. **Data table `0x18132F7D0–0x18132F948`:** area data berisi pasangan nilai DWORD/RVA yang mencakup entry fungsi spawner. Consumer/format record belum ditemukan.
+
+Laporan registry manager yang dihasilkan sangat besar karena xref global mengembalikan 5.488 referensi dan script mengekspor konteks instruksi berulang. Angka tersebut adalah referensi ke singleton global, bukan bukti 5.488 pembaca tabel constructor/allocator. Jangan mengulang ekspor masif seperti itu; investigasi berikutnya harus difilter ke instruksi pembacaan global, virtual slot, dan fungsi yang relevan.
+
+## 15.5 Status setelah laporan 8 Desember
+
+| Area | Status |
+|---|---|
+| Jalur automatic spawning dan adapter ke factory | Terpetakan secara struktural |
+| Factory `FUN_18004C000` | Teridentifikasi; prasyarat instance valid belum terpenuhi |
+| Query spawn-point melalui manager `DAT_18127B388 + 0x90` | Pemanggilan, parameter, dan pemrosesan hasil teridentifikasi |
+| Peran `DAT_18127B388` | Singleton manager engine yang digunakan luas; isi runtime belum diperiksa |
+| Tabel `0x18132F7D0–0x18132F948` | Data pasangan DWORD/RVA teramati; format dan consumer belum diketahui |
+| Hubungan tabel tersebut dengan manager `DAT_18127B388` | Belum terbukti |
+| Cara membuat instance spawner valid dari DIMOD | Belum diketahui |
+| Spawn zombie manual dari DIMOD | Belum diimplementasikan dan belum diuji |
+
+## 15.6 Tindakan investigasi berikutnya
+
+Jangan dump ulang seluruh xref global. Buat script Ghidra terarah untuk:
+1. Memeriksa fungsi `0x180CC2850` atau data/vtable di sekitar `0x180CC2858` yang mereferensikan `FUN_1800545D0`, lalu mengekspor konteks struktur pemiliknya.
+2. Memeriksa entry data `0x18132F8C0`, `0x1811CBAB8`, dan `0x1811CBA74` sebagai DWORD/RVA, bukan QWORD pointer.
+3. Menemukan dan mengekspor fungsi yang membaca tabel `0x18132F7D0–0x18132F948` secara langsung, tanpa menganggap seluruh xref ke `DAT_18127B388` sebagai pembaca tabel.
+4. Jika belum ada consumer statis yang dapat ditemukan, prioritaskan pemetaan object factory/RTTI registration path melalui referensi allocator `FUN_1800548E0` dan constructor `FUN_1800520A0`.
+
+Belum waktunya memanggil factory langsung dari DIMOD. Target tetap memperoleh instance spawner valid melalui lifecycle engine, lalu menguji spawn zombie pertama secara terkendali.
+
+
+---
+
+# 15. ADDENDUM PROGRES — 8 DESEMBER 2026
+
+Berdasarkan laporan:
+- `reference/gamedll_x64_rwdi/DIMOD_SpawnerRegistryManager.txt`
+- `reference/gamedll_x64_rwdi/DIMOD_SpawnerRegistryTable.txt`
+
+Bagian ini juga mengoreksi interpretasi awal terhadap tabel pada rentang `0x18132F7D0–0x18132F948`.
+
+## 15.1 Koreksi penting: tabel DWORD bukan pasangan constructor/allocator
+
+Dump tabel memperlihatkan pola nilai seperti:
+
+| Lokasi | QWORD dump | Dua DWORD |
+|---|---:|---|
+| `0x18132F830` | `0x00052168000520A0` | `0x000520A0`, `0x00052168` |
+| `0x18132F8C0` | `0x000545DF000545D0` | `0x000545D0`, `0x000545DF` |
+| `0x18132F908` | `0x00054911000548E0` | `0x000548E0`, `0x00054911` |
+
+Nilai DWORD tersebut cocok dengan RVA awal dan akhir fungsi di dalam `gamedll_x64_rwdi.dll`:
+- `0x520A0` cocok dengan RVA constructor `FUN_1800520A0`.
+- `0x548E0` cocok dengan RVA allocator `FUN_1800548E0`.
+- `0x545D0` cocok dengan RVA `FUN_1800545D0`.
+
+Pola ini menunjukkan bahwa setiap entri kemungkinan menyimpan pasangan batas rentang kode (start RVA dan end RVA), bukan pasangan pointer constructor/allocator yang dikonsumsi object factory.
+
+**Koreksi terhadap bagian 7.3 dan 8:** alamat `0x18132F830` dan `0x18132F908` memang berisi nilai yang cocok dengan awal fungsi constructor dan allocator, tetapi bukti terbaru tidak mendukung interpretasi bahwa keduanya adalah slot registrasi constructor/allocator. Jangan lagi menyebut tabel tersebut sebagai registry constructor/allocator atau menganggapnya bukti mekanisme instansiasi spawner. Fungsi yang memakai tabel ini belum ditemukan.
+
+## 15.2 Referensi fungsi query spawn point
+
+Laporan tabel menemukan empat referensi data ke fungsi `FUN_1800545D0`:
+- `0x18132F8C0`
+- `0x1811CBAB8`
+- `0x1811CBA74`
+- `0x180CC2858`
+
+Entri `0x18132F8C0` berisi dua DWORD yang cocok dengan RVA awal dan akhir fungsi `FUN_1800545D0`. Ini memperkuat bahwa tabel tersebut berkaitan dengan rentang fungsi/kode, tetapi belum menjelaskan tujuan konsumennya.
+
+## 15.3 Registry manager global — hasil baru
+
+Alamat global:
+
+`DAT_18127B388`
+
+Dalam dump statis, QWORD pada alamat ini bernilai nol. Ini **tidak** membuktikan manager tidak ada: kemungkinan pointer global tersebut diisi saat runtime melalui inisialisasi engine. Karena itu, nilai nol pada file DLL statis tidak boleh dipakai untuk menyimpulkan bahwa registry manager tidak valid saat game berjalan.
+
+Fungsi `FUN_1800545D0` menjalankan urutan berikut:
+1. Mengambil level dari spawner melalui `IGSObject::GetLevel`.
+2. Memuat pointer global `DAT_18127B388`.
+3. Mengambil vtable dari object manager.
+4. Memanggil virtual method pada offset `+0x90`.
+5. Memberikan output container, level, RTTI pointer `DAT_1812803C0`, dan flag bernilai false.
+6. Mengiterasi hasil query, mengambil world position tiap object, lalu memeriksa apakah object berada pada area yang relevan terhadap spawner.
+7. Membuat record kandidat spawn point berukuran `0x28` byte.
+8. Menyimpan pointer record ke array pada spawner `+0x220`, dengan jumlah/capacity di `+0x228` dan `+0x22C`.
+9. Jika ada hasil, nilai float dari record pertama pada offset `+0x20` disalin ke spawner `+0x2B8` dan `+0x2BC`.
+
+Dengan demikian, virtual method `+0x90` adalah titik query registry yang nyata dan dipakai untuk memperoleh object berdasarkan level dan RTTI. Implementasi internal method tersebut dan tipe pasti manager masih belum diketahui.
+
+## 15.4 Penggunaan lain registry manager
+
+Laporan manager menemukan banyak referensi ke `DAT_18127B388`: total 5.488 referensi data dan 2.069 fungsi pemanggil/pengguna yang unik menurut script.
+
+Beberapa contoh:
+- `FUN_180A0F740` memanggil virtual method manager pada `+0x3E8).
+- `FUN_18082E7D0` mengakses virtual method manager pada `+0x3A8), `+0x170), lalu `+0xB0) pada object hasil.
+- `FUN_180361000`, `FUN_1803610D0`, dan `FUN_180361190` juga memakai manager untuk mengambil informasi string/konfigurasi melalui method `+0x3E8).
+
+Ini menunjukkan `DAT_18127B388` merupakan manager/interface engine yang dipakai lintas subsistem, bukan registry kecil yang khusus untuk zombie spawner. Jumlah referensi yang besar juga membuat dump seluruh xref tidak efisien; investigasi berikutnya harus memfilter tipe referensi dan fokus pada inisialisasi pointer serta method `+0x90).
+
+## 15.5 Status terbaru
+
+| Area | Status |
+|---|---|
+| Jalur automatic spawn dan adapter ke factory | Terpetakan secara struktural |
+| Factory `FUN_18004C000` | Teridentifikasi, prasyarat instance spawner belum dipenuhi |
+| `FUN_1800545D0` mengambil kandidat spawn point dari manager | Terbukti dari dekompilasi |
+| Manager global `DAT_18127B388` | Ditemukan; nilainya nol pada image statis, runtime initialization belum dilacak |
+| Virtual query manager `+0x90` | Call site dan argumen diketahui; implementasi belum ditemukan |
+| Tabel `0x18132F7D0–0x18132F948` | Pola pasangan RVA start/end fungsi terlihat; fungsi pembaca/tujannya belum diketahui |
+| Registrasi constructor/allocator melalui tabel tersebut | **Tidak terbukti; interpretasi sebelumnya dikoreksi** |
+| Pembuatan instance spawner valid dan lifecycle level | Belum diketahui |
+| Spawn manual dari DIMOD | Belum diimplementasikan atau diuji |
+
+## 15.6 Tindakan investigasi berikutnya
+
+Fokus berikutnya bukan lagi menganggap tabel RVA sebagai registry object. Buat script Ghidra yang secara terarah:
+1. Mengambil seluruh referensi ke `DAT_18127B388`, tetapi memisahkan READ, WRITE, dan jenis referensi lainnya.
+2. Mengekspor seluruh lokasi WRITE beserta fungsi pemilik dan konteks instruksi untuk menemukan inisialisasi manager global.
+3. Mengambil dekompilasi fungsi yang menulis ke global tersebut serta caller-nya.
+4. Menginspeksi referensi ke `0x180CC2858` dan entri vtable terkait untuk memahami apakah `FUN_1800545D0` tercatat sebagai method/callback di metadata.
+5. Mempertahankan `FUN_1800545D0` sebagai call site utama untuk analisis virtual method `+0x90`; jangan menganggap manager ini sama dengan tabel pasangan RVA.
+
+Report harus dibatasi pada referensi WRITE dan kandidat inisialisasi agar tidak kembali menghasilkan file multi-megabyte berisi ribuan konteks yang tidak relevan. Semua output script Ghidra berikutnya ditempatkan di Desktop.
+
+**Titik terakhir:** jalur query spawn point kini terbukti memanggil manager global melalui virtual method `+0x90`, dan struktur data hasil query sudah lebih jelas. Namun cara manager diinisialisasi dan implementasi method `+0x90` masih menjadi hambatan investigasi utama sebelum kita bisa membuat instance spawner yang valid.
