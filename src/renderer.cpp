@@ -14,44 +14,44 @@
 #include "renderer.h"
 #include "hooks.h"
 #include "logger.h"
+#include "localization.h"
 
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "dxgi.lib")
 #pragma comment(lib, "user32.lib")
 
+Language currentLanguage = Language::Indonesian;
+
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(
     HWND hWnd,
     UINT msg,
     WPARAM wParam,
-    LPARAM lParam
-);
+    LPARAM lParam);
 namespace DIMOD
 {
     extern std::atomic<bool> menuOpen;
 
-    using PresentFn = HRESULT(STDMETHODCALLTYPE*)(
-        IDXGISwapChain*,
+    using PresentFn = HRESULT(STDMETHODCALLTYPE *)(
+        IDXGISwapChain *,
         UINT,
-        UINT
-    );
+        UINT);
 
-    using ResizeBuffersFn = HRESULT(STDMETHODCALLTYPE*)(
-        IDXGISwapChain*,
+    using ResizeBuffersFn = HRESULT(STDMETHODCALLTYPE *)(
+        IDXGISwapChain *,
         UINT,
         UINT,
         UINT,
         DXGI_FORMAT,
-        UINT
-    );
+        UINT);
 
     static PresentFn originalPresent = nullptr;
     static ResizeBuffersFn originalResizeBuffers = nullptr;
 
-    static ID3D11Device* gameDevice = nullptr;
-    static ID3D11DeviceContext* gameContext = nullptr;
-    static ID3D11RenderTargetView* renderTarget = nullptr;
+    static ID3D11Device *gameDevice = nullptr;
+    static ID3D11DeviceContext *gameContext = nullptr;
+    static ID3D11RenderTargetView *renderTarget = nullptr;
 
-    static IDXGISwapChain* gameSwapChain = nullptr;
+    static IDXGISwapChain *gameSwapChain = nullptr;
 
     static HWND gameWindow = nullptr;
     static WNDPROC originalWndProc = nullptr;
@@ -62,14 +62,13 @@ namespace DIMOD
     // Render target
     // --------------------------------------------------
 
-    static bool CreateRenderTarget(IDXGISwapChain* swapChain)
+    static bool CreateRenderTarget(IDXGISwapChain *swapChain)
     {
-        ID3D11Texture2D* backBuffer = nullptr;
+        ID3D11Texture2D *backBuffer = nullptr;
 
         HRESULT result = swapChain->GetBuffer(
             0,
-            IID_PPV_ARGS(&backBuffer)
-        );
+            IID_PPV_ARGS(&backBuffer));
 
         if (FAILED(result))
             return false;
@@ -77,8 +76,7 @@ namespace DIMOD
         result = gameDevice->CreateRenderTargetView(
             backBuffer,
             nullptr,
-            &renderTarget
-        );
+            &renderTarget);
 
         backBuffer->Release();
 
@@ -100,18 +98,16 @@ namespace DIMOD
 
     static bool IsInputMessage(UINT message)
     {
-        return
-            (message >= WM_MOUSEFIRST && message <= WM_MOUSELAST) ||
-            (message >= WM_KEYFIRST && message <= WM_KEYLAST) ||
-            message == WM_CHAR;
+        return (message >= WM_MOUSEFIRST && message <= WM_MOUSELAST) ||
+               (message >= WM_KEYFIRST && message <= WM_KEYLAST) ||
+               message == WM_CHAR;
     }
 
     static LRESULT CALLBACK HookedWndProc(
         HWND window,
         UINT message,
         WPARAM wParam,
-        LPARAM lParam
-    )
+        LPARAM lParam)
     {
         if (imguiInitialized)
         {
@@ -119,8 +115,7 @@ namespace DIMOD
                 window,
                 message,
                 wParam,
-                lParam
-            );
+                lParam);
 
             if (menuOpen.load() && IsInputMessage(message))
                 return 1;
@@ -131,15 +126,14 @@ namespace DIMOD
             window,
             message,
             wParam,
-            lParam
-        );
+            lParam);
     }
 
     // --------------------------------------------------
     // ImGui initialization
     // --------------------------------------------------
 
-    static bool InitializeImGui(IDXGISwapChain* swapChain)
+    static bool InitializeImGui(IDXGISwapChain *swapChain)
     {
         Log("Initializing ImGui using game swap chain.");
 
@@ -160,7 +154,7 @@ namespace DIMOD
         }
 
         if (FAILED(swapChain->GetDevice(
-            IID_PPV_ARGS(&gameDevice))))
+                IID_PPV_ARGS(&gameDevice))))
         {
             Log("ERROR: Failed to get game D3D11 device.");
             return false;
@@ -191,7 +185,7 @@ namespace DIMOD
         IMGUI_CHECKVERSION();
         ImGui::CreateContext();
 
-        ImGuiIO& io = ImGui::GetIO();
+        ImGuiIO &io = ImGui::GetIO();
 
         io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
@@ -237,8 +231,7 @@ namespace DIMOD
         LONG_PTR previousWndProc = SetWindowLongPtrW(
             gameWindow,
             GWLP_WNDPROC,
-            reinterpret_cast<LONG_PTR>(HookedWndProc)
-        );
+            reinterpret_cast<LONG_PTR>(HookedWndProc));
 
         if (previousWndProc == 0 && GetLastError() != 0)
         {
@@ -260,8 +253,7 @@ namespace DIMOD
         }
 
         originalWndProc = reinterpret_cast<WNDPROC>(
-            previousWndProc
-        );
+            previousWndProc);
 
         gameSwapChain = swapChain;
         gameSwapChain->AddRef();
@@ -281,17 +273,16 @@ namespace DIMOD
     static void RenderMenu()
     {
         static bool showDemo = false;
+        const Translation &text = GetTranslation(currentLanguage);
 
         ImGui::SetNextWindowSize(
             ImVec2(380.0f, 0.0f),
-            ImGuiCond_FirstUseEver
-        );
+            ImGuiCond_FirstUseEver);
 
         ImGui::Begin(
             "DIMOD | Dead Island Definitive Edition",
             nullptr,
-            ImGuiWindowFlags_AlwaysAutoResize
-        );
+            ImGuiWindowFlags_AlwaysAutoResize);
 
         ImGui::Text("DIMOD runtime is working.");
         ImGui::Separator();
@@ -301,33 +292,33 @@ namespace DIMOD
 
         ImGui::Spacing();
 
-        if (ImGui::CollapsingHeader("Player", ImGuiTreeNodeFlags_DefaultOpen))
+        if (ImGui::CollapsingHeader(text.player, ImGuiTreeNodeFlags_DefaultOpen))
         {
             bool godMode = IsGodModeEnabled();
-            if (ImGui::Checkbox("God Mode", &godMode))
-            {
-                SetGodModeEnabled(godMode);
-            }
+            if (ImGui::Checkbox(text.godMode, &godMode)) SetGodModeEnabled(godMode);
 
             bool infiniteStamina = IsInfiniteStaminaEnabled();
-            if (ImGui::Checkbox("Infinite Stamina (experimental)", &infiniteStamina))
-            {
-                SetInfiniteStaminaEnabled(infiniteStamina);
-            }
+            if (ImGui::Checkbox(text.infiniteStamina, &infiniteStamina)) SetInfiniteStaminaEnabled(infiniteStamina);
 
             bool infiniteFlashlight = IsInfiniteFlashlightEnabled();
-            if (ImGui::Checkbox("Infinite Flashlight (experimental)", &infiniteFlashlight))
-            {
-                SetInfiniteFlashlightEnabled(infiniteFlashlight);
-            }
+            if (ImGui::Checkbox(text.infiniteFlashlight, &infiniteFlashlight)) SetInfiniteFlashlightEnabled(infiniteFlashlight);
+
         }
 
+        if (ImGui::BeginCombo("Language", text.language))
+        {
+            if (ImGui::Selectable("Bahasa Indonesia", currentLanguage == Language::Indonesian)) currentLanguage = Language::Indonesian;
+            if (ImGui::Selectable("English", currentLanguage == Language::English)) currentLanguage = Language::English;
+
+            ImGui::EndCombo();
+        }
+
+        ImGui::Separator();
         ImGui::Separator();
 
         ImGui::Checkbox(
             "Show ImGui demo window",
-            &showDemo
-        );
+            &showDemo);
 
         if (ImGui::Button("Test button"))
         {
@@ -336,14 +327,14 @@ namespace DIMOD
 
         ImGui::SameLine();
 
-        if (ImGui::Button("Close menu"))
+        if (ImGui::Button(text.closeMenu))
         {
             menuOpen.store(false);
         }
 
         ImGui::Separator();
 
-        ImGui::Text("Press F1 to toggle this menu.");
+        ImGui::Text(text.pressF1);
 
         ImGui::End();
 
@@ -356,10 +347,9 @@ namespace DIMOD
     // --------------------------------------------------
 
     static HRESULT STDMETHODCALLTYPE HookedPresent(
-        IDXGISwapChain* swapChain,
+        IDXGISwapChain *swapChain,
         UINT syncInterval,
-        UINT flags
-    )
+        UINT flags)
     {
         if (!imguiInitialized)
         {
@@ -381,31 +371,27 @@ namespace DIMOD
 
                 ImGui::Render();
 
-                ID3D11RenderTargetView* oldRTV = nullptr;
-                ID3D11DepthStencilView* oldDSV = nullptr;
+                ID3D11RenderTargetView *oldRTV = nullptr;
+                ID3D11DepthStencilView *oldDSV = nullptr;
 
                 gameContext->OMGetRenderTargets(
                     1,
                     &oldRTV,
-                    &oldDSV
-                );
+                    &oldDSV);
 
                 gameContext->OMSetRenderTargets(
                     1,
                     &renderTarget,
-                    nullptr
-                );
+                    nullptr);
 
                 ImGui_ImplDX11_RenderDrawData(
-                    ImGui::GetDrawData()
-                );
+                    ImGui::GetDrawData());
 
                 // Kembalikan render target sebelumnya.
                 gameContext->OMSetRenderTargets(
                     1,
                     &oldRTV,
-                    oldDSV
-                );
+                    oldDSV);
 
                 if (oldRTV)
                     oldRTV->Release();
@@ -422,8 +408,7 @@ namespace DIMOD
         return originalPresent(
             swapChain,
             syncInterval,
-            flags
-        );
+            flags);
     }
 
     // --------------------------------------------------
@@ -431,13 +416,12 @@ namespace DIMOD
     // --------------------------------------------------
 
     static HRESULT STDMETHODCALLTYPE HookedResizeBuffers(
-        IDXGISwapChain* swapChain,
+        IDXGISwapChain *swapChain,
         UINT bufferCount,
         UINT width,
         UINT height,
         DXGI_FORMAT newFormat,
-        UINT swapChainFlags
-    )
+        UINT swapChainFlags)
     {
         const bool isGameSwapChain =
             imguiInitialized && swapChain == gameSwapChain;
@@ -451,8 +435,7 @@ namespace DIMOD
             width,
             height,
             newFormat,
-            swapChainFlags
-        );
+            swapChainFlags);
 
         if (isGameSwapChain && SUCCEEDED(result))
         {
@@ -468,15 +451,13 @@ namespace DIMOD
     // --------------------------------------------------
 
     static bool InstallRendererHooks(
-        void* presentAddress,
-        void* resizeAddress
-    )
+        void *presentAddress,
+        void *resizeAddress)
     {
         MH_STATUS status = MH_CreateHook(
             presentAddress,
             &HookedPresent,
-            reinterpret_cast<void**>(&originalPresent)
-        );
+            reinterpret_cast<void **>(&originalPresent));
 
         if (status != MH_OK)
         {
@@ -489,8 +470,7 @@ namespace DIMOD
         status = MH_CreateHook(
             resizeAddress,
             &HookedResizeBuffers,
-            reinterpret_cast<void**>(&originalResizeBuffers)
-        );
+            reinterpret_cast<void **>(&originalResizeBuffers));
 
         if (status != MH_OK)
         {
@@ -551,8 +531,7 @@ namespace DIMOD
             nullptr,
             nullptr,
             wc.hInstance,
-            nullptr
-        );
+            nullptr);
 
         if (!window)
         {
@@ -572,9 +551,9 @@ namespace DIMOD
         desc.Windowed = TRUE;
         desc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
 
-        ID3D11Device* device = nullptr;
-        ID3D11DeviceContext* context = nullptr;
-        IDXGISwapChain* swapChain = nullptr;
+        ID3D11Device *device = nullptr;
+        ID3D11DeviceContext *context = nullptr;
+        IDXGISwapChain *swapChain = nullptr;
 
         D3D_FEATURE_LEVEL featureLevel{};
 
@@ -590,8 +569,7 @@ namespace DIMOD
             &swapChain,
             &device,
             &featureLevel,
-            &context
-        );
+            &context);
 
         if (FAILED(result))
         {
@@ -607,8 +585,7 @@ namespace DIMOD
                 &swapChain,
                 &device,
                 &featureLevel,
-                &context
-            );
+                &context);
         }
 
         if (FAILED(result))
@@ -621,26 +598,24 @@ namespace DIMOD
             return false;
         }
 
-        void** vtable = *reinterpret_cast<void***>(swapChain);
+        void **vtable = *reinterpret_cast<void ***>(swapChain);
 
-        void* presentAddress = vtable[8];
-        void* resizeAddress = vtable[13];
+        void *presentAddress = vtable[8];
+        void *resizeAddress = vtable[13];
 
         char message[128]{};
 
         sprintf_s(
             message,
             "Present address: %p",
-            presentAddress
-        );
+            presentAddress);
 
         Log(message);
 
         sprintf_s(
             message,
             "ResizeBuffers address: %p",
-            resizeAddress
-        );
+            resizeAddress);
 
         Log(message);
 
@@ -661,7 +636,6 @@ namespace DIMOD
 
         return InstallRendererHooks(
             presentAddress,
-            resizeAddress
-        );
+            resizeAddress);
     }
 }
