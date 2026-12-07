@@ -304,33 +304,33 @@ namespace DIMOD
             if (ImGui::Checkbox(text.infiniteFlashlight, &infiniteFlashlight)) SetInfiniteFlashlightEnabled(infiniteFlashlight);
 
         }
-
-        if (ImGui::BeginCombo("Language", text.language))
+        
+        if (ImGui::CollapsingHeader("Misc"))
         {
-            if (ImGui::Selectable("Bahasa Indonesia", currentLanguage == Language::Indonesian)) currentLanguage = Language::Indonesian;
-            if (ImGui::Selectable("English", currentLanguage == Language::English)) currentLanguage = Language::English;
 
-            ImGui::EndCombo();
+            if (ImGui::BeginCombo("Language", text.language))
+            {
+                if (ImGui::Selectable("Bahasa Indonesia", currentLanguage == Language::Indonesian)) currentLanguage = Language::Indonesian;
+                if (ImGui::Selectable("English", currentLanguage == Language::English)) currentLanguage = Language::English;
+
+                ImGui::EndCombo();
+            }
         }
 
         ImGui::Separator();
-        ImGui::Separator();
 
-        ImGui::Checkbox(
-            "Show ImGui demo window",
-            &showDemo);
+        // ImGui::Checkbox(
+        //     "Show ImGui demo window",
+        //     &showDemo);
 
-        if (ImGui::Button("Test button"))
-        {
-            Log("ImGui test button clicked.");
-        }
+        // if (ImGui::Button("Test button"))
+        // {
+        //     Log("ImGui test button clicked.");
+        // }
 
-        ImGui::SameLine();
+        // ImGui::SameLine();
 
-        if (ImGui::Button(text.closeMenu))
-        {
-            menuOpen.store(false);
-        }
+        if (ImGui::Button(text.closeMenu)) menuOpen.store(false);
 
         ImGui::Separator();
 
