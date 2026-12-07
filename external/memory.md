@@ -786,3 +786,90 @@ Setelah consumer registry dipahami, lanjutkan mencari cara engine membuat dan me
 
 **Prioritas tetap: spawn zombie pertama melalui DIMOD, bukan sekadar memanggil factory secara langsung.**
 
+
+
+---
+
+# 15. ADDENDUM PROGRES — 8 DESEMBER 2026
+
+Berdasarkan dua laporan terbaru:
+- `reference/gamedll_x64_rwdi/DIMOD_SpawnerRegistryManager.txt`
+- `reference/gamedll_x64_rwdi/DIMOD_SpawnerRegistryTable.txt`
+
+Addendum ini memisahkan dua struktur yang sebelumnya berpotensi tercampur: registry manager runtime dan tabel data/fungsi yang memuat entry terkait spawner.
+
+## 15.1 Registry manager runtime — pemanggilan +0x90 terkonfirmasi
+
+Fungsi `FUN_1800545D0` menggunakan global singleton `DAT_18127B388`. Instruksi penting:
+
+```asm
+18005461B : MOV RCX,qword ptr [0x18127b388]
+180054622 : LEA R9,[0x1812803c0]
+18005462E : MOV R10,qword ptr [RCX]
+180054639 : CALL qword ptr [R10 + 0x90]
+```
+
+Parameter yang diberikan ke virtual method `+0x90`:
+- Output array berada di stack (`plStack_48`).
+- Level diperoleh melalui `IGSObject::GetLevel` dari object spawner.
+- RTTI/filter class adalah `DAT_1812803C0`.
+- Argumen terakhir bernilai `false/0`.
+
+Setelah query, fungsi mengiterasi hasil:
+1. Mengubah pointer hasil menjadi object pointer dengan pengurangan `0x10` jika tidak null.
+2. Mengambil world position.
+3. Memeriksa apakah posisi berada dalam area spawner melalui `FUN_180019130`.
+4. Mengubah posisi ke local space.
+5. Membuat record berukuran `0x28` byte untuk kandidat spawn point.
+6. Menyimpan record ke array spawner pada offset `+0x220`; jumlah berada di `+0x228`, kapasitas di `+0x22C`.
+7. Menginisialisasi nilai pada offset `+0x2B8` dan `+0x2BC` dari record pertama jika ada.
+
+**Kesimpulan terkonfirmasi:** virtual method `+0x90` adalah query registry berdasarkan level dan RTTI yang mengembalikan kumpulan object kandidat. Ini merupakan jalur pengumpulan spawn point, bukan fungsi pembuatan zombie itu sendiri.
+
+## 15.2 Batasan hasil pembacaan global
+
+Script membaca QWORD statis pada `0x18127B388` sebagai nol. Itu hanya menggambarkan isi image saat dianalisis di Ghidra; tidak membuktikan bahwa singleton tersebut null saat game berjalan. Kode mengakses `[DAT_18127B388]` dan melakukan virtual dispatch melalui vtable object yang ditunjuknya. Nilai runtime harus diperiksa saat proses game berjalan sebelum membuat klaim lebih jauh.
+
+Laporan juga menemukan ribuan referensi ke global ini dari banyak subsistem. Itu mengonfirmasi bahwa global tersebut merupakan manager tingkat engine yang dipakai luas, bukan registry khusus zombie spawner.
+
+## 15.3 Tabel sekitar 0x18132F8C0
+
+Laporan `DIMOD_SpawnerRegistryTable.txt` menunjukkan:
+- Entry `0x18132F8C0` menyimpan dua nilai 32-bit yang tampak sebagai RVA fungsi `0x1800545D0` dan `0x1800545DF`.
+- Slot yang sama muncul pada area data `0x1811CBAB8` dan `0x1811CBA74`.
+- Ada data reference dari `0x180CC2858` ke fungsi `FUN_1800545D0`.
+- Area `0x18132F7D0–0x18132F948` memuat banyak pasangan nilai 32-bit yang cocok dengan offset fungsi di sekitar modul, termasuk constructor `FUN_1800520A0` dan allocator `FUN_1800548E0`.
+
+Interpretasi sementara: area ini berisi data terstruktur yang mengemas nilai-nilai 32-bit terkait fungsi/metadata. Dump QWORD yang terlihat seperti alamat gabungan tidak boleh diperlakukan sebagai pointer 64-bit tunggal. Walau beberapa entry cocok dengan fungsi spawner, **consumer dan format record tabel belum teridentifikasi**. Belum terbukti bahwa tabel ini adalah registry manager yang sama dengan `DAT_18127B388`.
+
+## 15.4 Temuan penting dan koreksi arah investigasi
+
+Dua hal sekarang harus diperlakukan sebagai sistem terpisah sampai ada bukti penghubung:
+
+1. **Manager runtime `DAT_18127B388`:** singleton manager dengan banyak virtual method. `FUN_1800545D0` memanggil slot `+0x90` untuk query object berdasarkan level dan RTTI.
+2. **Data table `0x18132F7D0–0x18132F948`:** area data berisi pasangan nilai DWORD/RVA yang mencakup entry fungsi spawner. Consumer/format record belum ditemukan.
+
+Laporan registry manager yang dihasilkan sangat besar karena xref global mengembalikan 5.488 referensi dan script mengekspor konteks instruksi berulang. Angka tersebut adalah referensi ke singleton global, bukan bukti 5.488 pembaca tabel constructor/allocator. Jangan mengulang ekspor masif seperti itu; investigasi berikutnya harus difilter ke instruksi pembacaan global, virtual slot, dan fungsi yang relevan.
+
+## 15.5 Status setelah laporan 8 Desember
+
+| Area | Status |
+|---|---|
+| Jalur automatic spawning dan adapter ke factory | Terpetakan secara struktural |
+| Factory `FUN_18004C000` | Teridentifikasi; prasyarat instance valid belum terpenuhi |
+| Query spawn-point melalui manager `DAT_18127B388 + 0x90` | Pemanggilan, parameter, dan pemrosesan hasil teridentifikasi |
+| Peran `DAT_18127B388` | Singleton manager engine yang digunakan luas; isi runtime belum diperiksa |
+| Tabel `0x18132F7D0–0x18132F948` | Data pasangan DWORD/RVA teramati; format dan consumer belum diketahui |
+| Hubungan tabel tersebut dengan manager `DAT_18127B388` | Belum terbukti |
+| Cara membuat instance spawner valid dari DIMOD | Belum diketahui |
+| Spawn zombie manual dari DIMOD | Belum diimplementasikan dan belum diuji |
+
+## 15.6 Tindakan investigasi berikutnya
+
+Jangan dump ulang seluruh xref global. Buat script Ghidra terarah untuk:
+1. Memeriksa fungsi `0x180CC2850` atau data/vtable di sekitar `0x180CC2858` yang mereferensikan `FUN_1800545D0`, lalu mengekspor konteks struktur pemiliknya.
+2. Memeriksa entry data `0x18132F8C0`, `0x1811CBAB8`, dan `0x1811CBA74` sebagai DWORD/RVA, bukan QWORD pointer.
+3. Menemukan dan mengekspor fungsi yang membaca tabel `0x18132F7D0–0x18132F948` secara langsung, tanpa menganggap seluruh xref ke `DAT_18127B388` sebagai pembaca tabel.
+4. Jika belum ada consumer statis yang dapat ditemukan, prioritaskan pemetaan object factory/RTTI registration path melalui referensi allocator `FUN_1800548E0` dan constructor `FUN_1800520A0`.
+
+Belum waktunya memanggil factory langsung dari DIMOD. Target tetap memperoleh instance spawner valid melalui lifecycle engine, lalu menguji spawn zombie pertama secara terkendali.
