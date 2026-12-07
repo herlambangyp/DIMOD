@@ -972,3 +972,115 @@ Fokus berikutnya bukan lagi menganggap tabel RVA sebagai registry object. Buat s
 Report harus dibatasi pada referensi WRITE dan kandidat inisialisasi agar tidak kembali menghasilkan file multi-megabyte berisi ribuan konteks yang tidak relevan. Semua output script Ghidra berikutnya ditempatkan di Desktop.
 
 **Titik terakhir:** jalur query spawn point kini terbukti memanggil manager global melalui virtual method `+0x90`, dan struktur data hasil query sudah lebih jelas. Namun cara manager diinisialisasi dan implementasi method `+0x90` masih menjadi hambatan investigasi utama sebelum kita bisa membuat instance spawner yang valid.
+
+
+---
+
+# 16. ADDENDUM PROGRES — 8 DESEMBER 2026 (Manager global writer ditemukan)
+
+Berdasarkan laporan terbaru:
+- `reference/gamedll_x64_rwdi/DIMOD_ManagerInit_Investigation.txt`
+
+## 16.1 Temuan utama: satu lokasi WRITE ke DAT_18127B388 ditemukan
+
+Laporan mencatat:
+- READ: 5.487
+- WRITE: 1
+- OTHER: 0
+- UNIQUE WRITER FUNCTIONS: 1
+
+Satu-satunya instruksi WRITE berada di:
+- Fungsi: `FUN_1809F4430`
+- Instruksi: `1809F44A2 : MOV qword ptr [0x18127b388], RBX`
+
+Pseudocode fungsi:
+
+```cpp
+void FUN_1809f4430(longlong *param_1, undefined8 param_2,
+                   undefined8 param_3, undefined8 param_4,
+                   char param_5, undefined1 param_6)
+{
+  (**(code **)(*param_1 + 0x58))();
+  (**(code **)(*param_1 + 0x60))(param_1);
+  (**(code **)(*param_1 + 0x68))(param_1);
+  (**(code **)(*param_1 + 0x70))(param_1);
+  (**(code **)(*param_1 + 0x78))(param_1);
+  (**(code **)(*param_1 + 0x80))(param_1);
+  (**(code **)(*param_1 + 0x88))(param_1);
+  DAT_18127b388 = param_2;
+  DAT_18127b390 = param_4;
+  DAT_18127b398 = param_3;
+  FUN_1808d8d70(param_1 + 2);
+  if (param_5 == '\\0') {
+    (**(code **)(*param_1 + 0x90))(param_1,param_6);
+  }
+  return;
+}
+```
+
+Interpretasi:
+- `FUN_1809F4430` adalah kandidat kuat routine setup/initialization yang mengisi global manager `DAT_18127B388`.
+- Fungsi tersebut juga mengisi dua global berdekatan: `DAT_18127B390` dan `DAT_18127B398`.
+- Sebelum assignment global, fungsi memanggil virtual method `+0x58` sampai `+0x88` pada object `param_1).
+- Setelah assignment, fungsi memanggil `FUN_1808D8D70(param_1 + 2)`, lalu secara kondisional memanggil virtual method `+0x90) pada object yang sama.
+- Ini membuat `FUN_1809F4430` kandidat penting untuk ditelusuri lebih lanjut, tetapi belum membuktikan bahwa ia adalah constructor atau satu-satunya initializer manager.
+
+Bagian CALLERS OF pada laporan kosong. Jadi direct caller belum ditemukan oleh analisis reference ke entry point fungsi. Jangan menyimpulkan fungsi ini tidak pernah dipanggil; pemanggilannya mungkin melalui function pointer, vtable, callback, atau mekanisme indirect lain. Mekanisme tersebut belum dibuktikan.
+
+## 16.2 Konfirmasi pointer table spawner di sekitar 0x180CC2858
+
+Pointer scan dalam laporan membaca isi slot sebagai berikut:
+
+| Slot | Nilai pointer |
+|---|---|
+| `0x180CC2848` | `FUN_180054860` |
+| `0x180CC2850` | `FUN_180054890` |
+| `0x180CC2858` | `FUN_1800545D0` |
+| `0x180CC2860` | `FUN_180052350` |
+
+Slot `0x180CC2858` berisi nilai `0x1800545D0`. XREF data ke target yang tercatat antara lain `0x18132F8C0`, `0x1811CBAB8`, dan `0x1811CBA74`.
+
+Ini memperkuat identifikasi `0x180CC2858` sebagai slot pointer fungsi dalam struktur/vtable terkait spawner. Slot ini menunjuk ke `FUN_1800545D0`, bukan implementasi virtual manager global `+0x90`.
+
+Bagian "3. REFERENCES TO 180CC2858" kosong karena script mencari referensi yang menunjuk ke alamat slot tersebut. Pointer scan justru membaca nilai yang tersimpan pada slot dan menemukan targetnya. Kedua jenis pemeriksaan itu berbeda.
+
+## 16.3 Catatan kualitas laporan
+
+Laporan berukuran sekitar 9,28 MB dan 227.898 baris. Penyebab utamanya adalah bagian pointer context yang mengekspor xref untuk banyak target di sekitar rentang metadata, sehingga menghasilkan banyak baris UNKNOWN FUNCTION.
+
+Temuan WRITE tetap jelas dan berguna, tetapi jangan mengulang dump pointer context masif seperti ini. Script berikutnya harus dibatasi pada:
+- `FUN_1809F4430` dan seluruh referensi ke alamat entry point-nya.
+- Referensi data/pointer yang menunjuk ke `FUN_1809F4430`.
+- Fungsi dan struktur yang menginisialisasi atau menyimpan function pointer tersebut.
+- Pembacaan dan penggunaan global `DAT_18127B390` serta `DAT_18127B398`, untuk memahami kelompok global manager.
+- Pemanggilan tidak langsung yang mungkin mencapai `FUN_1809F4430`.
+
+## 16.4 Status investigasi terbaru
+
+| Area | Status |
+|---|---|
+| Jalur automatic spawning dan adapter ke factory | Terpetakan secara struktural |
+| Factory `FUN_18004C000` | Teridentifikasi; prasyarat instance valid belum dipenuhi |
+| Query spawn point melalui `DAT_18127B388 + 0x90` | Call site, parameter, dan pemrosesan hasil diketahui |
+| Penulis global `DAT_18127B388` | Ditemukan: `FUN_1809F4430` |
+| Peran `FUN_1809F4430` | Kandidat kuat setup/initialization routine; pemanggil belum ditemukan |
+| Global berdekatan `DAT_18127B390` dan `DAT_18127B398` | Diisi oleh fungsi yang sama; kegunaannya belum diketahui |
+| Slot `0x180CC2858` | Terbukti berisi pointer ke `FUN_1800545D0` |
+| Implementasi virtual method manager `+0x90` | Belum ditemukan |
+| Hubungan manager runtime dengan tabel pasangan RVA | Belum terbukti |
+| Pembuatan instance spawner valid dan lifecycle level | Belum diketahui |
+| Spawn zombie manual dari DIMOD | Belum diimplementasikan atau diuji |
+
+## 16.5 Tindakan investigasi berikutnya
+
+Prioritas baru adalah menelusuri `FUN_1809F4430`, bukan mengulang ekspor seluruh xref global.
+
+Buat script Ghidra terarah untuk:
+1. Mengambil semua referensi ke entry point `FUN_1809F4430`, termasuk referensi data yang menunjuk ke fungsi tersebut.
+2. Memeriksa data/vtable di sekitar setiap referensi yang ditemukan.
+3. Mencari instruksi indirect CALL/JMP yang memakai pointer ke `FUN_1809F4430`, jika referensi statis biasa tidak tersedia.
+4. Mengekspor fungsi yang mengisi atau mendaftarkan pointer tersebut, pseudocode, assembly sekitar call site, serta caller-nya.
+5. Memeriksa xref READ/WRITE ke `DAT_18127B390` dan `DAT_18127B398` secara terpisah.
+6. Tidak menganggap `FUN_1809F4430` sebagai constructor sampai pola pemanggilan dan lifecycle object terbukti.
+
+Jangan memanggil factory langsung dari DIMOD. Target tetap menemukan jalur lifecycle engine yang menghasilkan instance spawner valid, lalu melakukan spawn zombie pertama secara terkendali.
