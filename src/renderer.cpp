@@ -301,12 +301,21 @@ namespace DIMOD
 
         ImGui::Spacing();
 
-        ImGui::Text("Gameplay");
-
-        bool godMode = IsGodModeEnabled();
-        if (ImGui::Checkbox("God Mode (experimental)", &godMode))
+        if (ImGui::CollapsingHeader("Player", ImGuiTreeNodeFlags_DefaultOpen))
         {
-            SetGodModeEnabled(godMode);
+            bool godMode = IsGodModeEnabled();
+            if (ImGui::Checkbox("God Mode", &godMode))
+            {
+                SetGodModeEnabled(godMode);
+            }
+
+            bool infiniteStamina = IsInfiniteStaminaEnabled();
+            if (ImGui::Checkbox("Infinite Stamina (experimental)", &infiniteStamina))
+            {
+                SetInfiniteStaminaEnabled(infiniteStamina);
+            }
+
+            ImGui::TextDisabled("Infinite Flashlight: not implemented yet");
         }
 
         ImGui::Separator();
