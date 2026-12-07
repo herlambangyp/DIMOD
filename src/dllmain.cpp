@@ -34,6 +34,11 @@ namespace DIMOD
                 Log("WARNING: Stamina hook installation failed.");
             }
 
+            if (!InitializeFlashlightHook())
+            {
+                Log("WARNING: Flashlight hook installation failed.");
+            }
+
             if (!InitializeRendererDiscovery())
             {
                 Log("WARNING: DirectX 11 discovery failed.");
