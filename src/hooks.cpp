@@ -122,6 +122,22 @@ namespace DIMOD
         }
     }
 
+    static bool SafeReadByte(uintptr_t address, uint8_t& value)
+    {
+        if (!IsReadableAddress(address, sizeof(uint8_t)))
+            return false;
+
+        __try
+        {
+            value = *reinterpret_cast<uint8_t*>(address);
+            return true;
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            return false;
+        }
+    }
+
     static bool SafeReadFloat(uintptr_t address, float& value)
     {
         if (!IsReadableAddress(address, sizeof(float)))
@@ -301,27 +317,33 @@ namespace DIMOD
         {
             const uintptr_t flashlight = reinterpret_cast<uintptr_t>(self);
 
-            // The flashlight component stores its owning player object at +0x58.
+            // The flashlight component stores its owning character object at +0x58.
             void* owner = SafeReadPointer(flashlight + 0x58);
             void* localPlayer = GetLocalPlayerObject();
 
-            if (owner && localPlayer && owner == localPlayer)
-            {
-                float maximumCharge = 0.0f;
+            uint8_t flashlightActive = 0;
+            float maximumCharge = 0.0f;
 
-                // +0x64 is the configured maximum charge and +0x68 is current charge.
-                // Keep the charge full, then pass zero delta time to the original
-                // update so its light/visual update path still executes.
-                if (SafeReadFloat(flashlight + 0x64, maximumCharge) &&
-                    std::isfinite(maximumCharge) &&
-                    maximumCharge > 0.0f &&
-                    SafeWriteFloat(flashlight + 0x68, maximumCharge))
+            if (owner && localPlayer && owner == localPlayer &&
+                SafeReadByte(flashlight + 0x61, flashlightActive) &&
+                flashlightActive != 0 &&
+                SafeReadFloat(flashlight + 0x64, maximumCharge) &&
+                std::isfinite(maximumCharge) &&
+                maximumCharge > 0.0f)
+            {
+                // Restore charge before and after the normal update. The original
+                // delta time is preserved so the flashlight's light/visual logic
+                // continues to run normally.
+                const uintptr_t chargeAddress = flashlight + 0x68;
+
+                if (SafeWriteFloat(chargeAddress, maximumCharge))
                 {
                     bool expected = false;
                     if (flashlightMatchLogged.compare_exchange_strong(expected, true))
                         Log("Infinite Flashlight matched the local player component.");
 
-                    originalFlashlightUpdate(self, 0.0f);
+                    originalFlashlightUpdate(self, deltaTime);
+                    SafeWriteFloat(chargeAddress, maximumCharge);
                     return;
                 }
             }
