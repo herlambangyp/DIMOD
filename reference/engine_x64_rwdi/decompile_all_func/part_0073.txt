@@ -1,0 +1,2975 @@
+
+==================================================
+FUNCTION: ChooseAVICodecAndExit
+ADDRESS: 180232d80
+==================================================
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* public: void __cdecl IGame::ChooseAVICodecAndExit(void) __ptr64 */
+
+void __thiscall IGame::ChooseAVICodecAndExit(IGame *this)
+
+{
+  int iVar1;
+  
+  memset(&DAT_180a4df60,0,0x2c);
+  _DAT_180a4df64 = DAT_180a1bb88;
+  _DAT_180a4df68 = DAT_180a1bb8c;
+  _DAT_180a4df6c = 1;
+  _DAT_180a4df60 = 0x28;
+  _DAT_180a4df6e = 0x18;
+  _DAT_180a4df70 = 0;
+  memset(&DAT_180a4de40,0,0x60);
+  _DAT_180a4de40 = 0x60;
+  FUN_180028e40(&DAT_180a4de40);
+  iVar1 = ICCompressorChoose(0,0,&DAT_180a4df60,0,&DAT_180a4de40,"select compressor");
+  if (iVar1 != 0) {
+    FUN_180028b90(&DAT_180a4de40);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: AcquireInput
+ADDRESS: 180232d90
+==================================================
+
+
+/* public: void __cdecl IGame::AcquireInput(bool) __ptr64 */
+
+void __thiscall IGame::AcquireInput(IGame *this,bool param_1)
+
+{
+                    /* 0x232d90  1344  ?AcquireInput@IGame@@QEAAX_N@Z */
+  if (DAT_180a4fa68 != (longlong *)0x0) {
+    if (param_1) {
+                    /* WARNING: Could not recover jumptable at 0x000180232dab. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (**(code **)(*DAT_180a4fa68 + 0x38))();
+      return;
+    }
+    (**(code **)(*DAT_180a4fa68 + 0x40))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableInputRecording
+ADDRESS: 180232dc0
+==================================================
+
+
+/* public: void __cdecl IGame::EnableInputRecording(class ttl::string_base<char> const &
+   __ptr64,float,class ttl::string_base<char> const & __ptr64) __ptr64 */
+
+void __thiscall
+IGame::EnableInputRecording
+          (IGame *this,string_base<char> *param_1,float param_2,string_base<char> *param_3)
+
+{
+  longlong lVar1;
+  float fVar2;
+  undefined8 uVar3;
+  undefined1 *puVar4;
+  undefined1 *puVar5;
+  
+                    /* 0x232dc0  2043
+                       ?EnableInputRecording@IGame@@QEAAXAEBV?$string_base@D@ttl@@M0@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar3 = FUN_18002ee00();
+    FUN_18002ec80(uVar3,lVar1 + 0x100);
+  }
+  *(undefined1 *)(lVar1 + 0x240) = 0;
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar3 = FUN_18002ee00();
+    FUN_18002ec80(uVar3,lVar1 + 0x100);
+  }
+  fVar2 = DAT_1808dab60;
+  *(undefined4 *)(lVar1 + 0x11c) = 1;
+  *(undefined4 *)(lVar1 + 0x698) = 0;
+  lVar1 = *(longlong *)(this + 8);
+  *(undefined1 *)(lVar1 + 0x93e) = 0;
+  *(int *)(lVar1 + 0x698) = (int)(longlong)(fVar2 / param_2);
+  puVar5 = *(undefined1 **)param_1;
+  lVar1 = *(longlong *)(this + 8);
+  *(undefined4 *)(lVar1 + 0x680) = 2;
+  puVar4 = &DAT_1807fe9f9;
+  if (puVar5 != (undefined1 *)0x0) {
+    puVar4 = puVar5;
+  }
+  FUN_1800018a0(lVar1 + 0x688,puVar4);
+  if (DAT_180a4fa68 != 0) {
+    puVar5 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_3 != (undefined1 *)0x0) {
+      puVar5 = *(undefined1 **)param_3;
+    }
+    puVar4 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar4 = *(undefined1 **)param_1;
+    }
+    FUN_180273df0(puVar4,2,puVar5);
+  }
+  FUN_18022b5a0(*(undefined8 *)(this + 8),0);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableInputPlaying
+ADDRESS: 180232f00
+==================================================
+
+
+/* public: void __cdecl IGame::EnableInputPlaying(class ttl::string_base<char> const &
+   __ptr64,float) __ptr64 */
+
+void __thiscall IGame::EnableInputPlaying(IGame *this,string_base<char> *param_1,float param_2)
+
+{
+  undefined8 *puVar1;
+  char cVar2;
+  undefined1 *puVar3;
+  char *pcVar4;
+  float fVar5;
+  FILE *pFVar6;
+  char *pcVar7;
+  undefined1 *puVar8;
+  char *pcVar9;
+  longlong lVar10;
+  long local_res18 [4];
+  
+                    /* 0x232f00  2042  ?EnableInputPlaying@IGame@@QEAAXAEBV?$string_base@D@ttl@@M@Z
+                        */
+  fVar5 = DAT_1808dab60;
+  lVar10 = *(longlong *)(this + 8);
+  *(undefined1 *)(lVar10 + 0x93e) = 0;
+  *(int *)(lVar10 + 0x698) = (int)(longlong)(fVar5 / param_2);
+  pcVar7 = "";
+  if (*(char **)param_1 != (char *)0x0) {
+    pcVar7 = *(char **)param_1;
+  }
+  pFVar6 = fopen(pcVar7,"rb");
+  if (pFVar6 != (FILE *)0x0) {
+    fclose(pFVar6);
+  }
+  puVar3 = *(undefined1 **)param_1;
+  lVar10 = *(longlong *)(this + 8);
+  *(undefined4 *)(lVar10 + 0x680) = 1;
+  puVar8 = &DAT_1807fe9f9;
+  if (puVar3 != (undefined1 *)0x0) {
+    puVar8 = puVar3;
+  }
+  FUN_1800018a0(lVar10 + 0x688,puVar8);
+  lVar10 = DAT_180a4fa68;
+  if (DAT_180a4fa68 != 0) {
+    pcVar4 = *(char **)param_1;
+    puVar1 = (undefined8 *)(DAT_180a4fa68 + 0x49d0);
+    pcVar7 = (char *)(DAT_180a4fa68 + 0x49d8);
+    *puVar1 = 0;
+    pcVar9 = "";
+    if (pcVar4 != (char *)0x0) {
+      pcVar9 = pcVar4;
+    }
+    lVar10 = lVar10 - (longlong)pcVar9;
+    do {
+      cVar2 = *pcVar9;
+      pcVar9 = pcVar9 + 1;
+      pcVar9[lVar10 + 0x49d7] = cVar2;
+    } while (cVar2 != '\0');
+    pFVar6 = fopen(pcVar7,"rb");
+    *puVar1 = pFVar6;
+    local_res18[0] = 0;
+    fread(local_res18,1,4,pFVar6);
+    fseek((FILE *)*puVar1,local_res18[0],1);
+  }
+  FUN_18022b5a0(*(undefined8 *)(this + 8),0);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ReadAdditionalTextFromInputFile
+ADDRESS: 180233030
+==================================================
+
+
+/* public: class ttl::string_base<char> const __cdecl IGame::ReadAdditionalTextFromInputFile(class
+   ttl::string_base<char> const & __ptr64) __ptr64 */
+
+string_base<char> * __thiscall
+IGame::ReadAdditionalTextFromInputFile(IGame *this,string_base<char> *param_1)
+
+{
+  FILE *_File;
+  char *_Filename;
+  longlong *in_R8;
+  int local_res10 [2];
+  
+                    /* 0x233030  4618
+                       ?ReadAdditionalTextFromInputFile@IGame@@QEAA?BV?$string_base@D@ttl@@AEBV23@@Z
+                        */
+  *(undefined8 *)param_1 = 0;
+  *(undefined8 *)(param_1 + 8) = 0;
+  _Filename = "";
+  if ((char *)*in_R8 != (char *)0x0) {
+    _Filename = (char *)*in_R8;
+  }
+  _File = fopen(_Filename,"rb");
+  if (_File != (FILE *)0x0) {
+    local_res10[0] = 0;
+    fread(local_res10,1,4,_File);
+    fread(&DAT_180add790,(longlong)local_res10[0],1,_File);
+    fclose(_File);
+    FUN_1800018a0(param_1,&DAT_180add790);
+  }
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetScreenshotParams
+ADDRESS: 1802330d0
+==================================================
+
+
+/* public: void __cdecl IGame::SetScreenshotParams(int,int) __ptr64 */
+
+void __thiscall IGame::SetScreenshotParams(IGame *this,int param_1,int param_2)
+
+{
+                    /* 0x2330d0  5593  ?SetScreenshotParams@IGame@@QEAAXHH@Z */
+                    /* WARNING: Could not recover jumptable at 0x0001802330d7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x550))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TakeScreenshot
+ADDRESS: 1802330e0
+==================================================
+
+
+/* public: void __cdecl IGame::TakeScreenshot(void) __ptr64 */
+
+void __thiscall IGame::TakeScreenshot(IGame *this)
+
+{
+                    /* 0x2330e0  5910  ?TakeScreenshot@IGame@@QEAAXXZ */
+                    /* WARNING: Could not recover jumptable at 0x0001802330e7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x560))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TakeScreenshot
+ADDRESS: 1802330f0
+==================================================
+
+
+/* public: void __cdecl IGame::TakeScreenshot(class ttl::string_base<char> const & __ptr64,int,int)
+   __ptr64 */
+
+void __thiscall
+IGame::TakeScreenshot(IGame *this,string_base<char> *param_1,int param_2,int param_3)
+
+{
+  undefined1 *puVar1;
+  
+                    /* 0x2330f0  5909  ?TakeScreenshot@IGame@@QEAAXAEBV?$string_base@D@ttl@@HH@Z */
+  puVar1 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar1 = *(undefined1 **)param_1;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000180233118. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x568))(*(longlong **)(this + 8),puVar1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TakeScreenshot
+ADDRESS: 180233120
+==================================================
+
+
+/* public: void __cdecl IGame::TakeScreenshot(class ttl::string_base<char> const & __ptr64) __ptr64
+    */
+
+void __thiscall IGame::TakeScreenshot(IGame *this,string_base<char> *param_1)
+
+{
+  undefined1 *puVar1;
+  
+                    /* 0x233120  5908  ?TakeScreenshot@IGame@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  puVar1 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar1 = *(undefined1 **)param_1;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000180233138. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x558))(*(longlong **)(this + 8),puVar1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetLoadingPercentage
+ADDRESS: 180233140
+==================================================
+
+
+/* public: void __cdecl IGame::SetLoadingPercentage(float,float) __ptr64 */
+
+void __thiscall IGame::SetLoadingPercentage(IGame *this,float param_1,float param_2)
+
+{
+                    /* 0x233140  5422  ?SetLoadingPercentage@IGame@@QEAAXMM@Z */
+  DAT_180a159e4 = param_1;
+  DAT_180a159e8 = param_2;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsWPFInteropMode
+ADDRESS: 180233160
+==================================================
+
+
+/* public: bool __cdecl IGame::IsWPFInteropMode(void) __ptr64 */
+
+bool __thiscall IGame::IsWPFInteropMode(IGame *this)
+
+{
+  undefined1 uVar1;
+  
+                    /* 0x233160  3877  ?IsWPFInteropMode@IGame@@QEAA_NXZ */
+                    /* WARNING: Could not recover jumptable at 0x00018023316a. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  uVar1 = (**(code **)(*DAT_180a51ca0 + 0x450))();
+  return (bool)uVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: IsGuiEditorMode
+ADDRESS: 180233180
+==================================================
+
+
+/* public: bool __cdecl IGame::IsGuiEditorMode(void) __ptr64 */
+
+bool __thiscall IGame::IsGuiEditorMode(IGame *this)
+
+{
+  char cVar1;
+  
+                    /* 0x233180  3758  ?IsGuiEditorMode@IGame@@QEAA_NXZ */
+  if (*(int *)(*(longlong *)(this + 8) + 0xd8) == 1) {
+    cVar1 = (**(code **)(*DAT_180a51ca0 + 0x450))();
+    if (cVar1 != '\0') {
+      return true;
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: IsRenderUiInEditor
+ADDRESS: 1802331c0
+==================================================
+
+
+/* public: bool __cdecl IGame::IsRenderUiInEditor(void) __ptr64 */
+
+bool __thiscall IGame::IsRenderUiInEditor(IGame *this)
+
+{
+                    /* 0x2331c0  3823  ?IsRenderUiInEditor@IGame@@QEAA_NXZ */
+  return (bool)*(undefined1 *)(*(longlong *)(this + 8) + 0xfc);
+}
+
+
+
+
+==================================================
+FUNCTION: IsGameInEditorRunning
+ADDRESS: 1802331d0
+==================================================
+
+
+/* public: bool __cdecl IGame::IsGameInEditorRunning(void) __ptr64 */
+
+bool __thiscall IGame::IsGameInEditorRunning(IGame *this)
+
+{
+                    /* 0x2331d0  3755  ?IsGameInEditorRunning@IGame@@QEAA_NXZ */
+  if ((*(int *)(*(longlong *)(this + 8) + 0xd8) == 0) &&
+     (*(longlong *)(*(longlong *)(this + 8) + 0x3a8) != 0)) {
+    return true;
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: GetLevelEditor
+ADDRESS: 1802331f0
+==================================================
+
+
+/* public: virtual class ILevel * __ptr64 __cdecl IGame::GetLevelEditor(void) __ptr64 */
+
+ILevel * __thiscall IGame::GetLevelEditor(IGame *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x2331f0  2894  ?GetLevelEditor@IGame@@UEAAPEAVILevel@@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 == 0) || (*(int *)(lVar1 + 0xe8) == 0)) || (**(longlong **)(lVar1 + 0xe0) == 0)) {
+    return (ILevel *)0x0;
+  }
+  return *(ILevel **)(**(longlong **)(lVar1 + 0xe0) + 0xa8);
+}
+
+
+
+
+==================================================
+FUNCTION: SetDefaultModuleStartTime
+ADDRESS: 180233220
+==================================================
+
+
+/* public: void __cdecl IGame::SetDefaultModuleStartTime(float) __ptr64 */
+
+void __thiscall IGame::SetDefaultModuleStartTime(IGame *this,float param_1)
+
+{
+                    /* 0x233220  5214  ?SetDefaultModuleStartTime@IGame@@QEAAXM@Z */
+  *(float *)(*(longlong *)(this + 8) + 0x6f0) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetScreenWidth
+ADDRESS: 180233230
+==================================================
+
+
+/* public: int __cdecl IGame::GetScreenWidth(void) __ptr64 */
+
+int __thiscall IGame::GetScreenWidth(IGame *this)
+
+{
+                    /* 0x233230  3327  ?GetScreenWidth@IGame@@QEAAHXZ */
+  return **(int **)(*(longlong *)(this + 8) + 0xc0);
+}
+
+
+
+
+==================================================
+FUNCTION: GetScreenHeight
+ADDRESS: 180233240
+==================================================
+
+
+/* public: int __cdecl IGame::GetScreenHeight(void) __ptr64 */
+
+int __thiscall IGame::GetScreenHeight(IGame *this)
+
+{
+                    /* 0x233240  3324  ?GetScreenHeight@IGame@@QEAAHXZ */
+  return *(int *)(*(longlong *)(*(longlong *)(this + 8) + 0xc0) + 4);
+}
+
+
+
+
+==================================================
+FUNCTION: GetScreenResolutionScale
+ADDRESS: 180233250
+==================================================
+
+
+/* public: float __cdecl IGame::GetScreenResolutionScale(enum EScreenResolutionScale::TYPE) __ptr64
+    */
+
+float __thiscall IGame::GetScreenResolutionScale(IGame *this,TYPE param_1)
+
+{
+  float fVar1;
+  
+                    /* 0x233250  3326
+                       ?GetScreenResolutionScale@IGame@@QEAAMW4TYPE@EScreenResolutionScale@@@Z */
+  fVar1 = (float)FUN_1805c8830(param_1);
+  return fVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: ExitGame
+ADDRESS: 180233260
+==================================================
+
+
+/* public: void __cdecl IGame::ExitGame(void) __ptr64 */
+
+void __thiscall IGame::ExitGame(IGame *this)
+
+{
+                    /* 0x233260  2083  ?ExitGame@IGame@@QEAAXXZ */
+                    /* WARNING: Could not recover jumptable at 0x000180233275. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  PostMessageA(*(HWND *)(*(longlong *)(this + 8) + 0x3c0),0x10,0,0);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsDedicatedServer
+ADDRESS: 180233280
+==================================================
+
+
+/* public: bool __cdecl IGame::IsDedicatedServer(void) __ptr64 */
+
+bool __thiscall IGame::IsDedicatedServer(IGame *this)
+
+{
+                    /* 0x233280  3697  ?IsDedicatedServer@IGame@@QEAA_NXZ */
+  return (bool)*(undefined1 *)(*(longlong *)(this + 8) + 0x4a4);
+}
+
+
+
+
+==================================================
+FUNCTION: TimersStart
+ADDRESS: 180233290
+==================================================
+
+
+/* public: void __cdecl IGame::TimersStart(void) __ptr64 */
+
+void __thiscall IGame::TimersStart(IGame *this)
+
+{
+                    /* 0x233290  5933  ?TimersStart@IGame@@QEAAXXZ
+                       0x233290  6129  ?UnFreezeTimersOnLevels@IGame@@QEAAXXZ */
+  FUN_18022b330(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TimersNextStep
+ADDRESS: 1802332a0
+==================================================
+
+
+/* public: void __cdecl IGame::TimersNextStep(float) __ptr64 */
+
+void __thiscall IGame::TimersNextStep(IGame *this,float param_1)
+
+{
+                    /* 0x2332a0  5932  ?TimersNextStep@IGame@@QEAAXM@Z */
+  FUN_18022b670(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TimersDefaultFrozen
+ADDRESS: 1802332b0
+==================================================
+
+
+/* public: void __cdecl IGame::TimersDefaultFrozen(bool) __ptr64 */
+
+void __thiscall IGame::TimersDefaultFrozen(IGame *this,bool param_1)
+
+{
+                    /* 0x2332b0  5931  ?TimersDefaultFrozen@IGame@@QEAAX_N@Z */
+  *(bool *)(*(longlong *)(this + 8) + 0x6c8) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TimersUpdateSkip
+ADDRESS: 1802332c0
+==================================================
+
+
+/* public: void __cdecl IGame::TimersUpdateSkip(void) __ptr64 */
+
+void __thiscall IGame::TimersUpdateSkip(IGame *this)
+
+{
+                    /* 0x2332c0  5937  ?TimersUpdateSkip@IGame@@QEAAXXZ */
+  FUN_18022b110(*(undefined8 *)(this + 8),0);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TimersUpdate
+ADDRESS: 1802332d0
+==================================================
+
+
+/* public: void __cdecl IGame::TimersUpdate(void) __ptr64 */
+
+void __thiscall IGame::TimersUpdate(IGame *this)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  uint uVar3;
+  
+                    /* 0x2332d0  5935  ?TimersUpdate@IGame@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  FUN_180017530();
+  uVar3 = 0;
+  if (*(int *)(lVar1 + 0xe8) != 0) {
+    lVar2 = 0;
+    do {
+      if (*(longlong *)(*(longlong *)(lVar1 + 0xe0) + lVar2) != 0) {
+        FUN_180017890(*(longlong *)(*(longlong *)(lVar1 + 0xe0) + lVar2) + 0xf20);
+      }
+      uVar3 = uVar3 + 1;
+      lVar2 = lVar2 + 8;
+    } while (uVar3 < *(uint *)(lVar1 + 0xe8));
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TimersUpdateFromServer
+ADDRESS: 180233330
+==================================================
+
+
+/* public: void __cdecl IGame::TimersUpdateFromServer(float) __ptr64 */
+
+void __thiscall IGame::TimersUpdateFromServer(IGame *this,float param_1)
+
+{
+                    /* 0x233330  5936  ?TimersUpdateFromServer@IGame@@QEAAXM@Z */
+  FUN_18022b220(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartInputRecording
+ADDRESS: 180233340
+==================================================
+
+
+/* public: void __cdecl IGame::StartInputRecording(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+void __thiscall IGame::StartInputRecording(IGame *this,string_base<char> *param_1)
+
+{
+  undefined8 *puVar1;
+  char *_Filename;
+  char cVar2;
+  undefined1 *puVar3;
+  char *pcVar4;
+  undefined8 uVar5;
+  FILE *_File;
+  undefined1 *puVar6;
+  char *pcVar7;
+  longlong lVar8;
+  undefined4 local_res8 [2];
+  
+                    /* 0x233340  5857  ?StartInputRecording@IGame@@QEAAXAEBV?$string_base@D@ttl@@@Z
+                        */
+  lVar8 = *(longlong *)(this + 8);
+  if (0xfffffffd < *(uint *)(lVar8 + 0x108)) {
+    uVar5 = FUN_18002ee00();
+    FUN_18002ec80(uVar5,lVar8 + 0x100);
+  }
+  *(undefined1 *)(lVar8 + 0x240) = 0;
+  if (0xfffffffd < *(uint *)(lVar8 + 0x108)) {
+    uVar5 = FUN_18002ee00();
+    FUN_18002ec80(uVar5,lVar8 + 0x100);
+  }
+  *(undefined4 *)(lVar8 + 0x11c) = 1;
+  *(undefined4 *)(lVar8 + 0x698) = 0;
+  puVar3 = *(undefined1 **)param_1;
+  lVar8 = *(longlong *)(this + 8);
+  *(undefined4 *)(lVar8 + 0x680) = 2;
+  puVar6 = &DAT_1807fe9f9;
+  if (puVar3 != (undefined1 *)0x0) {
+    puVar6 = puVar3;
+  }
+  FUN_1800018a0(lVar8 + 0x688,puVar6);
+  lVar8 = DAT_180a4fa68;
+  if (DAT_180a4fa68 != 0) {
+    pcVar4 = *(char **)param_1;
+    puVar1 = (undefined8 *)(DAT_180a4fa68 + 0x49d0);
+    _Filename = (char *)(DAT_180a4fa68 + 0x49d8);
+    *puVar1 = 0;
+    pcVar7 = "";
+    if (pcVar4 != (char *)0x0) {
+      pcVar7 = pcVar4;
+    }
+    lVar8 = lVar8 - (longlong)pcVar7;
+    do {
+      cVar2 = *pcVar7;
+      pcVar7 = pcVar7 + 1;
+      pcVar7[lVar8 + 0x49d7] = cVar2;
+    } while (cVar2 != '\0');
+    _File = fopen(_Filename,"wb");
+    *puVar1 = _File;
+    local_res8[0] = 0;
+    fwrite(local_res8,1,4,_File);
+    fclose((FILE *)*puVar1);
+    *puVar1 = 0;
+  }
+  *(undefined1 *)(*(longlong *)(this + 8) + 0x684) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StopInputRecording
+ADDRESS: 180233480
+==================================================
+
+
+/* public: void __cdecl IGame::StopInputRecording(void) __ptr64 */
+
+void __thiscall IGame::StopInputRecording(IGame *this)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+                    /* 0x233480  5882  ?StopInputRecording@IGame@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1 + 0x100);
+  }
+  *(undefined1 *)(lVar1 + 0x240) = 0;
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1 + 0x100);
+  }
+  *(undefined4 *)(lVar1 + 0x11c) = 1;
+  *(undefined4 *)(lVar1 + 0x698) = 0;
+  if (*(int *)(*(longlong *)(this + 8) + 0x680) == 2) {
+    *(undefined1 *)(*(longlong *)(this + 8) + 0x684) = 1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartInputPlaying
+ADDRESS: 180233520
+==================================================
+
+
+/* public: void __cdecl IGame::StartInputPlaying(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+void __thiscall IGame::StartInputPlaying(IGame *this,string_base<char> *param_1)
+
+{
+  longlong lVar1;
+  FILE *pFVar2;
+  char *_Filename;
+  undefined1 *puVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x233520  5856  ?StartInputPlaying@IGame@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  _Filename = "";
+  if (*(char **)param_1 != (char *)0x0) {
+    _Filename = *(char **)param_1;
+  }
+  pFVar2 = fopen(_Filename,"rb");
+  if (pFVar2 != (FILE *)0x0) {
+    puVar4 = *(undefined1 **)param_1;
+    lVar1 = *(longlong *)(this + 8);
+    *(undefined4 *)(lVar1 + 0x680) = 1;
+    puVar3 = &DAT_1807fe9f9;
+    if (puVar4 != (undefined1 *)0x0) {
+      puVar3 = puVar4;
+    }
+    FUN_1800018a0(lVar1 + 0x688,puVar3);
+    if (DAT_180a4fa68 != 0) {
+      puVar4 = &DAT_1807fe9f9;
+      if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+        puVar4 = *(undefined1 **)param_1;
+      }
+      FUN_180273df0(puVar4,1);
+    }
+    *(undefined1 *)(*(longlong *)(this + 8) + 0x685) = 0;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StopInputPlaying
+ADDRESS: 1802335c0
+==================================================
+
+
+/* public: void __cdecl IGame::StopInputPlaying(void) __ptr64 */
+
+void __thiscall IGame::StopInputPlaying(IGame *this)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+                    /* 0x2335c0  5881  ?StopInputPlaying@IGame@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1 + 0x100);
+  }
+  *(undefined1 *)(lVar1 + 0x240) = 0;
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1 + 0x100);
+  }
+  *(undefined4 *)(lVar1 + 0x11c) = 1;
+  *(undefined4 *)(lVar1 + 0x698) = 0;
+  if (*(int *)(*(longlong *)(this + 8) + 0x680) == 1) {
+    *(undefined1 *)(*(longlong *)(this + 8) + 0x685) = 1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartAVIRecording
+ADDRESS: 180233660
+==================================================
+
+
+/* public: void __cdecl IGame::StartAVIRecording(void) __ptr64 */
+
+void __thiscall IGame::StartAVIRecording(IGame *this)
+
+{
+  longlong lVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  
+                    /* 0x233660  5853  ?StartAVIRecording@IGame@@QEAAXXZ */
+  if (DAT_180a4dd30 == '\0') {
+    strcpy_s(&DAT_180a4dd30,0x104,"avirec");
+  }
+  FUN_1800290f0(&DAT_180a4dd30);
+  lVar1 = *(longlong *)(this + 8);
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar3 = FUN_18002ee00();
+    FUN_18002ec80(uVar3);
+  }
+  *(undefined1 *)(lVar1 + 0x240) = 1;
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar3 = FUN_18002ee00();
+    FUN_18002ec80(uVar3);
+  }
+  uVar2 = (ulonglong)DAT_180a1ab74;
+  *(undefined4 *)(lVar1 + 0x11c) = 1;
+  *(int *)(lVar1 + 0x698) = (int)(1000 / uVar2);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StopAVIRecording
+ADDRESS: 180233720
+==================================================
+
+
+/* public: void __cdecl IGame::StopAVIRecording(void) __ptr64 */
+
+void __thiscall IGame::StopAVIRecording(IGame *this)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+                    /* 0x233720  5873  ?StopAVIRecording@IGame@@QEAAXXZ */
+  FUN_180029760();
+  lVar1 = *(longlong *)(this + 8);
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1 + 0x100);
+  }
+  *(undefined1 *)(lVar1 + 0x240) = 0;
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1 + 0x100);
+  }
+  *(undefined4 *)(lVar1 + 0x11c) = 1;
+  *(undefined4 *)(lVar1 + 0x698) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: RecordGameplayClip
+ADDRESS: 1802337a0
+==================================================
+
+
+/* public: void __cdecl IGame::RecordGameplayClip(class ttl::string_base<wchar_t>,class
+   ttl::string_base<wchar_t>,float,float,float,class IRecorderClientCallback * __ptr64) __ptr64 */
+
+void __thiscall
+IGame::RecordGameplayClip(undefined8 param_1,undefined8 *param_2,undefined8 *param_3)
+
+{
+                    /* 0x2337a0  4624
+                       ?RecordGameplayClip@IGame@@QEAAXV?$string_base@_W@ttl@@0MMMPEAVIRecorderClientCallback@@@Z
+                        */
+  (**(code **)(PTR_PTR_180a1e240 + 0x10))(&PTR_PTR_180a1e240);
+  free((void *)*param_2);
+  *param_2 = 0;
+  free((void *)*param_3);
+  *param_3 = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: PauseContinuousScreenshotRecording
+ADDRESS: 180233820
+==================================================
+
+
+/* public: void __cdecl IGame::PauseContinuousScreenshotRecording(bool) __ptr64 */
+
+void __thiscall IGame::PauseContinuousScreenshotRecording(IGame *this,bool param_1)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+                    /* 0x233820  4509  ?PauseContinuousScreenshotRecording@IGame@@QEAAX_N@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1 + 0x100);
+  }
+  *(bool *)(lVar1 + 0x124) = param_1;
+  if (!param_1) {
+    *(int *)(lVar1 + 300) = *(int *)(lVar1 + 300) + 1;
+    *(undefined4 *)(lVar1 + 0x128) = 0;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableGameRendering
+ADDRESS: 180233880
+==================================================
+
+
+/* public: void __cdecl IGame::EnableGameRendering(bool) __ptr64 */
+
+void __thiscall IGame::EnableGameRendering(IGame *this,bool param_1)
+
+{
+                    /* 0x233880  2040  ?EnableGameRendering@IGame@@QEAAX_N@Z */
+  *(bool *)(*(longlong *)(this + 8) + 0x6ac) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableFramePipelining
+ADDRESS: 180233890
+==================================================
+
+
+/* public: void __cdecl IGame::EnableFramePipelining(bool) __ptr64 */
+
+void __thiscall IGame::EnableFramePipelining(IGame *this,bool param_1)
+
+{
+                    /* 0x233890  2039  ?EnableFramePipelining@IGame@@QEAAX_N@Z */
+  *(bool *)(*(longlong *)(this + 8) + 0x93e) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsGameRenderingEnabled
+ADDRESS: 1802338a0
+==================================================
+
+
+/* public: bool __cdecl IGame::IsGameRenderingEnabled(void) __ptr64 */
+
+bool __thiscall IGame::IsGameRenderingEnabled(IGame *this)
+
+{
+  int *piVar1;
+  
+                    /* 0x2338a0  3756  ?IsGameRenderingEnabled@IGame@@QEAA_NXZ */
+  if (*(char *)(*(longlong *)(this + 8) + 0x6ac) != '\0') {
+    piVar1 = &DAT_180a51d48;
+    if (DAT_180abbdd8 != (int *)0x0) {
+      piVar1 = DAT_180abbdd8;
+    }
+    if (*piVar1 != 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: ResetPerformanceTest
+ADDRESS: 1802338d0
+==================================================
+
+
+/* public: void __cdecl IGame::ResetPerformanceTest(void) __ptr64 */
+
+void __thiscall IGame::ResetPerformanceTest(IGame *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x2338d0  4886  ?ResetPerformanceTest@IGame@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  QueryPerformanceCounter((LARGE_INTEGER *)(lVar1 + 0x6a0));
+  *(undefined4 *)(lVar1 + 0xf8) = 0;
+  *(undefined4 *)(lVar1 + 0x6a8) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetSafeMode
+ADDRESS: 180233900
+==================================================
+
+
+/* public: void __cdecl IGame::SetSafeMode(bool) __ptr64 */
+
+void __thiscall IGame::SetSafeMode(IGame *this,bool param_1)
+
+{
+  ENUM EVar1;
+  TYPE TVar2;
+  longlong *plVar3;
+  char *pcVar4;
+  char *pcVar5;
+  void *local_18 [2];
+  
+                    /* 0x233900  5587  ?SetSafeMode@IGame@@QEAAX_N@Z */
+  *(bool *)(*(longlong *)(this + 8) + 0x4a1) = param_1;
+  EVar1 = _CLFilter(0x434c4f47);
+  if (EVar1 != 0) {
+    plVar3 = (longlong *)_CLogCategoryFromLabel((uint)local_18);
+    pcVar4 = "DISABLED";
+    pcVar5 = "";
+    if ((char *)*plVar3 != (char *)0x0) {
+      pcVar5 = (char *)*plVar3;
+    }
+    if (param_1) {
+      pcVar4 = "ENABLED";
+    }
+    TVar2 = _CLogLevelFromId(0x434c4f47);
+    _CLog(TVar2,pcVar5,
+          "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine\\Game\\IGame.cpp",0x2f3,EVar1
+          ,1,"*** SAFE MODE %s\n",pcVar4);
+    free(local_18[0]);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: CallOnFrameEnd
+ADDRESS: 1802339d0
+==================================================
+
+
+/* public: void __cdecl IGame::CallOnFrameEnd(class CRTTIVoidFunctor<class IGSObject> const &
+   __ptr64) __ptr64 */
+
+void __thiscall IGame::CallOnFrameEnd(IGame *this,CRTTIVoidFunctor<IGSObject> *param_1)
+
+{
+                    /* 0x2339d0  1523
+                       ?CallOnFrameEnd@IGame@@QEAAXAEBV?$CRTTIVoidFunctor@VIGSObject@@@@@Z */
+                    /* WARNING: Could not recover jumptable at 0x0001802339d7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x570))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: RemoveFromFrameEnd
+ADDRESS: 1802339e0
+==================================================
+
+
+/* public: void __cdecl IGame::RemoveFromFrameEnd(class IGSObject * __ptr64) __ptr64 */
+
+void __thiscall IGame::RemoveFromFrameEnd(IGame *this,IGSObject *param_1)
+
+{
+                    /* 0x2339e0  4740  ?RemoveFromFrameEnd@IGame@@QEAAXPEAVIGSObject@@@Z */
+                    /* WARNING: Could not recover jumptable at 0x0001802339e7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x580))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DetachFromParent
+ADDRESS: 1802339f0
+==================================================
+
+
+/* public: void __cdecl IControlObject::DetachFromParent(bool) __ptr64 */
+
+void __thiscall IControlObject::DetachFromParent(IControlObject *this,bool param_1)
+
+{
+                    /* 0x2339f0  1950  ?DetachFromParent@IControlObject@@QEAAX_N@Z
+                       0x2339f0  4580  ?PrepareMovieStop@IMovie@@UEAAXXZ
+                       0x2339f0  4739
+                       ?RemoveFromFrameEnd@IGame@@QEAAXAEBV?$CRTTIVoidFunctor@VIGSObject@@@@@Z */
+                    /* WARNING: Could not recover jumptable at 0x0001802339f7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x578))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetRenderDebugVis
+ADDRESS: 180233a00
+==================================================
+
+
+/* public: void __cdecl IGame::SetRenderDebugVis(bool) __ptr64 */
+
+void __thiscall IGame::SetRenderDebugVis(IGame *this,bool param_1)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+                    /* 0x233a00  5569  ?SetRenderDebugVis@IGame@@QEAAX_N@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (0xfffffffd < *(uint *)(lVar1 + 0x108)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1 + 0x100);
+  }
+  *(bool *)(lVar1 + 0x110) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartSoundRecording
+ADDRESS: 180233a50
+==================================================
+
+
+/* public: void __cdecl IGame::StartSoundRecording(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+void __thiscall IGame::StartSoundRecording(IGame *this,string_base<char> *param_1)
+
+{
+  char cVar1;
+  bool bVar2;
+  char *pcVar3;
+  longlong lVar4;
+  char *pcVar5;
+  char *pcVar6;
+  char local_808 [1024];
+  char local_408 [1024];
+  
+                    /* 0x233a50  5866  ?StartSoundRecording@IGame@@QEAAXAEBV?$string_base@D@ttl@@@Z
+                        */
+  if (*(int *)(param_1 + 8) != 0) {
+    pcVar3 = *(char **)param_1;
+    pcVar5 = "";
+    if (pcVar3 != (char *)0x0) {
+      pcVar5 = pcVar3;
+    }
+    pcVar6 = pcVar5;
+    do {
+      cVar1 = *pcVar6;
+      pcVar6 = pcVar6 + 1;
+      pcVar6[(longlong)(local_808 + (0x3ff - (longlong)pcVar5))] = cVar1;
+    } while (cVar1 != '\0');
+    pcVar5 = "";
+    if (pcVar3 != (char *)0x0) {
+      pcVar5 = pcVar3;
+    }
+    pcVar3 = strchr(pcVar5,0x2e);
+    lVar4 = 0;
+    do {
+      pcVar5 = local_408 + lVar4;
+      local_808[lVar4] = *pcVar5;
+      lVar4 = lVar4 + 1;
+    } while (*pcVar5 != '\0');
+    bVar2 = fs::exists(local_808);
+    if (bVar2) {
+      do {
+        local_808[0] = '\0';
+        strncpy(local_808,local_408,(longlong)pcVar3 - (longlong)local_408);
+        sprintf(local_808 + ((longlong)pcVar3 - (longlong)local_408),"_%d");
+        if (pcVar3 != (char *)0x0) {
+          lVar4 = -1;
+          pcVar5 = local_808;
+          do {
+            pcVar6 = pcVar5;
+            if (lVar4 == 0) break;
+            lVar4 = lVar4 + -1;
+            pcVar6 = pcVar5 + 1;
+            cVar1 = *pcVar5;
+            pcVar5 = pcVar6;
+          } while (cVar1 != '\0');
+          lVar4 = 0;
+          do {
+            cVar1 = pcVar3[lVar4];
+            pcVar6[lVar4 + -1] = cVar1;
+            lVar4 = lVar4 + 1;
+          } while (cVar1 != '\0');
+        }
+        bVar2 = fs::does_file_exist(local_808);
+      } while (bVar2);
+    }
+    FUN_1800f1820(local_808);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StopSoundRecording
+ADDRESS: 180233bc0
+==================================================
+
+
+/* public: void __cdecl IGame::StopSoundRecording(void) __ptr64 */
+
+void __thiscall IGame::StopSoundRecording(IGame *this)
+
+{
+  int iVar1;
+  
+                    /* 0x233bc0  5892  ?StopSoundRecording@IGame@@QEAAXXZ */
+  if (DAT_180a1cb98 != (longlong *)0x0) {
+    iVar1 = (**(code **)(*DAT_180a1cb98 + 0x50))();
+    if (-1 < iVar1) {
+      DAT_180a1cbc0 = 0;
+      iVar1 = FUN_1800f1da0();
+      if ((-1 < iVar1) && (DAT_180a1cd50 != 0)) {
+        FUN_1800f1aa0();
+        DAT_180a1cd50 = 0;
+      }
+    }
+  }
+  FUN_1800f1ae0();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: LoadPack
+ADDRESS: 180233c20
+==================================================
+
+
+/* public: bool __cdecl IGame::LoadPack(class ttl::string_base<char> const &
+   __ptr64,bool,bool,struct IGame::SRPackHandle * __ptr64 * __ptr64) __ptr64 */
+
+bool __thiscall
+IGame::LoadPack(IGame *this,string_base<char> *param_1,bool param_2,bool param_3,
+               SRPackHandle **param_4)
+
+{
+  int iVar1;
+  uint *puVar2;
+  uint *puVar3;
+  undefined1 *puVar4;
+  uint uVar5;
+  SRPackHandle *local_res8 [4];
+  
+                    /* 0x233c20  3966
+                       ?LoadPack@IGame@@QEAA_NAEBV?$string_base@D@ttl@@_N1PEAPEAUSRPackHandle@1@@Z
+                        */
+  if (*(int *)(*(longlong *)(this + 8) + 0xd8) == 0) {
+    uVar5 = 0;
+    if (param_2) {
+      uVar5 = 4;
+    }
+    if (param_3) {
+      uVar5 = uVar5 | 0x100;
+    }
+    puVar4 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar4 = *(undefined1 **)param_1;
+    }
+    iVar1 = FUN_1804044c0(*(undefined8 *)(*(longlong *)(this + 8) + 0xae0),puVar4,local_res8,uVar5,0
+                         );
+    if (-1 < iVar1) {
+      puVar3 = *(uint **)(local_res8[0] + 0x48);
+      if (puVar3 != puVar3 + (ulonglong)*(uint *)(local_res8[0] + 0x50) * 0x10) {
+        puVar2 = puVar3 + (ulonglong)*(uint *)(local_res8[0] + 0x50) * 0x10;
+        do {
+          if ((((int)(*puVar3 << 4) >> 0x1c & 1U) != 0) && ((*puVar3 >> 0x1d & 1) != 0))
+          goto LAB_180233cd4;
+          puVar3 = puVar3 + 0x10;
+        } while (puVar3 != puVar2);
+      }
+      local_res8[0] = (SRPackHandle *)0x0;
+LAB_180233cd4:
+      if (param_4 != (SRPackHandle **)0x0) {
+        *param_4 = local_res8[0];
+      }
+      FUN_18059eb90(&DAT_180acc500);
+      return true;
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: FreePack
+ADDRESS: 180233d00
+==================================================
+
+
+/* public: void __cdecl IGame::FreePack(class ttl::string_base<char> const & __ptr64) __ptr64 */
+
+void __thiscall IGame::FreePack(IGame *this,string_base<char> *param_1)
+
+{
+  undefined8 *puVar1;
+  longlong lVar2;
+  longlong lVar3;
+  longlong lVar4;
+  longlong *plVar5;
+  uint uVar6;
+  undefined1 *puVar7;
+  longlong lVar8;
+  longlong local_res8;
+  
+                    /* 0x233d00  2151  ?FreePack@IGame@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  if (*(int *)(*(longlong *)(this + 8) + 0xd8) == 0) {
+    uVar6 = 0;
+    for (puVar1 = DAT_180acc520; puVar1 != (undefined8 *)0x0; puVar1 = (undefined8 *)*puVar1) {
+      if ((puVar1[-2] != 0) && (*(longlong *)(puVar1[-2] + 0x50) != 0)) {
+        FUN_1806fb220(&DAT_180ad3fc0);
+        puVar1[-2] = 0;
+      }
+    }
+    lVar2 = *(longlong *)(this + 8);
+    puVar7 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar7 = *(undefined1 **)param_1;
+    }
+    FUN_180404a70(*(undefined8 *)(lVar2 + 0xae0),&local_res8,puVar7);
+    if ((local_res8 != 0) && (lVar3 = *(longlong *)(local_res8 + -0x18), lVar3 != 0)) {
+      if (*(int *)(lVar2 + 0xe8) != 0) {
+        lVar8 = 0;
+        do {
+          lVar4 = *(longlong *)(*(longlong *)(lVar8 + *(longlong *)(lVar2 + 0xe0)) + 0x568);
+          plVar5 = (longlong *)(**(code **)(**(longlong **)(lVar4 + 0x88) + 0x10))();
+          (**(code **)(*plVar5 + 8))(plVar5);
+          FUN_1805e7e30(lVar4 + 0x3b0,lVar3);
+          uVar6 = uVar6 + 1;
+          lVar8 = lVar8 + 8;
+        } while (uVar6 < *(uint *)(lVar2 + 0xe8));
+      }
+      FUN_180404bc0(*(undefined8 *)(*(longlong *)(this + 8) + 0xae0),lVar3,1);
+    }
+    FUN_18059eb90(&DAT_180acc500);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsAnyRPackLoaded
+ADDRESS: 180233e40
+==================================================
+
+
+/* public: bool __cdecl IGame::IsAnyRPackLoaded(void) __ptr64 */
+
+bool __thiscall IGame::IsAnyRPackLoaded(IGame *this)
+
+{
+                    /* 0x233e40  3672  ?IsAnyRPackLoaded@IGame@@QEAA_NXZ */
+  return *(int *)(*(longlong *)(*(longlong *)(this + 8) + 0xae0) + 0x10) != 0;
+}
+
+
+
+
+==================================================
+FUNCTION: StreamLoadMesh
+ADDRESS: 180233e60
+==================================================
+
+
+/* public: struct IGame::SRPackStreamHandle * __ptr64 __cdecl IGame::StreamLoadMesh(struct
+   IGame::SRPackHandle * __ptr64,class ttl::string_base<char> const & __ptr64,int) __ptr64 */
+
+SRPackStreamHandle * __thiscall
+IGame::StreamLoadMesh(IGame *this,SRPackHandle *param_1,string_base<char> *param_2,int param_3)
+
+{
+  SOnDemandResource *pSVar1;
+  char *pcVar2;
+  
+                    /* 0x233e60  5901
+                       ?StreamLoadMesh@IGame@@QEAAPEAUSRPackStreamHandle@1@PEAUSRPackHandle@1@AEBV?$string_base@D@ttl@@H@Z
+                        */
+  pcVar2 = "";
+  if (*(char **)param_2 != (char *)0x0) {
+    pcVar2 = *(char **)param_2;
+  }
+  pSVar1 = CResourceLoadingRuntime::OnDemandSchedule
+                     (*(CResourceLoadingRuntime **)(*(longlong *)(this + 8) + 0xae0),
+                      (CResourceDataPack *)param_1,pcVar2,0x10,param_3,0);
+  return (SRPackStreamHandle *)pSVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: StreamIsFinished
+ADDRESS: 180233ea0
+==================================================
+
+
+/* public: enum IGame::StreamStatus __cdecl IGame::StreamIsFinished(struct IGame::SRPackStreamHandle
+   * __ptr64,bool) __ptr64 */
+
+StreamStatus __thiscall
+IGame::StreamIsFinished(IGame *this,SRPackStreamHandle *param_1,bool param_2)
+
+{
+  StreamStatus SVar1;
+  SRPackStreamHandle SVar2;
+  
+  while( true ) {
+    SVar2 = (SRPackStreamHandle)0x0;
+    if ((param_1 == (SRPackStreamHandle *)0x0) ||
+       (SVar2 = param_1[0x54], *(int *)(param_1 + 0x4c) != 4)) {
+      SVar1 = 0;
+    }
+    else {
+      param_2 = false;
+      SVar1 = 1;
+    }
+    if (SVar2 != (SRPackStreamHandle)0x0) break;
+    if (param_2 == false) {
+      return SVar1;
+    }
+  }
+  return 2;
+}
+
+
+
+
+==================================================
+FUNCTION: StreamUnloadMesh
+ADDRESS: 180233ee0
+==================================================
+
+
+/* public: void __cdecl IGame::StreamUnloadMesh(struct IGame::SRPackStreamHandle * __ptr64) __ptr64
+    */
+
+void __thiscall IGame::StreamUnloadMesh(IGame *this,SRPackStreamHandle *param_1)
+
+{
+  longlong lVar1;
+  SRPackStreamHandle *local_res8 [4];
+  
+                    /* 0x233ee0  5903  ?StreamUnloadMesh@IGame@@QEAAXPEAUSRPackStreamHandle@1@@Z */
+  lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0xae0);
+  if (*(int *)(param_1 + 0x4c) == 4) {
+    *(undefined4 *)(param_1 + 0x4c) = 1;
+    local_res8[0] = param_1;
+    FUN_1804097c0(lVar1 + 0xb8,local_res8);
+    ReleaseSemaphore(*(HANDLE *)(lVar1 + 400),1,(LPLONG)0x0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetGameDirectoryName
+ADDRESS: 180233f30
+==================================================
+
+
+/* public: virtual char const * __ptr64 __cdecl IGame::GetGameDirectoryName(void)const __ptr64 */
+
+char * __thiscall IGame::GetGameDirectoryName(IGame *this)
+
+{
+  char *pcVar1;
+  
+                    /* 0x233f30  2816  ?GetGameDirectoryName@IGame@@UEBAPEBDXZ */
+  if (*(longlong *)(this + 8) == 0) {
+    return (char *)0x0;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000180233f3e. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  pcVar1 = (char *)(**(code **)(**(longlong **)(this + 8) + 0x530))();
+  return pcVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplInitialize
+ADDRESS: 180233f50
+==================================================
+
+
+/* public: bool __cdecl IGame::ReplInitialize(void) __ptr64 */
+
+bool __thiscall IGame::ReplInitialize(IGame *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x233f50  4831  ?ReplInitialize@IGame@@QEAA_NXZ */
+  lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x618);
+  if (lVar1 == 0) {
+    return false;
+  }
+  if (*(char *)(lVar1 + 0x141) == '\0') {
+    *(undefined1 *)(lVar1 + 0x141) = 1;
+  }
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplDump
+ADDRESS: 180233f80
+==================================================
+
+
+/* public: void __cdecl IGame::ReplDump(char const * __ptr64)const __ptr64 */
+
+void __thiscall IGame::ReplDump(IGame *this,char *param_1)
+
+{
+  longlong lVar1;
+  FILE *_File;
+  
+                    /* 0x233f80  4797  ?ReplDump@IGame@@QEBAXPEBD@Z */
+  lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x618);
+  if (lVar1 != 0) {
+    _File = (FILE *)0x0;
+    if ((param_1 != (char *)0x0) && (*param_1 != '\0')) {
+      _File = fopen(param_1,"wt");
+    }
+    FUN_1806c39c0(lVar1,_File,0xffffffff);
+    if (_File != (FILE *)0x0) {
+      fclose(_File);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplGetLocalId
+ADDRESS: 180233ff0
+==================================================
+
+
+/* public: unsigned short __cdecl IGame::ReplGetLocalId(void)const __ptr64 */
+
+ushort __thiscall IGame::ReplGetLocalId(IGame *this)
+
+{
+                    /* 0x233ff0  4811  ?ReplGetLocalId@IGame@@QEBAGXZ */
+  if (*(longlong *)(*(longlong *)(this + 8) + 0x618) == 0) {
+    return 0xffff;
+  }
+  return *(ushort *)(*(longlong *)(*(longlong *)(this + 8) + 0x618) + 8);
+}
+
+
+
+
+==================================================
+FUNCTION: ReplGetNetworkId
+ADDRESS: 180234010
+==================================================
+
+
+/* public: unsigned int __cdecl IGame::ReplGetNetworkId(unsigned short)const __ptr64 */
+
+uint __thiscall IGame::ReplGetNetworkId(IGame *this,ushort param_1)
+
+{
+  uint uVar1;
+  
+                    /* 0x234010  4813  ?ReplGetNetworkId@IGame@@QEBAIG@Z */
+  if (*(longlong *)(*(longlong *)(this + 8) + 0x618) == 0) {
+    return 0xffffffff;
+  }
+  uVar1 = FUN_1806c2f20();
+  return uVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplGetTargetId
+ADDRESS: 180234030
+==================================================
+
+
+/* public: unsigned short __cdecl IGame::ReplGetTargetId(unsigned int)const __ptr64 */
+
+ushort __thiscall IGame::ReplGetTargetId(IGame *this,uint param_1)
+
+{
+  ushort uVar1;
+  longlong lVar2;
+  ushort *puVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  longlong *plVar6;
+  
+                    /* 0x234030  4827  ?ReplGetTargetId@IGame@@QEBAGI@Z */
+  lVar2 = *(longlong *)(*(longlong *)(this + 8) + 0x618);
+  if (lVar2 == 0) {
+    return 0xffff;
+  }
+  if (param_1 == 0) {
+    return *(ushort *)(lVar2 + 8);
+  }
+  uVar5 = 0;
+  if (*(uint *)(lVar2 + 0x68) != 0) {
+    plVar6 = *(longlong **)(lVar2 + 0x60);
+    while (*(uint *)(*plVar6 + 4) != param_1) {
+      uVar4 = (int)uVar5 + 1;
+      uVar5 = (ulonglong)uVar4;
+      plVar6 = plVar6 + 1;
+      if (*(uint *)(lVar2 + 0x68) <= uVar4) {
+        return 0xffff;
+      }
+    }
+    puVar3 = (ushort *)(*(longlong **)(lVar2 + 0x60))[uVar5];
+    if ((((puVar3 != (ushort *)0x0) && (*(int *)(puVar3 + 4) == 1)) &&
+        (uVar1 = *puVar3, uVar1 != 0xffff)) && (uVar1 != 0)) {
+      return uVar1;
+    }
+  }
+  return 0xffff;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplAddVerifyData
+ADDRESS: 1802340b0
+==================================================
+
+
+/* public: void __cdecl IGame::ReplAddVerifyData(char const * __ptr64,unsigned int,bool) __ptr64 */
+
+void __thiscall IGame::ReplAddVerifyData(IGame *this,char *param_1,uint param_2,bool param_3)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  void *local_28 [4];
+  
+                    /* 0x2340b0  4790  ?ReplAddVerifyData@IGame@@QEAAXPEBDI_N@Z */
+  lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x618);
+  if (((lVar1 != 0) && (*(char *)(lVar1 + 0x141) == '\0')) && (*(uint *)(lVar1 + 0x158) < 0x100)) {
+    uVar2 = FUN_1806d6290(local_28,param_1,param_2,0);
+    FUN_1806d64c0(lVar1 + 0x148,uVar2);
+    free(local_28[0]);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplEnableReplicationIntervalChange
+ADDRESS: 180234120
+==================================================
+
+
+/* public: void __cdecl IGame::ReplEnableReplicationIntervalChange(bool) __ptr64 */
+
+void __thiscall IGame::ReplEnableReplicationIntervalChange(IGame *this,bool param_1)
+
+{
+                    /* 0x234120  4800  ?ReplEnableReplicationIntervalChange@IGame@@QEAAX_N@Z */
+  DAT_180a520b4 = param_1;
+  if (*(longlong *)(*(longlong *)(this + 8) + 0x618) != 0) {
+    *(bool *)(*(longlong *)(*(longlong *)(this + 8) + 0x618) + 0x24c) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplSetReplicationIntervalMultipliers
+ADDRESS: 180234140
+==================================================
+
+
+/* public: void __cdecl IGame::ReplSetReplicationIntervalMultipliers(float,float,float,float)
+   __ptr64 */
+
+void __thiscall
+IGame::ReplSetReplicationIntervalMultipliers
+          (IGame *this,float param_1,float param_2,float param_3,float param_4)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  uint uVar3;
+  longlong lVar4;
+  
+                    /* 0x234140  4862  ?ReplSetReplicationIntervalMultipliers@IGame@@QEAAXMMMM@Z */
+  lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x618);
+  if ((lVar1 != 0) && (uVar3 = 0, *(int *)(lVar1 + 0x80) != 0)) {
+    lVar4 = 0;
+    do {
+      uVar3 = uVar3 + 1;
+      lVar2 = *(longlong *)(lVar4 + *(longlong *)(lVar1 + 0x78));
+      *(float *)(lVar2 + 0x118) = param_1;
+      *(float *)(lVar2 + 0x10c) = param_2;
+      *(float *)(lVar2 + 0x110) = param_3;
+      *(float *)(lVar2 + 0x114) = param_4;
+      lVar4 = lVar4 + 8;
+    } while (uVar3 < *(uint *)(lVar1 + 0x80));
+  }
+  DAT_180a11368 = param_1;
+  DAT_180a1118c = param_2;
+  DAT_180a112c8 = param_3;
+  DAT_180a112cc = param_4;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplGetConnectedTargets
+ADDRESS: 1802341d0
+==================================================
+
+
+/* public: void __cdecl IGame::ReplGetConnectedTargets(class ttl::vector<unsigned short> &
+   __ptr64)const __ptr64 */
+
+void __thiscall IGame::ReplGetConnectedTargets(IGame *this,vector<unsigned_short> *param_1)
+
+{
+                    /* 0x2341d0  4806  ?ReplGetConnectedTargets@IGame@@QEBAXAEAV?$vector@G@ttl@@@Z
+                        */
+  if (*(longlong *)(*(longlong *)(this + 8) + 0x618) == 0) {
+    *(undefined4 *)(param_1 + 8) = 0;
+    return;
+  }
+  FUN_1806c2f90();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplGetConnectedTargetsCount
+ADDRESS: 1802341f0
+==================================================
+
+
+/* public: unsigned int __cdecl IGame::ReplGetConnectedTargetsCount(void)const __ptr64 */
+
+uint __thiscall IGame::ReplGetConnectedTargetsCount(IGame *this)
+
+{
+  short sVar1;
+  longlong lVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  ulonglong uVar5;
+  
+                    /* 0x2341f0  4807  ?ReplGetConnectedTargetsCount@IGame@@QEBAIXZ */
+  lVar2 = *(longlong *)(*(longlong *)(this + 8) + 0x618);
+  uVar3 = 0;
+  if (((lVar2 != 0) && (*(short *)(lVar2 + 8) != 0)) && (*(uint *)(lVar2 + 0x68) != 0)) {
+    puVar4 = *(undefined8 **)(lVar2 + 0x60);
+    uVar5 = (ulonglong)*(uint *)(lVar2 + 0x68);
+    do {
+      if (((*(int *)((short *)*puVar4 + 4) == 1) && (sVar1 = *(short *)*puVar4, sVar1 != -1)) &&
+         (sVar1 != 0)) {
+        uVar3 = uVar3 + 1;
+      }
+      puVar4 = puVar4 + 1;
+      uVar5 = uVar5 - 1;
+    } while (uVar5 != 0);
+  }
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplIsConnectedTargetId
+ADDRESS: 180234250
+==================================================
+
+
+/* public: bool __cdecl IGame::ReplIsConnectedTargetId(unsigned short)const __ptr64 */
+
+bool __thiscall IGame::ReplIsConnectedTargetId(IGame *this,ushort param_1)
+
+{
+  ushort uVar1;
+  longlong lVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x234250  4835  ?ReplIsConnectedTargetId@IGame@@QEBA_NG@Z */
+  lVar2 = *(longlong *)(*(longlong *)(this + 8) + 0x618);
+  if ((lVar2 != 0) && (*(short *)(lVar2 + 8) != 0)) {
+    uVar3 = 0;
+    if (*(uint *)(lVar2 + 0x68) != 0) {
+      puVar4 = *(undefined8 **)(lVar2 + 0x60);
+      do {
+        if ((((*(int *)((ushort *)*puVar4 + 4) == 1) &&
+             (uVar1 = *(ushort *)*puVar4, uVar1 != 0xffff)) && (uVar1 != 0)) && (uVar1 == param_1))
+        {
+          return true;
+        }
+        uVar3 = uVar3 + 1;
+        puVar4 = puVar4 + 1;
+      } while (uVar3 < *(uint *)(lVar2 + 0x68));
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: MsgSend
+ADDRESS: 1802342b0
+==================================================
+
+
+/* public: void __cdecl IGame::MsgSend(unsigned int,unsigned char const * __ptr64,unsigned int)
+   __ptr64 */
+
+void __thiscall IGame::MsgSend(IGame *this,uint param_1,uchar *param_2,uint param_3)
+
+{
+                    /* 0x2342b0  4066  ?MsgSend@IGame@@QEAAXIPEBEI@Z */
+  if (*(longlong **)(*(longlong *)(this + 8) + 0x620) != (longlong *)0x0) {
+    (**(code **)(**(longlong **)(*(longlong *)(this + 8) + 0x620) + 0x28))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: LobbyIsNetworkIdValid
+ADDRESS: 1802342d0
+==================================================
+
+
+/* public: bool __cdecl IGame::LobbyIsNetworkIdValid(unsigned int) __ptr64 */
+
+bool __thiscall IGame::LobbyIsNetworkIdValid(IGame *this,uint param_1)
+
+{
+  uint *puVar1;
+  uint uVar2;
+  
+                    /* 0x2342d0  4009  ?LobbyIsNetworkIdValid@IGame@@QEAA_NI@Z */
+  if (DAT_180a52078 != 0) {
+    if (param_1 == 0) {
+      return true;
+    }
+    uVar2 = 0;
+    if (*(uint *)(DAT_180a52078 + 0x470) != 0) {
+      puVar1 = *(uint **)(DAT_180a52078 + 0x468);
+      do {
+        if (*puVar1 == param_1) {
+          return true;
+        }
+        uVar2 = uVar2 + 1;
+        puVar1 = puVar1 + 0x28;
+      } while (uVar2 < *(uint *)(DAT_180a52078 + 0x470));
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: LobbyGetClientPlayerId
+ADDRESS: 180234310
+==================================================
+
+
+/* public: struct SPlayerId __cdecl IGame::LobbyGetClientPlayerId(unsigned int) __ptr64 */
+
+undefined8 __thiscall IGame::LobbyGetClientPlayerId(IGame *this,uint param_1)
+
+{
+  byte *pbVar1;
+  undefined4 in_register_00000014;
+  
+                    /* 0x234310  4006  ?LobbyGetClientPlayerId@IGame@@QEAA?AUSPlayerId@@I@Z */
+  if (DAT_180a52078 == 0) {
+    *(undefined8 *)CONCAT44(in_register_00000014,param_1) = 0;
+    pbVar1 = (byte *)(CONCAT44(in_register_00000014,param_1) + 8);
+    *pbVar1 = *pbVar1 & 0xfe;
+    return CONCAT44(in_register_00000014,param_1);
+  }
+  FUN_18066d4d0();
+  return CONCAT44(in_register_00000014,param_1);
+}
+
+
+
+
+==================================================
+FUNCTION: LobbyGetClientAddress
+ADDRESS: 180234350
+==================================================
+
+
+/* public: struct SGameAddress const __cdecl IGame::LobbyGetClientAddress(unsigned int) __ptr64 */
+
+undefined4 * __thiscall IGame::LobbyGetClientAddress(IGame *this,uint param_1)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  int *piVar3;
+  undefined4 in_register_00000014;
+  undefined4 *_Dst;
+  int in_R8D;
+  
+                    /* 0x234350  4005  ?LobbyGetClientAddress@IGame@@QEAA?BUSGameAddress@@I@Z */
+  _Dst = (undefined4 *)CONCAT44(in_register_00000014,param_1);
+  if (DAT_180a52078 != 0) {
+    if (in_R8D == 0) {
+      piVar3 = (int *)(DAT_180a52078 + 0x108);
+LAB_1802343f4:
+      if (piVar3 != (int *)0x0) {
+        memcpy(_Dst,piVar3,0x60);
+        return _Dst;
+      }
+    }
+    else {
+      uVar2 = 0;
+      if (*(uint *)(DAT_180a52078 + 0x470) != 0) {
+        piVar3 = *(int **)(DAT_180a52078 + 0x468);
+        do {
+          if (*piVar3 == in_R8D) {
+            piVar3 = *(int **)(DAT_180a52078 + 0x468) + uVar2 * 0x28 + 0xe;
+            goto LAB_1802343f4;
+          }
+          uVar1 = (int)uVar2 + 1;
+          uVar2 = (ulonglong)uVar1;
+          piVar3 = piVar3 + 0x28;
+        } while (uVar1 < *(uint *)(DAT_180a52078 + 0x470));
+      }
+    }
+  }
+  *_Dst = 0xffffffff;
+  *(undefined2 *)(_Dst + 1) = 0;
+  _Dst[3] = 0xa868;
+  *(undefined8 *)(_Dst + 0x16) = 0;
+  *(undefined8 *)(_Dst + 0x14) = 0;
+  _Dst[2] = 0;
+  memset(_Dst + 4,0,0x28);
+  *(undefined8 *)(_Dst + 0xe) = 0;
+  *(undefined8 *)(_Dst + 0x10) = 0;
+  *(undefined8 *)(_Dst + 0x12) = 0;
+  return _Dst;
+}
+
+
+
+
+==================================================
+FUNCTION: LobbyGetClientProfileName
+ADDRESS: 180234410
+==================================================
+
+
+/* public: class ttl::string_base<wchar_t> const __cdecl IGame::LobbyGetClientProfileName(unsigned
+   int) __ptr64 */
+
+undefined8 * __thiscall IGame::LobbyGetClientProfileName(IGame *this,uint param_1)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  int *piVar3;
+  undefined4 in_register_00000014;
+  undefined8 *puVar4;
+  int in_R8D;
+  
+                    /* 0x234410  4007
+                       ?LobbyGetClientProfileName@IGame@@QEAA?BV?$string_base@_W@ttl@@I@Z */
+  puVar4 = (undefined8 *)CONCAT44(in_register_00000014,param_1);
+  if (DAT_180a52078 != 0) {
+    if (in_R8D == 0) {
+      piVar3 = (int *)(DAT_180a52078 + 0x1d8);
+LAB_18023447f:
+      if (piVar3 != (int *)0x0) {
+        FUN_18022f560(puVar4);
+        return puVar4;
+      }
+    }
+    else {
+      uVar2 = 0;
+      if (*(uint *)(DAT_180a52078 + 0x470) != 0) {
+        piVar3 = *(int **)(DAT_180a52078 + 0x468);
+        do {
+          if (*piVar3 == in_R8D) {
+            piVar3 = *(int **)(DAT_180a52078 + 0x468) + uVar2 * 0x28 + 6;
+            goto LAB_18023447f;
+          }
+          uVar1 = (int)uVar2 + 1;
+          uVar2 = (ulonglong)uVar1;
+          piVar3 = piVar3 + 0x28;
+        } while (uVar1 < *(uint *)(DAT_180a52078 + 0x470));
+      }
+    }
+  }
+  *puVar4 = 0;
+  puVar4[1] = 0;
+  return puVar4;
+}
+
+
+
+
+==================================================
+FUNCTION: LobbyGetMasterNetId
+ADDRESS: 1802344a0
+==================================================
+
+
+/* public: unsigned int __cdecl IGame::LobbyGetMasterNetId(void) __ptr64 */
+
+uint __thiscall IGame::LobbyGetMasterNetId(IGame *this)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  char *pcVar3;
+  
+                    /* 0x2344a0  4008  ?LobbyGetMasterNetId@IGame@@QEAAIXZ */
+  if (DAT_180a52078 != 0) {
+    uVar2 = 0;
+    if (*(char *)(DAT_180a52078 + 0x106) != '\0') {
+      return 0;
+    }
+    if (*(uint *)(DAT_180a52078 + 0x470) != 0) {
+      pcVar3 = (char *)(*(longlong *)(DAT_180a52078 + 0x468) + 0x98);
+      do {
+        if (*pcVar3 != '\0') {
+          return *(uint *)(uVar2 * 0xa0 + *(longlong *)(DAT_180a52078 + 0x468));
+        }
+        uVar1 = (int)uVar2 + 1;
+        uVar2 = (ulonglong)uVar1;
+        pcVar3 = pcVar3 + 0xa0;
+      } while (uVar1 < *(uint *)(DAT_180a52078 + 0x470));
+    }
+  }
+  return 0xffffffff;
+}
+
+
+
+
+==================================================
+FUNCTION: GetProperFont
+ADDRESS: 180234500
+==================================================
+
+
+/* public: virtual class ttl::string_base<char> __cdecl IGame::GetProperFont(class
+   ttl::string_base<char> const & __ptr64) __ptr64 */
+
+string_base<char> * __thiscall IGame::GetProperFont(IGame *this,string_base<char> *param_1)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x234500  3210  ?GetProperFont@IGame@@UEAA?AV?$string_base@D@ttl@@AEBV23@@Z
+                        */
+  uVar1 = FUN_18059cdd0(&DAT_180acc500);
+  FUN_180001b80(param_1,uVar1);
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetProperFontScale
+ADDRESS: 180234530
+==================================================
+
+
+/* public: virtual float __cdecl IGame::GetProperFontScale(class ttl::string_base<char> const &
+   __ptr64,float,bool) __ptr64 */
+
+float __thiscall
+IGame::GetProperFontScale(IGame *this,string_base<char> *param_1,float param_2,bool param_3)
+
+{
+  float fVar1;
+  
+                    /* 0x234530  3211
+                       ?GetProperFontScale@IGame@@UEAAMAEBV?$string_base@D@ttl@@M_N@Z */
+  fVar1 = (float)FUN_18059d070(&DAT_180acc500,param_1,param_3);
+  return fVar1 * param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: RegisterFontStyle
+ADDRESS: 180234560
+==================================================
+
+
+/* public: bool __cdecl IGame::RegisterFontStyle(class ttl::string_base<char> const & __ptr64,class
+   ttl::string_base<char> const & __ptr64,float,float) __ptr64 */
+
+bool __thiscall
+IGame::RegisterFontStyle
+          (IGame *this,string_base<char> *param_1,string_base<char> *param_2,float param_3,
+          float param_4)
+
+{
+  bool bVar1;
+  
+                    /* 0x234560  4639
+                       ?RegisterFontStyle@IGame@@QEAA_NAEBV?$string_base@D@ttl@@0MM@Z */
+  bVar1 = (bool)FUN_18059d1f0(&DAT_180acc500,0,param_2,param_4,param_3,0,0,DAT_18080efec);
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: LoadFontsScript
+ADDRESS: 1802345a0
+==================================================
+
+
+/* public: bool __cdecl IGame::LoadFontsScript(class ttl::string_base<char> const & __ptr64,bool)
+   __ptr64 */
+
+bool __thiscall IGame::LoadFontsScript(IGame *this,string_base<char> *param_1,bool param_2)
+
+{
+  bool bVar1;
+  
+                    /* 0x2345a0  3944  ?LoadFontsScript@IGame@@QEAA_NAEBV?$string_base@D@ttl@@_N@Z
+                        */
+  bVar1 = (bool)FUN_18059d7e0(&DAT_180acc500);
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: IsFontStyle
+ADDRESS: 1802345b0
+==================================================
+
+
+/* public: bool __cdecl IGame::IsFontStyle(class ttl::string_base<char> const & __ptr64) __ptr64 */
+
+bool __thiscall IGame::IsFontStyle(IGame *this,string_base<char> *param_1)
+
+{
+  byte bVar1;
+  undefined8 *puVar2;
+  uint uVar3;
+  int iVar4;
+  byte *pbVar5;
+  longlong lVar6;
+  
+  puVar2 = DAT_180acc540;
+  do {
+    if (puVar2 == (undefined8 *)0x0) {
+      return false;
+    }
+    pbVar5 = (byte *)puVar2[-6];
+    if ((pbVar5 == (byte *)0x0) || (*(longlong *)param_1 == 0)) {
+      iVar4 = *(int *)(puVar2 + -5) - *(int *)(param_1 + 8);
+    }
+    else {
+      lVar6 = *(longlong *)param_1 - (longlong)pbVar5;
+      do {
+        bVar1 = *pbVar5;
+        if (bVar1 != pbVar5[lVar6]) {
+          uVar3 = (uint)(bVar1 < pbVar5[lVar6]);
+          iVar4 = (1 - uVar3) - (uint)(uVar3 != 0);
+          goto LAB_1802345f6;
+        }
+        pbVar5 = pbVar5 + 1;
+      } while (bVar1 != 0);
+      iVar4 = 0;
+    }
+LAB_1802345f6:
+    if (iVar4 == 0) {
+      DAT_180acc560 = puVar2;
+      return true;
+    }
+    puVar2 = (undefined8 *)*puVar2;
+  } while( true );
+}
+
+
+
+
+==================================================
+FUNCTION: LoadFontsStyleScript
+ADDRESS: 180234610
+==================================================
+
+
+/* public: bool __cdecl IGame::LoadFontsStyleScript(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+bool __thiscall IGame::LoadFontsStyleScript(IGame *this,string_base<char> *param_1)
+
+{
+  bool bVar1;
+  
+                    /* 0x234610  3945
+                       ?LoadFontsStyleScript@IGame@@QEAA_NAEBV?$string_base@D@ttl@@@Z */
+  bVar1 = (bool)FUN_18059ddc0(&DAT_180acc500);
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetDefaultFont
+ADDRESS: 180234620
+==================================================
+
+
+/* public: virtual class ttl::string_base<char> __cdecl IGame::GetDefaultFont(void) __ptr64 */
+
+void __thiscall IGame::GetDefaultFont(IGame *this)
+
+{
+                    /* 0x234620  2615  ?GetDefaultFont@IGame@@UEAA?AV?$string_base@D@ttl@@XZ */
+  FUN_180001b80();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetDefaultFont
+ADDRESS: 180234650
+==================================================
+
+
+/* public: void __cdecl IGame::SetDefaultFont(class ttl::string_base<char> const & __ptr64) __ptr64
+    */
+
+void __thiscall IGame::SetDefaultFont(IGame *this,string_base<char> *param_1)
+
+{
+  undefined8 *puVar1;
+  undefined1 local_18 [16];
+  
+                    /* 0x234650  5208  ?SetDefaultFont@IGame@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  puVar1 = (undefined8 *)FUN_180001b80(local_18);
+  FUN_180001ad0(&DAT_180acc598,puVar1);
+  free((void *)*puVar1);
+  *puVar1 = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: RemoveFonts
+ADDRESS: 180234690
+==================================================
+
+
+/* public: void __cdecl IGame::RemoveFonts(void) __ptr64 */
+
+void __thiscall IGame::RemoveFonts(IGame *this)
+
+{
+                    /* 0x234690  4738  ?RemoveFonts@IGame@@QEAAXXZ */
+  FUN_18059ef70(&DAT_180acc540);
+  FUN_18059c160(&DAT_180acc500);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: RemoveFontStyles
+ADDRESS: 1802346b0
+==================================================
+
+
+/* public: void __cdecl IGame::RemoveFontStyles(void) __ptr64 */
+
+void __thiscall IGame::RemoveFontStyles(IGame *this)
+
+{
+                    /* 0x2346b0  4737  ?RemoveFontStyles@IGame@@QEAAXXZ */
+  FUN_18059ef70(&DAT_180acc540);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetCountersSystem
+ADDRESS: 1802346c0
+==================================================
+
+
+/* public: class ICountersSystem const * __ptr64 __cdecl IGame::GetCountersSystem(void)const __ptr64
+    */
+
+ICountersSystem * __thiscall IGame::GetCountersSystem(IGame *this)
+
+{
+                    /* 0x2346c0  2584  ?GetCountersSystem@IGame@@QEBAPEBVICountersSystem@@XZ */
+  return *(ICountersSystem **)(*(longlong *)(this + 8) + 0x410);
+}
+
+
+
+
+==================================================
+FUNCTION: SetUseScaleToSafeArea
+ADDRESS: 1802346d0
+==================================================
+
+
+/* public: void __cdecl IGame::SetUseScaleToSafeArea(bool,float) __ptr64 */
+
+void __thiscall IGame::SetUseScaleToSafeArea(IGame *this,bool param_1,float param_2)
+
+{
+                    /* 0x2346d0  5720  ?SetUseScaleToSafeArea@IGame@@QEAAX_NM@Z */
+  DAT_180a14074 = param_2;
+  DAT_180a5203f = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsUseScaleToSafeArea
+ADDRESS: 1802346e0
+==================================================
+
+
+/* public: bool __cdecl IGame::IsUseScaleToSafeArea(void)const __ptr64 */
+
+bool __thiscall IGame::IsUseScaleToSafeArea(IGame *this)
+
+{
+                    /* 0x2346e0  3867  ?IsUseScaleToSafeArea@IGame@@QEBA_NXZ */
+  return (bool)DAT_180a5203f;
+}
+
+
+
+
+==================================================
+FUNCTION: GetScaleToSafeAreaFactor
+ADDRESS: 1802346f0
+==================================================
+
+
+/* public: float __cdecl IGame::GetScaleToSafeAreaFactor(void)const __ptr64 */
+
+float __thiscall IGame::GetScaleToSafeAreaFactor(IGame *this)
+
+{
+                    /* 0x2346f0  3320  ?GetScaleToSafeAreaFactor@IGame@@QEBAMXZ */
+  return DAT_180a14074;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSaveManager
+ADDRESS: 180234700
+==================================================
+
+
+/* public: virtual class ISaveManager * __ptr64 __cdecl IGame::GetSaveManager(void) __ptr64 */
+
+ISaveManager * __thiscall IGame::GetSaveManager(IGame *this)
+
+{
+                    /* 0x234700  3318  ?GetSaveManager@IGame@@UEAAPEAVISaveManager@@XZ */
+  return (ISaveManager *)(*(longlong *)(this + 8) + 0x9d0);
+}
+
+
+
+
+==================================================
+FUNCTION: IsBackgroundRender
+ADDRESS: 180234710
+==================================================
+
+
+/* public: bool __cdecl IGame::IsBackgroundRender(void) __ptr64 */
+
+bool __thiscall IGame::IsBackgroundRender(IGame *this)
+
+{
+                    /* 0x234710  3678  ?IsBackgroundRender@IGame@@QEAA_NXZ */
+  if (*(longlong *)(this + 8) == 0) {
+    return false;
+  }
+  return (bool)*(undefined1 *)(*(longlong *)(this + 8) + 0x990);
+}
+
+
+
+
+==================================================
+FUNCTION: IsBackgroundRenderBlocked
+ADDRESS: 180234730
+==================================================
+
+
+/* public: bool __cdecl IGame::IsBackgroundRenderBlocked(void) __ptr64 */
+
+bool __thiscall IGame::IsBackgroundRenderBlocked(IGame *this)
+
+{
+                    /* 0x234730  3679  ?IsBackgroundRenderBlocked@IGame@@QEAA_NXZ */
+  if (*(longlong *)(this + 8) == 0) {
+    return false;
+  }
+  return (bool)*(undefined1 *)(*(longlong *)(this + 8) + 0x991);
+}
+
+
+
+
+==================================================
+FUNCTION: GetTagSystem
+ADDRESS: 180234750
+==================================================
+
+
+/* public: virtual class ITagSystem & __ptr64 __cdecl IGame::GetTagSystem(void) __ptr64 */
+
+ITagSystem * __thiscall IGame::GetTagSystem(IGame *this)
+
+{
+                    /* 0x234750  3415  ?GetTagSystem@IGame@@UEAAAEAVITagSystem@@XZ */
+  return (ITagSystem *)(*(longlong *)(this + 8) + 0xa98);
+}
+
+
+
+
+==================================================
+FUNCTION: GetDataCollector
+ADDRESS: 180234760
+==================================================
+
+
+/* public: class ChromeSpy::IDataCollector * __ptr64 __cdecl IGame::GetDataCollector(void)const
+   __ptr64 */
+
+IDataCollector * __thiscall IGame::GetDataCollector(IGame *this)
+
+{
+                    /* 0x234760  2598  ?GetDataCollector@IGame@@QEBAPEAVIDataCollector@ChromeSpy@@XZ
+                        */
+  return *(IDataCollector **)(*(longlong *)(this + 8) + 0xaf8);
+}
+
+
+
+
+==================================================
+FUNCTION: AddEditorCriticalError
+ADDRESS: 180234770
+==================================================
+
+
+/* public: void __cdecl IGame::AddEditorCriticalError(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+void __thiscall IGame::AddEditorCriticalError(IGame *this,string_base<char> *param_1)
+
+{
+                    /* 0x234770  1362
+                       ?AddEditorCriticalError@IGame@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  if (*(longlong **)(*(longlong *)(this + 8) + 0x3a8) != (longlong *)0x0) {
+    (**(code **)(**(longlong **)(*(longlong *)(this + 8) + 0x3a8) + 0x1b0))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: AddEditorWarning
+ADDRESS: 1802347a0
+==================================================
+
+
+/* public: void __cdecl IGame::AddEditorWarning(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+void __thiscall IGame::AddEditorWarning(IGame *this,string_base<char> *param_1)
+
+{
+                    /* 0x2347a0  1363  ?AddEditorWarning@IGame@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  if (*(longlong **)(*(longlong *)(this + 8) + 0x3a8) != (longlong *)0x0) {
+    (**(code **)(**(longlong **)(*(longlong *)(this + 8) + 0x3a8) + 0x1c0))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableDebugSocket
+ADDRESS: 1802347d0
+==================================================
+
+
+/* public: void __cdecl IGame::EnableDebugSocket(bool,class ttl::string_base<char> const * __ptr64)
+   __ptr64 */
+
+void __thiscall IGame::EnableDebugSocket(IGame *this,bool param_1,string_base<char> *param_2)
+
+{
+                    /* 0x2347d0  2034  ?EnableDebugSocket@IGame@@QEAAX_NPEBV?$string_base@D@ttl@@@Z
+                        */
+  FUN_18022d3b0(param_1,param_2);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableDontDropConnetion
+ADDRESS: 1802347e0
+==================================================
+
+
+/* public: void __cdecl IGame::EnableDontDropConnetion(bool) __ptr64 */
+
+void __thiscall IGame::EnableDontDropConnetion(IGame *this,bool param_1)
+
+{
+                    /* 0x2347e0  2035  ?EnableDontDropConnetion@IGame@@QEAAX_N@Z */
+  if ((DAT_180adb388 & 1) == 0) {
+    DAT_180adb388 = DAT_180adb388 | 1;
+    FUN_1806b8dd0();
+    atexit(FUN_1807c3c40);
+  }
+  DAT_180adb368 = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: WaitForPipelineThreads
+ADDRESS: 180234820
+==================================================
+
+
+/* public: void __cdecl IGame::WaitForPipelineThreads(void) __ptr64 */
+
+void __thiscall IGame::WaitForPipelineThreads(IGame *this)
+
+{
+                    /* 0x234820  6247  ?WaitForPipelineThreads@IGame@@QEAAXXZ */
+                    /* WARNING: Could not recover jumptable at 0x000180234827. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x548))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsEditorGameMode
+ADDRESS: 180234830
+==================================================
+
+
+/* public: bool __cdecl IGame::IsEditorGameMode(void) __ptr64 */
+
+bool __thiscall IGame::IsEditorGameMode(IGame *this)
+
+{
+                    /* 0x234830  3711  ?IsEditorGameMode@IGame@@QEAA_NXZ
+                       0x234830  3754  ?IsGameInEditor@IGame@@QEBA_NXZ */
+  return *(int *)(*(longlong *)(this + 8) + 0xd8) == 1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetProperty
+ADDRESS: 180234840
+==================================================
+
+
+/* public: virtual void __cdecl IGame::SetProperty(class ttl::string_base<char> const &
+   __ptr64,class CRTTIVariant const & __ptr64) __ptr64 */
+
+void __thiscall IGame::SetProperty(IGame *this,string_base<char> *param_1,CRTTIVariant *param_2)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  longlong *plVar3;
+  int iVar4;
+  undefined8 uVar5;
+  longlong lVar6;
+  byte *pbVar7;
+  byte *pbVar8;
+  bool bVar9;
+  bool bVar10;
+  
+                    /* 0x234840  5545
+                       ?SetProperty@IGame@@UEAAXAEBV?$string_base@D@ttl@@AEBVCRTTIVariant@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (*(byte **)param_1 != (byte *)0x0) {
+    bVar9 = false;
+    iVar4 = 0;
+    bVar10 = true;
+    lVar6 = 0xc;
+    pbVar7 = *(byte **)param_1;
+    pbVar8 = (byte *)"MountHelper";
+    do {
+      if (lVar6 == 0) break;
+      lVar6 = lVar6 + -1;
+      bVar9 = *pbVar7 < *pbVar8;
+      bVar10 = *pbVar7 == *pbVar8;
+      pbVar7 = pbVar7 + 1;
+      pbVar8 = pbVar8 + 1;
+    } while (bVar10);
+    if (!bVar10) {
+      iVar4 = (1 - (uint)bVar9) - (uint)(bVar9 != 0);
+    }
+    if ((iVar4 == 0) && (plVar2 = *(longlong **)(param_2 + 8), plVar2 != (longlong *)0x0)) {
+      plVar3 = *(longlong **)(lVar1 + 0x4d0);
+      if (plVar3 != (longlong *)0x0) {
+        (**(code **)(*plVar3 + 0x40))(plVar3,1);
+      }
+      uVar5 = (**(code **)(*plVar2 + 0x20))(plVar2);
+      *(undefined8 *)(lVar1 + 0x4d0) = uVar5;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetVarSet
+ADDRESS: 1802348c0
+==================================================
+
+
+/* public: virtual class CVarSet * __ptr64 __cdecl IGame::GetVarSet(void) __ptr64 */
+
+CVarSet * __thiscall IGame::GetVarSet(IGame *this)
+
+{
+  CVarSet *pCVar1;
+  
+                    /* 0x2348c0  3532  ?GetVarSet@IGame@@UEAAPEAVCVarSet@@XZ */
+  if (*(longlong **)(*(longlong *)(this + 8) + 0x48) == (longlong *)0x0) {
+                    /* WARNING: Could not recover jumptable at 0x0001802348e1. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    pCVar1 = (CVarSet *)(**(code **)(*DAT_180a52110 + 0x48))();
+    return pCVar1;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0001802348d0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  pCVar1 = (CVarSet *)(**(code **)(**(longlong **)(*(longlong *)(this + 8) + 0x48) + 0x4f8))();
+  return pCVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetLocaleID
+ADDRESS: 1802348f0
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x000180234933) */
+/* public: class ttl::string_base<char> __cdecl IGame::GetLocaleID(void) __ptr64 */
+
+void __thiscall IGame::GetLocaleID(IGame *this)
+
+{
+  char *_Src;
+  void *_Dst;
+  char *pcVar1;
+  undefined8 *in_RDX;
+  uint uVar2;
+  
+                    /* 0x2348f0  2921  ?GetLocaleID@IGame@@QEAA?AV?$string_base@D@ttl@@XZ */
+  _Src = (char *)(*(longlong *)(this + 8) + 0x450);
+  if (*_Src == '\0') {
+    _Src = (char *)FUN_18022f260();
+  }
+  uVar2 = 0;
+  pcVar1 = _Src;
+  do {
+    if (*pcVar1 == '\0') break;
+    uVar2 = uVar2 + 1;
+    pcVar1 = pcVar1 + 1;
+  } while (uVar2 != 0xffffffff);
+  *(uint *)((longlong)in_RDX + 0xc) = uVar2;
+  *(uint *)(in_RDX + 1) = uVar2;
+  if (uVar2 == 0) {
+    *in_RDX = 0;
+    return;
+  }
+  _Dst = malloc((ulonglong)(uVar2 + 1));
+  *in_RDX = _Dst;
+  memcpy(_Dst,_Src,(ulonglong)uVar2);
+  *(undefined1 *)((ulonglong)uVar2 + (longlong)_Dst) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: VideoSettingsIsFullScreen
+ADDRESS: 1802349a0
+==================================================
+
+
+/* public: virtual bool __cdecl IGame::VideoSettingsIsFullScreen(void) __ptr64 */
+
+bool __thiscall IGame::VideoSettingsIsFullScreen(IGame *this)
+
+{
+                    /* 0x2349a0  6239  ?VideoSettingsIsFullScreen@IGame@@UEAA_NXZ */
+  return (bool)*(undefined1 *)(*(longlong *)(*(longlong *)(this + 8) + 0xc0) + 0xc);
+}
+
+
+
+
+==================================================
+FUNCTION: SetFocusOnWindow
+ADDRESS: 1802349b0
+==================================================
+
+
+/* public: virtual void __cdecl IGame::SetFocusOnWindow(void) __ptr64 */
+
+void __thiscall IGame::SetFocusOnWindow(IGame *this)
+
+{
+                    /* 0x2349b0  5357  ?SetFocusOnWindow@IGame@@UEAAXXZ */
+                    /* WARNING: Could not recover jumptable at 0x0001802349bb. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  SetForegroundWindow(*(HWND *)(*(longlong *)(this + 8) + 0x3c0));
+  return;
+}
+
+
+

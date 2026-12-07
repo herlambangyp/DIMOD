@@ -1,0 +1,3537 @@
+
+==================================================
+FUNCTION: FUN_180b01250
+ADDRESS: 180b01250
+==================================================
+
+
+void FUN_180b01250(longlong *param_1)
+
+{
+  FUN_1809fe9e0();
+  IModelObject::EnableRendering((IModelObject *)(param_1 + -5),false);
+  (**(code **)(param_1[-5] + 200))(param_1 + -5);
+  if (*(char *)((longlong)param_1 + 0xd9) == '\0') {
+    (**(code **)(*param_1 + 0x758))(param_1);
+  }
+  else {
+    (**(code **)(*param_1 + 0x750))();
+  }
+  if (DAT_18127c491 != '\0') {
+    IModelObject::EnableRendering((IModelObject *)(param_1 + -5),true);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b012c0
+ADDRESS: 180b012c0
+==================================================
+
+
+void FUN_180b012c0(longlong param_1)
+
+{
+  longlong local_res8;
+  
+  (**(code **)(*(longlong *)(param_1 + -0x28) + 0x18))(param_1 + -0x28);
+  FUN_180a03110(param_1);
+  local_res8 = param_1 + -0x28;
+  FUN_180b01a80(&local_res8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01300
+ADDRESS: 180b01300
+==================================================
+
+
+void FUN_180b01300(longlong param_1)
+
+{
+  IControlObject *this;
+  uint uVar1;
+  uint uVar2;
+  longlong lVar3;
+  
+  this = (IControlObject *)(param_1 + 0x18);
+  if (*(char *)(param_1 + 0x100) == '\0') {
+    IControlObject::SetCollFlags(this,0x2000);
+  }
+  else {
+    IControlObject::ClearCollFlags(this,0x2000);
+  }
+  IControlObject::ResetInInteractionMap(this);
+  uVar2 = 0;
+  if (((*(int *)(param_1 + 0xd8) != 0) && (*(char *)(param_1 + 0x100) == '\0')) &&
+     (uVar1 = 0, *(int *)(param_1 + 0xd8) != 0)) {
+    lVar3 = 0;
+    do {
+      if (*(longlong *)(lVar3 + *(longlong *)(param_1 + 0xd0)) != 0) {
+        IControlObject::NativeModifyInteraction
+                  (this,*(IControlObject **)(lVar3 + *(longlong *)(param_1 + 0xd0)),true);
+      }
+      uVar1 = uVar1 + 1;
+      lVar3 = lVar3 + 8;
+    } while (uVar1 < *(uint *)(param_1 + 0xd8));
+  }
+  if (((*(int *)(param_1 + 0xf0) != 0) && (*(char *)(param_1 + 0x100) != '\0')) &&
+     (*(int *)(param_1 + 0xf0) != 0)) {
+    lVar3 = 0;
+    do {
+      if (*(longlong *)(lVar3 + *(longlong *)(param_1 + 0xe8)) != 0) {
+        IControlObject::NativeModifyInteraction
+                  (this,*(IControlObject **)(lVar3 + *(longlong *)(param_1 + 0xe8)),true);
+      }
+      uVar2 = uVar2 + 1;
+      lVar3 = lVar3 + 8;
+    } while (uVar2 < *(uint *)(param_1 + 0xf0));
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01410
+ADDRESS: 180b01410
+==================================================
+
+
+void FUN_180b01410(IModelObject *param_1)
+
+{
+  uint uVar1;
+  IPhysicsBind *pIVar2;
+  
+  IControlObject::SetFlag((IControlObject *)(param_1 + 0x18),0x100004);
+  IControlObject::ClearFlag((IControlObject *)(param_1 + 0x18),0x400ba008);
+  if (param_1[0x102] != (IModelObject)0x0) {
+    IControlObject::SetFlag((IControlObject *)(param_1 + 0x18),8);
+  }
+  if (param_1[0x104] == (IModelObject)0x0) {
+    IControlObject::ClearCollFlags((IControlObject *)(param_1 + 0x18),0x20000);
+  }
+  else {
+    IControlObject::SetCollFlags((IControlObject *)(param_1 + 0x18),0x20000);
+  }
+  IControlObject::SetCollType((IControlObject *)(param_1 + 0x18),1);
+  IModelObject::SetTraceCollType(param_1,2);
+  pIVar2 = IControlObject::PhysicsBind(*(IControlObject **)(param_1 + 0x98));
+  (**(code **)(*(longlong *)pIVar2 + 0x40))(pIVar2,0x100);
+  uVar1 = (**(code **)(*(longlong *)(param_1 + 0x90) + 0x60))(param_1 + 0x90);
+  if ((param_1[0x106] == (IModelObject)0x0) && (param_1[0x100] == (IModelObject)0x0)) {
+    uVar1 = uVar1 & 0xfffffbdf;
+  }
+  else {
+    uVar1 = uVar1 | 0x420;
+  }
+  (**(code **)(*(longlong *)(param_1 + 0x90) + 0x48))(param_1 + 0x90,uVar1);
+  (**(code **)(*(longlong *)param_1 + 0xc0))(param_1);
+  if (param_1[0x105] == (IModelObject)0x0) {
+                    /* WARNING: Could not recover jumptable at 0x000180b01539. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    IControlObject::ClearCollFlags((IControlObject *)(param_1 + 0x18),0x20);
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000180b01523. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IControlObject::SetCollFlags((IControlObject *)(param_1 + 0x18),0x20);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01540
+ADDRESS: 180b01540
+==================================================
+
+
+void FUN_180b01540(longlong param_1)
+
+{
+  FUN_1809fea90();
+  (**(code **)(*(longlong *)(param_1 + -0x28) + 200))(param_1 + -0x28);
+  IControlObject::ClearFlag((IControlObject *)(param_1 + -0x10),0x28);
+                    /* WARNING: Could not recover jumptable at 0x000180b01579. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IControlObject::SetFlag((IControlObject *)(param_1 + -0x10),0x800000);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01590
+ADDRESS: 180b01590
+==================================================
+
+
+void FUN_180b01590(longlong param_1,IControlObject *param_2)
+
+{
+  if (param_2 != (IControlObject *)0x0) {
+    IControlObject::NativeModifyInteraction((IControlObject *)(param_1 + 0x18),param_2,true);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b015b0
+ADDRESS: 180b015b0
+==================================================
+
+
+void FUN_180b015b0(longlong param_1)
+
+{
+  FUN_180a02f10();
+  IModelObject::EnableRendering((IModelObject *)(param_1 + -0x78),false);
+  (**(code **)(*(longlong *)(param_1 + -0x50) + 0x758))(param_1 + -0x50);
+                    /* WARNING: Could not recover jumptable at 0x000180b015ec. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IModelObject::EnableRendering((IModelObject *)(param_1 + -0x78),false);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01600
+ADDRESS: 180b01600
+==================================================
+
+
+void FUN_180b01600(longlong param_1)
+
+{
+  FUN_180a02ff0();
+  IModelObject::EnableRendering((IModelObject *)(param_1 + -0x78),true);
+  (**(code **)(*(longlong *)(param_1 + -0x50) + 0x750))(param_1 + -0x50);
+                    /* WARNING: Could not recover jumptable at 0x000180b0163c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IModelObject::EnableRendering((IModelObject *)(param_1 + -0x78),false);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01650
+ADDRESS: 180b01650
+==================================================
+
+
+void FUN_180b01650(IGSObject *param_1)
+
+{
+  IControlObject::SetFlag((IControlObject *)(param_1 + -0x10),0x20);
+  IControlObject::SetFlag((IControlObject *)(param_1 + -0x10),0x20);
+  IGSObject::ActivateOnModule(param_1);
+  IModelObject::EnableRendering((IModelObject *)(param_1 + -0x28),false);
+  param_1[0xdb] = (IGSObject)0x1;
+  if (param_1[0xde] != (IGSObject)0x0) {
+    if (param_1[0xd8] == (IGSObject)0x0) {
+      FUN_180b018e0();
+      return;
+    }
+    FUN_180b01990(param_1 + -0x28);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b016d0
+ADDRESS: 180b016d0
+==================================================
+
+
+void FUN_180b016d0(longlong *param_1)
+
+{
+  IControlObject::ClearFlag((IControlObject *)(param_1 + -2),0x20);
+  IControlObject::ClearFlag((IControlObject *)(param_1 + -2),0x20);
+  (**(code **)(*param_1 + 0x618))(param_1);
+  IModelObject::EnableRendering((IModelObject *)(param_1 + -5),false);
+  *(undefined1 *)((longlong)param_1 + 0xdb) = 0;
+  if (*(char *)((longlong)param_1 + 0xde) != '\0') {
+    if ((char)param_1[0x1b] == '\0') {
+      FUN_180b01990();
+      return;
+    }
+    FUN_180b018e0(param_1 + -5);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01760
+ADDRESS: 180b01760
+==================================================
+
+
+void FUN_180b01760(IControlObject *param_1)
+
+{
+  undefined8 *puVar1;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  undefined8 *puVar4;
+  IControlObject *local_res8;
+  undefined1 local_18 [16];
+  
+  local_res8 = param_1;
+  FUN_18006d870(&DAT_1812414a0,local_18,&local_res8);
+  puVar2 = DAT_181241488;
+  if (DAT_181241488 != (undefined8 *)0x0) {
+    puVar1 = (undefined8 *)*DAT_181241488;
+    while (puVar4 = puVar1, puVar4 != (undefined8 *)0x0) {
+      puVar2 = puVar4;
+      puVar1 = (undefined8 *)*puVar4;
+    }
+  }
+  do {
+    while( true ) {
+      if (puVar2 == (undefined8 *)0x0) {
+        return;
+      }
+      IControlObject::NativeModifyInteraction((IControlObject *)(puVar2[-1] + 0x18),param_1,true);
+      puVar1 = (undefined8 *)puVar2[2];
+      if (puVar1 == (undefined8 *)0x0) break;
+      for (puVar4 = (undefined8 *)*puVar1; puVar2 = puVar1, puVar4 != (undefined8 *)0x0;
+          puVar4 = (undefined8 *)*puVar4) {
+        puVar1 = puVar4;
+      }
+    }
+    puVar1 = (undefined8 *)puVar2[1];
+    puVar4 = puVar2;
+    if ((undefined8 *)puVar2[1] == (undefined8 *)0x0) {
+      return;
+    }
+    do {
+      puVar3 = puVar1;
+      puVar2 = puVar3;
+      if (puVar4 != (undefined8 *)puVar3[2]) break;
+      puVar2 = (undefined8 *)puVar3[1];
+      puVar1 = puVar2;
+      puVar4 = puVar3;
+    } while (puVar2 != (undefined8 *)0x0);
+  } while( true );
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01820
+ADDRESS: 180b01820
+==================================================
+
+
+void FUN_180b01820(IControlObject *param_1)
+
+{
+  undefined8 *puVar1;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  undefined8 *puVar4;
+  IControlObject *local_res8;
+  
+  local_res8 = param_1;
+  FUN_180197450(&DAT_1812414a0,&local_res8);
+  puVar2 = DAT_181241488;
+  if (DAT_181241488 != (undefined8 *)0x0) {
+    puVar1 = (undefined8 *)*DAT_181241488;
+    while (puVar4 = puVar1, puVar4 != (undefined8 *)0x0) {
+      puVar2 = puVar4;
+      puVar1 = (undefined8 *)*puVar4;
+    }
+  }
+  do {
+    while( true ) {
+      if (puVar2 == (undefined8 *)0x0) {
+        return;
+      }
+      IControlObject::NativeModifyInteraction((IControlObject *)(puVar2[-1] + 0x18),param_1,false);
+      puVar1 = (undefined8 *)puVar2[2];
+      if (puVar1 == (undefined8 *)0x0) break;
+      for (puVar4 = (undefined8 *)*puVar1; puVar2 = puVar1, puVar4 != (undefined8 *)0x0;
+          puVar4 = (undefined8 *)*puVar4) {
+        puVar1 = puVar4;
+      }
+    }
+    puVar1 = (undefined8 *)puVar2[1];
+    puVar4 = puVar2;
+    if ((undefined8 *)puVar2[1] == (undefined8 *)0x0) {
+      return;
+    }
+    do {
+      puVar3 = puVar1;
+      puVar2 = puVar3;
+      if (puVar4 != (undefined8 *)puVar3[2]) break;
+      puVar2 = (undefined8 *)puVar3[1];
+      puVar1 = puVar2;
+      puVar4 = puVar3;
+    } while (puVar2 != (undefined8 *)0x0);
+  } while( true );
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b018e0
+ADDRESS: 180b018e0
+==================================================
+
+
+void FUN_180b018e0(longlong param_1)
+
+{
+  undefined8 *puVar1;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  undefined8 *puVar4;
+  longlong local_res8;
+  undefined1 local_18 [16];
+  
+  local_res8 = param_1;
+  FUN_180b01b90(local_18,&local_res8);
+  puVar2 = DAT_1812414a0;
+  if (DAT_1812414a0 != (undefined8 *)0x0) {
+    puVar1 = (undefined8 *)*DAT_1812414a0;
+    while (puVar4 = puVar1, puVar4 != (undefined8 *)0x0) {
+      puVar2 = puVar4;
+      puVar1 = (undefined8 *)*puVar4;
+    }
+  }
+  do {
+    while( true ) {
+      if (puVar2 == (undefined8 *)0x0) {
+        return;
+      }
+      IControlObject::NativeModifyInteraction
+                ((IControlObject *)(param_1 + 0x18),(IControlObject *)puVar2[-1],true);
+      puVar1 = (undefined8 *)puVar2[2];
+      if (puVar1 == (undefined8 *)0x0) break;
+      for (puVar4 = (undefined8 *)*puVar1; puVar2 = puVar1, puVar4 != (undefined8 *)0x0;
+          puVar4 = (undefined8 *)*puVar4) {
+        puVar1 = puVar4;
+      }
+    }
+    puVar1 = (undefined8 *)puVar2[1];
+    puVar4 = puVar2;
+    if ((undefined8 *)puVar2[1] == (undefined8 *)0x0) {
+      return;
+    }
+    do {
+      puVar3 = puVar1;
+      puVar2 = puVar3;
+      if (puVar4 != (undefined8 *)puVar3[2]) break;
+      puVar2 = (undefined8 *)puVar3[1];
+      puVar1 = puVar2;
+      puVar4 = puVar3;
+    } while (puVar2 != (undefined8 *)0x0);
+  } while( true );
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01990
+ADDRESS: 180b01990
+==================================================
+
+
+void FUN_180b01990(longlong param_1)
+
+{
+  undefined8 *puVar1;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  undefined8 *puVar4;
+  longlong local_res8;
+  
+  local_res8 = param_1;
+  FUN_180b01a80(&local_res8);
+  puVar2 = DAT_1812414a0;
+  if (DAT_1812414a0 != (undefined8 *)0x0) {
+    puVar1 = (undefined8 *)*DAT_1812414a0;
+    while (puVar4 = puVar1, puVar4 != (undefined8 *)0x0) {
+      puVar2 = puVar4;
+      puVar1 = (undefined8 *)*puVar4;
+    }
+  }
+  do {
+    while( true ) {
+      if (puVar2 == (undefined8 *)0x0) {
+        return;
+      }
+      IControlObject::NativeModifyInteraction
+                ((IControlObject *)(param_1 + 0x18),(IControlObject *)puVar2[-1],false);
+      puVar1 = (undefined8 *)puVar2[2];
+      if (puVar1 == (undefined8 *)0x0) break;
+      for (puVar4 = (undefined8 *)*puVar1; puVar2 = puVar1, puVar4 != (undefined8 *)0x0;
+          puVar4 = (undefined8 *)*puVar4) {
+        puVar1 = puVar4;
+      }
+    }
+    puVar1 = (undefined8 *)puVar2[1];
+    puVar4 = puVar2;
+    if ((undefined8 *)puVar2[1] == (undefined8 *)0x0) {
+      return;
+    }
+    do {
+      puVar3 = puVar1;
+      puVar2 = puVar3;
+      if (puVar4 != (undefined8 *)puVar3[2]) break;
+      puVar2 = (undefined8 *)puVar3[1];
+      puVar1 = puVar2;
+      puVar4 = puVar3;
+    } while (puVar2 != (undefined8 *)0x0);
+  } while( true );
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01a40
+ADDRESS: 180b01a40
+==================================================
+
+
+longlong FUN_180b01a40(void)
+
+{
+  void *pvVar1;
+  longlong lVar2;
+  
+  pvVar1 = malloc(0x108);
+  if (pvVar1 != (void *)0x0) {
+    lVar2 = FUN_180b01100(pvVar1);
+    if (lVar2 != 0) {
+      return lVar2 + 0x28;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01a80
+ADDRESS: 180b01a80
+==================================================
+
+
+int FUN_180b01a80(ulonglong *param_1)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined8 *puVar4;
+  undefined8 *puVar5;
+  undefined8 *puVar6;
+  undefined8 *puVar7;
+  undefined8 *puVar8;
+  
+  iVar3 = DAT_181241490;
+  puVar6 = (undefined8 *)0x0;
+  puVar4 = DAT_181241488;
+  if (DAT_181241488 != (undefined8 *)0x0) {
+    uVar1 = *param_1;
+    do {
+      uVar2 = puVar4[-1];
+      if (uVar2 < uVar1) {
+        if (uVar1 < uVar2) break;
+        puVar7 = (undefined8 *)puVar4[2];
+      }
+      else {
+        if (uVar1 >= uVar2) break;
+        puVar7 = (undefined8 *)*puVar4;
+        puVar6 = puVar4;
+      }
+      puVar4 = puVar7;
+    } while (puVar7 != (undefined8 *)0x0);
+  }
+  puVar7 = puVar6;
+  if (puVar4 != (undefined8 *)0x0) {
+    puVar5 = puVar4;
+    do {
+      if ((ulonglong)puVar5[-1] < *param_1) {
+        puVar8 = (undefined8 *)puVar5[2];
+      }
+      else {
+        puVar8 = (undefined8 *)*puVar5;
+        puVar7 = puVar5;
+      }
+      puVar5 = puVar8;
+    } while (puVar8 != (undefined8 *)0x0);
+    do {
+      if (*param_1 < (ulonglong)puVar4[-1]) {
+        puVar5 = (undefined8 *)*puVar4;
+        puVar6 = puVar4;
+      }
+      else {
+        puVar5 = (undefined8 *)puVar4[2];
+      }
+      puVar4 = puVar5;
+    } while (puVar5 != (undefined8 *)0x0);
+  }
+  FUN_180b01c90(puVar7,puVar6);
+  return iVar3 - DAT_181241490;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01b30
+ADDRESS: 180b01b30
+==================================================
+
+
+void FUN_180b01b30(void)
+
+{
+  undefined8 *puVar1;
+  undefined8 *puVar2;
+  
+  puVar2 = DAT_181241488;
+  while (puVar2 != (undefined8 *)0x0) {
+    FUN_18091cf20(&DAT_181241488,puVar2[2]);
+    puVar1 = (undefined8 *)*puVar2;
+    free(puVar2 + -1);
+    puVar2 = puVar1;
+  }
+  DAT_181241490 = 0;
+  DAT_181241488 = (undefined8 *)0x0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01b90
+ADDRESS: 180b01b90
+==================================================
+
+
+undefined8 * FUN_180b01b90(undefined8 *param_1,ulonglong *param_2)
+
+{
+  undefined8 *puVar1;
+  undefined8 *puVar2;
+  ulonglong *puVar3;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  undefined8 *puVar6;
+  bool bVar7;
+  
+  puVar6 = (undefined8 *)0x0;
+  bVar7 = false;
+  if (DAT_181241488 != (undefined8 *)0x0) {
+    puVar1 = DAT_181241488;
+    do {
+      puVar6 = puVar1;
+      bVar7 = *param_2 < (ulonglong)puVar6[-1];
+      if (bVar7) {
+        puVar1 = (undefined8 *)*puVar6;
+      }
+      else {
+        puVar1 = (undefined8 *)puVar6[2];
+      }
+    } while (puVar1 != (undefined8 *)0x0);
+  }
+  puVar1 = puVar6;
+  if (bVar7 != false) {
+    puVar1 = (undefined8 *)*puVar6;
+    if (puVar1 == (undefined8 *)0x0) {
+      puVar2 = puVar6;
+      puVar5 = (undefined8 *)puVar6[1];
+      if ((undefined8 *)puVar6[1] == (undefined8 *)0x0) goto LAB_180b01c3f;
+      do {
+        puVar1 = puVar5;
+        if (puVar2 != (undefined8 *)*puVar5) break;
+        puVar1 = (undefined8 *)puVar5[1];
+        puVar2 = puVar5;
+        puVar5 = puVar1;
+      } while (puVar1 != (undefined8 *)0x0);
+    }
+    else {
+      for (puVar2 = (undefined8 *)puVar1[2]; puVar2 != (undefined8 *)0x0;
+          puVar2 = (undefined8 *)puVar2[2]) {
+        puVar1 = puVar2;
+      }
+    }
+  }
+  if ((puVar1 != (undefined8 *)0x0) && (*param_2 <= (ulonglong)puVar1[-1])) {
+    *param_1 = puVar1;
+    *(undefined1 *)(param_1 + 1) = 0;
+    return param_1;
+  }
+LAB_180b01c3f:
+  puVar3 = malloc(0x28);
+  if (puVar3 != (ulonglong *)0x0) {
+    *puVar3 = *param_2;
+  }
+  uVar4 = FUN_180b87210(&DAT_181241488,puVar3 + 1,bVar7,puVar6);
+  *(undefined1 *)(param_1 + 1) = 1;
+  *param_1 = uVar4;
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01c90
+ADDRESS: 180b01c90
+==================================================
+
+
+longlong * FUN_180b01c90(longlong *param_1,longlong *param_2)
+
+{
+  longlong *plVar1;
+  longlong *plVar2;
+  longlong *plVar3;
+  
+  if (param_2 == (longlong *)0x0) {
+    plVar3 = DAT_181241488;
+    if (DAT_181241488 != (longlong *)0x0) {
+      plVar2 = (longlong *)*DAT_181241488;
+      while (plVar1 = plVar2, plVar1 != (longlong *)0x0) {
+        plVar3 = plVar1;
+        plVar2 = (longlong *)*plVar1;
+      }
+    }
+    if (param_1 == plVar3) {
+      FUN_180b01b30();
+      if ((DAT_181241488 == (longlong *)0x0) ||
+         (plVar3 = (longlong *)*DAT_181241488, (longlong *)*DAT_181241488 == (longlong *)0x0)) {
+        return DAT_181241488;
+      }
+      do {
+        plVar2 = plVar3;
+        plVar3 = (longlong *)*plVar2;
+      } while (plVar3 != (longlong *)0x0);
+      return plVar2;
+    }
+  }
+  while (param_1 != param_2) {
+    plVar3 = (longlong *)FUN_180b87460(&DAT_181241488,param_1);
+    free(param_1 + -1);
+    param_1 = plVar3;
+  }
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01d60
+ADDRESS: 180b01d60
+==================================================
+
+
+CRTTIField * FUN_180b01d60(undefined4 param_1,char *param_2,char *param_3)
+
+{
+  bool bVar1;
+  CRTTIFieldBool *this;
+  char *pcVar2;
+  CRTTIFieldCompressed<bool> *this_00;
+  
+  this = malloc(0x98);
+  if (this == (CRTTIFieldBool *)0x0) {
+    this = (CRTTIFieldBool *)0x0;
+  }
+  else {
+    CRTTIFieldBool::CRTTIFieldBool(this);
+    *(undefined4 *)(this + 0x80) = param_1;
+    *(undefined ***)this = &PTR_LAB_180ca2668;
+    *(undefined8 *)(this + 0x88) = 0;
+    *(undefined8 *)(this + 0x90) = 0;
+  }
+  bVar1 = CRTTIField::Initialize((CRTTIField *)this,param_3,param_2,'\0');
+  if (!bVar1) {
+    pcVar2 = CRTTI::GetClassNameA((CRTTI *)&DAT_18130bd20);
+    _CLog(1,"EXIT",
+          "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine/Interfaces/rtti/RTTIFieldNativeScript.h"
+          ,0x4e5,3,0,"RTTI FATAL ERROR %s.%s: %s",pcVar2,param_3,param_2);
+  }
+  CRTTI::AddField((CRTTI *)&DAT_18130bd20,(CRTTIField *)this);
+  this_00 = (CRTTIFieldCompressed<bool> *)
+            __RTDynamicCast(this,0,&PTR_PTR_181242b90,&PTR_PTR_181242cb0,0);
+  if (this_00 == (CRTTIFieldCompressed<bool> *)0x0) {
+    pcVar2 = CRTTI::GetClassNameA((CRTTI *)&DAT_18130bd20);
+    _CLog(1,"EXIT",
+          "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine/Interfaces/rtti/RTTIFieldNativeScript.h"
+          ,0x4ec,3,0,"RTTI SET_COMPRESSOR FATAL ERROR %s.%s can\'t cast to CRTTIFieldCompressed<%s>"
+          ,pcVar2,param_3,&DAT_180ca3090);
+  }
+  CRTTIFieldCompressed<bool>::SetCompression(this_00,9,false,true,2);
+  return (CRTTIField *)this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01ef0
+ADDRESS: 180b01ef0
+==================================================
+
+
+CRTTIField * FUN_180b01ef0(undefined4 param_1,char *param_2,char *param_3)
+
+{
+  bool bVar1;
+  CRTTIFieldPtrContainer *this;
+  char *pcVar2;
+  
+  this = malloc(0x88);
+  if (this == (CRTTIFieldPtrContainer *)0x0) {
+    this = (CRTTIFieldPtrContainer *)0x0;
+  }
+  else {
+    CRTTIFieldPtrContainer::CRTTIFieldPtrContainer(this);
+    *(undefined ***)this = &PTR_LAB_181013718;
+    *(undefined **)(this + 0x70) = &DAT_1812f2110;
+    *(undefined4 *)(this + 0x80) = param_1;
+    *(undefined4 *)(this + 0x20) = 0x16;
+  }
+  bVar1 = CRTTIField::Initialize((CRTTIField *)this,param_3,param_2,'\0');
+  if (!bVar1) {
+    pcVar2 = CRTTI::GetClassNameA((CRTTI *)&DAT_18130bd20);
+    _CLog(1,"EXIT",
+          "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine/Interfaces/rtti/RTTIFieldNativeScript.h"
+          ,0x576,3,0,"RTTI FATAL ERROR %s.%s: %s",pcVar2,param_3,param_2);
+  }
+  CRTTI::AddField((CRTTI *)&DAT_18130bd20,(CRTTIField *)this);
+  return (CRTTIField *)this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b01ff0
+ADDRESS: 180b01ff0
+==================================================
+
+
+longlong FUN_180b01ff0(longlong param_1,longlong *param_2,uint *param_3)
+
+{
+  undefined8 *puVar1;
+  uint uVar2;
+  longlong *plVar3;
+  void *pvVar4;
+  undefined8 uVar5;
+  uint uVar6;
+  uint uVar7;
+  longlong *plVar8;
+  ulonglong uVar9;
+  longlong local_28;
+  undefined1 local_20;
+  
+  plVar3 = (longlong *)(**(code **)(*param_2 + 0x38))(param_2);
+  uVar2 = *param_3;
+  uVar9 = (ulonglong)uVar2;
+  param_3 = param_3 + 1;
+  plVar8 = (longlong *)((longlong)*(int *)(param_1 + 0x80) + (longlong)plVar3);
+  *(undefined4 *)(plVar8 + 1) = 0;
+  if (*(uint *)((longlong)plVar8 + 0xc) < uVar2) {
+    *(uint *)((longlong)plVar8 + 0xc) = uVar2;
+    pvVar4 = realloc((void *)*plVar8,(ulonglong)(uVar2 * 8));
+    *plVar8 = (longlong)pvVar4;
+  }
+  if (0 < (int)uVar2) {
+    do {
+      local_28 = *(longlong *)param_3;
+      local_20 = (undefined1)param_3[2];
+      param_3 = (uint *)((longlong)param_3 + 9);
+      uVar5 = 0;
+      if (local_28 != -1) {
+        uVar5 = (**(code **)(*plVar3 + 0x2e0))(plVar3,&local_28);
+      }
+      uVar5 = __RTDynamicCast(uVar5,0,&PTR_PTR_181242a48,&PTR_PTR_181243228,0);
+      uVar7 = (int)plVar8[1] + 1;
+      if (*(uint *)((longlong)plVar8 + 0xc) < uVar7) {
+        uVar6 = (*(uint *)((longlong)plVar8 + 0xc) * 10 >> 3) + 0x10 & 0xfffffff0;
+        if (uVar6 < uVar7) {
+          uVar6 = uVar7;
+        }
+        *(uint *)((longlong)plVar8 + 0xc) = uVar6;
+        pvVar4 = realloc((void *)*plVar8,(ulonglong)(uVar6 << 3));
+        *plVar8 = (longlong)pvVar4;
+      }
+      puVar1 = (undefined8 *)(*plVar8 + (ulonglong)*(uint *)(plVar8 + 1) * 8);
+      if (puVar1 != (undefined8 *)0x0) {
+        *puVar1 = uVar5;
+      }
+      *(int *)(plVar8 + 1) = (int)plVar8[1] + 1;
+      uVar9 = uVar9 - 1;
+    } while (uVar9 != 0);
+  }
+  return (ulonglong)uVar2 * 9 + 4;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02200
+ADDRESS: 180b02200
+==================================================
+
+
+undefined * FUN_180b02200(void)
+
+{
+  return &DAT_18130c100;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02210
+ADDRESS: 180b02210
+==================================================
+
+
+undefined8 FUN_180b02210(void)
+
+{
+  return DAT_18130c1c0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02220
+ADDRESS: 180b02220
+==================================================
+
+
+undefined8 * FUN_180b02220(undefined8 *param_1)
+
+{
+  FUN_180a01250();
+  param_1[2] = &PTR_FUN_181013b88;
+  param_1[3] = &PTR_LAB_181014330;
+  *param_1 = &PTR_LAB_181013828;
+  param_1[4] = &PTR_LAB_181014358;
+  param_1[8] = &PTR_LAB_181014368;
+  param_1[9] = &PTR_LAB_181014388;
+  param_1[0xc] = &PTR_LAB_1810143a0;
+  param_1[0xd] = &PTR_LAB_1810143d8;
+  param_1[0x11] = 0;
+  param_1[0x12] = 0;
+  param_1[0x13] = 0;
+  param_1[0x14] = 0;
+  *(undefined4 *)(param_1 + 0x15) = 0x45;
+  param_1[0x16] = 0;
+  param_1[0x17] = 0;
+  *(undefined4 *)(param_1 + 0x18) = 0x1f;
+  param_1[0x19] = 0;
+  param_1[0x1a] = 0;
+  *(undefined4 *)(param_1 + 0x1b) = 0x1f;
+  *(undefined4 *)(param_1 + 0x1c) = 0;
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b022f0
+ADDRESS: 180b022f0
+==================================================
+
+
+void * FUN_180b022f0(void *param_1,uint param_2)
+
+{
+  FUN_180b02320();
+  if ((param_2 & 1) != 0) {
+    operator_delete(param_1);
+  }
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02320
+ADDRESS: 180b02320
+==================================================
+
+
+void FUN_180b02320(longlong param_1)
+
+{
+  *(undefined4 *)(param_1 + 0xd0) = 0;
+  free(*(void **)(param_1 + 200));
+  *(undefined4 *)(param_1 + 0xb8) = 0;
+  free(*(void **)(param_1 + 0xb0));
+  FUN_18014c250(param_1 + 0x98);
+  free(*(void **)(param_1 + 0x98));
+  free(*(void **)(param_1 + 0x88));
+  *(undefined8 *)(param_1 + 0x88) = 0;
+  FUN_180a01340(param_1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b023a0
+ADDRESS: 180b023a0
+==================================================
+
+
+void FUN_180b023a0(longlong param_1)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  uVar2 = 0;
+  if (*(int *)(param_1 + 0xb8) != 0) {
+    lVar3 = 0;
+    do {
+      if (*(longlong *)(lVar3 + *(longlong *)(param_1 + 0xb0)) != 0) {
+        (**(code **)(*DAT_18127b388 + 0xd48))
+                  (DAT_18127b388,*(longlong *)(param_1 + 0xb0) + uVar2 * 8);
+      }
+      if (*(longlong *)(lVar3 + *(longlong *)(param_1 + 200)) != 0) {
+        (**(code **)(*DAT_18127b388 + 0xd70))
+                  (DAT_18127b388,*(longlong *)(param_1 + 200) + uVar2 * 8);
+      }
+      uVar1 = (int)uVar2 + 1;
+      uVar2 = (ulonglong)uVar1;
+      lVar3 = lVar3 + 8;
+    } while (uVar1 < *(uint *)(param_1 + 0xb8));
+  }
+  *(undefined4 *)(param_1 + 0xd0) = 0;
+  *(undefined4 *)(param_1 + 0xb8) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02440
+ADDRESS: 180b02440
+==================================================
+
+
+void FUN_180b02440(IGSObject *param_1)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  float fVar3;
+  
+  fVar3 = IGSObject::GetTimeDelta(param_1);
+  if (DAT_18108cb08 < fVar3) {
+    fVar3 = DAT_18108cb08;
+  }
+  DAT_1812409f0 = DAT_1812409f0 * 0x5deece66d + 0xb & 0xffffffffffff;
+  fVar3 = ((float)(int)(DAT_1812409f0 >> 0x18) * DAT_18108c8b0 + DAT_180ca527c) * DAT_180ca9df8 *
+          fVar3 + *(float *)(param_1 + 0xd0);
+  uVar1 = (uint)fVar3;
+  *(float *)(param_1 + 0xd0) = fVar3 - (float)(int)uVar1;
+  if (0 < (int)uVar1) {
+    uVar2 = (ulonglong)uVar1;
+    do {
+      FUN_180b02770(param_1 + -0x10);
+      uVar2 = uVar2 - 1;
+    } while (uVar2 != 0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02500
+ADDRESS: 180b02500
+==================================================
+
+
+ulonglong FUN_180b02500(longlong param_1,float *param_2)
+
+{
+  IGSObject *this;
+  ILevel *pIVar1;
+  ulonglong uVar2;
+  undefined7 extraout_var;
+  float fVar3;
+  float fVar4;
+  float local_78;
+  float local_74;
+  float local_70;
+  float local_68;
+  float local_64;
+  float local_60;
+  float local_58;
+  float local_54;
+  float local_50;
+  float local_48 [2];
+  float local_40;
+  float local_38 [2];
+  float local_30;
+  
+  this = (IGSObject *)(param_1 + 0x10);
+  pIVar1 = IGSObject::GetLevel(this);
+  (**(code **)(*(longlong *)pIVar1 + 0x380))(pIVar1,local_38);
+  pIVar1 = IGSObject::GetLevel(this);
+  uVar2 = (**(code **)(*(longlong *)pIVar1 + 0x388))(pIVar1,&local_78);
+  local_74 = 0.0;
+  if (((DAT_180ca990c < (float)((uint)local_78 & DAT_18108c740)) || (DAT_180ca990c < 0.0)) ||
+     (DAT_180ca990c < (float)((uint)local_70 & DAT_18108c740))) {
+    fVar3 = SQRT(local_70 * local_70 + local_78 * local_78);
+    if (DAT_18108c738 < fVar3) {
+      fVar3 = DAT_180ca527c / fVar3;
+      local_78 = local_78 * fVar3;
+      local_70 = local_70 * fVar3;
+      local_74 = fVar3 * 0.0;
+    }
+    uVar2 = DAT_1812409f0 * 0x5deece66d + 0xb & 0xffffffffffff;
+    DAT_1812409f0 = uVar2 * 0x5deece66d + 0xb & 0xffffffffffff;
+    fVar3 = (float)(int)(DAT_1812409f0 >> 0x18) * DAT_18108c8b0 * DAT_18123dc68 + DAT_180ca527c;
+    (**(code **)(*DAT_18127b388 + 0x80))
+              (DAT_18127b388,local_48,&local_78,
+               (float)(int)(uVar2 >> 0x18) * DAT_18108c8b0 * DAT_180ca9bc4 - DAT_180ca9df8,
+               &DAT_181241e00);
+    fVar4 = local_48[0] * fVar3 + local_38[0];
+    fVar3 = local_30 + local_40 * fVar3;
+    pIVar1 = IGSObject::GetLevel(this);
+    local_64 = ILevel::TerrainHeight(pIVar1,fVar4,fVar3);
+    local_54 = local_64 + DAT_180ca9918;
+    local_68 = fVar4;
+    local_60 = fVar3;
+    local_58 = fVar4;
+    local_50 = fVar3;
+    IGSObject::Raytrace(this,'\x14',(SCollision *)0x0,(vec3 *)&local_58,(vec3 *)&local_68,0,
+                        (IControlObject *)0x0,0,0,0);
+    uVar2 = CONCAT71(extraout_var,1);
+    *param_2 = local_68;
+    param_2[1] = local_64;
+    param_2[2] = local_60;
+  }
+  else {
+    uVar2 = uVar2 & 0xffffffffffffff00;
+  }
+  return uVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02770
+ADDRESS: 180b02770
+==================================================
+
+
+undefined8 FUN_180b02770(longlong param_1)
+
+{
+  char cVar1;
+  int iVar2;
+  undefined4 uVar3;
+  IFXManager *pIVar4;
+  longlong lVar5;
+  undefined1 local_18 [16];
+  
+  if (*(int *)(param_1 + 0xb8) != 0) {
+    cVar1 = FUN_180b02500(param_1,local_18);
+    if (cVar1 != '\0') {
+      iVar2 = FUN_1809f5dc0(*(undefined4 *)(param_1 + 0xb8));
+      lVar5 = (longlong)iVar2;
+      if ((*(longlong *)(*(longlong *)(param_1 + 0xb0) + lVar5 * 8) != 0) &&
+         (*(longlong *)(*(longlong *)(param_1 + 200) + lVar5 * 8) != 0)) {
+        pIVar4 = IGSObject::GetFXManager((IGSObject *)(param_1 + 0x10));
+        uVar3 = (**(code **)(*(longlong *)pIVar4 + 0x128))
+                          (pIVar4,*(undefined8 *)(*(longlong *)(param_1 + 0xb0) + lVar5 * 8),
+                           *(undefined8 *)(*(longlong *)(param_1 + 200) + lVar5 * 8),local_18,0,0,
+                           0xffffffff);
+        pIVar4 = IGSObject::GetFXManager((IGSObject *)(param_1 + 0x10));
+        (**(code **)(*(longlong *)pIVar4 + 0x300))(pIVar4,uVar3,0);
+      }
+      return 1;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02850
+ADDRESS: 180b02850
+==================================================
+
+
+void FUN_180b02850(longlong param_1,undefined8 *param_2)
+
+{
+  int iVar1;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  void *pvVar4;
+  uint uVar5;
+  void *local_48 [2];
+  void *local_38 [2];
+  
+  uVar5 = 0;
+  if (*(int *)(param_1 + 0x90) != 0) {
+    do {
+      puVar2 = (undefined8 *)
+               FUN_180009c50(*(longlong *)(param_1 + 0x88) + (ulonglong)uVar5 * 0x10,local_48,
+                             "_particle.fx");
+      puVar3 = malloc(0x20);
+      if (puVar3 != (undefined8 *)0x0) {
+        iVar1 = *(int *)(puVar2 + 1);
+        if (iVar1 == 0) {
+          *puVar3 = 0;
+          puVar3[1] = 0;
+        }
+        else {
+          *(int *)(puVar3 + 1) = iVar1;
+          *(int *)((longlong)puVar3 + 0xc) = iVar1;
+          pvVar4 = malloc((ulonglong)(iVar1 + 1));
+          *puVar3 = pvVar4;
+          memcpy(pvVar4,(void *)*puVar2,(ulonglong)(iVar1 + 1));
+        }
+      }
+      puVar2 = puVar3 + 2;
+      puVar3[3] = param_2[1];
+      *puVar2 = 0;
+      if ((undefined8 *)param_2[1] == (undefined8 *)0x0) {
+        *param_2 = puVar2;
+      }
+      else {
+        *(undefined8 *)param_2[1] = puVar2;
+      }
+      *(int *)(param_2 + 2) = *(int *)(param_2 + 2) + 1;
+      param_2[1] = puVar2;
+      free(local_48[0]);
+      local_48[0] = (void *)0x0;
+      puVar2 = (undefined8 *)
+               FUN_180009c50(*(longlong *)(param_1 + 0x88) + (ulonglong)uVar5 * 0x10,local_38,
+                             "_emiter.fx");
+      puVar3 = malloc(0x20);
+      if (puVar3 != (undefined8 *)0x0) {
+        iVar1 = *(int *)(puVar2 + 1);
+        if (iVar1 == 0) {
+          *puVar3 = 0;
+          puVar3[1] = 0;
+        }
+        else {
+          *(int *)(puVar3 + 1) = iVar1;
+          *(int *)((longlong)puVar3 + 0xc) = iVar1;
+          pvVar4 = malloc((ulonglong)(iVar1 + 1));
+          *puVar3 = pvVar4;
+          memcpy(pvVar4,(void *)*puVar2,(ulonglong)(iVar1 + 1));
+        }
+      }
+      puVar2 = puVar3 + 2;
+      puVar3[3] = param_2[1];
+      *puVar2 = 0;
+      if ((undefined8 *)param_2[1] == (undefined8 *)0x0) {
+        *param_2 = puVar2;
+      }
+      else {
+        *(undefined8 *)param_2[1] = puVar2;
+      }
+      *(int *)(param_2 + 2) = *(int *)(param_2 + 2) + 1;
+      param_2[1] = puVar2;
+      free(local_38[0]);
+      uVar5 = uVar5 + 1;
+      local_38[0] = (void *)0x0;
+    } while (uVar5 < *(uint *)(param_1 + 0x90));
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02a00
+ADDRESS: 180b02a00
+==================================================
+
+
+void FUN_180b02a00(longlong param_1)
+
+{
+  FUN_180a03110();
+  FUN_180b023a0(param_1 + -0x10);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02a20
+ADDRESS: 180b02a20
+==================================================
+
+
+longlong FUN_180b02a20(void)
+
+{
+  void *pvVar1;
+  longlong lVar2;
+  
+  pvVar1 = malloc(0xe8);
+  if (pvVar1 != (void *)0x0) {
+    lVar2 = FUN_180b02220(pvVar1);
+    if (lVar2 != 0) {
+      return lVar2 + 0x10;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02ae0
+ADDRESS: 180b02ae0
+==================================================
+
+
+undefined * FUN_180b02ae0(void)
+
+{
+  return &DAT_18130c2f0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02af0
+ADDRESS: 180b02af0
+==================================================
+
+
+undefined8 FUN_180b02af0(void)
+
+{
+  return DAT_18130c3b0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02b00
+ADDRESS: 180b02b00
+==================================================
+
+
+undefined8 * FUN_180b02b00(undefined8 *param_1)
+
+{
+  FUN_180a01250();
+  param_1[2] = &PTR_FUN_1810147c8;
+  param_1[3] = &PTR_LAB_181014f70;
+  *param_1 = &PTR_LAB_181014468;
+  param_1[4] = &PTR_LAB_181014f98;
+  param_1[8] = &PTR_LAB_181014fa8;
+  param_1[9] = &PTR_LAB_181014fc8;
+  param_1[0xc] = &PTR_LAB_181014fe0;
+  param_1[0xd] = &PTR_LAB_181015018;
+  param_1[0x11] = 0;
+  param_1[0x12] = 0;
+  param_1[0x13] = 0;
+  param_1[0x14] = 0;
+  param_1[0x15] = 0;
+  param_1[0x16] = 0;
+  *(undefined4 *)(param_1 + 0x17) = 0x45;
+  param_1[0x18] = 0;
+  param_1[0x19] = 0;
+  *(undefined4 *)(param_1 + 0x1a) = 0x45;
+  param_1[0x1b] = 0;
+  param_1[0x1c] = 0;
+  *(undefined4 *)(param_1 + 0x1d) = 0x1f;
+  param_1[0x1e] = 0;
+  param_1[0x1f] = 0;
+  *(undefined4 *)(param_1 + 0x20) = 0x1f;
+  param_1[0x21] = 0;
+  param_1[0x22] = 0;
+  *(undefined4 *)(param_1 + 0x23) = 0x1f;
+  param_1[0x24] = 0;
+  param_1[0x25] = 0;
+  *(undefined4 *)(param_1 + 0x26) = 0x1f;
+  param_1[0x27] = 0;
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02c30
+ADDRESS: 180b02c30
+==================================================
+
+
+void * FUN_180b02c30(void *param_1,uint param_2)
+
+{
+  FUN_180b02c60();
+  if ((param_2 & 1) != 0) {
+    operator_delete(param_1);
+  }
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02c60
+ADDRESS: 180b02c60
+==================================================
+
+
+void FUN_180b02c60(longlong param_1)
+
+{
+  *(undefined4 *)(param_1 + 0x128) = 0;
+  free(*(void **)(param_1 + 0x120));
+  *(undefined4 *)(param_1 + 0x110) = 0;
+  free(*(void **)(param_1 + 0x108));
+  *(undefined4 *)(param_1 + 0xf8) = 0;
+  free(*(void **)(param_1 + 0xf0));
+  *(undefined4 *)(param_1 + 0xe0) = 0;
+  free(*(void **)(param_1 + 0xd8));
+  FUN_18014c250(param_1 + 0xc0);
+  free(*(void **)(param_1 + 0xc0));
+  FUN_18014c250(param_1 + 0xa8);
+  free(*(void **)(param_1 + 0xa8));
+  free(*(void **)(param_1 + 0x98));
+  *(undefined8 *)(param_1 + 0x98) = 0;
+  free(*(void **)(param_1 + 0x88));
+  *(undefined8 *)(param_1 + 0x88) = 0;
+  FUN_180a01340(param_1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02d40
+ADDRESS: 180b02d40
+==================================================
+
+
+void FUN_180b02d40(longlong param_1)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  uVar2 = 0;
+  if (*(int *)(param_1 + 0xe0) != 0) {
+    lVar3 = 0;
+    do {
+      if (*(longlong *)(lVar3 + *(longlong *)(param_1 + 0xd8)) != 0) {
+        (**(code **)(*DAT_18127b388 + 0xd48))
+                  (DAT_18127b388,*(longlong *)(param_1 + 0xd8) + uVar2 * 8);
+      }
+      if (*(longlong *)(lVar3 + *(longlong *)(param_1 + 0xf0)) != 0) {
+        (**(code **)(*DAT_18127b388 + 0xd70))
+                  (DAT_18127b388,*(longlong *)(param_1 + 0xf0) + uVar2 * 8);
+      }
+      uVar1 = (int)uVar2 + 1;
+      uVar2 = (ulonglong)uVar1;
+      lVar3 = lVar3 + 8;
+    } while (uVar1 < *(uint *)(param_1 + 0xe0));
+  }
+  *(undefined4 *)(param_1 + 0xf8) = 0;
+  *(undefined4 *)(param_1 + 0xe0) = 0;
+  uVar2 = 0;
+  if (*(int *)(param_1 + 0x110) != 0) {
+    lVar3 = 0;
+    do {
+      if (*(longlong *)(lVar3 + *(longlong *)(param_1 + 0x108)) != 0) {
+        (**(code **)(*DAT_18127b388 + 0xd48))
+                  (DAT_18127b388,*(longlong *)(param_1 + 0x108) + uVar2 * 8);
+      }
+      if (*(longlong *)(lVar3 + *(longlong *)(param_1 + 0x120)) != 0) {
+        (**(code **)(*DAT_18127b388 + 0xd70))
+                  (DAT_18127b388,*(longlong *)(param_1 + 0x120) + uVar2 * 8);
+      }
+      uVar1 = (int)uVar2 + 1;
+      uVar2 = (ulonglong)uVar1;
+      lVar3 = lVar3 + 8;
+    } while (uVar1 < *(uint *)(param_1 + 0x110));
+  }
+  *(undefined4 *)(param_1 + 0x128) = 0;
+  *(undefined4 *)(param_1 + 0x110) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02e60
+ADDRESS: 180b02e60
+==================================================
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_180b02e60(IGSObject *param_1)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  float fVar3;
+  float fVar4;
+  
+  fVar3 = IGSObject::GetTimeDelta(param_1);
+  if (DAT_18108cb08 < fVar3) {
+    fVar3 = DAT_18108cb08;
+  }
+  DAT_1812409f0 = DAT_1812409f0 * 0x5deece66d + 0xb & 0xffffffffffff;
+  fVar4 = ((float)(int)(DAT_1812409f0 >> 0x18) * DAT_18108c8b0 * _DAT_180ca9974 + DAT_180ca9924) *
+          fVar3 + *(float *)(param_1 + 0x128);
+  uVar1 = (uint)fVar4;
+  *(float *)(param_1 + 0x128) = fVar4 - (float)(int)uVar1;
+  if (0 < (int)uVar1) {
+    uVar2 = (ulonglong)uVar1;
+    do {
+      FUN_180b032c0(param_1 + -0x10,1);
+      uVar2 = uVar2 - 1;
+    } while (uVar2 != 0);
+  }
+  DAT_1812409f0 = DAT_1812409f0 * 0x5deece66d + 0xb & 0xffffffffffff;
+  fVar3 = ((float)(int)(DAT_1812409f0 >> 0x18) * DAT_18108c8b0 * _DAT_180ca9974 + DAT_180caa114) *
+          fVar3 + *(float *)(param_1 + 300);
+  uVar1 = (uint)fVar3;
+  *(float *)(param_1 + 300) = fVar3 - (float)(int)uVar1;
+  if (0 < (int)uVar1) {
+    uVar2 = (ulonglong)uVar1;
+    do {
+      FUN_180b032c0(param_1 + -0x10,0);
+      uVar2 = uVar2 - 1;
+    } while (uVar2 != 0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b02fc0
+ADDRESS: 180b02fc0
+==================================================
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+longlong FUN_180b02fc0(longlong param_1,float *param_2,char param_3)
+
+{
+  IGSObject *this;
+  uchar uVar1;
+  ILevel *pIVar2;
+  uint7 extraout_var;
+  uint7 uVar3;
+  uint7 extraout_var_00;
+  ulonglong uVar4;
+  longlong lVar5;
+  float fVar6;
+  float fVar7;
+  float local_b8;
+  float local_b4;
+  float local_b0;
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_88 [2];
+  float local_80;
+  float local_78 [2];
+  float local_70;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined8 local_50;
+  undefined4 local_48;
+  undefined8 local_38;
+  undefined4 local_30;
+  
+  this = (IGSObject *)(param_1 + 0x10);
+  pIVar2 = IGSObject::GetLevel(this);
+  (**(code **)(*(longlong *)pIVar2 + 0x380))(pIVar2,local_88);
+  pIVar2 = IGSObject::GetLevel(this);
+  (**(code **)(*(longlong *)pIVar2 + 0x388))(pIVar2,&local_b8);
+  local_b4 = 0.0;
+  if (((DAT_180ca990c < (float)((uint)local_b8 & DAT_18108c740)) || (DAT_180ca990c < 0.0)) ||
+     (uVar3 = extraout_var, DAT_180ca990c < (float)((uint)local_b0 & DAT_18108c740))) {
+    fVar6 = SQRT(local_b0 * local_b0 + local_b8 * local_b8);
+    if (DAT_18108c738 < fVar6) {
+      fVar6 = DAT_180ca527c / fVar6;
+      local_b8 = local_b8 * fVar6;
+      local_b0 = local_b0 * fVar6;
+      local_b4 = fVar6 * 0.0;
+    }
+    uVar4 = DAT_1812409f0 * 0x5deece66d + 0xb & 0xffffffffffff;
+    DAT_1812409f0 = uVar4 * 0x5deece66d + 0xb & 0xffffffffffff;
+    fVar6 = (float)(int)(DAT_1812409f0 >> 0x18) * DAT_18108c8b0;
+    if (param_3 == '\0') {
+      fVar6 = fVar6 * DAT_180ca9918 + DAT_180ca9df8;
+    }
+    else {
+      fVar6 = fVar6 * DAT_181269078 + DAT_180ca9b10;
+    }
+    (**(code **)(*DAT_18127b388 + 0x80))
+              (DAT_18127b388,local_78,&local_b8,
+               (float)(int)(uVar4 >> 0x18) * DAT_18108c8b0 * DAT_180ca9bac - _DAT_1812702d0,
+               &DAT_181241e00);
+    fVar7 = local_78[0] * fVar6 + local_88[0];
+    fVar6 = local_80 + local_70 * fVar6;
+    pIVar2 = IGSObject::GetLevel(this);
+    local_a4 = ILevel::TerrainHeight(pIVar2,fVar7,fVar6);
+    lVar5 = 0;
+    local_94 = local_a4 + DAT_180ca9918;
+    local_50 = 0;
+    local_48 = 0xffffffff;
+    local_38 = 0;
+    local_60 = DAT_181241e18;
+    local_54 = DAT_181241e18;
+    local_68 = DAT_181241e10;
+    local_64 = DAT_181241e14;
+    local_5c = DAT_181241e10;
+    local_30 = 0;
+    local_58 = DAT_181241e14;
+    local_a8 = fVar7;
+    local_a0 = fVar6;
+    local_98 = fVar7;
+    local_90 = fVar6;
+    uVar1 = IGSObject::Raytrace(this,'\x16',(SCollision *)&local_68,(vec3 *)&local_98,
+                                (vec3 *)&local_a8,0,(IControlObject *)0x0,0,0,0);
+    *param_2 = local_a8;
+    param_2[1] = local_a4;
+    param_2[2] = local_a0;
+    uVar3 = extraout_var_00;
+    if ((short)local_30 != 3) {
+      if ((uVar1 == '\x10') || (uVar1 == '\0')) {
+        lVar5 = 1;
+      }
+      return lVar5;
+    }
+  }
+  return (ulonglong)uVar3 << 8;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b032c0
+ADDRESS: 180b032c0
+==================================================
+
+
+undefined8 FUN_180b032c0(longlong param_1,char param_2)
+
+{
+  IGSObject *this;
+  char cVar1;
+  int iVar2;
+  undefined4 uVar3;
+  ILevel *pIVar4;
+  IFXManager *pIVar5;
+  longlong lVar6;
+  longlong lVar7;
+  longlong lVar8;
+  float local_48;
+  float local_44;
+  float local_40;
+  undefined1 local_38 [16];
+  float local_28;
+  float local_24;
+  float local_20;
+  
+  if ((*(int *)(param_1 + 0xe0) == 0) ||
+     (cVar1 = FUN_180b02fc0(param_1,local_38,param_2), cVar1 == '\0')) {
+    return 0;
+  }
+  this = (IGSObject *)(param_1 + 0x10);
+  pIVar4 = IGSObject::GetLevel(this);
+  (**(code **)(*(longlong *)pIVar4 + 0x388))(pIVar4,&local_28);
+  local_48 = DAT_181241e08 * local_24 - DAT_181241e04 * local_20;
+  local_40 = DAT_181241e04 * local_28 - DAT_181241e00 * local_24;
+  local_44 = DAT_181241e00 * local_20 - DAT_181241e08 * local_28;
+  if (param_2 == '\0') {
+    if (*(int *)(param_1 + 0x110) == 0) {
+      return 0;
+    }
+    iVar2 = FUN_1809f5dc0();
+    lVar7 = (longlong)iVar2;
+    if (*(longlong *)(*(longlong *)(param_1 + 0x108) + lVar7 * 8) == 0) {
+      return 1;
+    }
+    if (*(longlong *)(*(longlong *)(param_1 + 0x120) + lVar7 * 8) == 0) {
+      return 1;
+    }
+    pIVar5 = IGSObject::GetFXManager(this);
+    lVar8 = *(longlong *)(param_1 + 0x120);
+    lVar6 = *(longlong *)(param_1 + 0x108);
+  }
+  else {
+    if (*(int *)(param_1 + 0xe0) == 0) {
+      return 0;
+    }
+    iVar2 = FUN_1809f5dc0();
+    lVar7 = (longlong)iVar2;
+    if (*(longlong *)(*(longlong *)(param_1 + 0xd8) + lVar7 * 8) == 0) {
+      return 1;
+    }
+    if (*(longlong *)(*(longlong *)(param_1 + 0xf0) + lVar7 * 8) == 0) {
+      return 1;
+    }
+    pIVar5 = IGSObject::GetFXManager(this);
+    lVar8 = *(longlong *)(param_1 + 0xf0);
+    lVar6 = *(longlong *)(param_1 + 0xd8);
+  }
+  uVar3 = (**(code **)(*(longlong *)pIVar5 + 0x128))
+                    (pIVar5,*(undefined8 *)(lVar6 + lVar7 * 8),*(undefined8 *)(lVar8 + lVar7 * 8),
+                     local_38,0,0,0xffffffff);
+  pIVar5 = IGSObject::GetFXManager(this);
+  (**(code **)(*(longlong *)pIVar5 + 0x230))(pIVar5,uVar3,local_38,&DAT_181241e00,&local_48);
+  pIVar5 = IGSObject::GetFXManager(this);
+  (**(code **)(*(longlong *)pIVar5 + 0x300))(pIVar5,uVar3,0);
+  return 1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b034e0
+ADDRESS: 180b034e0
+==================================================
+
+
+void FUN_180b034e0(longlong param_1,undefined8 *param_2)
+
+{
+  int iVar1;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  void *pvVar4;
+  uint uVar5;
+  void *local_48 [2];
+  void *local_38 [2];
+  
+  uVar5 = 0;
+  if (*(int *)(param_1 + 0xa0) != 0) {
+    do {
+      puVar2 = (undefined8 *)
+               FUN_180009c50(*(longlong *)(param_1 + 0x98) + (ulonglong)uVar5 * 0x10,local_48,
+                             "_particle.fx");
+      puVar3 = malloc(0x20);
+      if (puVar3 != (undefined8 *)0x0) {
+        iVar1 = *(int *)(puVar2 + 1);
+        if (iVar1 == 0) {
+          *puVar3 = 0;
+          puVar3[1] = 0;
+        }
+        else {
+          *(int *)(puVar3 + 1) = iVar1;
+          *(int *)((longlong)puVar3 + 0xc) = iVar1;
+          pvVar4 = malloc((ulonglong)(iVar1 + 1));
+          *puVar3 = pvVar4;
+          memcpy(pvVar4,(void *)*puVar2,(ulonglong)(iVar1 + 1));
+        }
+      }
+      puVar2 = puVar3 + 2;
+      puVar3[3] = param_2[1];
+      *puVar2 = 0;
+      if ((undefined8 *)param_2[1] == (undefined8 *)0x0) {
+        *param_2 = puVar2;
+      }
+      else {
+        *(undefined8 *)param_2[1] = puVar2;
+      }
+      *(int *)(param_2 + 2) = *(int *)(param_2 + 2) + 1;
+      param_2[1] = puVar2;
+      free(local_48[0]);
+      local_48[0] = (void *)0x0;
+      puVar2 = (undefined8 *)
+               FUN_180009c50(*(longlong *)(param_1 + 0x98) + (ulonglong)uVar5 * 0x10,local_38,
+                             "_emiter.fx");
+      puVar3 = malloc(0x20);
+      if (puVar3 != (undefined8 *)0x0) {
+        iVar1 = *(int *)(puVar2 + 1);
+        if (iVar1 == 0) {
+          *puVar3 = 0;
+          puVar3[1] = 0;
+        }
+        else {
+          *(int *)(puVar3 + 1) = iVar1;
+          *(int *)((longlong)puVar3 + 0xc) = iVar1;
+          pvVar4 = malloc((ulonglong)(iVar1 + 1));
+          *puVar3 = pvVar4;
+          memcpy(pvVar4,(void *)*puVar2,(ulonglong)(iVar1 + 1));
+        }
+      }
+      puVar2 = puVar3 + 2;
+      puVar3[3] = param_2[1];
+      *puVar2 = 0;
+      if ((undefined8 *)param_2[1] == (undefined8 *)0x0) {
+        *param_2 = puVar2;
+      }
+      else {
+        *(undefined8 *)param_2[1] = puVar2;
+      }
+      *(int *)(param_2 + 2) = *(int *)(param_2 + 2) + 1;
+      param_2[1] = puVar2;
+      free(local_38[0]);
+      uVar5 = uVar5 + 1;
+      local_38[0] = (void *)0x0;
+    } while (uVar5 < *(uint *)(param_1 + 0xa0));
+  }
+  uVar5 = 0;
+  if (*(int *)(param_1 + 0xb8) != 0) {
+    do {
+      puVar2 = (undefined8 *)
+               FUN_180009c50(*(longlong *)(param_1 + 0xb0) + (ulonglong)uVar5 * 0x10,local_38,
+                             "_particle.fx");
+      puVar3 = malloc(0x20);
+      if (puVar3 != (undefined8 *)0x0) {
+        iVar1 = *(int *)(puVar2 + 1);
+        if (iVar1 == 0) {
+          *puVar3 = 0;
+          puVar3[1] = 0;
+        }
+        else {
+          *(int *)(puVar3 + 1) = iVar1;
+          *(int *)((longlong)puVar3 + 0xc) = iVar1;
+          pvVar4 = malloc((ulonglong)(iVar1 + 1));
+          *puVar3 = pvVar4;
+          memcpy(pvVar4,(void *)*puVar2,(ulonglong)(iVar1 + 1));
+        }
+      }
+      puVar2 = puVar3 + 2;
+      puVar3[3] = param_2[1];
+      *puVar2 = 0;
+      if ((undefined8 *)param_2[1] == (undefined8 *)0x0) {
+        *param_2 = puVar2;
+      }
+      else {
+        *(undefined8 *)param_2[1] = puVar2;
+      }
+      *(int *)(param_2 + 2) = *(int *)(param_2 + 2) + 1;
+      param_2[1] = puVar2;
+      free(local_38[0]);
+      local_38[0] = (void *)0x0;
+      puVar2 = (undefined8 *)
+               FUN_180009c50(*(longlong *)(param_1 + 0xb0) + (ulonglong)uVar5 * 0x10,local_48,
+                             "_emiter.fx");
+      puVar3 = malloc(0x20);
+      if (puVar3 != (undefined8 *)0x0) {
+        iVar1 = *(int *)(puVar2 + 1);
+        if (iVar1 == 0) {
+          *puVar3 = 0;
+          puVar3[1] = 0;
+        }
+        else {
+          *(int *)(puVar3 + 1) = iVar1;
+          *(int *)((longlong)puVar3 + 0xc) = iVar1;
+          pvVar4 = malloc((ulonglong)(iVar1 + 1));
+          *puVar3 = pvVar4;
+          memcpy(pvVar4,(void *)*puVar2,(ulonglong)(iVar1 + 1));
+        }
+      }
+      puVar2 = puVar3 + 2;
+      puVar3[3] = param_2[1];
+      *puVar2 = 0;
+      if ((undefined8 *)param_2[1] == (undefined8 *)0x0) {
+        *param_2 = puVar2;
+      }
+      else {
+        *(undefined8 *)param_2[1] = puVar2;
+      }
+      *(int *)(param_2 + 2) = *(int *)(param_2 + 2) + 1;
+      param_2[1] = puVar2;
+      free(local_48[0]);
+      uVar5 = uVar5 + 1;
+      local_48[0] = (void *)0x0;
+    } while (uVar5 < *(uint *)(param_1 + 0xb8));
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b037f0
+ADDRESS: 180b037f0
+==================================================
+
+
+void FUN_180b037f0(longlong param_1)
+
+{
+  FUN_180a03110();
+  FUN_180b02d40(param_1 + -0x10);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03810
+ADDRESS: 180b03810
+==================================================
+
+
+longlong FUN_180b03810(void)
+
+{
+  void *pvVar1;
+  longlong lVar2;
+  
+  pvVar1 = malloc(0x140);
+  if (pvVar1 != (void *)0x0) {
+    lVar2 = FUN_180b02b00(pvVar1);
+    if (lVar2 != 0) {
+      return lVar2 + 0x10;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b038f0
+ADDRESS: 180b038f0
+==================================================
+
+
+IGSObject * FUN_180b038f0(IGSObject *param_1)
+
+{
+  IGSObject::IGSObject(param_1);
+  *(undefined8 *)(param_1 + 0x40) = 0;
+  param_1[0x48] = (IGSObject)0x0;
+  param_1[0x50] = (IGSObject)0x0;
+  *(undefined ***)param_1 = &PTR_FUN_181015178;
+  *(undefined ***)(param_1 + 8) = &PTR_LAB_181015920;
+  *(undefined ***)(param_1 + 0x10) = &PTR_LAB_181015948;
+  *(undefined ***)(param_1 + 0x30) = &PTR_LAB_181015958;
+  *(undefined ***)(param_1 + 0x38) = &PTR_LAB_181015978;
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03950
+ADDRESS: 180b03950
+==================================================
+
+
+undefined8 * FUN_180b03950(undefined8 *param_1,uint param_2)
+
+{
+  *param_1 = &PTR_FUN_181015178;
+  param_1[1] = &PTR_LAB_181015920;
+  param_1[2] = &PTR_LAB_181015948;
+  param_1[6] = &PTR_LAB_181015958;
+  param_1[7] = &PTR_LAB_181015978;
+  FUN_1809fd900();
+  if ((param_2 & 1) != 0) {
+    operator_delete(param_1);
+  }
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b039c0
+ADDRESS: 180b039c0
+==================================================
+
+
+void FUN_180b039c0(IGSObject *param_1)
+
+{
+  int iVar1;
+  
+  if (param_1[0x50] == (IGSObject)0x0) {
+    param_1[0x50] = (IGSObject)0x1;
+    IGSObject::RegisterJoyButtonRequest(param_1,true);
+    IGSObject::RegisterJoyAxisRequest(param_1,true);
+    iVar1 = 0;
+    do {
+      (**(code **)(*DAT_18127b388 + 0x448))(DAT_18127b388,iVar1,0);
+      iVar1 = iVar1 + 1;
+    } while (iVar1 < 4);
+    (**(code **)(*DAT_18127b388 + 0x538))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03a30
+ADDRESS: 180b03a30
+==================================================
+
+
+void FUN_180b03a30(IGSObject *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  if (param_1[0x50] != (IGSObject)0x0) {
+    param_1[0x50] = (IGSObject)0x0;
+    IGSObject::UnregisterJoyButtonRequest(param_1,true);
+    IGSObject::UnregisterJoyAxisRequest(param_1,true);
+    (**(code **)(*DAT_18127b388 + 0x538))();
+    iVar2 = 0;
+    do {
+      iVar1 = (**(code **)(*DAT_18127b388 + 0x11f0))();
+      (**(code **)(*DAT_18127b388 + 0x448))(DAT_18127b388,iVar2,iVar2 != iVar1);
+      iVar2 = iVar2 + 1;
+    } while (iVar2 < 4);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03ab0
+ADDRESS: 180b03ab0
+==================================================
+
+
+void FUN_180b03ab0(undefined8 param_1,undefined4 param_2,int param_3,char param_4)
+
+{
+  char cVar1;
+  bool bVar2;
+  
+  cVar1 = (**(code **)(*DAT_18127b388 + 0x16b0))();
+  if (cVar1 == '\0') {
+    bVar2 = param_3 == 0xf01;
+  }
+  else {
+    bVar2 = param_3 == 0xf00;
+  }
+  if ((bVar2) && (param_4 == '\0')) {
+    FUN_180b03b20(param_1,param_2);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03b20
+ADDRESS: 180b03b20
+==================================================
+
+
+void FUN_180b03b20(longlong *param_1,undefined4 param_2)
+
+{
+  TYPE TVar1;
+  undefined4 uVar2;
+  Settings *this;
+  undefined8 uVar3;
+  undefined1 local_58 [4];
+  undefined4 local_54;
+  char *local_50;
+  char *local_48;
+  undefined4 local_40;
+  char *local_38;
+  void *local_30;
+  undefined8 local_28;
+  
+  this = Log::Settings::Instance();
+  TVar1 = Log::Settings::GetCategoryLevel(this,"Input");
+  if (3 < (int)TVar1) {
+    local_54 = 4;
+    local_48 = 
+    "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\games\\GameFPP\\Game\\Tcr\\ReconnectControllerHelper.cpp"
+    ;
+    local_38 = "ReconnectControllerHelper::OnUsedJoy";
+    local_50 = "Input";
+    local_58[0] = 1;
+    local_40 = 0x4c;
+    local_30 = (void *)0x0;
+    local_28 = 0;
+    uVar3 = FUN_180bbeb20(local_58,"[%s] ");
+    uVar2 = (**(code **)(*DAT_18127b388 + 0x11f0))();
+    FUN_180bbeba0(uVar3,"switch controller from %d to %d\n",uVar2,param_2);
+    free(local_30);
+    local_30 = (void *)0x0;
+  }
+  (**(code **)(*DAT_18127b388 + 0x11e8))(DAT_18127b388,param_2);
+  FUN_180b00ee0(DAT_18127c2a8 + 0x140);
+  (**(code **)(*param_1 + 0x758))(param_1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03c40
+ADDRESS: 180b03c40
+==================================================
+
+
+void FUN_180b03c40(void)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = malloc(0x58);
+  if (pvVar1 == (void *)0x0) {
+    return;
+  }
+  FUN_180b038f0(pvVar1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03c90
+ADDRESS: 180b03c90
+==================================================
+
+
+IGSObject * FUN_180b03c90(IGSObject *param_1)
+
+{
+  IGSObject::IGSObject(param_1);
+  *(undefined8 *)(param_1 + 0x40) = 0;
+  param_1[0x48] = (IGSObject)0x0;
+  *(undefined2 *)(param_1 + 0x50) = 0;
+  *(undefined ***)param_1 = &PTR_FUN_1810159d8;
+  param_1[0x52] = (IGSObject)0x0;
+  *(undefined ***)(param_1 + 8) = &PTR_LAB_181016180;
+  *(undefined8 *)(param_1 + 0x54) = 0xffffffffbf800000;
+  *(undefined ***)(param_1 + 0x10) = &PTR_LAB_1810161a8;
+  *(undefined2 *)(param_1 + 0x5c) = 0;
+  *(undefined ***)(param_1 + 0x30) = &PTR_LAB_1810161b8;
+  param_1[0x5e] = (IGSObject)0x0;
+  *(undefined ***)(param_1 + 0x38) = &PTR_LAB_1810161d8;
+  *(undefined4 *)(param_1 + 0x60) = 0xbf800000;
+  param_1[100] = (IGSObject)0x0;
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03d20
+ADDRESS: 180b03d20
+==================================================
+
+
+undefined8 * FUN_180b03d20(undefined8 *param_1,uint param_2)
+
+{
+  *param_1 = &PTR_FUN_1810159d8;
+  param_1[1] = &PTR_LAB_181016180;
+  param_1[2] = &PTR_LAB_1810161a8;
+  param_1[6] = &PTR_LAB_1810161b8;
+  param_1[7] = &PTR_LAB_1810161d8;
+  FUN_1809fd900();
+  if ((param_2 & 1) != 0) {
+    operator_delete(param_1);
+  }
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03db0
+ADDRESS: 180b03db0
+==================================================
+
+
+void FUN_180b03db0(longlong param_1,int param_2,int param_3,char param_4)
+
+{
+  char cVar1;
+  bool bVar2;
+  float fVar3;
+  
+  if ((*(char *)(param_1 + 0x52) != '\0') &&
+     (fVar3 = (float)(**(code **)(*DAT_18127b388 + 200))(),
+     DAT_180ca527c <= fVar3 - *(float *)(param_1 + 0x54))) {
+    if (param_4 == '\0') {
+      if (*(int *)(param_1 + 0x58) != param_2) {
+        return;
+      }
+    }
+    else {
+      *(int *)(param_1 + 0x58) = param_2;
+    }
+    cVar1 = (**(code **)(*DAT_18127b388 + 0x16b0))();
+    if (cVar1 == '\0') {
+      bVar2 = param_3 == 0xf01;
+    }
+    else {
+      bVar2 = param_3 == 0xf00;
+    }
+    if ((bVar2) && (param_4 == '\0')) {
+      *(undefined1 *)(param_1 + 0x5c) = 1;
+    }
+    else {
+      cVar1 = (**(code **)(*DAT_18127b388 + 0x16b0))();
+      if (cVar1 == '\0') {
+        bVar2 = param_3 == 0xf00;
+      }
+      else {
+        bVar2 = param_3 == 0xf01;
+      }
+      if ((bVar2) && (param_4 == '\0')) {
+        *(undefined1 *)(param_1 + 0x5d) = 1;
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03e90
+ADDRESS: 180b03e90
+==================================================
+
+
+void FUN_180b03e90(void)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = malloc(0x68);
+  if (pvVar1 == (void *)0x0) {
+    return;
+  }
+  FUN_180b03c90(pvVar1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03ee0
+ADDRESS: 180b03ee0
+==================================================
+
+
+undefined * FUN_180b03ee0(void)
+
+{
+  return &DAT_18130c8e0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03ef0
+ADDRESS: 180b03ef0
+==================================================
+
+
+undefined8 FUN_180b03ef0(void)
+
+{
+  return DAT_18130c9a0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03f00
+ADDRESS: 180b03f00
+==================================================
+
+
+void FUN_180b03f00(longlong param_1)
+
+{
+  if (param_1 == 0) {
+                    /* WARNING: Could not recover jumptable at 0x000180b03f17. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (**(code **)(lRam0000000000000000 + 0x3a0))();
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000180b03f0d. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(longlong *)(param_1 + -0x10) + 0x3a0))(param_1 + -0x10);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b03f20
+ADDRESS: 180b03f20
+==================================================
+
+
+void FUN_180b03f20(IControlObject *param_1)
+
+{
+  char cVar1;
+  int iVar2;
+  undefined1 *puVar3;
+  undefined1 *_Memory;
+  float fVar4;
+  float fVar5;
+  undefined1 *local_b8;
+  undefined8 local_b0;
+  void *local_a8;
+  undefined8 local_a0;
+  undefined1 local_97;
+  undefined1 local_78;
+  
+  (**(code **)(*(longlong *)param_1 + 0x3b0))();
+  if ((DAT_18127c2e7 == '\0') || (param_1[0xe8] != (IControlObject)0x0)) goto LAB_180b04040;
+  cVar1 = FUN_180a21230(param_1);
+  if (cVar1 == '\0') goto LAB_180b04040;
+  local_b8 = (undefined1 *)0x0;
+  local_b0 = 0;
+  _Memory = (undefined1 *)0x0;
+  if (*(int *)(param_1 + 0x140) != 0) {
+    iVar2 = FUN_1809f5dc0();
+    FUN_180018320(&local_b8,(longlong)iVar2 * 0x10 + *(longlong *)(param_1 + 0x138));
+    if ((int)local_b0 != 0) {
+      FUN_180a21280(param_1);
+      if (*(float *)(param_1 + 0xec) <= *(float *)(param_1 + 200) &&
+          *(float *)(param_1 + 200) != *(float *)(param_1 + 0xec)) {
+        local_a8 = (void *)0x0;
+        local_a0 = 0;
+        FUN_180042450(&local_a8);
+        _Memory = local_b8;
+        puVar3 = &DAT_180ca1140;
+        if (local_b8 != (undefined1 *)0x0) {
+          puVar3 = local_b8;
+        }
+        FUN_180018240(&local_a8,puVar3);
+        local_97 = 0;
+        local_78 = 1;
+        iVar2 = IControlObject::PlaySound3D
+                          (param_1,(SSoundParameters *)&local_a8,(vec3 *)&DAT_18127c670);
+        *(int *)(param_1 + 0x154) = iVar2;
+        free(local_a8);
+        goto LAB_180b0402f;
+      }
+    }
+    _Memory = local_b8;
+  }
+LAB_180b0402f:
+  free(_Memory);
+LAB_180b04040:
+  fVar4 = IControlObject::GetSoundDuration(param_1,*(int *)(param_1 + 0x154));
+  fVar5 = (float)(**(code **)(*(longlong *)param_1 + 0x390))(param_1);
+  IGSObject::CallMethodIn((IGSObject *)(param_1 + 0x10),(CRTTIVoidMethod *)&DAT_18130cac8,fVar4);
+                    /* WARNING: Could not recover jumptable at 0x000180b040a9. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IControlObject::CallMethodInMinMax
+            (param_1,(CRTTIVoidMethod *)&DAT_18130c8b8,fVar5 + fVar4,fVar5 + fVar4 + DAT_180ca999c);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b040b0
+ADDRESS: 180b040b0
+==================================================
+
+
+void FUN_180b040b0(longlong param_1)
+
+{
+  bool bVar1;
+  
+  if ((*(int *)(param_1 + 0x154) != 0) &&
+     (bVar1 = IGSObject::SoundIsPlaying((IGSObject *)(param_1 + 0x10),*(int *)(param_1 + 0x154)),
+     bVar1)) {
+    IGSObject::StopSound((IGSObject *)(param_1 + 0x10),*(int *)(param_1 + 0x154),0.0);
+    *(undefined4 *)(param_1 + 0x154) = 0;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04100
+ADDRESS: 180b04100
+==================================================
+
+
+longlong FUN_180b04100(void)
+
+{
+  void *pvVar1;
+  longlong lVar2;
+  
+  pvVar1 = malloc(0x158);
+  if (pvVar1 != (void *)0x0) {
+    lVar2 = FUN_180b04140(pvVar1);
+    if (lVar2 != 0) {
+      return lVar2 + 0x10;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04140
+ADDRESS: 180b04140
+==================================================
+
+
+undefined8 * FUN_180b04140(undefined8 *param_1)
+
+{
+  FUN_180a89ea0();
+  param_1[2] = &PTR_FUN_181016608;
+  param_1[3] = &PTR_LAB_181016db0;
+  *param_1 = &PTR_LAB_181016248;
+  param_1[4] = &PTR_LAB_181016dd8;
+  param_1[8] = &PTR_LAB_181016de8;
+  param_1[9] = &PTR_LAB_181016e08;
+  param_1[0xc] = &PTR_LAB_181016e20;
+  param_1[0xd] = &PTR_LAB_181016e58;
+  param_1[0x17] = &PTR_LAB_181016ea8;
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04240
+ADDRESS: 180b04240
+==================================================
+
+
+undefined * FUN_180b04240(void)
+
+{
+  return &DAT_18130caf0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04250
+ADDRESS: 180b04250
+==================================================
+
+
+undefined8 FUN_180b04250(void)
+
+{
+  return DAT_18130cbb0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04260
+ADDRESS: 180b04260
+==================================================
+
+
+undefined1 FUN_180b04260(longlong param_1)
+
+{
+  char cVar1;
+  
+  if ((((*(char *)(param_1 + 0xe8) == '\0') && (DAT_18127c2e8 == '\0')) && (DAT_18127c2e7 != '\0'))
+     && (*(float *)(param_1 + 0xec) <=
+         *(float *)(param_1 + 0xe4) * DAT_18123b9ac + *(float *)(param_1 + 200))) {
+    cVar1 = FUN_180a21230();
+    if (cVar1 != '\0') {
+      return 0;
+    }
+  }
+  return 1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b042c0
+ADDRESS: 180b042c0
+==================================================
+
+
+longlong FUN_180b042c0(void)
+
+{
+  void *pvVar1;
+  longlong lVar2;
+  
+  pvVar1 = malloc(0x130);
+  if (pvVar1 != (void *)0x0) {
+    lVar2 = FUN_180b04300(pvVar1);
+    if (lVar2 != 0) {
+      return lVar2 + 0x10;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04300
+ADDRESS: 180b04300
+==================================================
+
+
+undefined8 * FUN_180b04300(undefined8 *param_1)
+
+{
+  FUN_180a5cdc0();
+  param_1[2] = &PTR_FUN_1810172e8;
+  param_1[3] = &PTR_LAB_181017a90;
+  *param_1 = &PTR_LAB_181016f38;
+  param_1[4] = &PTR_LAB_181017ab8;
+  param_1[8] = &PTR_LAB_181017ac8;
+  param_1[9] = &PTR_LAB_181017ae8;
+  param_1[0xc] = &PTR_LAB_181017b00;
+  param_1[0xd] = &PTR_LAB_181017b38;
+  param_1[0x17] = &PTR_LAB_181017b88;
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04420
+ADDRESS: 180b04420
+==================================================
+
+
+void FUN_180b04420(void)
+
+{
+  FUN_180b04550(0xa0);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04430
+ADDRESS: 180b04430
+==================================================
+
+
+undefined8 * FUN_180b04430(undefined8 *param_1)
+
+{
+  FUN_1809fe1b0();
+  param_1[3] = &PTR_LAB_181017d38;
+  param_1[5] = &PTR_FUN_181018098;
+  *param_1 = &PTR_LAB_181017c58;
+  param_1[6] = &PTR_LAB_181018840;
+  *(undefined4 *)(param_1 + 0x19) = 0xbe99999a;
+  param_1[7] = &PTR_LAB_181018868;
+  param_1[0xb] = &PTR_LAB_181018878;
+  param_1[0xc] = &PTR_LAB_181018898;
+  param_1[0xf] = &PTR_LAB_1810188b0;
+  param_1[0x10] = &PTR_LAB_1810188e8;
+  param_1[0x14] = &PTR_LAB_181018938;
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b044d0
+ADDRESS: 180b044d0
+==================================================
+
+
+void FUN_180b044d0(longlong param_1)
+
+{
+  FUN_1809fe9e0();
+  IControlObject::ClearFlag((IControlObject *)(param_1 + -0x10),0xb8020);
+                    /* WARNING: Could not recover jumptable at 0x000180b044f8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IModelObject::EnableRendering((IModelObject *)(param_1 + -0x28),false);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04510
+ADDRESS: 180b04510
+==================================================
+
+
+longlong FUN_180b04510(void)
+
+{
+  void *pvVar1;
+  longlong lVar2;
+  
+  pvVar1 = malloc(0xd0);
+  if (pvVar1 != (void *)0x0) {
+    lVar2 = FUN_180b04430(pvVar1);
+    if (lVar2 != 0) {
+      return lVar2 + 0x28;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04550
+ADDRESS: 180b04550
+==================================================
+
+
+CRTTIField * FUN_180b04550(undefined4 param_1)
+
+{
+  bool bVar1;
+  CRTTIFieldFloat *this;
+  char *pcVar2;
+  
+  this = malloc(0xa8);
+  if (this == (CRTTIFieldFloat *)0x0) {
+    this = (CRTTIFieldFloat *)0x0;
+  }
+  else {
+    CRTTIFieldFloat::CRTTIFieldFloat(this);
+    *(undefined4 *)(this + 0x90) = param_1;
+    *(undefined ***)this = &PTR_LAB_180ca2598;
+    *(undefined8 *)(this + 0x98) = 0;
+    *(undefined8 *)(this + 0xa0) = 0;
+  }
+  bVar1 = CRTTIField::Initialize
+                    ((CRTTIField *)this,"fShadowInfluence","f:EDIT;e:EDIT;c:ShadowFieldObject;",'\0'
+                    );
+  if (!bVar1) {
+    pcVar2 = CRTTI::GetClassNameA((CRTTI *)&DAT_18130cce0);
+    _CLog(1,"EXIT",
+          "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine/Interfaces/rtti/RTTIFieldNativeScript.h"
+          ,0x4ac,3,0,"RTTI FATAL ERROR %s.%s: %s",pcVar2,"fShadowInfluence",
+          "f:EDIT;e:EDIT;c:ShadowFieldObject;");
+  }
+  CRTTI::AddField((CRTTI *)&DAT_18130cce0,(CRTTIField *)this);
+  return (CRTTIField *)this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b046f0
+ADDRESS: 180b046f0
+==================================================
+
+
+undefined8 FUN_180b046f0(longlong param_1,undefined8 param_2)
+
+{
+  IModelObject::GetMeshName((IModelObject *)(param_1 + -0x308));
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04890
+ADDRESS: 180b04890
+==================================================
+
+
+undefined4 FUN_180b04890(longlong param_1)
+
+{
+  longlong lVar1;
+  
+  lVar1 = (**(code **)(*(longlong *)(param_1 + -0x2e0) + 0x10))();
+  return *(undefined4 *)(lVar1 + 0xb0);
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b048b0
+ADDRESS: 180b048b0
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x000180b048e0) */
+
+undefined8 * FUN_180b048b0(undefined8 param_1,undefined8 *param_2)
+
+{
+  char *pcVar1;
+  void *_Dst;
+  uint uVar2;
+  
+  uVar2 = 0;
+  pcVar1 = "BirdBoid";
+  do {
+    if (*pcVar1 == '\0') break;
+    uVar2 = uVar2 + 1;
+    pcVar1 = pcVar1 + 1;
+  } while (uVar2 != 0xffffffff);
+  *(uint *)((longlong)param_2 + 0xc) = uVar2;
+  *(uint *)(param_2 + 1) = uVar2;
+  if (uVar2 == 0) {
+    *param_2 = 0;
+    return param_2;
+  }
+  _Dst = malloc((ulonglong)(uVar2 + 1));
+  *param_2 = _Dst;
+  memcpy(_Dst,"BirdBoid",(ulonglong)uVar2);
+  *(undefined1 *)((ulonglong)uVar2 + (longlong)_Dst) = 0;
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04940
+ADDRESS: 180b04940
+==================================================
+
+
+undefined * FUN_180b04940(void)
+
+{
+  return &DAT_18130d0e0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04950
+ADDRESS: 180b04950
+==================================================
+
+
+undefined8 FUN_180b04950(void)
+
+{
+  return DAT_18130d1a0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04960
+ADDRESS: 180b04960
+==================================================
+
+
+void FUN_180b04960(void)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000180b0496e. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  CRTTI::AddInterface((CRTTI *)&DAT_18130d0e0,(CRTTI *)&DAT_18130bf10);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04980
+ADDRESS: 180b04980
+==================================================
+
+
+void FUN_180b04980(longlong param_1)
+
+{
+  if (param_1 == 0) {
+                    /* WARNING: Could not recover jumptable at 0x000180b04997. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (**(code **)(lRam0000000000000000 + 0x490))();
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000180b0498d. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(longlong *)(param_1 + -0x28) + 0x490))(param_1 + -0x28);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b049a0
+ADDRESS: 180b049a0
+==================================================
+
+
+undefined8 * FUN_180b049a0(undefined8 *param_1)
+
+{
+  FUN_180b05c60();
+  *param_1 = &PTR_LAB_181018a38;
+  param_1[3] = &PTR_LAB_181018ed8;
+  param_1[5] = &PTR_FUN_181019238;
+  param_1[6] = &PTR_LAB_1810199e0;
+  param_1[7] = &PTR_LAB_181019a08;
+  param_1[0xb] = &PTR_LAB_181019a18;
+  param_1[0xc] = &PTR_LAB_181019a38;
+  param_1[0xf] = &PTR_LAB_181019a50;
+  param_1[0x10] = &PTR_LAB_181019a88;
+  param_1[0x14] = &PTR_LAB_181019ad8;
+  param_1[0x19] = &PTR_LAB_181019b28;
+  param_1[0x3a] = &PTR_LAB_181019b68;
+  param_1[0x61] = &PTR_LAB_181019ba8;
+  param_1[0x7b] = &PTR_LAB_181019d78;
+  param_1[0x7c] = 0;
+  param_1[0x7d] = 0;
+  FUN_180018320(param_1 + 0x15,&DAT_18130d2f0);
+  *(undefined8 *)((longlong)param_1 + 0x3f4) = 0;
+  *(undefined4 *)(param_1 + 0x7e) = 0;
+  *(undefined1 *)((longlong)param_1 + 0x3fc) = 1;
+  FUN_180018240(param_1 + 0x7c,"Data/OdePhysics/Ragdoll/EagleRagdoll.phx");
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04ac0
+ADDRESS: 180b04ac0
+==================================================
+
+
+void * FUN_180b04ac0(void *param_1,uint param_2)
+
+{
+  FUN_180b04af0();
+  if ((param_2 & 1) != 0) {
+    operator_delete(param_1);
+  }
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04af0
+ADDRESS: 180b04af0
+==================================================
+
+
+void FUN_180b04af0(longlong param_1)
+
+{
+  free(*(void **)(param_1 + 0x3e0));
+  *(undefined8 *)(param_1 + 0x3e0) = 0;
+  IObject::~IObject((IObject *)(param_1 + 0x3d8));
+  *(undefined4 *)(param_1 + 0x380) = 0;
+  free(*(void **)(param_1 + 0x378));
+  *(undefined4 *)(param_1 + 0x340) = 0;
+  free(*(void **)(param_1 + 0x338));
+  IObject::~IObject((IObject *)(param_1 + 0x308));
+  FUN_180a8df20(param_1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04b70
+ADDRESS: 180b04b70
+==================================================
+
+
+void FUN_180b04b70(longlong param_1,undefined4 *param_2,undefined4 *param_3)
+
+{
+  undefined4 local_28;
+  undefined4 local_24;
+  undefined4 local_20;
+  undefined4 local_18;
+  undefined4 local_14;
+  undefined4 local_10;
+  
+  local_28 = *param_3;
+  local_24 = param_3[1];
+  local_20 = param_3[2];
+  local_18 = *param_2;
+  local_14 = param_2[1];
+  local_10 = param_2[2];
+  FUN_180b05e60(local_14,&local_18,&local_28);
+  IControlObject::SetFlag((IControlObject *)(param_1 + -0x2f0),0x400000);
+  (**(code **)(*(longlong *)(param_1 + -0x308) + 0x480))();
+  DAT_1812409f0 = DAT_1812409f0 * 0x5deece66d + 0xb & 0xffffffffffff;
+                    /* WARNING: Could not recover jumptable at 0x000180b04c42. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IGSObject::CallMethodIn
+            ((IGSObject *)(param_1 + -0x2e0),(CRTTIVoidMethod *)&DAT_18130d0b8,
+             (float)(int)(DAT_1812409f0 >> 0x18) * DAT_18108c8b0 * DAT_180ca999c);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04c50
+ADDRESS: 180b04c50
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x000180b04c80) */
+/* WARNING: Removing unreachable block (ram,0x000180b04ce2) */
+
+void FUN_180b04c50(IModelObject *param_1)
+
+{
+  char *pcVar1;
+  void *_Dst;
+  IAnimBind *pIVar2;
+  uint uVar3;
+  size_t _Size;
+  int local_res10 [2];
+  int local_res18 [4];
+  void *local_28;
+  uint local_20;
+  uint local_1c;
+  
+  _Dst = (void *)0x0;
+  pcVar1 = "Fly";
+  uVar3 = 0;
+  do {
+    if (*pcVar1 == '\0') break;
+    uVar3 = uVar3 + 1;
+    pcVar1 = pcVar1 + 1;
+  } while (uVar3 != 0xffffffff);
+  local_20 = uVar3;
+  local_1c = uVar3;
+  if (uVar3 == 0) {
+    local_28 = (void *)0x0;
+  }
+  else {
+    local_28 = malloc((ulonglong)(uVar3 + 1));
+    memcpy(local_28,&DAT_181018a24,(ulonglong)uVar3);
+    *(undefined1 *)((ulonglong)local_20 + (longlong)local_28) = 0;
+  }
+  _Size = 0;
+  pcVar1 = "Bip01";
+  do {
+    if (*pcVar1 == '\0') break;
+    uVar3 = (int)_Size + 1;
+    _Size = (size_t)uVar3;
+    pcVar1 = pcVar1 + 1;
+  } while (uVar3 != 0xffffffff);
+  if ((int)_Size != 0) {
+    _Dst = malloc((ulonglong)((int)_Size + 1));
+    memcpy(_Dst,&DAT_180dc1dcc,_Size);
+    *(undefined1 *)(_Size + (longlong)_Dst) = 0;
+  }
+  pIVar2 = IModelObject::GetAnimBind(param_1);
+  if (pIVar2 != (IAnimBind *)0x0) {
+    pIVar2 = IModelObject::GetAnimBind(param_1);
+    (**(code **)(*(longlong *)pIVar2 + 0x148))(pIVar2,local_res10,&local_28);
+    if (local_res10[0] != *(int *)INVALID_exref) {
+      pIVar2 = IModelObject::GetAnimBind(param_1);
+      local_res18[0] = local_res10[0];
+      (**(code **)(*(longlong *)pIVar2 + 0xd8))
+                (pIVar2,0xffffffff,local_res18,0xffffffff,DAT_180ca9cdc,DAT_180ca527c,0);
+    }
+  }
+  free(_Dst);
+  free(local_28);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04dd0
+ADDRESS: 180b04dd0
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x000180b04e30) */
+
+void FUN_180b04dd0(longlong *param_1)
+
+{
+  char *pcVar1;
+  IPhysicsBind *pIVar2;
+  uint uVar3;
+  void *local_18;
+  uint local_10;
+  uint local_c;
+  
+  (**(code **)(param_1[3] + 0x178))(param_1 + 3,2,param_1 + 0x7c,1);
+  (**(code **)(*param_1 + 0x488))(param_1,(longlong)param_1 + 0x31c);
+  uVar3 = 0;
+  pcVar1 = "";
+  do {
+    if (*pcVar1 == '\0') break;
+    uVar3 = uVar3 + 1;
+    pcVar1 = pcVar1 + 1;
+  } while (uVar3 != 0xffffffff);
+  local_10 = uVar3;
+  local_c = uVar3;
+  if (uVar3 == 0) {
+    local_18 = (void *)0x0;
+  }
+  else {
+    local_18 = malloc((ulonglong)(uVar3 + 1));
+    memcpy(local_18,&DAT_180ca1140,(ulonglong)uVar3);
+    *(undefined1 *)((ulonglong)local_10 + (longlong)local_18) = 0;
+  }
+  (**(code **)(param_1[3] + 0x178))(param_1 + 3,0,&local_18,0);
+  free(local_18);
+  pIVar2 = IControlObject::PhysicsBind((IControlObject *)param_1[0x13]);
+  (**(code **)(*(longlong *)pIVar2 + 0x48))(pIVar2,0xffffffdf);
+  *(undefined1 *)((longlong)param_1 + 0x3fc) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04ed0
+ADDRESS: 180b04ed0
+==================================================
+
+
+void FUN_180b04ed0(longlong *param_1)
+
+{
+  *(undefined1 *)(param_1 + 0x66) = 0;
+  if (param_1[0x65] != 0) {
+    (**(code **)(*param_1 + 800))(param_1,*(undefined4 *)(param_1[0x65] + 0xf0),6);
+    (**(code **)(*(longlong *)param_1[0x65] + 1000))((longlong *)param_1[0x65],param_1 + 0x61);
+  }
+  (**(code **)(*param_1 + 0x478))(param_1);
+                    /* WARNING: Could not recover jumptable at 0x000180b04f45. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IGSObject::CallMethodEvery
+            ((IGSObject *)(param_1 + 5),(CRTTIVoidMethod *)&DAT_18130d2c8,DAT_180ca999c,0.0);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04f50
+ADDRESS: 180b04f50
+==================================================
+
+
+undefined8 FUN_180b04f50(longlong param_1)
+
+{
+  char cVar1;
+  ILevel *pIVar2;
+  IControlObject *this;
+  undefined1 local_28 [16];
+  undefined1 local_18 [16];
+  
+  pIVar2 = IGSObject::GetLevel((IGSObject *)(param_1 + 0x28));
+  this = (IControlObject *)(**(code **)(*(longlong *)pIVar2 + 0x520))(pIVar2);
+  if (this != (IControlObject *)0x0) {
+    IControlObject::GetWorldPosition(this);
+    IControlObject::GetForwardVector(this);
+    cVar1 = (**(code **)(*(longlong *)(param_1 + 0x308) + 0x58))(param_1 + 0x308,local_18,local_28);
+    if (cVar1 != '\0') {
+      (**(code **)(*(longlong *)(param_1 + 0x308) + 0x60))(param_1 + 0x308);
+      return 1;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b04ff0
+ADDRESS: 180b04ff0
+==================================================
+
+
+void FUN_180b04ff0(longlong param_1)
+
+{
+  FUN_180b05f30();
+  IGSObject::DisableCallMethod((IGSObject *)(param_1 + -0x2e0),(CRTTIVoidMethod *)&DAT_18130d2c8);
+                    /* WARNING: Could not recover jumptable at 0x000180b05025. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IGSObject::DisableCallMethod((IGSObject *)(param_1 + -0x2e0),(CRTTIVoidMethod *)&DAT_18130d0b8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b05030
+ADDRESS: 180b05030
+==================================================
+
+
+undefined8 FUN_180b05030(longlong param_1,float *param_2,undefined8 param_3)
+
+{
+  float fVar1;
+  char cVar2;
+  undefined8 uVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float local_48;
+  float local_44;
+  float local_40;
+  float local_38;
+  float local_34;
+  float local_30;
+  
+  if (*(char *)(param_1 + 0x48) == '\0') {
+    return 1;
+  }
+  IControlObject::GetWorldPosition((IControlObject *)(param_1 + -0x2f0));
+  local_38 = local_48 - *param_2;
+  local_34 = local_44 - param_2[1];
+  local_30 = local_40 - param_2[2];
+  fVar7 = local_34 * local_34;
+  fVar4 = local_38 * local_38;
+  fVar6 = local_30 * local_30;
+  fVar5 = (float)FUN_180b78f60(&local_38,param_3);
+  cVar2 = (**(code **)(*(longlong *)(param_1 + -0x308) + 0x460))();
+  fVar1 = DAT_180caa0c0;
+  if (cVar2 == '\0') {
+    fVar1 = *(float *)(*(longlong *)(param_1 + 0x20) + 0x260);
+  }
+  if ((fVar7 + fVar4 + fVar6 <= fVar1) || (fVar5 <= DAT_1812613b8)) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = 1;
+  }
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b05140
+ADDRESS: 180b05140
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x000180b05170) */
+
+void FUN_180b05140(longlong param_1)
+
+{
+  char *pcVar1;
+  IPhysicsBind *pIVar2;
+  uint uVar3;
+  void *local_18;
+  uint local_10;
+  uint local_c;
+  
+  uVar3 = 0;
+  pcVar1 = "";
+  do {
+    if (*pcVar1 == '\0') break;
+    uVar3 = uVar3 + 1;
+    pcVar1 = pcVar1 + 1;
+  } while (uVar3 != 0xffffffff);
+  local_10 = uVar3;
+  local_c = uVar3;
+  if (uVar3 == 0) {
+    local_18 = (void *)0x0;
+  }
+  else {
+    local_18 = malloc((ulonglong)(uVar3 + 1));
+    memcpy(local_18,&DAT_180ca1140,(ulonglong)uVar3);
+    *(undefined1 *)((ulonglong)local_10 + (longlong)local_18) = 0;
+  }
+  (**(code **)(*(longlong *)(param_1 + 0x18) + 0x178))(param_1 + 0x18,0,&local_18,1);
+  free(local_18);
+  pIVar2 = IControlObject::PhysicsBind(*(IControlObject **)(param_1 + 0x98));
+  (**(code **)(*(longlong *)pIVar2 + 0x48))(pIVar2,0xffffffff);
+                    /* WARNING: Could not recover jumptable at 0x000180b05209. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IControlObject::ClearFlag((IControlObject *)(param_1 + 0x18),4);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b05210
+ADDRESS: 180b05210
+==================================================
+
+
+void FUN_180b05210(longlong param_1)
+
+{
+  longlong *plVar1;
+  IPhBody *this;
+  uint uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  
+  if (*(char *)(param_1 + 0x3e4) == '\0') {
+    DAT_1812409f0 = DAT_1812409f0 * 0x5deece66d + 0xb & 0xffffffffffff;
+    uVar2 = (uint)(DAT_1812409f0 >> 0x11);
+    if ((uVar2 == (uVar2 / 0x14) * 0x14) ||
+       (((*(float *)(param_1 + 0x3d8) == 0.0 && (*(float *)(param_1 + 0x3dc) == 0.0)) &&
+        (*(float *)(param_1 + 0x3e0) == 0.0)))) {
+      uVar3 = DAT_1812409f0 * 0x5deece66d + 0xb & 0xffffffffffff;
+      uVar4 = uVar3 * 0x5deece66d + 0xb & 0xffffffffffff;
+      uVar5 = uVar4 * 0x5deece66d + 0xb & 0xffffffffffff;
+      DAT_1812409f0 = uVar5 * 0x5deece66d + 0xb & 0xffffffffffff;
+      fVar10 = (float)(int)(uVar3 >> 0x18) * DAT_18108c8b0 * DAT_180ca9b18 + DAT_180ca9e94;
+      fVar9 = (float)(int)(uVar4 >> 0x18) * DAT_18108c8b0 * DAT_180ca999c - DAT_180ca527c;
+      fVar8 = (float)(int)(uVar5 >> 0x18) * DAT_18108c8b0 * DAT_180ca999c - DAT_180ca527c;
+      fVar7 = (float)(int)(DAT_1812409f0 >> 0x18) * DAT_18108c8b0 * DAT_180ca999c - DAT_180ca527c;
+      fVar6 = SQRT(fVar7 * fVar7 + fVar8 * fVar8 + fVar9 * fVar9);
+      if (DAT_18108c738 < fVar6) {
+        fVar6 = DAT_180ca527c / fVar6;
+        fVar7 = fVar7 * fVar6;
+        fVar8 = fVar6 * fVar8;
+        fVar9 = fVar6 * fVar9;
+      }
+      *(float *)(param_1 + 0x3e0) = fVar9 * fVar10;
+      *(float *)(param_1 + 0x3d8) = fVar7 * fVar10;
+      *(float *)(param_1 + 0x3dc) = fVar8 * fVar10;
+    }
+    plVar1 = (longlong *)(**(code **)(*(longlong *)(param_1 + 0x78) + 0xa0))(param_1 + 0x78);
+    this = (IPhBody *)(**(code **)(*plVar1 + 0x120))(plVar1,0);
+    if (this != (IPhBody *)0x0) {
+      IPhBody::SetAngularVel(this,(vec3 *)(param_1 + 0x3d8));
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b05430
+ADDRESS: 180b05430
+==================================================
+
+
+float * FUN_180b05430(longlong param_1,float *param_2)
+
+{
+  extents *peVar1;
+  float fVar2;
+  float fVar3;
+  
+  peVar1 = IControlObject::GetExtentsInWorld((IControlObject *)(param_1 + -0x3c0));
+  fVar3 = (*(float *)(peVar1 + 4) + *(float *)(peVar1 + 0x10)) * DAT_180ca9924;
+  fVar2 = (*(float *)(peVar1 + 0x14) + *(float *)(peVar1 + 8)) * DAT_180ca9924;
+  *param_2 = (*(float *)(peVar1 + 0xc) + *(float *)peVar1) * DAT_180ca9924;
+  param_2[1] = fVar3;
+  param_2[2] = fVar2;
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b05490
+ADDRESS: 180b05490
+==================================================
+
+
+bool FUN_180b05490(longlong param_1,int param_2)
+
+{
+  char cVar1;
+  bool bVar2;
+  
+  if ((param_2 != 4) || (*(char *)(param_1 + -0x88) == '\0')) {
+    return false;
+  }
+  cVar1 = (**(code **)(*(longlong *)(param_1 + -0x3d8) + 0x460))(param_1 + -0x3d8);
+  if (cVar1 == '\0') {
+    bVar2 = IGSObject::IsActiveOnModule((IGSObject *)(param_1 + -0x3b0));
+    if (bVar2) {
+      bVar2 = IModelObject::IsRenderable((IModelObject *)(param_1 + -0x3d8));
+      return bVar2;
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b05520
+ADDRESS: 180b05520
+==================================================
+
+
+void FUN_180b05520(longlong param_1)
+
+{
+  longlong lVar1;
+  ILevel *pIVar2;
+  
+  lVar1 = (**(code **)(*(longlong *)(param_1 + 0x3b0) + 0x50))(param_1 + 0x3b0);
+  if (lVar1 != 0) {
+    pIVar2 = IGSObject::GetLevel((IGSObject *)(lVar1 + 0x28));
+    (**(code **)(*(longlong *)pIVar2 + 0x4f8))(pIVar2,param_1 + 0x3b0);
+  }
+  FUN_180b055f0(param_1 + -0x28);
+  IControlObject::EnableCalcImportance((IControlObject *)(param_1 + -0x10));
+  IControlObject::SetUnImportanceFactor
+            ((IControlObject *)(param_1 + -0x10),DAT_180ca88fc,DAT_180ca88fc);
+                    /* WARNING: Could not recover jumptable at 0x000180b055a2. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IControlObject::SetUnImportanceThreshold
+            ((IControlObject *)(param_1 + -0x10),DAT_180ca9e94,DAT_180ca9e94);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b055b0
+ADDRESS: 180b055b0
+==================================================
+
+
+void FUN_180b055b0(longlong param_1)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  ILevel *pIVar3;
+  
+  plVar1 = (longlong *)(param_1 + 0x3b0);
+  lVar2 = (**(code **)(*plVar1 + 0x50))(plVar1);
+  if (lVar2 != 0) {
+    pIVar3 = IGSObject::GetLevel((IGSObject *)(lVar2 + 0x28));
+    (**(code **)(*(longlong *)pIVar3 + 0x500))(pIVar3,plVar1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b055f0
+ADDRESS: 180b055f0
+==================================================
+
+
+void FUN_180b055f0(IModelObject *param_1)
+
+{
+  float fVar1;
+  float fVar2;
+  int iVar3;
+  
+  iVar3 = IModelObject::GetMeshElemFromBoneID(param_1,'\x01');
+  IModelObject::MoveElementBoxSides
+            (param_1,iVar3,DAT_180ca9f8c,DAT_18125fd88,0.0,DAT_180ca9d4c,DAT_180ca9d4c,0.0);
+  iVar3 = IModelObject::GetMeshElemFromBoneID(param_1,'\x11');
+  fVar2 = DAT_18108c71c;
+  fVar1 = DAT_180ebf17c;
+  IModelObject::MoveElementBoxSides(param_1,iVar3,0.0,0.0,DAT_18108c71c,DAT_180ebf17c,0.0,0.0);
+  iVar3 = IModelObject::GetMeshElemFromBoneID(param_1,'\x10');
+  IModelObject::MoveElementBoxSides(param_1,iVar3,0.0,0.0,fVar2,0.0,0.0,0.0);
+  iVar3 = IModelObject::GetMeshElemFromBoneID(param_1,'\r');
+  IModelObject::MoveElementBoxSides(param_1,iVar3,0.0,0.0,fVar2,fVar1,0.0,0.0);
+  iVar3 = IModelObject::GetMeshElemFromBoneID(param_1,'\f');
+  IModelObject::MoveElementBoxSides(param_1,iVar3,0.0,0.0,fVar2,0.0,0.0,0.0);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b05760
+ADDRESS: 180b05760
+==================================================
+
+
+longlong FUN_180b05760(void)
+
+{
+  void *pvVar1;
+  longlong lVar2;
+  
+  pvVar1 = malloc(0x400);
+  if (pvVar1 != (void *)0x0) {
+    lVar2 = FUN_180b049a0(pvVar1);
+    if (lVar2 != 0) {
+      return lVar2 + 0x28;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180b05920
+ADDRESS: 180b05920
+==================================================
+
+
+undefined * FUN_180b05920(void)
+
+{
+  return &DAT_18130d300;
+}
+
+
+

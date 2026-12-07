@@ -1,0 +1,3837 @@
+
+==================================================
+FUNCTION: ApplyMorphInSphere
+ADDRESS: 180138eb0
+==================================================
+
+
+/* public: void __cdecl IModelObject::ApplyMorphInSphere(class vec3 const & __ptr64,float,bool,class
+   vec4 const & __ptr64,float) __ptr64 */
+
+void __thiscall
+IModelObject::ApplyMorphInSphere
+          (IModelObject *this,vec3 *param_1,float param_2,bool param_3,vec4 *param_4,float param_5)
+
+{
+  longlong lVar1;
+  int iVar2;
+  undefined8 *puVar3;
+  
+                    /* 0x138eb0  1436
+                       ?ApplyMorphInSphere@IModelObject@@QEAAXAEBVvec3@@M_NAEBVvec4@@M@Z */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar3 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar3 = (undefined8 *)(lVar1 + 0x398);
+  }
+  FUN_180491670(*puVar3,param_1,param_2,param_3,param_4);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ApplyMorphInCylinder
+ADDRESS: 180138f20
+==================================================
+
+
+/* public: void __cdecl IModelObject::ApplyMorphInCylinder(class vec3 const & __ptr64,class vec3
+   const & __ptr64,float,bool,class vec4 const & __ptr64) __ptr64 */
+
+void __thiscall
+IModelObject::ApplyMorphInCylinder
+          (IModelObject *this,vec3 *param_1,vec3 *param_2,float param_3,bool param_4,vec4 *param_5)
+
+{
+  longlong lVar1;
+  int iVar2;
+  undefined8 *puVar3;
+  
+                    /* 0x138f20  1435
+                       ?ApplyMorphInCylinder@IModelObject@@QEAAXAEBVvec3@@0M_NAEBVvec4@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar3 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar3 = (undefined8 *)(lVar1 + 0x398);
+  }
+  FUN_180492c60(*puVar3,param_1,param_2,param_3,param_4,param_5);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ApplyMorphToAllVertices
+ADDRESS: 180138fa0
+==================================================
+
+
+/* public: void __cdecl IModelObject::ApplyMorphToAllVertices(class vec4 const & __ptr64,enum
+   EMorphApplyMode::TYPE) __ptr64 */
+
+void __thiscall IModelObject::ApplyMorphToAllVertices(IModelObject *this,vec4 *param_1,TYPE param_2)
+
+{
+  longlong lVar1;
+  int iVar2;
+  undefined8 *puVar3;
+  
+                    /* 0x138fa0  1437
+                       ?ApplyMorphToAllVertices@IModelObject@@QEAAXAEBVvec4@@W4TYPE@EMorphApplyMode@@@Z
+                        */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar3 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar3 = (undefined8 *)(lVar1 + 0x398);
+  }
+  FUN_1804940d0(*puVar3,param_1,param_2);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetMorphWeightTable
+ADDRESS: 180139000
+==================================================
+
+
+/* public: bool __cdecl IModelObject::GetMorphWeightTable(class ttl::vector<unsigned char> &
+   __ptr64)const __ptr64 */
+
+bool __thiscall IModelObject::GetMorphWeightTable(IModelObject *this,vector<unsigned_char> *param_1)
+
+{
+  uint uVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  int iVar4;
+  uint uVar5;
+  void *pvVar6;
+  undefined8 *puVar7;
+  undefined1 *puVar8;
+  ulonglong uVar9;
+  
+                    /* 0x139000  2999
+                       ?GetMorphWeightTable@IModelObject@@QEBA_NAEAV?$vector@E@ttl@@@Z */
+  lVar2 = *(longlong *)(this + 8);
+  if (lVar2 != 0) {
+    iVar4 = FUN_180017b70();
+    if ((iVar4 == 1) || (puVar7 = (undefined8 *)(lVar2 + 0x3a8), iVar4 == 0)) {
+      puVar7 = (undefined8 *)(lVar2 + 0x398);
+    }
+    uVar5 = FUN_180491160(*puVar7);
+    if (0 < (int)uVar5) {
+      if (*(uint *)(param_1 + 8) <= uVar5) {
+        if (*(uint *)(param_1 + 0xc) < uVar5) {
+          *(uint *)(param_1 + 0xc) = uVar5;
+          pvVar6 = realloc(*(void **)param_1,(ulonglong)uVar5);
+          *(void **)param_1 = pvVar6;
+        }
+        uVar1 = *(uint *)(param_1 + 8);
+        puVar8 = (undefined1 *)((ulonglong)uVar1 + *(longlong *)param_1);
+        if (uVar1 < uVar5) {
+          uVar9 = (ulonglong)(uVar5 - uVar1);
+          do {
+            if (puVar8 != (undefined1 *)0x0) {
+              *puVar8 = 0;
+            }
+            puVar8 = puVar8 + 1;
+            uVar9 = uVar9 - 1;
+          } while (uVar9 != 0);
+        }
+      }
+      *(uint *)(param_1 + 8) = uVar5;
+      uVar3 = FUN_18014e980(*(undefined8 *)(this + 8),*(undefined8 *)param_1,uVar5);
+      return (bool)uVar3;
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMorphWeightTable
+ADDRESS: 1801390c0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SetMorphWeightTable(class ttl::vector<unsigned char> &
+   __ptr64) __ptr64 */
+
+bool __thiscall IModelObject::SetMorphWeightTable(IModelObject *this,vector<unsigned_char> *param_1)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  undefined1 uVar3;
+  int iVar4;
+  int iVar5;
+  undefined8 *puVar6;
+  
+                    /* 0x1390c0  5479
+                       ?SetMorphWeightTable@IModelObject@@QEAA_NAEAV?$vector@E@ttl@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return false;
+  }
+  iVar4 = FUN_180017b70();
+  if ((iVar4 == 1) || (puVar6 = (undefined8 *)(lVar1 + 0x3a8), iVar4 == 0)) {
+    puVar6 = (undefined8 *)(lVar1 + 0x398);
+  }
+  iVar4 = FUN_180491160(*puVar6);
+  if (iVar4 == *(int *)(param_1 + 8)) {
+    if (*(int *)(param_1 + 8) == 0) {
+      uVar3 = 0;
+    }
+    else {
+      uVar2 = *(undefined8 *)param_1;
+      lVar1 = *(longlong *)(this + 8);
+      iVar5 = FUN_180017b70();
+      if ((iVar5 == 1) || (puVar6 = (undefined8 *)(lVar1 + 0x3a8), iVar5 == 0)) {
+        puVar6 = (undefined8 *)(lVar1 + 0x398);
+      }
+      uVar3 = FUN_180491200(*puVar6,uVar2,iVar4);
+    }
+  }
+  else {
+    uVar3 = 0;
+  }
+  return (bool)uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetMorphWeightTableSize
+ADDRESS: 180139180
+==================================================
+
+
+/* public: int __cdecl IModelObject::GetMorphWeightTableSize(void)const __ptr64 */
+
+int __thiscall IModelObject::GetMorphWeightTableSize(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  undefined8 *puVar3;
+  
+                    /* 0x139180  3000  ?GetMorphWeightTableSize@IModelObject@@QEBAHXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar3 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar3 = (undefined8 *)(lVar1 + 0x398);
+  }
+  iVar2 = FUN_180491160(*puVar3);
+  return iVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMorphWeightPreset
+ADDRESS: 1801391c0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SetMorphWeightPreset(char const * __ptr64) __ptr64 */
+
+bool __thiscall IModelObject::SetMorphWeightPreset(IModelObject *this,char *param_1)
+
+{
+  longlong lVar1;
+  undefined1 uVar2;
+  int iVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x1391c0  5477  ?SetMorphWeightPreset@IModelObject@@QEAA_NPEBD@Z */
+  lVar1 = *(longlong *)(this + 8);
+  iVar3 = FUN_180017b70();
+  if ((iVar3 == 1) || (puVar4 = (undefined8 *)(lVar1 + 0x3a8), iVar3 == 0)) {
+    puVar4 = (undefined8 *)(lVar1 + 0x398);
+  }
+  uVar2 = FUN_180491300(*puVar4,param_1);
+  return (bool)uVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNumMorphWeightPresets
+ADDRESS: 180139210
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetNumMorphWeightPresets(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetNumMorphWeightPresets(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  longlong *plVar4;
+  
+                    /* 0x139210  3105  ?GetNumMorphWeightPresets@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (plVar4 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    plVar4 = (longlong *)(lVar1 + 0x398);
+  }
+  if (*(longlong *)(*plVar4 + 0x38) == 0) {
+    return 0;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00018013924c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  uVar3 = (**(code **)(**(longlong **)(*plVar4 + 0x38) + 0x1c8))();
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMorphWeightPresetByIndex
+ADDRESS: 180139260
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SetMorphWeightPresetByIndex(unsigned int) __ptr64 */
+
+bool __thiscall IModelObject::SetMorphWeightPresetByIndex(IModelObject *this,uint param_1)
+
+{
+  longlong lVar1;
+  undefined1 uVar2;
+  int iVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x139260  5478  ?SetMorphWeightPresetByIndex@IModelObject@@QEAA_NI@Z */
+  lVar1 = *(longlong *)(this + 8);
+  iVar3 = FUN_180017b70();
+  if ((iVar3 == 1) || (puVar4 = (undefined8 *)(lVar1 + 0x3a8), iVar3 == 0)) {
+    puVar4 = (undefined8 *)(lVar1 + 0x398);
+  }
+  uVar2 = FUN_1804913e0(*puVar4,param_1);
+  return (bool)uVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: GetMorphWeightPresetsByMask
+ADDRESS: 1801392a0
+==================================================
+
+
+/* public: void __cdecl IModelObject::GetMorphWeightPresetsByMask(char const * __ptr64,class
+   ttl::vector<unsigned int> & __ptr64,class vec4 const & __ptr64) __ptr64 */
+
+void __thiscall
+IModelObject::GetMorphWeightPresetsByMask
+          (IModelObject *this,char *param_1,vector<unsigned_int> *param_2,vec4 *param_3)
+
+{
+  longlong lVar1;
+  int iVar2;
+  undefined8 *puVar3;
+  
+                    /* 0x1392a0  2998
+                       ?GetMorphWeightPresetsByMask@IModelObject@@QEAAXPEBDAEAV?$vector@I@ttl@@AEBVvec4@@@Z
+                        */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar3 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar3 = (undefined8 *)(lVar1 + 0x398);
+  }
+  FUN_1804914c0(*puVar3,param_1,param_2,param_3);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: CreateMeshPartCloth
+ADDRESS: 180139310
+==================================================
+
+
+/* public: int __cdecl IModelObject::CreateMeshPartCloth(class ttl::string_base<char> const &
+   __ptr64,bool) __ptr64 */
+
+int __thiscall
+IModelObject::CreateMeshPartCloth(IModelObject *this,string_base<char> *param_1,bool param_2)
+
+{
+  longlong lVar1;
+  int iVar2;
+  undefined7 in_register_00000081;
+  void *local_28;
+  undefined8 local_20;
+  
+                    /* 0x139310  1872
+                       ?CreateMeshPartCloth@IModelObject@@QEAAHAEBV?$string_base@D@ttl@@_N@Z */
+  if ((*(longlong *)(this + 8) == 0) ||
+     (lVar1 = *(longlong *)(*(longlong *)(*(longlong *)(this + 8) + 0x48) + 0x770), lVar1 == 0)) {
+    return -1;
+  }
+  local_28 = (void *)0x0;
+  local_20 = 0;
+  FUN_180318c60(&local_28,param_1,CONCAT71(in_register_00000081,param_2));
+  if (*(longlong *)(this + 8) == 0) {
+    iVar2 = -1;
+  }
+  else {
+    iVar2 = FUN_180322f60(lVar1,*(longlong *)(this + 8),&local_28,param_2);
+  }
+  free(local_28);
+  return iVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: DeleteAllMeshPartCloths
+ADDRESS: 1801393b0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::DeleteAllMeshPartCloths(void) __ptr64 */
+
+bool __thiscall IModelObject::DeleteAllMeshPartCloths(IModelObject *this)
+
+{
+  undefined1 uVar1;
+  
+                    /* 0x1393b0  1913  ?DeleteAllMeshPartCloths@IModelObject@@QEAA_NXZ */
+  if ((*(longlong *)(this + 8) == 0) ||
+     (*(longlong *)(*(longlong *)(*(longlong *)(this + 8) + 0x48) + 0x770) == 0)) {
+    return false;
+  }
+  uVar1 = FUN_180323090();
+  return (bool)uVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: DeleteMeshPartCloth
+ADDRESS: 1801393e0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::DeleteMeshPartCloth(int) __ptr64 */
+
+bool __thiscall IModelObject::DeleteMeshPartCloth(IModelObject *this,int param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  
+                    /* 0x1393e0  1920  ?DeleteMeshPartCloth@IModelObject@@QEAA_NH@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 == 0) || (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x770), lVar2 == 0)) {
+    return false;
+  }
+  uVar3 = FUN_1803231d0(lVar2,lVar1,param_1);
+  return (bool)uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: DeleteMeshPartCloth
+ADDRESS: 180139410
+==================================================
+
+
+/* public: bool __cdecl IModelObject::DeleteMeshPartCloth(class ttl::string_base<char> const &
+   __ptr64) __ptr64 */
+
+bool __thiscall IModelObject::DeleteMeshPartCloth(IModelObject *this,string_base<char> *param_1)
+
+{
+  longlong lVar1;
+  undefined1 uVar2;
+  void *local_28;
+  undefined8 local_20;
+  
+                    /* 0x139410  1919
+                       ?DeleteMeshPartCloth@IModelObject@@QEAA_NAEBV?$string_base@D@ttl@@@Z */
+  if (*(longlong *)(this + 8) == 0) {
+    return false;
+  }
+  lVar1 = *(longlong *)(*(longlong *)(*(longlong *)(this + 8) + 0x48) + 0x770);
+  if (lVar1 == 0) {
+    return false;
+  }
+  local_28 = (void *)0x0;
+  local_20 = 0;
+  FUN_180318c60(&local_28);
+  uVar2 = FUN_180323360(lVar1,*(undefined8 *)(this + 8),&local_28);
+  free(local_28);
+  return (bool)uVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: FindMeshPartCloth
+ADDRESS: 180139490
+==================================================
+
+
+/* public: int __cdecl IModelObject::FindMeshPartCloth(class ttl::string_base<char> const &
+   __ptr64)const __ptr64 */
+
+int __thiscall IModelObject::FindMeshPartCloth(IModelObject *this,string_base<char> *param_1)
+
+{
+  longlong lVar1;
+  int iVar2;
+  void *local_28;
+  undefined8 local_20;
+  
+                    /* 0x139490  2109
+                       ?FindMeshPartCloth@IModelObject@@QEBAHAEBV?$string_base@D@ttl@@@Z */
+  if (*(longlong *)(this + 8) == 0) {
+    return -1;
+  }
+  lVar1 = *(longlong *)(*(longlong *)(*(longlong *)(this + 8) + 0x48) + 0x770);
+  if (lVar1 == 0) {
+    return -1;
+  }
+  local_28 = (void *)0x0;
+  local_20 = 0;
+  FUN_180318c60(&local_28);
+  iVar2 = FUN_180323650(lVar1,*(undefined8 *)(this + 8),&local_28);
+  free(local_28);
+  return iVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: IsMeshPartClothSleeping
+ADDRESS: 180139510
+==================================================
+
+
+/* public: bool __cdecl IModelObject::IsMeshPartClothSleeping(class ttl::string_base<char> const &
+   __ptr64)const __ptr64 */
+
+bool __thiscall IModelObject::IsMeshPartClothSleeping(IModelObject *this,string_base<char> *param_1)
+
+{
+  longlong lVar1;
+  char *_Str2;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  bool bVar5;
+  longlong lVar6;
+  uint uVar7;
+  char *local_38;
+  undefined8 local_30;
+  int local_28;
+  
+                    /* 0x139510  3786
+                       ?IsMeshPartClothSleeping@IModelObject@@QEBA_NAEBV?$string_base@D@ttl@@@Z */
+  if (*(longlong *)(this + 8) == 0) {
+    return false;
+  }
+  uVar7 = 0;
+  local_38 = (char *)0x0;
+  local_30 = 0;
+  FUN_180318c60(&local_38);
+  _Str2 = local_38;
+  lVar1 = *(longlong *)(this + 8);
+  lVar4 = *(longlong *)(lVar1 + 0x420);
+  if ((lVar4 != 0) && (*(int *)(lVar4 + 0x20) != 0)) {
+    iVar2 = (int)local_30;
+    lVar6 = 0;
+    do {
+      lVar4 = *(longlong *)(lVar4 + 0x18);
+      if (*(int *)(lVar6 + 0x10 + lVar4) == local_28) {
+        if ((*(char **)(lVar6 + lVar4) == (char *)0x0) || (_Str2 == (char *)0x0)) {
+          iVar3 = *(int *)(lVar6 + 8 + lVar4) - iVar2;
+        }
+        else {
+          iVar3 = _stricmp(*(char **)(lVar6 + lVar4),_Str2);
+        }
+        if (iVar3 == 0) {
+          bVar5 = true;
+          goto LAB_1801395c8;
+        }
+      }
+      lVar4 = *(longlong *)(lVar1 + 0x420);
+      uVar7 = uVar7 + 1;
+      lVar6 = lVar6 + 0x28;
+    } while (uVar7 < *(uint *)(lVar4 + 0x20));
+  }
+  bVar5 = false;
+LAB_1801395c8:
+  free(_Str2);
+  return bVar5;
+}
+
+
+
+
+==================================================
+FUNCTION: MeshPartClothExists
+ADDRESS: 180139600
+==================================================
+
+
+/* public: bool __cdecl IModelObject::MeshPartClothExists(int)const __ptr64 */
+
+bool __thiscall IModelObject::MeshPartClothExists(IModelObject *this,int param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  uint uVar3;
+  longlong *plVar4;
+  
+                    /* 0x139600  4048  ?MeshPartClothExists@IModelObject@@QEBA_NH@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+      (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x770), lVar2 != 0)) && (-1 < param_1)) {
+    uVar3 = 0;
+    if (*(uint *)(lVar2 + 0x2a0) != 0) {
+      plVar4 = *(longlong **)(lVar2 + 0x298);
+      do {
+        if ((*(int *)(*plVar4 + 0x70) == param_1) && (*(longlong *)(*plVar4 + 0x118) == lVar1)) {
+          return true;
+        }
+        uVar3 = uVar3 + 1;
+        plVar4 = plVar4 + 1;
+      } while (uVar3 < *(uint *)(lVar2 + 0x2a0));
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_IsFrozen
+ADDRESS: 180139670
+==================================================
+
+
+/* public: bool __cdecl IModelObject::MPC_IsFrozen(int) __ptr64 */
+
+bool __thiscall IModelObject::MPC_IsFrozen(IModelObject *this,int param_1)
+
+{
+  longlong lVar1;
+  undefined1 uVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  longlong *plVar5;
+  
+                    /* 0x139670  4027  ?MPC_IsFrozen@IModelObject@@QEAA_NH@Z */
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar1 = *(longlong *)(*(longlong *)(*(longlong *)(this + 8) + 0x48) + 0x770), lVar1 != 0)) &&
+     (-1 < param_1)) {
+    uVar4 = 0;
+    if (*(uint *)(lVar1 + 0x2a0) != 0) {
+      plVar5 = *(longlong **)(lVar1 + 0x298);
+      do {
+        if (*(int *)(*plVar5 + 0x70) == param_1) {
+          if ((*(longlong **)(lVar1 + 0x298))[uVar4] == 0) {
+            return false;
+          }
+          uVar2 = FUN_18030ec20();
+          return (bool)uVar2;
+        }
+        uVar3 = (int)uVar4 + 1;
+        uVar4 = (ulonglong)uVar3;
+        plVar5 = plVar5 + 1;
+      } while (uVar3 < *(uint *)(lVar1 + 0x2a0));
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_EnableRigidMeshSynchro
+ADDRESS: 1801396e0
+==================================================
+
+
+/* public: void __cdecl IModelObject::MPC_EnableRigidMeshSynchro(int,bool) __ptr64 */
+
+void __thiscall
+IModelObject::MPC_EnableRigidMeshSynchro(IModelObject *this,int param_1,bool param_2)
+
+{
+  longlong lVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  longlong *plVar4;
+  
+                    /* 0x1396e0  4022  ?MPC_EnableRigidMeshSynchro@IModelObject@@QEAAXH_N@Z */
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar1 = *(longlong *)(*(longlong *)(*(longlong *)(this + 8) + 0x48) + 0x770), lVar1 != 0)) &&
+     (-1 < param_1)) {
+    uVar3 = 0;
+    if (*(uint *)(lVar1 + 0x2a0) != 0) {
+      plVar4 = *(longlong **)(lVar1 + 0x298);
+      while (*(int *)(*plVar4 + 0x70) != param_1) {
+        uVar2 = (int)uVar3 + 1;
+        uVar3 = (ulonglong)uVar2;
+        plVar4 = plVar4 + 1;
+        if (*(uint *)(lVar1 + 0x2a0) <= uVar2) {
+          return;
+        }
+      }
+      lVar1 = (*(longlong **)(lVar1 + 0x298))[uVar3];
+      if ((lVar1 != 0) && (lVar1 = *(longlong *)(lVar1 + 0x10), lVar1 != 0)) {
+        *(bool *)(lVar1 + 0x34) = param_2;
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_FixNodePos
+ADDRESS: 180139760
+==================================================
+
+
+/* public: bool __cdecl IModelObject::MPC_FixNodePos(int,int,int,class IModelObject *
+   __ptr64,int,class vec3 const & __ptr64) __ptr64 */
+
+bool __thiscall
+IModelObject::MPC_FixNodePos
+          (IModelObject *this,int param_1,int param_2,int param_3,IModelObject *param_4,int param_5,
+          vec3 *param_6)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  undefined8 uVar4;
+  
+                    /* 0x139760  4025  ?MPC_FixNodePos@IModelObject@@QEAA_NHHHPEAV1@HAEBVvec3@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 == 0) || (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x770), lVar2 == 0)) {
+    return false;
+  }
+  if (param_4 == (IModelObject *)0x0) {
+    uVar4 = 0;
+  }
+  else {
+    uVar4 = *(undefined8 *)(param_4 + 8);
+  }
+  uVar3 = FUN_180323520(lVar2,lVar1,param_1,param_2,param_3,uVar4,param_5,param_6);
+  return (bool)uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_GetNodeStressMul
+ADDRESS: 1801397d0
+==================================================
+
+
+/* public: class vec2 __cdecl IModelObject::MPC_GetNodeStressMul(int,int,int)const __ptr64 */
+
+undefined8 __thiscall
+IModelObject::MPC_GetNodeStressMul(IModelObject *this,int param_1,int param_2,int param_3)
+
+{
+  longlong lVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  longlong *plVar4;
+  undefined4 in_register_00000014;
+  undefined4 in_stack_00000028;
+  
+                    /* 0x1397d0  4026  ?MPC_GetNodeStressMul@IModelObject@@QEBA?AVvec2@@HHH@Z */
+  lVar1 = *(longlong *)(*(longlong *)(*(longlong *)(this + 8) + 0x48) + 0x770);
+  if (lVar1 == 0) {
+    *(undefined4 *)CONCAT44(in_register_00000014,param_1) = DAT_180a27e70;
+    *(undefined4 *)(CONCAT44(in_register_00000014,param_1) + 4) = DAT_180a27e74;
+    return CONCAT44(in_register_00000014,param_1);
+  }
+  if (-1 < param_2) {
+    uVar3 = 0;
+    if (*(uint *)(lVar1 + 0x2a0) != 0) {
+      plVar4 = *(longlong **)(lVar1 + 0x298);
+      do {
+        if ((*(int *)(*plVar4 + 0x70) == param_2) &&
+           (*(longlong *)(*plVar4 + 0x118) == *(longlong *)(this + 8))) {
+          FUN_18030c260((*(longlong **)(lVar1 + 0x298))[uVar3],param_1,param_3,in_stack_00000028);
+          return CONCAT44(in_register_00000014,param_1);
+        }
+        uVar2 = (int)uVar3 + 1;
+        uVar3 = (ulonglong)uVar2;
+        plVar4 = plVar4 + 1;
+      } while (uVar2 < *(uint *)(lVar1 + 0x2a0));
+    }
+  }
+  *(undefined4 *)CONCAT44(in_register_00000014,param_1) = DAT_180a27e70;
+  *(undefined4 *)(CONCAT44(in_register_00000014,param_1) + 4) = DAT_180a27e74;
+  return CONCAT44(in_register_00000014,param_1);
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_SetAdditionalForce
+ADDRESS: 1801398a0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::MPC_SetAdditionalForce(int,class vec3 const & __ptr64) __ptr64
+    */
+
+bool __thiscall IModelObject::MPC_SetAdditionalForce(IModelObject *this,int param_1,vec3 *param_2)
+
+{
+  longlong lVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  longlong *plVar4;
+  
+                    /* 0x1398a0  4028  ?MPC_SetAdditionalForce@IModelObject@@QEAA_NHAEBVvec3@@@Z */
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar1 = *(longlong *)(*(longlong *)(*(longlong *)(this + 8) + 0x48) + 0x770), lVar1 != 0)) &&
+     (-1 < param_1)) {
+    uVar3 = 0;
+    if (*(uint *)(lVar1 + 0x2a0) != 0) {
+      plVar4 = *(longlong **)(lVar1 + 0x298);
+      do {
+        if (*(int *)(*plVar4 + 0x70) == param_1) {
+          lVar1 = (*(longlong **)(lVar1 + 0x298))[uVar3];
+          if (lVar1 == 0) {
+            return false;
+          }
+          *(undefined4 *)(lVar1 + 0x98) = *(undefined4 *)param_2;
+          *(undefined4 *)(lVar1 + 0x9c) = *(undefined4 *)(param_2 + 4);
+          *(undefined4 *)(lVar1 + 0xa0) = *(undefined4 *)(param_2 + 8);
+          return true;
+        }
+        uVar2 = (int)uVar3 + 1;
+        uVar3 = (ulonglong)uVar2;
+        plVar4 = plVar4 + 1;
+      } while (uVar2 < *(uint *)(lVar1 + 0x2a0));
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_SetRuntimeStretchMul
+ADDRESS: 180139930
+==================================================
+
+
+/* public: void __cdecl IModelObject::MPC_SetRuntimeStretchMul(class ttl::string_base<char> const &
+   __ptr64,float) __ptr64 */
+
+void __thiscall
+IModelObject::MPC_SetRuntimeStretchMul(IModelObject *this,string_base<char> *param_1,float param_2)
+
+{
+  longlong lVar1;
+  void *local_38;
+  undefined8 local_30;
+  
+                    /* 0x139930  4029
+                       ?MPC_SetRuntimeStretchMul@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@M@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    local_38 = (void *)0x0;
+    local_30 = 0;
+    FUN_180318c60(&local_38);
+    lVar1 = FUN_180142a30(lVar1,&local_38);
+    free(local_38);
+    if (lVar1 != 0) {
+      *(float *)(lVar1 + 0x1c) = param_2;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_EnableSynchroWithPhysics
+ADDRESS: 180139990
+==================================================
+
+
+/* public: void __cdecl IModelObject::MPC_EnableSynchroWithPhysics(int,bool) __ptr64 */
+
+void __thiscall
+IModelObject::MPC_EnableSynchroWithPhysics(IModelObject *this,int param_1,bool param_2)
+
+{
+  longlong lVar1;
+  uint uVar2;
+  longlong *plVar3;
+  
+                    /* 0x139990  4024  ?MPC_EnableSynchroWithPhysics@IModelObject@@QEAAXH_N@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x48);
+    uVar2 = 0;
+    if (lVar1 == 0) {
+      lVar1 = 0;
+    }
+    else {
+      lVar1 = *(longlong *)(lVar1 + 0x770);
+    }
+    if (((lVar1 != 0) && (-1 < param_1)) && (*(uint *)(lVar1 + 0x2a0) != 0)) {
+      plVar3 = *(longlong **)(lVar1 + 0x298);
+      while (*(int *)(*plVar3 + 0x70) != param_1) {
+        uVar2 = uVar2 + 1;
+        plVar3 = plVar3 + 1;
+        if (*(uint *)(lVar1 + 0x2a0) <= uVar2) {
+          return;
+        }
+      }
+      lVar1 = (*(longlong **)(lVar1 + 0x298))[uVar2];
+      if ((lVar1 != 0) && (lVar1 = *(longlong *)(lVar1 + 0x10), lVar1 != 0)) {
+        *(bool *)(lVar1 + 0x24) = param_2;
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_SetWindInfluence
+ADDRESS: 180139a10
+==================================================
+
+
+/* public: void __cdecl IModelObject::MPC_SetWindInfluence(class ttl::string_base<char> const &
+   __ptr64,float) __ptr64 */
+
+void __thiscall
+IModelObject::MPC_SetWindInfluence(IModelObject *this,string_base<char> *param_1,float param_2)
+
+{
+  longlong lVar1;
+  void *local_38;
+  undefined8 local_30;
+  
+                    /* 0x139a10  4030
+                       ?MPC_SetWindInfluence@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@M@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    local_38 = (void *)0x0;
+    local_30 = 0;
+    FUN_180318c60(&local_38);
+    lVar1 = FUN_180142a30(lVar1,&local_38);
+    free(local_38);
+    if (lVar1 != 0) {
+      *(float *)(lVar1 + 0x20) = param_2;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_SynchroMPCFromMesh
+ADDRESS: 180139a70
+==================================================
+
+
+/* public: bool __cdecl IModelObject::MPC_SynchroMPCFromMesh(int) __ptr64 */
+
+bool __thiscall IModelObject::MPC_SynchroMPCFromMesh(IModelObject *this,int param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  
+                    /* 0x139a70  4031  ?MPC_SynchroMPCFromMesh@IModelObject@@QEAA_NH@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 == 0) || (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x770), lVar2 == 0)) {
+    return false;
+  }
+  uVar3 = FUN_1803235c0(lVar2,lVar1,param_1);
+  return (bool)uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_AddJointToStaticEnvironment
+ADDRESS: 180139aa0
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x000180139ae0) */
+/* public: void __cdecl IModelObject::MPC_AddJointToStaticEnvironment(class ttl::string_base<char>
+   const & __ptr64,class ttl::string_base<char> const & __ptr64) __ptr64 */
+
+void __thiscall
+IModelObject::MPC_AddJointToStaticEnvironment
+          (IModelObject *this,string_base<char> *param_1,string_base<char> *param_2)
+
+{
+  char *pcVar1;
+  void *_Dst;
+  ulonglong _Size;
+  void *local_18;
+  uint local_10;
+  uint local_c;
+  
+                    /* 0x139aa0  4021
+                       ?MPC_AddJointToStaticEnvironment@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@0@Z
+                        */
+  local_10 = 0;
+  pcVar1 = "";
+  do {
+    if (*pcVar1 == '\0') break;
+    local_10 = local_10 + 1;
+    pcVar1 = pcVar1 + 1;
+  } while (local_10 != 0xffffffff);
+  _Size = (ulonglong)local_10;
+  local_c = local_10;
+  if (local_10 == 0) {
+    _Dst = (void *)0x0;
+    local_18 = (void *)0x0;
+  }
+  else {
+    _Dst = malloc((ulonglong)(local_10 + 1));
+    local_18 = _Dst;
+    memcpy(_Dst,&DAT_1807fe9f9,_Size);
+    *(undefined1 *)(_Size + (longlong)_Dst) = 0;
+  }
+  FUN_180307c40(*(undefined8 *)(this + 8),param_1,0,param_2,0,&local_18);
+                    /* WARNING: Could not recover jumptable at 0x000180139b62. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  free(_Dst);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_AddJointToObject
+ADDRESS: 180139b70
+==================================================
+
+
+/* public: void __cdecl IModelObject::MPC_AddJointToObject(class ttl::string_base<char> const &
+   __ptr64,class ttl::string_base<char> const & __ptr64,class IModelObject * __ptr64,class
+   ttl::string_base<char> const & __ptr64) __ptr64 */
+
+void __thiscall
+IModelObject::MPC_AddJointToObject
+          (IModelObject *this,string_base<char> *param_1,string_base<char> *param_2,
+          IModelObject *param_3,string_base<char> *param_4)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x139b70  4020
+                       ?MPC_AddJointToObject@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@0PEAV1@0@Z
+                        */
+  uVar1 = 0;
+  if (param_3 != (IModelObject *)0x0) {
+    uVar1 = *(undefined8 *)(param_3 + 8);
+  }
+  FUN_180307c40(*(undefined8 *)(this + 8),param_1,1,param_2,uVar1,param_4);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MPC_EnableStandaloneMode
+ADDRESS: 180139bb0
+==================================================
+
+
+/* public: void __cdecl IModelObject::MPC_EnableStandaloneMode(class ttl::string_base<char> const &
+   __ptr64,bool) __ptr64 */
+
+void __thiscall
+IModelObject::MPC_EnableStandaloneMode(IModelObject *this,string_base<char> *param_1,bool param_2)
+
+{
+  longlong lVar1;
+  void *local_28;
+  undefined8 local_20;
+  
+                    /* 0x139bb0  4023
+                       ?MPC_EnableStandaloneMode@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@_N@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    local_28 = (void *)0x0;
+    local_20 = 0;
+    FUN_180318c60(&local_28);
+    lVar1 = FUN_180142a30(lVar1,&local_28);
+    free(local_28);
+    if (lVar1 != 0) {
+      *(bool *)(lVar1 + 0x18) = param_2;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MoveElementBoxSide
+ADDRESS: 180139c10
+==================================================
+
+
+/* public: void __cdecl IModelObject::MoveElementBoxSide(int,int,float) __ptr64 */
+
+void __thiscall
+IModelObject::MoveElementBoxSide(IModelObject *this,int param_1,int param_2,float param_3)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  
+                    /* 0x139c10  4058  ?MoveElementBoxSide@IModelObject@@QEAAXHHM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 != 0) && (-1 < param_1)) {
+    iVar2 = FUN_180017b70();
+    if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+      plVar3 = (longlong *)(lVar1 + 0x398);
+    }
+    if ((param_1 < (int)(uint)*(ushort *)(*plVar3 + 0x28)) && (*(longlong *)(this + 8) != 0)) {
+      FUN_180149560(*(longlong *)(this + 8),param_1,param_2,param_3);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MoveElementBoxSides
+ADDRESS: 180139ca0
+==================================================
+
+
+/* public: void __cdecl IModelObject::MoveElementBoxSides(int,float,float,float,float,float,float)
+   __ptr64 */
+
+void __thiscall
+IModelObject::MoveElementBoxSides
+          (IModelObject *this,int param_1,float param_2,float param_3,float param_4,float param_5,
+          float param_6,float param_7)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  
+                    /* 0x139ca0  4060  ?MoveElementBoxSides@IModelObject@@QEAAXHMMMMMM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 != 0) && (-1 < param_1)) {
+    iVar2 = FUN_180017b70();
+    if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+      plVar3 = (longlong *)(lVar1 + 0x398);
+    }
+    if ((param_1 < (int)(uint)*(ushort *)(*plVar3 + 0x28)) && (*(longlong *)(this + 8) != 0)) {
+      FUN_180149620(*(longlong *)(this + 8),param_1,param_2,param_3,param_4,param_5,param_6,param_7)
+      ;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetSkin
+ADDRESS: 180139d70
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SetSkin(void) __ptr64 */
+
+bool __thiscall IModelObject::SetSkin(IModelObject *this)
+
+{
+  longlong lVar1;
+  undefined1 uVar2;
+  undefined1 *puVar3;
+  
+                    /* 0x139d70  5606  ?SetSkin@IModelObject@@QEAA_NXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return false;
+  }
+  puVar3 = &DAT_1807fe9f9;
+  if (*(undefined1 **)(lVar1 + 0x3e0) != (undefined1 *)0x0) {
+    puVar3 = *(undefined1 **)(lVar1 + 0x3e0);
+  }
+  uVar2 = FUN_18014eaa0(lVar1,puVar3,*(undefined8 *)(lVar1 + 0x3c0),*(undefined8 *)(lVar1 + 0x3c8),
+                        *(undefined4 *)(lVar1 + 0x3f0),0,1);
+  return (bool)uVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: SetSkinNoCharacterPreset
+ADDRESS: 180139dd0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SetSkinNoCharacterPreset(void) __ptr64 */
+
+bool __thiscall IModelObject::SetSkinNoCharacterPreset(IModelObject *this)
+
+{
+  longlong lVar1;
+  undefined1 uVar2;
+  undefined1 *puVar3;
+  
+                    /* 0x139dd0  5610  ?SetSkinNoCharacterPreset@IModelObject@@QEAA_NXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return false;
+  }
+  puVar3 = &DAT_1807fe9f9;
+  if (*(undefined1 **)(lVar1 + 0x3e0) != (undefined1 *)0x0) {
+    puVar3 = *(undefined1 **)(lVar1 + 0x3e0);
+  }
+  uVar2 = FUN_18014eaa0(lVar1,puVar3,*(undefined8 *)(lVar1 + 0x3c0),*(undefined8 *)(lVar1 + 0x3c8),
+                        *(undefined4 *)(lVar1 + 0x3f0),0,0);
+  return (bool)uVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: SkinExists
+ADDRESS: 180139e30
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SkinExists(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+bool __thiscall IModelObject::SkinExists(IModelObject *this,string_base<char> *param_1)
+
+{
+  int iVar1;
+  longlong *plVar2;
+  longlong lVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x139e30  5838  ?SkinExists@IModelObject@@QEAA_NAEBV?$string_base@D@ttl@@@Z
+                        */
+  lVar3 = *(longlong *)(this + 8);
+  if (lVar3 == 0) {
+    return false;
+  }
+  iVar1 = FUN_180017b70();
+  if ((iVar1 == 1) || (plVar2 = (longlong *)(lVar3 + 0x3a8), iVar1 == 0)) {
+    plVar2 = (longlong *)(lVar3 + 0x398);
+  }
+  plVar2 = *(longlong **)(*plVar2 + 0x38);
+  if (plVar2 == (longlong *)0x0) {
+    return false;
+  }
+  puVar4 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)param_1;
+  }
+  lVar3 = (**(code **)(*plVar2 + 0x208))(plVar2,puVar4);
+  return lVar3 != 0;
+}
+
+
+
+
+==================================================
+FUNCTION: GetExistingSkinStartingWith
+ADDRESS: 180139ec0
+==================================================
+
+
+/* public: char const * __ptr64 __cdecl IModelObject::GetExistingSkinStartingWith(class
+   ttl::string_base<char> const & __ptr64) __ptr64 */
+
+char * __thiscall
+IModelObject::GetExistingSkinStartingWith(IModelObject *this,string_base<char> *param_1)
+
+{
+  longlong lVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x139ec0  2720
+                       ?GetExistingSkinStartingWith@IModelObject@@QEAAPEBDAEBV?$string_base@D@ttl@@@Z
+                        */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return (char *)0x0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar4 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar4 = (undefined8 *)(lVar1 + 0x398);
+  }
+  pcVar3 = (char *)FUN_1804902b0(*puVar4,param_1);
+  return pcVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSkin
+ADDRESS: 180139f20
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x000180139f90) */
+/* public: class ttl::string_base<char> __cdecl IModelObject::GetSkin(void)const __ptr64 */
+
+void __thiscall IModelObject::GetSkin(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  char *pcVar4;
+  void *_Dst;
+  undefined8 *in_RDX;
+  uint uVar5;
+  char *_Src;
+  
+                    /* 0x139f20  3359  ?GetSkin@IModelObject@@QEBA?AV?$string_base@D@ttl@@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    _Src = "";
+  }
+  else {
+    iVar2 = FUN_180017b70();
+    if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+      plVar3 = (longlong *)(lVar1 + 0x398);
+    }
+    _Src = "";
+    if (*(char **)(*plVar3 + 0x1f0) != (char *)0x0) {
+      _Src = *(char **)(*plVar3 + 0x1f0);
+    }
+  }
+  uVar5 = 0;
+  pcVar4 = _Src;
+  do {
+    if (*pcVar4 == '\0') break;
+    uVar5 = uVar5 + 1;
+    pcVar4 = pcVar4 + 1;
+  } while (uVar5 != 0xffffffff);
+  *(uint *)((longlong)in_RDX + 0xc) = uVar5;
+  *(uint *)(in_RDX + 1) = uVar5;
+  if (uVar5 == 0) {
+    *in_RDX = 0;
+    return;
+  }
+  _Dst = malloc((ulonglong)(uVar5 + 1));
+  *in_RDX = _Dst;
+  memcpy(_Dst,_Src,(ulonglong)uVar5);
+  *(undefined1 *)((ulonglong)uVar5 + (longlong)_Dst) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: LoadMeshElements
+ADDRESS: 18013a000
+==================================================
+
+
+/* public: void __cdecl IModelObject::LoadMeshElements(class ISGChunk * __ptr64) __ptr64 */
+
+void __thiscall IModelObject::LoadMeshElements(IModelObject *this,ISGChunk *param_1)
+
+{
+  longlong lVar1;
+  uint uVar2;
+  int iVar3;
+  longlong *plVar4;
+  int *lpTlsValue;
+  longlong *plVar5;
+  undefined4 *puVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  
+                    /* 0x13a000  3958  ?LoadMeshElements@IModelObject@@QEAAXPEAVISGChunk@@@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    plVar4 = (longlong *)__RTDynamicCast(param_1,0,&PTR_PTR_180a38050,&PTR_PTR_180a38070,0);
+    local_58 = DAT_18080efec;
+    local_54 = 0;
+    local_50 = 0;
+    local_4c = 0;
+    local_48 = 0;
+    local_44 = DAT_18080efec;
+    local_40 = 0;
+    local_3c = 0;
+    local_38 = 0;
+    local_34 = 0;
+    local_30 = DAT_18080efec;
+    local_2c = 0;
+    uVar2 = (**(code **)(*plVar4 + 0x70))(plVar4);
+    lVar7 = *(longlong *)(this + 8);
+    uVar9 = (ulonglong)uVar2;
+    iVar3 = FUN_180017b70();
+    if ((iVar3 == 1) || (plVar5 = (longlong *)(lVar7 + 0x3a8), iVar3 == 0)) {
+      plVar5 = (longlong *)(lVar7 + 0x398);
+    }
+    if (uVar2 == *(ushort *)(*plVar5 + 0x28)) {
+      if (0 < (int)uVar2) {
+        uVar8 = 0;
+        do {
+          (**(code **)(*plVar4 + 0xd0))(plVar4,&local_58,0x30);
+          lVar7 = *(longlong *)(this + 8);
+          lVar1 = *(longlong *)g_ThreadContextManager_exref;
+          lpTlsValue = TlsGetValue(*(DWORD *)(lVar1 + 0x10));
+          if (lpTlsValue == (int *)0x0) {
+            lpTlsValue = malloc(4);
+            if (lpTlsValue == (int *)0x0) {
+              lpTlsValue = (int *)0x0;
+            }
+            else {
+              *lpTlsValue = *(int *)(lVar1 + 0x14);
+            }
+            TlsSetValue(*(DWORD *)(lVar1 + 0x10),lpTlsValue);
+          }
+          if ((*lpTlsValue == 1) || (plVar5 = (longlong *)(lVar7 + 0x3a8), *lpTlsValue == 0)) {
+            plVar5 = (longlong *)(lVar7 + 0x398);
+          }
+          lVar7 = uVar8 + *(longlong *)(*(longlong *)(*plVar5 + 0x20) + 0x38);
+          FUN_180486650(lVar7);
+          uVar8 = (ulonglong)((int)uVar8 + 0x30);
+          puVar6 = (undefined4 *)
+                   ((ulonglong)(*(uint *)(lVar7 + 0x28) & 0xfff) * 0x30 +
+                   *(longlong *)(*(longlong *)(lVar7 + 0x20) + 0x20));
+          uVar9 = uVar9 - 1;
+          *puVar6 = local_58;
+          puVar6[1] = local_54;
+          puVar6[2] = local_50;
+          puVar6[3] = local_4c;
+          puVar6[4] = local_48;
+          puVar6[5] = local_44;
+          puVar6[6] = local_40;
+          puVar6[7] = local_3c;
+          puVar6[8] = local_38;
+          puVar6[9] = local_34;
+          puVar6[10] = local_30;
+          puVar6[0xb] = local_2c;
+        } while (uVar9 != 0);
+      }
+    }
+    else if (0 < (int)uVar2) {
+      do {
+        (**(code **)(*plVar4 + 0xd0))(plVar4,&local_58,0x30);
+        uVar9 = uVar9 - 1;
+      } while (uVar9 != 0);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SaveMeshElements
+ADDRESS: 18013a270
+==================================================
+
+
+/* public: void __cdecl IModelObject::SaveMeshElements(class ISGChunk * __ptr64) __ptr64 */
+
+void __thiscall IModelObject::SaveMeshElements(IModelObject *this,ISGChunk *param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  int iVar3;
+  longlong *plVar4;
+  int *piVar5;
+  longlong *plVar6;
+  undefined8 uVar7;
+  ulonglong uVar8;
+  
+                    /* 0x13a270  4986  ?SaveMeshElements@IModelObject@@QEAAXPEAVISGChunk@@@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    plVar4 = (longlong *)__RTDynamicCast(param_1,0,&PTR_PTR_180a38050,&PTR_PTR_180a38070,0);
+    lVar1 = *(longlong *)(this + 8);
+    iVar3 = FUN_180017b70();
+    if ((iVar3 == 1) || (plVar6 = (longlong *)(lVar1 + 0x3a8), iVar3 == 0)) {
+      plVar6 = (longlong *)(lVar1 + 0x398);
+    }
+    (**(code **)(*plVar4 + 8))(plVar4,*(undefined2 *)(*plVar6 + 0x28));
+    iVar3 = 0;
+    uVar8 = 0;
+    while( true ) {
+      lVar1 = *(longlong *)(this + 8);
+      lVar2 = *(longlong *)g_ThreadContextManager_exref;
+      piVar5 = TlsGetValue(*(DWORD *)(lVar2 + 0x10));
+      if (piVar5 == (int *)0x0) {
+        piVar5 = malloc(4);
+        if (piVar5 == (int *)0x0) {
+          piVar5 = (int *)0x0;
+        }
+        else {
+          *piVar5 = *(int *)(lVar2 + 0x14);
+        }
+        TlsSetValue(*(DWORD *)(lVar2 + 0x10),piVar5);
+      }
+      if ((*piVar5 == 1) || (plVar6 = (longlong *)(lVar1 + 0x3a8), *piVar5 == 0)) {
+        plVar6 = (longlong *)(lVar1 + 0x398);
+      }
+      if ((int)(uint)*(ushort *)(*plVar6 + 0x28) <= iVar3) break;
+      lVar1 = *(longlong *)(this + 8);
+      lVar2 = *(longlong *)g_ThreadContextManager_exref;
+      piVar5 = TlsGetValue(*(DWORD *)(lVar2 + 0x10));
+      if (piVar5 == (int *)0x0) {
+        piVar5 = malloc(4);
+        if (piVar5 == (int *)0x0) {
+          piVar5 = (int *)0x0;
+        }
+        else {
+          *piVar5 = *(int *)(lVar2 + 0x14);
+        }
+        TlsSetValue(*(DWORD *)(lVar2 + 0x10),piVar5);
+      }
+      if ((*piVar5 == 1) || (plVar6 = (longlong *)(lVar1 + 0x3a8), *piVar5 == 0)) {
+        plVar6 = (longlong *)(lVar1 + 0x398);
+      }
+      lVar1 = *plVar4;
+      uVar7 = FUN_180486aa0(uVar8 + *(longlong *)(*(longlong *)(*plVar6 + 0x20) + 0x38));
+      (**(code **)(lVar1 + 0x68))(plVar4,uVar7,0x30);
+      iVar3 = iVar3 + 1;
+      uVar8 = (ulonglong)((int)uVar8 + 0x30);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: PlaySpeech
+ADDRESS: 18013a430
+==================================================
+
+
+/* public: bool __cdecl IModelObject::PlaySpeech(class ttl::string_base<char> const & __ptr64,class
+   ttl::string_base<char> const & __ptr64,class ttl::string_base<char> const & __ptr64,class
+   ttl::string_base<char> const & __ptr64,float,float,float,bool,unsigned int) __ptr64 */
+
+bool __thiscall
+IModelObject::PlaySpeech
+          (IModelObject *this,string_base<char> *param_1,string_base<char> *param_2,
+          string_base<char> *param_3,string_base<char> *param_4,float param_5,float param_6,
+          float param_7,bool param_8,uint param_9)
+
+{
+  longlong lVar1;
+  undefined1 uVar2;
+  undefined1 *puVar3;
+  undefined1 *puVar4;
+  undefined1 *puVar5;
+  undefined1 *puVar6;
+  
+                    /* 0x13a430  4546
+                       ?PlaySpeech@IModelObject@@QEAA_NAEBV?$string_base@D@ttl@@000MMM_NI@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 == 0) || (*(longlong *)(lVar1 + 0x48) == 0)) {
+    return false;
+  }
+  puVar6 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_4 != (undefined1 *)0x0) {
+    puVar6 = *(undefined1 **)param_4;
+  }
+  puVar5 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_3 != (undefined1 *)0x0) {
+    puVar5 = *(undefined1 **)param_3;
+  }
+  puVar4 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_2 != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)param_2;
+  }
+  puVar3 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar3 = *(undefined1 **)param_1;
+  }
+  uVar2 = FUN_1802e1930(lVar1,puVar3,puVar4,puVar5,puVar6,param_5,param_6,param_7,param_8,param_9);
+  return (bool)uVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: PlaySpeech
+ADDRESS: 18013a4f0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::PlaySpeech(struct SSpeechParams & __ptr64) __ptr64 */
+
+bool __thiscall IModelObject::PlaySpeech(IModelObject *this,SSpeechParams *param_1)
+
+{
+  longlong lVar1;
+  bool bVar2;
+  
+                    /* 0x13a4f0  4545  ?PlaySpeech@IModelObject@@QEAA_NAEAUSSpeechParams@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 == 0) || (*(longlong *)(lVar1 + 0x48) == 0)) {
+    return false;
+  }
+  bVar2 = (bool)FUN_1802e11c0(DAT_180a51f38,lVar1,param_1);
+  return bVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSpeechLength
+ADDRESS: 18013a520
+==================================================
+
+
+/* public: float __cdecl IModelObject::GetSpeechLength(char const * __ptr64,char const *
+   __ptr64)const __ptr64 */
+
+float __thiscall IModelObject::GetSpeechLength(IModelObject *this,char *param_1,char *param_2)
+
+{
+  float fVar1;
+  
+                    /* 0x13a520  3380  ?GetSpeechLength@IModelObject@@QEBAMPEBD0@Z */
+  if ((*(longlong *)(this + 8) == 0) || (*(longlong *)(*(longlong *)(this + 8) + 0x48) == 0)) {
+    return DAT_1808dab44;
+  }
+  fVar1 = (float)FUN_1802e27b0(param_1,param_2);
+  return fVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: StopSpeech
+ADDRESS: 18013a550
+==================================================
+
+
+/* public: void __cdecl IModelObject::StopSpeech(float) __ptr64 */
+
+void __thiscall IModelObject::StopSpeech(IModelObject *this,float param_1)
+
+{
+  undefined8 *puVar1;
+  longlong lVar2;
+  undefined8 *puVar3;
+  undefined1 local_res8 [32];
+  
+                    /* 0x13a550  5893  ?StopSpeech@IModelObject@@QEAAXM@Z */
+  lVar2 = *(longlong *)(this + 8);
+  if ((lVar2 != 0) && (*(longlong *)(lVar2 + 0x48) != 0)) {
+    puVar1 = (undefined8 *)
+             (*(longlong *)(DAT_180a51f38 + 0x78) + (ulonglong)*(uint *)(DAT_180a51f38 + 0x80) * 8);
+    for (puVar3 = *(undefined8 **)(DAT_180a51f38 + 0x78); puVar3 != puVar1; puVar3 = puVar3 + 1) {
+      if (*(longlong *)*puVar3 == lVar2) goto LAB_18013a597;
+    }
+    puVar3 = puVar1;
+LAB_18013a597:
+    FUN_1802e2110(DAT_180a51f38,local_res8,puVar3,param_1,1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetSpeechVolume
+ADDRESS: 18013a5c0
+==================================================
+
+
+/* public: void __cdecl IModelObject::SetSpeechVolume(float) __ptr64 */
+
+void __thiscall IModelObject::SetSpeechVolume(IModelObject *this,float param_1)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  IGSObject *this_00;
+  longlong *plVar3;
+  
+                    /* 0x13a5c0  5631  ?SetSpeechVolume@IModelObject@@QEAAXM@Z */
+  lVar2 = *(longlong *)(this + 8);
+  if ((lVar2 != 0) && (*(longlong *)(lVar2 + 0x48) != 0)) {
+    plVar1 = (longlong *)
+             (*(longlong *)(DAT_180a51f38 + 0x78) + (ulonglong)*(uint *)(DAT_180a51f38 + 0x80) * 8);
+    for (plVar3 = *(longlong **)(DAT_180a51f38 + 0x78); plVar3 != plVar1; plVar3 = plVar3 + 1) {
+      if (*(longlong *)*plVar3 == lVar2) goto LAB_18013a607;
+    }
+    plVar3 = plVar1;
+LAB_18013a607:
+    if (plVar3 != (longlong *)
+                  (*(longlong *)(DAT_180a51f38 + 0x78) +
+                  (ulonglong)*(uint *)(DAT_180a51f38 + 0x80) * 8)) {
+      plVar3 = (longlong *)*plVar3;
+      this_00 = *(IGSObject **)(*plVar3 + 0x20);
+      *(float *)((longlong)plVar3 + 0x4c) = param_1;
+      IGSObject::SetSoundVolume(this_00,(int)plVar3[2],param_1);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetSpeech3DLevel
+ADDRESS: 18013a640
+==================================================
+
+
+/* public: void __cdecl IModelObject::SetSpeech3DLevel(float) __ptr64 */
+
+void __thiscall IModelObject::SetSpeech3DLevel(IModelObject *this,float param_1)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  
+                    /* 0x13a640  5629  ?SetSpeech3DLevel@IModelObject@@QEAAXM@Z */
+  lVar2 = *(longlong *)(this + 8);
+  if ((lVar2 != 0) && (*(longlong *)(lVar2 + 0x48) != 0)) {
+    plVar1 = (longlong *)
+             (*(longlong *)(DAT_180a51f38 + 0x78) + (ulonglong)*(uint *)(DAT_180a51f38 + 0x80) * 8);
+    for (plVar3 = *(longlong **)(DAT_180a51f38 + 0x78); plVar3 != plVar1; plVar3 = plVar3 + 1) {
+      if (*(longlong *)*plVar3 == lVar2) goto LAB_18013a687;
+    }
+    plVar3 = plVar1;
+LAB_18013a687:
+    if (plVar3 != (longlong *)
+                  (*(longlong *)(DAT_180a51f38 + 0x78) +
+                  (ulonglong)*(uint *)(DAT_180a51f38 + 0x80) * 8)) {
+      IGSObject::SetSound3DLevel
+                (*(IGSObject **)(*(longlong *)*plVar3 + 0x20),(int)((longlong *)*plVar3)[2],param_1)
+      ;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsPlayingSpeech
+ADDRESS: 18013a6c0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::IsPlayingSpeech(void)const __ptr64 */
+
+bool __thiscall IModelObject::IsPlayingSpeech(IModelObject *this)
+
+{
+  undefined8 *puVar1;
+  undefined8 *puVar2;
+  longlong lVar3;
+  longlong lVar4;
+  undefined8 *puVar5;
+  
+                    /* 0x13a6c0  3804  ?IsPlayingSpeech@IModelObject@@QEBA_NXZ */
+  lVar3 = *(longlong *)(this + 8);
+  if (lVar3 == 0) {
+    lVar4 = *(longlong *)(DAT_180a4fa38 + 0x668);
+  }
+  else {
+    lVar4 = *(longlong *)(lVar3 + 0x48);
+  }
+  if (lVar4 == 0) {
+    return false;
+  }
+  if (lVar3 == 0) {
+    return *(int *)(DAT_180a51f38 + 0x80) != 0;
+  }
+  puVar5 = *(undefined8 **)(DAT_180a51f38 + 0x78);
+  puVar1 = puVar5 + *(uint *)(DAT_180a51f38 + 0x80);
+  puVar2 = puVar5 + *(uint *)(DAT_180a51f38 + 0x80);
+  for (; puVar5 != puVar2; puVar5 = puVar5 + 1) {
+    if (*(longlong *)*puVar5 == lVar3) goto LAB_18013a735;
+  }
+  puVar5 = puVar2;
+LAB_18013a735:
+  return puVar5 != puVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetWeightsMultiplier
+ADDRESS: 18013a740
+==================================================
+
+
+/* public: void __cdecl IModelObject::SetWeightsMultiplier(float) __ptr64 */
+
+void __thiscall IModelObject::SetWeightsMultiplier(IModelObject *this,float param_1)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong lVar3;
+  longlong *plVar4;
+  
+                    /* 0x13a740  5785  ?SetWeightsMultiplier@IModelObject@@QEAAXM@Z */
+  lVar2 = *(longlong *)(this + 8);
+  if (lVar2 == 0) {
+    lVar3 = *(longlong *)(DAT_180a4fa38 + 0x668);
+  }
+  else {
+    lVar3 = *(longlong *)(lVar2 + 0x48);
+  }
+  if (lVar3 != 0) {
+    plVar1 = (longlong *)
+             (*(longlong *)(DAT_180a51f38 + 0x78) + (ulonglong)*(uint *)(DAT_180a51f38 + 0x80) * 8);
+    for (plVar4 = *(longlong **)(DAT_180a51f38 + 0x78); plVar4 != plVar1; plVar4 = plVar4 + 1) {
+      if (*(longlong *)*plVar4 == lVar2) goto LAB_18013a795;
+    }
+    plVar4 = plVar1;
+LAB_18013a795:
+    if ((lVar2 != 0) &&
+       (plVar4 != (longlong *)
+                  (*(longlong *)(DAT_180a51f38 + 0x78) +
+                  (ulonglong)*(uint *)(DAT_180a51f38 + 0x80) * 8))) {
+      *(float *)(*plVar4 + 0x58) = param_1;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartMimic
+ADDRESS: 18013a7c0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::StartMimic(class ttl::string_base<char> const &
+   __ptr64,float,float,float,float,float) __ptr64 */
+
+bool __thiscall
+IModelObject::StartMimic
+          (IModelObject *this,string_base<char> *param_1,float param_2,float param_3,float param_4,
+          float param_5,float param_6)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x13a7c0  5862
+                       ?StartMimic@IModelObject@@QEAA_NAEBV?$string_base@D@ttl@@MMMMM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 == 0) || (*(longlong *)(lVar1 + 0x48) == 0)) ||
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x48) + 0x348), plVar2 == (longlong *)0x0)) {
+    return false;
+  }
+  puVar4 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)param_1;
+  }
+  uVar3 = (**(code **)(*plVar2 + 0x18))
+                    (plVar2,lVar1,puVar4,param_2,param_3,param_4,param_5,param_6,0);
+  return (bool)uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: StopMimic
+ADDRESS: 18013a850
+==================================================
+
+
+/* public: void __cdecl IModelObject::StopMimic(class ttl::string_base<char> const & __ptr64,bool)
+   __ptr64 */
+
+void __thiscall IModelObject::StopMimic(IModelObject *this,string_base<char> *param_1,bool param_2)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined1 *puVar3;
+  
+                    /* 0x13a850  5884  ?StopMimic@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@_N@Z
+                        */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x48) + 0x348), plVar2 != (longlong *)0x0)) {
+    puVar3 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar3 = *(undefined1 **)param_1;
+    }
+    (**(code **)(*plVar2 + 0x20))(plVar2,lVar1,puVar3);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StopAllMimics
+ADDRESS: 18013a8a0
+==================================================
+
+
+/* public: void __cdecl IModelObject::StopAllMimics(void) __ptr64 */
+
+void __thiscall IModelObject::StopAllMimics(IModelObject *this)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  
+                    /* 0x13a8a0  5874  ?StopAllMimics@IModelObject@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x48) + 0x348), plVar2 != (longlong *)0x0)) {
+    (**(code **)(*plVar2 + 0x30))(plVar2,lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ClearMimicMorphTargets
+ADDRESS: 18013a8d0
+==================================================
+
+
+/* public: void __cdecl IModelObject::ClearMimicMorphTargets(void) __ptr64 */
+
+void __thiscall IModelObject::ClearMimicMorphTargets(IModelObject *this)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  
+                    /* 0x13a8d0  1693  ?ClearMimicMorphTargets@IModelObject@@QEAAXXZ */
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x48), lVar1 != 0)) &&
+     (plVar2 = *(longlong **)(lVar1 + 0x348), plVar2 != (longlong *)0x0)) {
+    (**(code **)(*plVar2 + 0x28))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: PlayMorph
+ADDRESS: 18013a900
+==================================================
+
+
+/* public: bool __cdecl IModelObject::PlayMorph(struct TAnimId,float,float,float,float,int) __ptr64
+    */
+
+bool __thiscall
+IModelObject::PlayMorph
+          (IModelObject *this,undefined4 *param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5,undefined4 param_6,int param_7)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined1 uVar3;
+  undefined4 local_res8 [8];
+  
+                    /* 0x13a900  4535  ?PlayMorph@IModelObject@@QEAA_NUTAnimId@@MMMMH@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 == 0) || (*(longlong *)(lVar1 + 0x48) == 0)) ||
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x48) + 0x348), plVar2 == (longlong *)0x0)) {
+    return false;
+  }
+  local_res8[0] = *param_2;
+  uVar3 = (**(code **)(*plVar2 + 8))
+                    (plVar2,lVar1,local_res8,param_7 != 0,param_5,param_6,param_3,param_4);
+  return (bool)uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: StopMorph
+ADDRESS: 18013a980
+==================================================
+
+
+/* public: void __cdecl IModelObject::StopMorph(struct TAnimId) __ptr64 */
+
+void __thiscall IModelObject::StopMorph(IModelObject *this,undefined4 *param_2)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined4 local_res8 [8];
+  
+                    /* 0x13a980  5885  ?StopMorph@IModelObject@@QEAAXUTAnimId@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x48) + 0x348), plVar2 != (longlong *)0x0)) {
+    local_res8[0] = *param_2;
+    (**(code **)(*plVar2 + 0x10))(plVar2,lVar1,local_res8);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DisableEyesControl
+ADDRESS: 18013a9c0
+==================================================
+
+
+/* public: void __cdecl IModelObject::DisableEyesControl(void) __ptr64 */
+
+void __thiscall IModelObject::DisableEyesControl(IModelObject *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x13a9c0  1963  ?DisableEyesControl@IModelObject@@QEAAXXZ */
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x48), lVar1 != 0)) &&
+     (*(longlong *)(lVar1 + 0x350) != 0)) {
+    FUN_1802c0220();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartLookingStraightAhead
+ADDRESS: 18013a9f0
+==================================================
+
+
+/* public: void __cdecl IModelObject::StartLookingStraightAhead(class ttl::string_base<char> const &
+   __ptr64,float,float,float) __ptr64 */
+
+void __thiscall
+IModelObject::StartLookingStraightAhead
+          (IModelObject *this,string_base<char> *param_1,float param_2,float param_3,float param_4)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x13a9f0  5861
+                       ?StartLookingStraightAhead@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@MMM@Z
+                        */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 != 0)) {
+    if ((*(int *)(param_1 + 8) == 0) || (**(char **)param_1 != ':')) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = 1;
+    }
+    puVar4 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar4 = *(undefined1 **)param_1;
+    }
+    FUN_1802bf780(lVar2,lVar1,puVar4,0,0,0,0,0,0,param_2,param_3,param_4,uVar3);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartLookingAtCamera
+ADDRESS: 18013aa90
+==================================================
+
+
+/* public: void __cdecl IModelObject::StartLookingAtCamera(class ttl::string_base<char> const &
+   __ptr64,float,float,float) __ptr64 */
+
+void __thiscall
+IModelObject::StartLookingAtCamera
+          (IModelObject *this,string_base<char> *param_1,float param_2,float param_3,float param_4)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x13aa90  5858
+                       ?StartLookingAtCamera@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@MMM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 != 0)) {
+    if ((*(int *)(param_1 + 8) == 0) || (**(char **)param_1 != ':')) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = 1;
+    }
+    puVar4 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar4 = *(undefined1 **)param_1;
+    }
+    FUN_1802bf780(lVar2,lVar1,puVar4,2,0,0,0,0,0,param_2,param_3,param_4,uVar3);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartLookingAtObject
+ADDRESS: 18013ab30
+==================================================
+
+
+/* public: void __cdecl IModelObject::StartLookingAtObject(class ttl::string_base<char> const &
+   __ptr64,class IModelObject * __ptr64,class ttl::string_base<char> const &
+   __ptr64,float,float,float) __ptr64 */
+
+void __thiscall
+IModelObject::StartLookingAtObject
+          (IModelObject *this,string_base<char> *param_1,IModelObject *param_2,
+          string_base<char> *param_3,float param_4,float param_5,float param_6)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  longlong lVar5;
+  
+                    /* 0x13ab30  5859
+                       ?StartLookingAtObject@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@PEAV1@0MMM@Z
+                        */
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x48), lVar1 != 0)) &&
+     (*(longlong *)(lVar1 + 0x350) != 0)) {
+    if (param_2 == (IModelObject *)0x0) {
+      lVar5 = 0;
+    }
+    else {
+      lVar5 = *(longlong *)(param_2 + 8);
+    }
+    if (lVar5 == 0) {
+      uVar2 = 0;
+    }
+    else {
+      puVar4 = &DAT_1807fe9f9;
+      if (*(undefined1 **)param_3 != (undefined1 *)0x0) {
+        puVar4 = *(undefined1 **)param_3;
+      }
+      uVar2 = FUN_180125890(lVar5,puVar4);
+    }
+    if ((*(int *)(param_1 + 8) == 0) || (**(char **)param_1 != ':')) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = 1;
+    }
+    puVar4 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar4 = *(undefined1 **)param_1;
+    }
+    if (*(longlong *)(this + 8) != 0) {
+      FUN_1802bf780(*(undefined8 *)(lVar1 + 0x350),*(longlong *)(this + 8),puVar4,1,lVar5,uVar2,0,0,
+                    0,param_4,param_5,param_6,uVar3);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartLookingAtWorldPoint
+ADDRESS: 18013ac70
+==================================================
+
+
+/* public: void __cdecl IModelObject::StartLookingAtWorldPoint(class ttl::string_base<char> const &
+   __ptr64,class vec3 const & __ptr64,float,float,float) __ptr64 */
+
+void __thiscall
+IModelObject::StartLookingAtWorldPoint
+          (IModelObject *this,string_base<char> *param_1,vec3 *param_2,float param_3,float param_4,
+          float param_5)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x13ac70  5860
+                       ?StartLookingAtWorldPoint@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@AEBVvec3@@MMM@Z
+                        */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 != 0)) {
+    if ((*(int *)(param_1 + 8) == 0) || (**(char **)param_1 != ':')) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = 1;
+    }
+    puVar4 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar4 = *(undefined1 **)param_1;
+    }
+    FUN_1802bf780(lVar2,lVar1,puVar4,3,0,0,param_2,0,0,param_3,param_4,param_5,uVar3);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetEyesAngles
+ADDRESS: 18013ad20
+==================================================
+
+
+/* public: void __cdecl IModelObject::SetEyesAngles(class ttl::string_base<char> const &
+   __ptr64,float,float,float,float,float) __ptr64 */
+
+void __thiscall
+IModelObject::SetEyesAngles
+          (IModelObject *this,string_base<char> *param_1,float param_2,float param_3,float param_4,
+          float param_5,float param_6)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  float local_res8;
+  float local_resc;
+  
+                    /* 0x13ad20  5286
+                       ?SetEyesAngles@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@MMMMM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 != 0)) {
+    if ((*(int *)(param_1 + 8) == 0) || (**(char **)param_1 != ':')) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = 1;
+    }
+    puVar4 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar4 = *(undefined1 **)param_1;
+    }
+    local_res8 = param_2;
+    local_resc = param_3;
+    FUN_1802bf780(lVar2,lVar1,puVar4,4,0,0,0,&local_res8,0,param_4,param_5,param_6,uVar3);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetEyesDirection
+ADDRESS: 18013adf0
+==================================================
+
+
+/* public: void __cdecl IModelObject::SetEyesDirection(class ttl::string_base<char> const &
+   __ptr64,class vec3 const & __ptr64,float,float,float) __ptr64 */
+
+void __thiscall
+IModelObject::SetEyesDirection
+          (IModelObject *this,string_base<char> *param_1,vec3 *param_2,float param_3,float param_4,
+          float param_5)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x13adf0  5288
+                       ?SetEyesDirection@IModelObject@@QEAAXAEBV?$string_base@D@ttl@@AEBVvec3@@MMM@Z
+                        */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 != 0)) {
+    if ((*(int *)(param_1 + 8) == 0) || (**(char **)param_1 != ':')) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = 1;
+    }
+    puVar4 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar4 = *(undefined1 **)param_1;
+    }
+    FUN_1802bf780(lVar2,lVar1,puVar4,5,0,0,0,0,param_2,param_3,param_4,param_5,uVar3);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetEyesDebugLevel
+ADDRESS: 18013aea0
+==================================================
+
+
+/* public: void __cdecl IModelObject::SetEyesDebugLevel(int) __ptr64 */
+
+void __thiscall IModelObject::SetEyesDebugLevel(IModelObject *this,int param_1)
+
+{
+  longlong lVar1;
+  int iVar2;
+  
+                    /* 0x13aea0  5287  ?SetEyesDebugLevel@IModelObject@@QEAAXH@Z */
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x48), lVar1 != 0)) &&
+     (lVar1 = *(longlong *)(lVar1 + 0x350), lVar1 != 0)) {
+    iVar2 = 0;
+    if (0 < param_1) {
+      iVar2 = param_1;
+    }
+    *(int *)(lVar1 + 0xb0) = iVar2;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetIKConstraintsPreset
+ADDRESS: 18013aed0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SetIKConstraintsPreset(class ttl::string_base<char> const &
+   __ptr64,float) __ptr64 */
+
+bool __thiscall
+IModelObject::SetIKConstraintsPreset(IModelObject *this,string_base<char> *param_1,float param_2)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x13aed0  5378
+                       ?SetIKConstraintsPreset@IModelObject@@QEAA_NAEBV?$string_base@D@ttl@@M@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 == 0) || (*(longlong *)(lVar1 + 0x48) == 0)) ||
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 == 0)) {
+    return false;
+  }
+  puVar4 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)param_1;
+  }
+  uVar3 = FUN_1802bead0(lVar2,lVar1,puVar4,param_2);
+  return (bool)uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: StartFaceMimic
+ADDRESS: 18013af10
+==================================================
+
+
+/* public: void __cdecl IModelObject::StartFaceMimic(void) __ptr64 */
+
+void __thiscall IModelObject::StartFaceMimic(IModelObject *this)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  
+                    /* 0x13af10  5855  ?StartFaceMimic@IModelObject@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 != 0)) {
+    FUN_1802c5e60(lVar2 + 0x68,lVar1,0xf);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StopFaceMimic
+ADDRESS: 18013af50
+==================================================
+
+
+/* public: void __cdecl IModelObject::StopFaceMimic(void) __ptr64 */
+
+void __thiscall IModelObject::StopFaceMimic(IModelObject *this)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  
+                    /* 0x13af50  5880  ?StopFaceMimic@IModelObject@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 != 0)) {
+    FUN_1802c5e60(lVar2 + 0x68,lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: LoadFaceMimicScript
+ADDRESS: 18013af90
+==================================================
+
+
+/* public: bool __cdecl IModelObject::LoadFaceMimicScript(void) __ptr64 */
+
+bool __thiscall IModelObject::LoadFaceMimicScript(IModelObject *this)
+
+{
+  longlong lVar1;
+  undefined1 uVar2;
+  
+                    /* 0x13af90  3939  ?LoadFaceMimicScript@IModelObject@@QEAA_NXZ */
+  if (((*(longlong *)(this + 8) == 0) ||
+      (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x48), lVar1 == 0)) ||
+     (lVar1 = *(longlong *)(lVar1 + 0x350), lVar1 == 0)) {
+    return false;
+  }
+  uVar2 = FUN_1802c64a0(lVar1 + 0x68);
+  return (bool)uVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: SetFaceMimicPreset
+ADDRESS: 18013afc0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SetFaceMimicPreset(class ttl::string_base<char> const &
+   __ptr64) __ptr64 */
+
+bool __thiscall IModelObject::SetFaceMimicPreset(IModelObject *this,string_base<char> *param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x13afc0  5295
+                       ?SetFaceMimicPreset@IModelObject@@QEAA_NAEBV?$string_base@D@ttl@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 == 0) || (*(longlong *)(lVar1 + 0x48) == 0)) ||
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 == 0)) {
+    return false;
+  }
+  puVar4 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)param_1;
+  }
+  uVar3 = FUN_1802c6530(lVar2 + 0x68,lVar1,puVar4);
+  return (bool)uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: SetFaceMimicHeadMoveMultiplier
+ADDRESS: 18013b000
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SetFaceMimicHeadMoveMultiplier(float) __ptr64 */
+
+bool __thiscall IModelObject::SetFaceMimicHeadMoveMultiplier(IModelObject *this,float param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined8 *puVar3;
+  
+                    /* 0x13b000  5293  ?SetFaceMimicHeadMoveMultiplier@IModelObject@@QEAA_NM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 != 0)) {
+    for (puVar3 = *(undefined8 **)(lVar2 + 0x88); puVar3 != (undefined8 *)0x0;
+        puVar3 = (undefined8 *)*puVar3) {
+      lVar2 = puVar3[-1];
+      if (*(longlong *)(lVar2 + 8) == lVar1) {
+        if (lVar2 == 0) {
+          return false;
+        }
+        *(float *)(lVar2 + 0xd4) = param_1;
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: SetFaceMimicMode
+ADDRESS: 18013b060
+==================================================
+
+
+/* public: void __cdecl IModelObject::SetFaceMimicMode(int) __ptr64 */
+
+void __thiscall IModelObject::SetFaceMimicMode(IModelObject *this,int param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  
+                    /* 0x13b060  5294  ?SetFaceMimicMode@IModelObject@@QEAAXH@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) &&
+     (lVar2 = *(longlong *)(*(longlong *)(lVar1 + 0x48) + 0x350), lVar2 != 0)) {
+    FUN_1802c5e60(lVar2 + 0x68,lVar1,param_1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetFaceMimicMode
+ADDRESS: 18013b0a0
+==================================================
+
+
+/* public: int __cdecl IModelObject::GetFaceMimicMode(void)const __ptr64 */
+
+int __thiscall IModelObject::GetFaceMimicMode(IModelObject *this)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  longlong lVar4;
+  
+                    /* 0x13b0a0  2732  ?GetFaceMimicMode@IModelObject@@QEBAHXZ */
+  lVar2 = *(longlong *)(this + 8);
+  if (((lVar2 != 0) && (*(longlong *)(lVar2 + 0x48) != 0)) &&
+     (lVar4 = *(longlong *)(*(longlong *)(lVar2 + 0x48) + 0x350), lVar4 != 0)) {
+    plVar3 = *(longlong **)(lVar4 + 0x88);
+    lVar4 = 0;
+    if (plVar3 != (longlong *)0x0) {
+      do {
+        plVar1 = plVar3 + -1;
+        plVar3 = (longlong *)*plVar3;
+        if (*(longlong *)(*plVar1 + 8) == lVar2) {
+          lVar4 = *plVar1;
+        }
+      } while (plVar3 != (longlong *)0x0);
+      if (lVar4 != 0) {
+        return *(int *)(lVar4 + 0x28);
+      }
+    }
+  }
+  return -1;
+}
+
+
+
+
+==================================================
+FUNCTION: DisableFaceMimicOnMovie
+ADDRESS: 18013b100
+==================================================
+
+
+/* public: void __cdecl IModelObject::DisableFaceMimicOnMovie(bool) __ptr64 */
+
+void __thiscall IModelObject::DisableFaceMimicOnMovie(IModelObject *this,bool param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0x13b100  1964  ?DisableFaceMimicOnMovie@IModelObject@@QEAAX_N@Z */
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x48), lVar1 != 0)) &&
+     (lVar1 = *(longlong *)(lVar1 + 0x350), lVar1 != 0)) {
+    *(bool *)(lVar1 + 0xa8) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsFaceMimicDisabledOnMovie
+ADDRESS: 18013b130
+==================================================
+
+
+/* public: bool __cdecl IModelObject::IsFaceMimicDisabledOnMovie(void)const __ptr64 */
+
+bool __thiscall IModelObject::IsFaceMimicDisabledOnMovie(IModelObject *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x13b130  3730  ?IsFaceMimicDisabledOnMovie@IModelObject@@QEBA_NXZ */
+  if (((*(longlong *)(this + 8) == 0) ||
+      (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x48), lVar1 == 0)) ||
+     (lVar1 = *(longlong *)(lVar1 + 0x350), lVar1 == 0)) {
+    return false;
+  }
+  return (bool)*(undefined1 *)(lVar1 + 0xa8);
+}
+
+
+
+
+==================================================
+FUNCTION: GetFaceMimicNames
+ADDRESS: 18013b160
+==================================================
+
+
+/* public: void __cdecl IModelObject::GetFaceMimicNames(class ttl::string_base<char> const &
+   __ptr64,class ttl::vector<class ttl::string_base<char> > & __ptr64)const __ptr64 */
+
+void __thiscall
+IModelObject::GetFaceMimicNames
+          (IModelObject *this,string_base<char> *param_1,vector<ttl::string_base<char>_> *param_2)
+
+{
+  longlong lVar1;
+  
+                    /* 0x13b160  2733
+                       ?GetFaceMimicNames@IModelObject@@QEBAXAEBV?$string_base@D@ttl@@AEAV?$vector@V?$string_base@D@ttl@@@3@@Z
+                        */
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x48), lVar1 != 0)) &&
+     (lVar1 = *(longlong *)(lVar1 + 0x350), lVar1 != 0)) {
+    FUN_1802c68d0(lVar1 + 0x68);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StopSystemsUsingMeshElements
+ADDRESS: 18013b190
+==================================================
+
+
+/* public: void __cdecl IModelObject::StopSystemsUsingMeshElements(void) __ptr64 */
+
+void __thiscall IModelObject::StopSystemsUsingMeshElements(IModelObject *this)
+
+{
+  undefined8 *puVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  longlong lVar4;
+  undefined8 *puVar5;
+  undefined1 local_res8 [32];
+  
+                    /* 0x13b190  5894  ?StopSystemsUsingMeshElements@IModelObject@@QEAAXXZ */
+  lVar2 = *(longlong *)(this + 8);
+  if ((lVar2 != 0) && (*(longlong *)(lVar2 + 0x48) != 0)) {
+    puVar1 = (undefined8 *)
+             (*(longlong *)(DAT_180a51f38 + 0x78) + (ulonglong)*(uint *)(DAT_180a51f38 + 0x80) * 8);
+    for (puVar5 = *(undefined8 **)(DAT_180a51f38 + 0x78); puVar5 != puVar1; puVar5 = puVar5 + 1) {
+      if (*(longlong *)*puVar5 == lVar2) goto LAB_18013b1dc;
+    }
+    puVar5 = puVar1;
+LAB_18013b1dc:
+    FUN_1802e2110(DAT_180a51f38,local_res8,puVar5,0,1);
+  }
+  lVar2 = *(longlong *)(this + 8);
+  if (((lVar2 != 0) && (*(longlong *)(lVar2 + 0x48) != 0)) &&
+     (plVar3 = *(longlong **)(*(longlong *)(lVar2 + 0x48) + 0x348), plVar3 != (longlong *)0x0)) {
+    (**(code **)(*plVar3 + 0x30))(plVar3,lVar2,0);
+  }
+  lVar2 = *(longlong *)(this + 8);
+  if (((lVar2 != 0) && (*(longlong *)(lVar2 + 0x48) != 0)) &&
+     (lVar4 = *(longlong *)(*(longlong *)(lVar2 + 0x48) + 0x350), lVar4 != 0)) {
+    FUN_1802c5e60(lVar4 + 0x68,lVar2,0);
+  }
+  if (((*(longlong *)(this + 8) != 0) &&
+      (lVar2 = *(longlong *)(*(longlong *)(this + 8) + 0x48), lVar2 != 0)) &&
+     (*(longlong *)(lVar2 + 0x350) != 0)) {
+    FUN_1802c0220();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableHierarchySerialization
+ADDRESS: 18013b270
+==================================================
+
+
+/* public: void __cdecl IModelObject::EnableHierarchySerialization(bool) __ptr64 */
+
+void __thiscall IModelObject::EnableHierarchySerialization(IModelObject *this,bool param_1)
+
+{
+                    /* 0x13b270  2041  ?EnableHierarchySerialization@IModelObject@@QEAAX_N@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    (**(code **)(**(longlong **)(this + 8) + 0x7e0))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetMeshElementsStateSize
+ADDRESS: 18013b290
+==================================================
+
+
+/* public: int __cdecl IModelObject::GetMeshElementsStateSize(class ttl::vector<int> const &
+   __ptr64)const __ptr64 */
+
+int __thiscall IModelObject::GetMeshElementsStateSize(IModelObject *this,vector<int> *param_1)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  longlong *plVar4;
+  
+                    /* 0x13b290  2968
+                       ?GetMeshElementsStateSize@IModelObject@@QEBAHAEBV?$vector@H@ttl@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  uVar3 = *(uint *)(param_1 + 8);
+  if (uVar3 == 0) {
+    iVar2 = FUN_180017b70();
+    if ((iVar2 == 1) || (plVar4 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+      plVar4 = (longlong *)(lVar1 + 0x398);
+    }
+    uVar3 = (uint)*(ushort *)(*plVar4 + 0x28);
+  }
+  return (uVar3 * 5 + 5) * 0x10;
+}
+
+
+
+
+==================================================
+FUNCTION: GetMeshElementsState
+ADDRESS: 18013b2e0
+==================================================
+
+
+/* public: int __cdecl IModelObject::GetMeshElementsState(class ttl::vector<unsigned char> &
+   __ptr64,class ttl::vector<int> const & __ptr64)const __ptr64 */
+
+int __thiscall
+IModelObject::GetMeshElementsState
+          (IModelObject *this,vector<unsigned_char> *param_1,vector<int> *param_2)
+
+{
+  uint uVar1;
+  longlong lVar2;
+  int iVar3;
+  uint uVar4;
+  void *pvVar5;
+  longlong *plVar6;
+  undefined1 *puVar7;
+  ulonglong uVar8;
+  undefined8 uVar9;
+  
+                    /* 0x13b2e0  2967
+                       ?GetMeshElementsState@IModelObject@@QEBAHAEAV?$vector@E@ttl@@AEBV?$vector@H@3@@Z
+                        */
+  lVar2 = *(longlong *)(this + 8);
+  if (lVar2 != 0) {
+    uVar4 = *(uint *)(param_2 + 8);
+    if (uVar4 == 0) {
+      iVar3 = FUN_180017b70();
+      if ((iVar3 == 1) || (plVar6 = (longlong *)(lVar2 + 0x3a8), iVar3 == 0)) {
+        plVar6 = (longlong *)(lVar2 + 0x398);
+      }
+      uVar4 = (uint)*(ushort *)(*plVar6 + 0x28);
+    }
+    uVar4 = (uVar4 * 5 + 5) * 0x10;
+    if (*(uint *)(param_1 + 8) <= uVar4) {
+      if (*(uint *)(param_1 + 0xc) < uVar4) {
+        *(uint *)(param_1 + 0xc) = uVar4;
+        pvVar5 = realloc(*(void **)param_1,(ulonglong)uVar4);
+        *(void **)param_1 = pvVar5;
+      }
+      uVar1 = *(uint *)(param_1 + 8);
+      puVar7 = (undefined1 *)((ulonglong)uVar1 + *(longlong *)param_1);
+      if (uVar1 < uVar4) {
+        uVar8 = (ulonglong)(uVar4 - uVar1);
+        do {
+          if (puVar7 != (undefined1 *)0x0) {
+            *puVar7 = 0;
+          }
+          puVar7 = puVar7 + 1;
+          uVar8 = uVar8 - 1;
+        } while (uVar8 != 0);
+      }
+    }
+    *(uint *)(param_1 + 8) = uVar4;
+    uVar4 = *(uint *)(param_2 + 8);
+    if (uVar4 == 0) {
+      lVar2 = *(longlong *)(this + 8);
+      iVar3 = FUN_180017b70();
+      if ((iVar3 == 1) || (plVar6 = (longlong *)(lVar2 + 0x3a8), iVar3 == 0)) {
+        plVar6 = (longlong *)(lVar2 + 0x398);
+      }
+      uVar4 = (uint)*(ushort *)(*plVar6 + 0x28);
+    }
+    if ((uVar4 * 5 + 5) * 0x10 == *(int *)(param_1 + 8)) {
+      if (*(int *)(param_2 + 8) == 0) {
+        uVar9 = 0;
+      }
+      else {
+        uVar9 = *(undefined8 *)param_2;
+      }
+      FUN_180148c20(*(undefined8 *)(this + 8),*(undefined8 *)param_1,uVar9);
+      uVar4 = *(uint *)(param_2 + 8);
+      if (uVar4 == 0) {
+        lVar2 = *(longlong *)(this + 8);
+        iVar3 = FUN_180017b70();
+        if ((iVar3 == 1) || (plVar6 = (longlong *)(lVar2 + 0x3a8), iVar3 == 0)) {
+          plVar6 = (longlong *)(lVar2 + 0x398);
+        }
+        uVar4 = (uint)*(ushort *)(*plVar6 + 0x28);
+      }
+      return (uVar4 + 1) * 0x50;
+    }
+  }
+  return -1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMeshElementsState
+ADDRESS: 18013b430
+==================================================
+
+
+/* public: int __cdecl IModelObject::SetMeshElementsState(class ttl::vector<unsigned char> const &
+   __ptr64,class ttl::vector<int> const & __ptr64,bool,bool) __ptr64 */
+
+int __thiscall
+IModelObject::SetMeshElementsState
+          (IModelObject *this,vector<unsigned_char> *param_1,vector<int> *param_2,bool param_3,
+          bool param_4)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  longlong *plVar4;
+  undefined8 uVar5;
+  
+                    /* 0x13b430  5472
+                       ?SetMeshElementsState@IModelObject@@QEAAHAEBV?$vector@E@ttl@@AEBV?$vector@H@3@_N2@Z
+                        */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    uVar3 = *(uint *)(param_2 + 8);
+    if (uVar3 == 0) {
+      iVar2 = FUN_180017b70();
+      if ((iVar2 == 1) || (plVar4 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+        plVar4 = (longlong *)(lVar1 + 0x398);
+      }
+      uVar3 = (uint)*(ushort *)(*plVar4 + 0x28);
+    }
+    if ((uVar3 * 5 + 5) * 0x10 == *(int *)(param_1 + 8)) {
+      if (*(int *)(param_2 + 8) == 0) {
+        uVar5 = 0;
+      }
+      else {
+        uVar5 = *(undefined8 *)param_2;
+      }
+      FUN_180148ed0(*(undefined8 *)(this + 8),*(undefined8 *)param_1,uVar5,*(int *)(param_2 + 8),
+                    param_3,param_4);
+      uVar3 = *(uint *)(param_2 + 8);
+      if (uVar3 == 0) {
+        lVar1 = *(longlong *)(this + 8);
+        iVar2 = FUN_180017b70();
+        if ((iVar2 == 1) || (plVar4 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+          plVar4 = (longlong *)(lVar1 + 0x398);
+        }
+        uVar3 = (uint)*(ushort *)(*plVar4 + 0x28);
+      }
+      return (uVar3 + 1) * 0x50;
+    }
+  }
+  return -1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetMeshElementsMatricesCount
+ADDRESS: 18013b530
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetMeshElementsMatricesCount(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetMeshElementsMatricesCount(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  
+                    /* 0x13b530  2966  ?GetMeshElementsMatricesCount@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    plVar3 = (longlong *)(lVar1 + 0x398);
+  }
+  return *(ushort *)(*plVar3 + 0x28) + 1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetMeshElementsMatrices
+ADDRESS: 18013b580
+==================================================
+
+
+/* public: void __cdecl IModelObject::GetMeshElementsMatrices(class ttl::vector<class mtx34> &
+   __ptr64)const __ptr64 */
+
+void __thiscall IModelObject::GetMeshElementsMatrices(IModelObject *this,vector<mtx34> *param_1)
+
+{
+                    /* 0x13b580  2965
+                       ?GetMeshElementsMatrices@IModelObject@@QEBAXAEAV?$vector@Vmtx34@@@ttl@@@Z */
+  *(undefined4 *)(param_1 + 8) = 0;
+  if (*(longlong *)(this + 8) != 0) {
+    FUN_180149280();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMeshElementsMatrices
+ADDRESS: 18013b5a0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::SetMeshElementsMatrices(class ttl::vector<class mtx34> const &
+   __ptr64) __ptr64 */
+
+bool __thiscall IModelObject::SetMeshElementsMatrices(IModelObject *this,vector<mtx34> *param_1)
+
+{
+  bool bVar1;
+  
+                    /* 0x13b5a0  5471
+                       ?SetMeshElementsMatrices@IModelObject@@QEAA_NAEBV?$vector@Vmtx34@@@ttl@@@Z */
+  if (*(longlong *)(this + 8) == 0) {
+    return false;
+  }
+  bVar1 = (bool)FUN_1801493b0();
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: RaytraceMe
+ADDRESS: 18013b5c0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::RaytraceMe(struct SCollision * __ptr64,class vec3 const &
+   __ptr64,class vec3 & __ptr64,unsigned short,unsigned int) __ptr64 */
+
+bool __thiscall
+IModelObject::RaytraceMe
+          (IModelObject *this,SCollision *param_1,vec3 *param_2,vec3 *param_3,ushort param_4,
+          uint param_5)
+
+{
+  char cVar1;
+  undefined4 *puVar2;
+  undefined8 local_b8;
+  ushort local_b0;
+  ushort local_ae;
+  undefined4 local_90;
+  undefined8 local_88;
+  undefined4 local_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined1 local_48 [64];
+  
+                    /* 0x13b5c0  4616
+                       ?RaytraceMe@IModelObject@@QEAA_NPEAUSCollision@@AEBVvec3@@AEAV3@GI@Z */
+  local_b8 = 0;
+  local_90 = 0;
+  local_88 = 0;
+  local_80 = 0;
+  local_78 = 0;
+  local_70 = 0;
+  local_68 = 0;
+  local_60 = 0;
+  local_58 = 0;
+  local_b0 = (ushort)param_5 | 6;
+  local_ae = param_4;
+  if (param_1 != (SCollision *)0x0) {
+    cVar1 = (**(code **)(**(longlong **)(this + 8) + 0x5b0))
+                      (*(longlong **)(this + 8),param_2,param_3,&local_b8);
+    if (cVar1 != '\0') {
+      puVar2 = (undefined4 *)FUN_180017320(&local_b8,local_48);
+      *(undefined4 *)param_1 = *puVar2;
+      *(undefined4 *)(param_1 + 4) = puVar2[1];
+      *(undefined4 *)(param_1 + 8) = puVar2[2];
+      *(undefined4 *)(param_1 + 0xc) = puVar2[3];
+      *(undefined4 *)(param_1 + 0x10) = puVar2[4];
+      *(undefined4 *)(param_1 + 0x14) = puVar2[5];
+      *(undefined8 *)(param_1 + 0x18) = *(undefined8 *)(puVar2 + 6);
+      *(undefined4 *)(param_1 + 0x20) = puVar2[8];
+      *(undefined8 *)(param_1 + 0x28) = *(undefined8 *)(puVar2 + 10);
+      *(undefined8 *)(param_1 + 0x30) = *(undefined8 *)(puVar2 + 0xc);
+      *(undefined2 *)(param_1 + 0x38) = *(undefined2 *)(puVar2 + 0xe);
+      *(undefined2 *)(param_1 + 0x3a) = *(undefined2 *)((longlong)puVar2 + 0x3a);
+      return true;
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: RaytestMe
+ADDRESS: 18013b6c0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::RaytestMe(class vec3 const & __ptr64,class vec3 &
+   __ptr64,unsigned short,unsigned int) __ptr64 */
+
+bool __thiscall
+IModelObject::RaytestMe(IModelObject *this,vec3 *param_1,vec3 *param_2,ushort param_3,uint param_4)
+
+{
+  undefined1 uVar1;
+  
+                    /* 0x13b6c0  4612  ?RaytestMe@IModelObject@@QEAA_NAEBVvec3@@AEAV2@GI@Z */
+  uVar1 = (**(code **)(**(longlong **)(this + 8) + 0x5b8))();
+  return (bool)uVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: ResetBoneAndDescendantsToReferenceFrame
+ADDRESS: 18013b720
+==================================================
+
+
+/* public: void __cdecl IModelObject::ResetBoneAndDescendantsToReferenceFrame(int) __ptr64 */
+
+void __thiscall
+IModelObject::ResetBoneAndDescendantsToReferenceFrame(IModelObject *this,int param_1)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  
+                    /* 0x13b720  4879
+                       ?ResetBoneAndDescendantsToReferenceFrame@IModelObject@@QEAAXH@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 != 0) && (-1 < param_1)) {
+    iVar2 = FUN_180017b70();
+    if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+      plVar3 = (longlong *)(lVar1 + 0x398);
+    }
+    if (param_1 < (int)(uint)*(ushort *)(*plVar3 + 0x28)) {
+      (**(code **)(**(longlong **)(this + 8) + 0x720))(*(longlong **)(this + 8),param_1);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ResetElementsDescendantsToReferenceFrame
+ADDRESS: 18013b790
+==================================================
+
+
+/* public: void __cdecl IModelObject::ResetElementsDescendantsToReferenceFrame(int) __ptr64 */
+
+void __thiscall
+IModelObject::ResetElementsDescendantsToReferenceFrame(IModelObject *this,int param_1)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  
+                    /* 0x13b790  4882
+                       ?ResetElementsDescendantsToReferenceFrame@IModelObject@@QEAAXH@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 != 0) && (-1 < param_1)) {
+    iVar2 = FUN_180017b70();
+    if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+      plVar3 = (longlong *)(lVar1 + 0x398);
+    }
+    if (param_1 < (int)(uint)*(ushort *)(*plVar3 + 0x28)) {
+      (**(code **)(**(longlong **)(this + 8) + 0x728))(*(longlong **)(this + 8),param_1);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ResetBonesToReferenceFrame
+ADDRESS: 18013b800
+==================================================
+
+
+/* public: void __cdecl IModelObject::ResetBonesToReferenceFrame(bool) __ptr64 */
+
+void __thiscall IModelObject::ResetBonesToReferenceFrame(IModelObject *this,bool param_1)
+
+{
+                    /* 0x13b800  4881  ?ResetBonesToReferenceFrame@IModelObject@@QEAAX_N@Z */
+                    /* WARNING: Could not recover jumptable at 0x00018013b807. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x708))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ResetBonesExtentsToReferenceFrame
+ADDRESS: 18013b810
+==================================================
+
+
+/* public: void __cdecl IModelObject::ResetBonesExtentsToReferenceFrame(void) __ptr64 */
+
+void __thiscall IModelObject::ResetBonesExtentsToReferenceFrame(IModelObject *this)
+
+{
+                    /* 0x13b810  4880  ?ResetBonesExtentsToReferenceFrame@IModelObject@@QEAAXXZ */
+                    /* WARNING: Could not recover jumptable at 0x00018013b817. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x718))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNumSurfaceParams
+ADDRESS: 18013b820
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetNumSurfaceParams(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetNumSurfaceParams(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  
+                    /* 0x13b820  3107  ?GetNumSurfaceParams@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    plVar3 = (longlong *)(lVar1 + 0x398);
+  }
+  return *(uint *)(*plVar3 + 0x1d0);
+}
+
+
+
+
+==================================================
+FUNCTION: GetSurfaceParams
+ADDRESS: 18013b870
+==================================================
+
+
+/* public: struct SSurfParams * __ptr64 __cdecl IModelObject::GetSurfaceParams(void)const __ptr64 */
+
+SSurfParams * __thiscall IModelObject::GetSurfaceParams(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  
+                    /* 0x13b870  3411  ?GetSurfaceParams@IModelObject@@QEBAPEAUSSurfParams@@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return (SSurfParams *)0x0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    plVar3 = (longlong *)(lVar1 + 0x398);
+  }
+  return *(SSurfParams **)(*plVar3 + 0x1d8);
+}
+
+
+
+
+==================================================
+FUNCTION: GetSkinCount
+ADDRESS: 18013b8c0
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetSkinCount(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetSkinCount(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  ushort *puVar4;
+  
+                    /* 0x13b8c0  3360  ?GetSkinCount@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    plVar3 = (longlong *)(lVar1 + 0x398);
+  }
+  if (*plVar3 == 0) {
+    puVar4 = (ushort *)(**(code **)(lRam0000000000000000 + 0xa8))();
+    return (uint)*puVar4;
+  }
+  puVar4 = (ushort *)(**(code **)(**(longlong **)(*plVar3 + 0x38) + 0xa8))();
+  return (uint)*puVar4;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSkinName
+ADDRESS: 18013b920
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x00018013b996) */
+/* public: class ttl::string_base<char> __cdecl IModelObject::GetSkinName(unsigned int)const __ptr64
+    */
+
+longlong * __thiscall IModelObject::GetSkinName(IModelObject *this,uint param_1)
+
+{
+  longlong lVar1;
+  int iVar2;
+  ushort *puVar3;
+  char *pcVar4;
+  void *_Dst;
+  longlong *plVar5;
+  undefined4 in_register_00000014;
+  longlong *plVar6;
+  undefined1 *puVar7;
+  uint uVar8;
+  longlong *plVar9;
+  uint in_R8D;
+  int *piVar10;
+  
+                    /* 0x13b920  3363  ?GetSkinName@IModelObject@@QEBA?AV?$string_base@D@ttl@@I@Z */
+  plVar6 = (longlong *)CONCAT44(in_register_00000014,param_1);
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (iVar2 == 0)) {
+    plVar9 = (longlong *)(lVar1 + 0x398);
+  }
+  else {
+    plVar9 = (longlong *)(lVar1 + 0x3a8);
+  }
+  plVar5 = (longlong *)0x0;
+  if (*plVar9 != 0) {
+    plVar5 = *(longlong **)(*plVar9 + 0x38);
+  }
+  puVar3 = (ushort *)(**(code **)(*plVar5 + 0xa8))();
+  if (in_R8D < *puVar3) {
+    piVar10 = (int *)((longlong)puVar3 + (longlong)*(int *)(puVar3 + 2) + (ulonglong)in_R8D * 0x30);
+    iVar2 = *piVar10;
+    puVar7 = (undefined1 *)((longlong)piVar10 + (longlong)iVar2);
+    if (iVar2 == 0) {
+      puVar7 = &DAT_180848350;
+    }
+    FUN_180001a30(plVar6,puVar7,0xffffffff);
+    return plVar6;
+  }
+  uVar8 = 0;
+  pcVar4 = "";
+  do {
+    if (*pcVar4 == '\0') break;
+    uVar8 = uVar8 + 1;
+    pcVar4 = pcVar4 + 1;
+  } while (uVar8 != 0xffffffff);
+  *(uint *)((longlong)plVar6 + 0xc) = uVar8;
+  *(uint *)(plVar6 + 1) = uVar8;
+  if (uVar8 == 0) {
+    *plVar6 = 0;
+    return plVar6;
+  }
+  _Dst = malloc((ulonglong)(uVar8 + 1));
+  *plVar6 = (longlong)_Dst;
+  memcpy(_Dst,&DAT_1807fe9f9,(ulonglong)uVar8);
+  *(undefined1 *)((ulonglong)*(uint *)(plVar6 + 1) + *plVar6) = 0;
+  return plVar6;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNumCollisionHullFaces
+ADDRESS: 18013ba40
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetNumCollisionHullFaces(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetNumCollisionHullFaces(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x13ba40  3101  ?GetNumCollisionHullFaces@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar4 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar4 = (undefined8 *)(lVar1 + 0x398);
+  }
+  uVar3 = FUN_18048ef50(*puVar4,1);
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNumTraceHullFaces
+ADDRESS: 18013ba90
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetNumTraceHullFaces(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetNumTraceHullFaces(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x13ba90  3108  ?GetNumTraceHullFaces@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar4 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar4 = (undefined8 *)(lVar1 + 0x398);
+  }
+  uVar3 = FUN_18048ef50(*puVar4,0);
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNumCollisionHullVertices
+ADDRESS: 18013bae0
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetNumCollisionHullVertices(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetNumCollisionHullVertices(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x13bae0  3103  ?GetNumCollisionHullVertices@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar4 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar4 = (undefined8 *)(lVar1 + 0x398);
+  }
+  uVar3 = FUN_18048f330(*puVar4,1);
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNumTraceHullVertices
+ADDRESS: 18013bb30
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetNumTraceHullVertices(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetNumTraceHullVertices(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x13bb30  3110  ?GetNumTraceHullVertices@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar4 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar4 = (undefined8 *)(lVar1 + 0x398);
+  }
+  uVar3 = FUN_18048f330(*puVar4,0);
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNumCollisionHullPrimitives
+ADDRESS: 18013bb80
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetNumCollisionHullPrimitives(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetNumCollisionHullPrimitives(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x13bb80  3102  ?GetNumCollisionHullPrimitives@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar4 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar4 = (undefined8 *)(lVar1 + 0x398);
+  }
+  uVar3 = FUN_18048f140(*puVar4,1);
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNumTraceHullPrimitives
+ADDRESS: 18013bbd0
+==================================================
+
+
+/* public: unsigned int __cdecl IModelObject::GetNumTraceHullPrimitives(void)const __ptr64 */
+
+uint __thiscall IModelObject::GetNumTraceHullPrimitives(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  
+                    /* 0x13bbd0  3109  ?GetNumTraceHullPrimitives@IModelObject@@QEBAIXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (puVar4 = (undefined8 *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    puVar4 = (undefined8 *)(lVar1 + 0x398);
+  }
+  uVar3 = FUN_18048f140(*puVar4,0);
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetCurrentLOD
+ADDRESS: 18013bc20
+==================================================
+
+
+/* public: int __cdecl IModelObject::GetCurrentLOD(void)const __ptr64 */
+
+int __thiscall IModelObject::GetCurrentLOD(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  uint uVar3;
+  longlong *plVar4;
+  uint uVar5;
+  
+                    /* 0x13bc20  2589  ?GetCurrentLOD@IModelObject@@QEBAHXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return -1;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (plVar4 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+    plVar4 = (longlong *)(lVar1 + 0x398);
+  }
+  uVar3 = (int)*(char *)(*plVar4 + 0x1c0) - 1;
+  uVar5 = *(ushort *)(*plVar4 + 0x1ce) & 7;
+  if ((int)uVar5 < (int)uVar3) {
+    uVar3 = uVar5;
+  }
+  return uVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetCurrentLodState
+ADDRESS: 18013bc80
+==================================================
+
+
+/* public: union LodDissolves::SState __cdecl IModelObject::GetCurrentLodState(void)const __ptr64 */
+
+void __thiscall IModelObject::GetCurrentLodState(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  undefined4 *in_RDX;
+  undefined4 local_res8;
+  
+                    /* 0x13bc80  2590
+                       ?GetCurrentLodState@IModelObject@@QEBA?ATSState@LodDissolves@@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    local_res8 = 0;
+  }
+  else {
+    iVar2 = FUN_180017b70();
+    if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x3a8), iVar2 == 0)) {
+      plVar3 = (longlong *)(lVar1 + 0x398);
+    }
+    local_res8 = *(undefined4 *)(*plVar3 + 0x1cc);
+  }
+  *in_RDX = local_res8;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetLodStateForSpawnedObjects
+ADDRESS: 18013bce0
+==================================================
+
+
+/* public: void __cdecl IModelObject::SetLodStateForSpawnedObjects(union LodDissolves::SState)
+   __ptr64 */
+
+void __thiscall IModelObject::SetLodStateForSpawnedObjects(IModelObject *this,undefined4 param_2)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+                    /* 0x13bce0  5438
+                       ?SetLodStateForSpawnedObjects@IModelObject@@QEAAXTSState@LodDissolves@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    if (0xfffffffd < *(uint *)(lVar1 + 0x390)) {
+      uVar2 = FUN_18002ee00();
+      FUN_18002ec80(uVar2,lVar1 + 0x388);
+    }
+    *(undefined1 *)(lVar1 + 0x3a4) = 0;
+    *(undefined4 *)(lVar1 + 0x3a0) = param_2;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DissolveObjectProgress
+ADDRESS: 18013bd30
+==================================================
+
+
+/* public: void __cdecl IModelObject::DissolveObjectProgress(float,bool) __ptr64 */
+
+void __thiscall IModelObject::DissolveObjectProgress(IModelObject *this,float param_1,bool param_2)
+
+{
+  longlong lVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  
+                    /* 0x13bd30  1977  ?DissolveObjectProgress@IModelObject@@QEAAXM_N@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    uVar2 = (uint)(param_1 * DAT_1808dabb0);
+    if (0xffff < (int)uVar2) {
+      uVar2 = 0xffff;
+    }
+    if ((int)uVar2 < 0) {
+      uVar2 = 0;
+    }
+    if (0xfffffffd < *(uint *)(lVar1 + 0x390)) {
+      uVar3 = FUN_18002ee00();
+      FUN_18002ec80(uVar3,lVar1 + 0x388);
+    }
+    *(uint *)(lVar1 + 0x3a0) = (uint)((short)uVar2 != 0) << 0x1a ^ uVar2 & 0xffff;
+    *(bool *)(lVar1 + 0x3a4) = param_2;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsObjectDissolved
+ADDRESS: 18013bdc0
+==================================================
+
+
+/* public: bool __cdecl IModelObject::IsObjectDissolved(void)const __ptr64 */
+
+bool __thiscall IModelObject::IsObjectDissolved(IModelObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  
+                    /* 0x13bdc0  3793  ?IsObjectDissolved@IModelObject@@QEBA_NXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return false;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (iVar2 == 0)) {
+    return (bool)((byte)((uint)*(undefined4 *)(lVar1 + 0x3a0) >> 0x1a) & 1);
+  }
+  return (bool)((byte)((uint)*(undefined4 *)(lVar1 + 0x3b0) >> 0x1a) & 1);
+}
+
+
+

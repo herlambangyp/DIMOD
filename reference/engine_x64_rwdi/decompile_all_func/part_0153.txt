@@ -1,0 +1,3741 @@
+
+==================================================
+FUNCTION: GetNamedFrameTime
+ADDRESS: 180552b20
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetNamedFrameTime(enum ENamedFrames::TYPE) __ptr64 */
+
+float __thiscall IUIElementTimeLine::GetNamedFrameTime(IUIElementTimeLine *this,TYPE param_1)
+
+{
+  int iVar1;
+  longlong *plVar2;
+  longlong lVar3;
+  undefined8 *puVar4;
+  int iVar5;
+  undefined8 *puVar6;
+  
+                    /* 0x552b20  3026
+                       ?GetNamedFrameTime@IUIElementTimeLine@@QEAAMW4TYPE@ENamedFrames@@@Z */
+  plVar2 = *(longlong **)(this + 0x18);
+  if (plVar2 != (longlong *)0x0) {
+    lVar3 = (**(code **)(*plVar2 + 0x428))(plVar2);
+    if (lVar3 == 0) {
+      if ((longlong *)plVar2[0x42] == (longlong *)0x0) {
+        return DAT_1808dab44;
+      }
+      puVar4 = (undefined8 *)(**(code **)(*(longlong *)plVar2[0x42] + 0x420))();
+    }
+    else {
+      puVar4 = (undefined8 *)(**(code **)(*plVar2 + 0x428))();
+    }
+    if (puVar4 != (undefined8 *)0x0) {
+      iVar1 = *(int *)(puVar4 + 1);
+      iVar5 = 0;
+      if (0 < iVar1) {
+        puVar6 = (undefined8 *)*puVar4;
+        do {
+          if (*(TYPE *)*puVar6 == param_1) {
+            if (iVar5 < 0) {
+              return DAT_18080e9b8;
+            }
+            if (iVar1 < iVar5) {
+              return DAT_18080e9b8;
+            }
+            return *(float *)(((undefined8 *)*puVar4)[iVar5] + 0xc);
+          }
+          iVar5 = iVar5 + 1;
+          puVar6 = puVar6 + 1;
+        } while (iVar5 < iVar1);
+      }
+      return DAT_18080e9b8;
+    }
+  }
+  return DAT_1808dab44;
+}
+
+
+
+
+==================================================
+FUNCTION: GetTimeBetweenNamedFrames
+ADDRESS: 180552be0
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetTimeBetweenNamedFrames(enum ENamedFrames::TYPE,enum
+   ENamedFrames::TYPE) __ptr64 */
+
+float __thiscall
+IUIElementTimeLine::GetTimeBetweenNamedFrames(IUIElementTimeLine *this,TYPE param_1,TYPE param_2)
+
+{
+  float fVar1;
+  
+                    /* 0x552be0  3464
+                       ?GetTimeBetweenNamedFrames@IUIElementTimeLine@@QEAAMW4TYPE@ENamedFrames@@0@Z
+                        */
+  if (*(longlong *)(this + 0x18) == 0) {
+    return 0.0;
+  }
+  fVar1 = (float)FUN_180594230();
+  return fVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetAnimationSpeed
+ADDRESS: 180552c00
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetAnimationSpeed(float) __ptr64 */
+
+void __thiscall IUIElementTimeLine::SetAnimationSpeed(IUIElementTimeLine *this,float param_1)
+
+{
+                    /* 0x552c00  5074  ?SetAnimationSpeed@IUIElementTimeLine@@QEAAXM@Z */
+  if (*(longlong *)(this + 0x18) != 0) {
+    *(float *)(*(longlong *)(this + 0x18) + 100) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetAnimationSpeed
+ADDRESS: 180552c10
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetAnimationSpeed(void) __ptr64 */
+
+float __thiscall IUIElementTimeLine::GetAnimationSpeed(IUIElementTimeLine *this)
+
+{
+                    /* 0x552c10  2396  ?GetAnimationSpeed@IUIElementTimeLine@@QEAAMXZ */
+  if (*(longlong *)(this + 0x18) == 0) {
+    return DAT_18080efec;
+  }
+  return *(float *)(*(longlong *)(this + 0x18) + 100);
+}
+
+
+
+
+==================================================
+FUNCTION: UpdateProperties
+ADDRESS: 180552c30
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::UpdateProperties(void) __ptr64 */
+
+void __thiscall IUIElementTimeLine::UpdateProperties(IUIElementTimeLine *this)
+
+{
+  longlong lVar1;
+  undefined4 in_EAX;
+  undefined1 auVar2 [16];
+  
+                    /* 0x552c30  6188  ?UpdateProperties@IUIElementTimeLine@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 0x18);
+  if (lVar1 != 0) {
+    if ((*(byte *)(lVar1 + 0x98) & 0x20) != 0) {
+      auVar2._0_4_ = *(float *)(lVar1 + 0x60) + DAT_18080ecc4;
+      if (((int)auVar2._0_4_ != -0x80000000) && ((float)(int)auVar2._0_4_ != auVar2._0_4_)) {
+        auVar2._4_4_ = auVar2._0_4_;
+        auVar2._8_8_ = 0;
+        movmskps(in_EAX,auVar2);
+      }
+    }
+    FUN_180593420();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: UpdatePropertiesInHierarchy
+ADDRESS: 180552c90
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::UpdatePropertiesInHierarchy(void) __ptr64 */
+
+void __thiscall IUIElementTimeLine::UpdatePropertiesInHierarchy(IUIElementTimeLine *this)
+
+{
+                    /* 0x552c90  6189  ?UpdatePropertiesInHierarchy@IUIElementTimeLine@@QEAAXXZ */
+  if (*(longlong *)(this + 0x18) != 0) {
+    FUN_180593e10();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: UpdateAnimation
+ADDRESS: 180552cb0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::UpdateAnimation(void) __ptr64 */
+
+void __thiscall IUIElementTimeLine::UpdateAnimation(IUIElementTimeLine *this)
+
+{
+                    /* 0x552cb0  6182  ?UpdateAnimation@IUIElementTimeLine@@QEAAXXZ */
+  if (*(longlong *)(this + 0x18) != 0) {
+    FUN_1805922a0();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetAllowJumpsFromParents
+ADDRESS: 180552cd0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetAllowJumpsFromParents(bool,bool) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetAllowJumpsFromParents(IUIElementTimeLine *this,bool param_1,bool param_2)
+
+{
+  longlong lVar1;
+  
+                    /* 0x552cd0  5057  ?SetAllowJumpsFromParents@IUIElementTimeLine@@QEAAX_N0@Z */
+  lVar1 = *(longlong *)(this + 0x18);
+  if (lVar1 != 0) {
+    if (param_1) {
+      *(byte *)(lVar1 + 0x9a) = *(byte *)(lVar1 + 0x9a) | 4;
+      return;
+    }
+    *(byte *)(lVar1 + 0x9a) = *(byte *)(lVar1 + 0x9a) & 0xfb;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetTickCount
+ADDRESS: 180552cf0
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetTickCount(void) __ptr64 */
+
+float __thiscall IUIElementTimeLine::GetTickCount(IUIElementTimeLine *this)
+
+{
+                    /* 0x552cf0  3461  ?GetTickCount@IUIElementTimeLine@@QEAAMXZ */
+  if (*(longlong *)(this + 0x18) == 0) {
+    return DAT_1808dab44;
+  }
+  return *(float *)(*(longlong *)(this + 0x18) + 0x60);
+}
+
+
+
+
+==================================================
+FUNCTION: GetAnimationProgress
+ADDRESS: 180552d10
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetAnimationProgress(int,int) __ptr64 */
+
+float __thiscall
+IUIElementTimeLine::GetAnimationProgress(IUIElementTimeLine *this,int param_1,int param_2)
+
+{
+  float fVar1;
+  
+                    /* 0x552d10  2395  ?GetAnimationProgress@IUIElementTimeLine@@QEAAMHH@Z */
+  fVar1 = (float)FUN_180594330(*(undefined8 *)(this + 0x18));
+  return fVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: RemoveAwaitingNamedFrames
+ADDRESS: 180552d20
+==================================================
+
+
+/* public: int __cdecl IUIElementTimeLine::RemoveAwaitingNamedFrames(class IUIElementTimeLine *
+   __ptr64,class IUIElementTimeLine * __ptr64,int) __ptr64 */
+
+int __thiscall
+IUIElementTimeLine::RemoveAwaitingNamedFrames
+          (IUIElementTimeLine *this,IUIElementTimeLine *param_1,IUIElementTimeLine *param_2,
+          int param_3)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  
+                    /* 0x552d20  4731
+                       ?RemoveAwaitingNamedFrames@IUIElementTimeLine@@QEAAHPEAV1@0H@Z */
+  if (param_1 == (IUIElementTimeLine *)0x0) {
+    if (param_2 == (IUIElementTimeLine *)0x0) {
+      if (param_3 < 0) {
+        return 0;
+      }
+      iVar2 = FUN_1805c8030(*(undefined8 *)(*(longlong *)(this + 0x18) + 0x28),param_3);
+      return iVar2;
+    }
+    if (param_3 < 0) {
+      iVar2 = FUN_1805c8240(*(undefined8 *)(*(longlong *)(this + 0x18) + 0x28),
+                            *(undefined8 *)(param_2 + 0x18));
+      return iVar2;
+    }
+    iVar2 = FUN_1805c82f0(*(undefined8 *)(*(longlong *)(this + 0x18) + 0x28),
+                          *(undefined8 *)(param_2 + 0x18),param_3);
+    return iVar2;
+  }
+  uVar1 = *(undefined8 *)(*(longlong *)(this + 0x18) + 0x28);
+  if (param_2 == (IUIElementTimeLine *)0x0) {
+    if (param_3 < 0) {
+      iVar2 = FUN_1805c7ed0(uVar1,*(undefined8 *)(param_1 + 0x18));
+      return iVar2;
+    }
+    iVar2 = FUN_1805c7f80(uVar1,*(undefined8 *)(param_1 + 0x18),param_3);
+    return iVar2;
+  }
+  if (param_3 < 0) {
+    iVar2 = FUN_1805c80e0(uVar1,*(undefined8 *)(param_2 + 0x18),*(undefined8 *)(param_1 + 0x18));
+    return iVar2;
+  }
+  iVar2 = FUN_1805c8190();
+  return iVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: SetNotifyParentNF
+ADDRESS: 180552db0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetNotifyParentNF(bool) __ptr64 */
+
+void __thiscall IUIElementTimeLine::SetNotifyParentNF(IUIElementTimeLine *this,bool param_1)
+
+{
+  byte *pbVar1;
+  longlong lVar2;
+  
+                    /* 0x552db0  5494  ?SetNotifyParentNF@IUIElementTimeLine@@QEAAX_N@Z */
+  lVar2 = *(longlong *)(this + 0x18);
+  pbVar1 = (byte *)(lVar2 + 0x98);
+  *pbVar1 = *pbVar1 & 0xfb;
+  pbVar1 = (byte *)(lVar2 + 0x98);
+  *pbVar1 = *pbVar1 | param_1 << 2;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetAnimationSuprervisor
+ADDRESS: 180552dd0
+==================================================
+
+
+/* public: class IUIElementTimeLine * __ptr64 __cdecl
+   IUIElementTimeLine::GetAnimationSuprervisor(void) __ptr64 */
+
+IUIElementTimeLine * __thiscall
+IUIElementTimeLine::GetAnimationSuprervisor(IUIElementTimeLine *this)
+
+{
+                    /* 0x552dd0  2397  ?GetAnimationSuprervisor@IUIElementTimeLine@@QEAAPEAV1@XZ */
+  if (*(longlong *)(*(longlong *)(this + 0x18) + 0x58) == 0) {
+    return (IUIElementTimeLine *)0x0;
+  }
+  return *(IUIElementTimeLine **)(*(longlong *)(*(longlong *)(this + 0x18) + 0x58) + 0x10);
+}
+
+
+
+
+==================================================
+FUNCTION: SetAnimationSupervisor
+ADDRESS: 180552df0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetAnimationSupervisor(class IUIElementTimeLine *
+   __ptr64) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetAnimationSupervisor(IUIElementTimeLine *this,IUIElementTimeLine *param_1)
+
+{
+                    /* 0x552df0  5075  ?SetAnimationSupervisor@IUIElementTimeLine@@QEAAXPEAV1@@Z */
+  if (param_1 == (IUIElementTimeLine *)0x0) {
+    *(undefined8 *)(*(longlong *)(this + 0x18) + 0x58) = 0;
+    return;
+  }
+  *(undefined8 *)(*(longlong *)(this + 0x18) + 0x58) = *(undefined8 *)(param_1 + 0x18);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetPropertyKey
+ADDRESS: 180552e10
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetPropertyKey(enum
+   EUIAnimatingPropertyType::TYPE,int,float,class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetPropertyKey
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,float param_3,vec3 *param_4)
+
+{
+  float local_res20 [2];
+  
+                    /* 0x552e10  5550
+                       ?SetPropertyKey@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@HMAEBVvec3@@@Z
+                        */
+  local_res20[0] = param_3;
+  FUN_180595b50(*(undefined8 *)(this + 0x18),local_res20,param_1,param_2,param_4);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetPropertyKey
+ADDRESS: 180552e40
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetPropertyKey(enum
+   EUIAnimatingPropertyType::TYPE,int,class vec3 const & __ptr64,class vec3 const & __ptr64) __ptr64
+    */
+
+void __thiscall
+IUIElementTimeLine::SetPropertyKey
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,vec3 *param_3,vec3 *param_4)
+
+{
+                    /* 0x552e40  5548
+                       ?SetPropertyKey@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@HAEBVvec3@@1@Z
+                        */
+  FUN_180595800(*(undefined8 *)(this + 0x18));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetPropertyKey
+ADDRESS: 180552e60
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetPropertyKey(enum
+   EUIAnimatingPropertyType::TYPE,int,class vec4 const & __ptr64,class vec3 const & __ptr64) __ptr64
+    */
+
+void __thiscall
+IUIElementTimeLine::SetPropertyKey
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,vec4 *param_3,vec3 *param_4)
+
+{
+                    /* 0x552e60  5549
+                       ?SetPropertyKey@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@HAEBVvec4@@AEBVvec3@@@Z
+                        */
+  FUN_1805958d0(*(undefined8 *)(this + 0x18));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetPropertyKey
+ADDRESS: 180552e80
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetPropertyKey(enum
+   EUIAnimatingPropertyType::TYPE,int,class quat const & __ptr64,class vec3 const & __ptr64) __ptr64
+    */
+
+void __thiscall
+IUIElementTimeLine::SetPropertyKey
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,quat *param_3,vec3 *param_4)
+
+{
+                    /* 0x552e80  5547
+                       ?SetPropertyKey@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@HAEBVquat@@AEBVvec3@@@Z
+                        */
+  FUN_1805959a0(*(undefined8 *)(this + 0x18));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetPropertyKey
+ADDRESS: 180552ea0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetPropertyKey(enum
+   EUIAnimatingPropertyType::TYPE,int,bool,class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetPropertyKey
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,bool param_3,vec3 *param_4)
+
+{
+  undefined1 local_res20 [8];
+  
+                    /* 0x552ea0  5551
+                       ?SetPropertyKey@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@H_NAEBVvec3@@@Z
+                        */
+  local_res20[0] = param_3;
+  FUN_180595b50(*(undefined8 *)(this + 0x18),local_res20,param_1,param_2,param_4);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetPropertyKey
+ADDRESS: 180552ed0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetPropertyKey(enum
+   EUIAnimatingPropertyType::TYPE,int,class ttl::string_base<char> const & __ptr64,class vec3 const
+   & __ptr64) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetPropertyKey
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,string_base<char> *param_3,
+          vec3 *param_4)
+
+{
+                    /* 0x552ed0  5546
+                       ?SetPropertyKey@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@HAEBV?$string_base@D@ttl@@AEBVvec3@@@Z
+                        */
+  FUN_180595a60(*(undefined8 *)(this + 0x18));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetPropertyKeyQuat
+ADDRESS: 180552ef0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetPropertyKeyQuat(enum
+   EUIAnimatingPropertyType::TYPE,int,class quat const & __ptr64,class vec3 const & __ptr64) __ptr64
+    */
+
+void __thiscall
+IUIElementTimeLine::SetPropertyKeyQuat
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,quat *param_3,vec3 *param_4)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  longlong *plVar6;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  
+                    /* 0x552ef0  5553
+                       ?SetPropertyKeyQuat@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@HAEBVquat@@AEBVvec3@@@Z
+                        */
+  lVar1 = *(longlong *)(this + 0x18);
+  uVar4 = *(undefined8 *)param_3;
+  uVar5 = *(undefined8 *)(param_3 + 8);
+  plVar2 = *(longlong **)(lVar1 + 0x78);
+  if (((plVar2 != (longlong *)0x0) && ((int)plVar2[1] != 0)) &&
+     (plVar6 = (longlong *)*plVar2, plVar6 != plVar6 + *(uint *)(plVar2 + 1))) {
+    do {
+      lVar3 = *plVar6;
+      if (((lVar3 != 0) && (plVar2 = (longlong *)(lVar3 + -8), plVar2 != (longlong *)0x0)) &&
+         (*(byte *)(lVar3 + 0x11) == param_1)) {
+        local_28 = uVar4;
+        uStack_20 = uVar5;
+        (**(code **)(*plVar2 + 0x38))(plVar2,&local_28,param_2,param_4);
+      }
+      plVar2 = *(longlong **)(lVar1 + 0x78);
+      plVar6 = plVar6 + 1;
+    } while (plVar6 != (longlong *)(*plVar2 + (ulonglong)*(uint *)(plVar2 + 1) * 8));
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetPropertyKeyInterpolation
+ADDRESS: 180552fb0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetPropertyKeyInterpolation(enum
+   EUIAnimatingPropertyType::TYPE,int,int,int,int,int) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetPropertyKeyInterpolation
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,int param_3,int param_4,int param_5,
+          int param_6)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  
+                    /* 0x552fb0  5552
+                       ?SetPropertyKeyInterpolation@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@HHHHH@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar3 = (longlong *)*plVar1, plVar3 != plVar3 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar3 + *(uint *)(plVar1 + 1);
+    while (((lVar2 = *plVar3, lVar2 == 0 || (lVar2 == 8)) || (*(byte *)(lVar2 + 0x11) != param_1)))
+    {
+      plVar3 = plVar3 + 1;
+      if (plVar3 == plVar1) {
+        return;
+      }
+    }
+    if ((*plVar3 != 0) && (plVar1 = (longlong *)(*plVar3 + -8), plVar1 != (longlong *)0x0)) {
+      (**(code **)(*plVar1 + 0x48))(plVar1,param_3);
+      (**(code **)(*plVar1 + 0x80))(plVar1,param_4,param_2);
+      (**(code **)(*plVar1 + 0x88))(plVar1,param_5,param_2);
+      (**(code **)(*plVar1 + 0x90))(plVar1,param_6,param_2);
+      (**(code **)(*plVar1 + 0xb0))(plVar1);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyInterpolation
+ADDRESS: 1805530a0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::GetPropertyKeyInterpolation(enum
+   EUIAnimatingPropertyType::TYPE,int,int & __ptr64,int & __ptr64,int & __ptr64,int & __ptr64)
+   __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::GetPropertyKeyInterpolation
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,int *param_3,int *param_4,int *param_5,
+          int *param_6)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  
+                    /* 0x5530a0  3220
+                       ?GetPropertyKeyInterpolation@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@HAEAH111@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar3 = (longlong *)*plVar1, plVar3 != plVar3 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar3 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar3;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar3 == 0) {
+          return;
+        }
+        if (*plVar3 == 8) {
+          return;
+        }
+        *param_3 = 0;
+        *param_4 = 0;
+        *param_5 = 0;
+        *param_6 = 0x32;
+        return;
+      }
+      plVar3 = plVar3 + 1;
+    } while (plVar3 != plVar1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetKeyframeTime
+ADDRESS: 180553130
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetKeyframeTime(int,float) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetKeyframeTime(IUIElementTimeLine *this,int param_1,float param_2)
+
+{
+                    /* 0x553130  5410  ?SetKeyframeTime@IUIElementTimeLine@@QEAAXHM@Z */
+  FUN_180595bf0(*(undefined8 *)(this + 0x18));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: AfterPropertyKeySet
+ADDRESS: 180553140
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::AfterPropertyKeySet(enum EUIAnimatingPropertyType::TYPE)
+   __ptr64 */
+
+void __thiscall IUIElementTimeLine::AfterPropertyKeySet(IUIElementTimeLine *this,TYPE param_1)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  
+                    /* 0x553140  1423
+                       ?AfterPropertyKeySet@IUIElementTimeLine@@QEAAXW4TYPE@EUIAnimatingPropertyType@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar3 = (longlong *)*plVar1, plVar3 != plVar3 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar3 + *(uint *)(plVar1 + 1);
+    while (((lVar2 = *plVar3, lVar2 == 0 || (lVar2 == 8)) || (*(byte *)(lVar2 + 0x11) != param_1)))
+    {
+      plVar3 = plVar3 + 1;
+      if (plVar3 == plVar1) {
+        return;
+      }
+    }
+    if ((*plVar3 != 0) && (plVar1 = (longlong *)(*plVar3 + -8), plVar1 != (longlong *)0x0)) {
+      (**(code **)(*plVar1 + 0xb0))(plVar1);
+      (**(code **)(*plVar1 + 0xb8))(plVar1);
+      FUN_1805925c0(*(undefined8 *)(this + 0x18));
+      FUN_180592930(*(undefined8 *)(this + 0x18));
+      if (*(longlong *)(this + 0x18) != 0) {
+        FUN_180593e10();
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: CanUpdate
+ADDRESS: 180553220
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::CanUpdate(void)const __ptr64 */
+
+bool __thiscall IUIElementTimeLine::CanUpdate(IUIElementTimeLine *this)
+
+{
+                    /* 0x553220  1602  ?CanUpdate@IUIElementTimeLine@@QEBA_NXZ */
+  return (bool)(*(byte *)(*(longlong *)(this + 0x18) + 0x98) >> 6 & 1);
+}
+
+
+
+
+==================================================
+FUNCTION: SetCanUpdate
+ADDRESS: 180553240
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetCanUpdate(bool) __ptr64 */
+
+void __thiscall IUIElementTimeLine::SetCanUpdate(IUIElementTimeLine *this,bool param_1)
+
+{
+  byte *pbVar1;
+  longlong lVar2;
+  
+                    /* 0x553240  5112  ?SetCanUpdate@IUIElementTimeLine@@QEAAX_N@Z */
+  lVar2 = *(longlong *)(this + 0x18);
+  pbVar1 = (byte *)(lVar2 + 0x98);
+  *pbVar1 = *pbVar1 & 0xbf;
+  pbVar1 = (byte *)(lVar2 + 0x98);
+  *pbVar1 = *pbVar1 | param_1 << 6;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetCanUpdateForChildren
+ADDRESS: 180553260
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetCanUpdateForChildren(bool) __ptr64 */
+
+void __thiscall IUIElementTimeLine::SetCanUpdateForChildren(IUIElementTimeLine *this,bool param_1)
+
+{
+                    /* 0x553260  5115  ?SetCanUpdateForChildren@IUIElementTimeLine@@QEAAX_N@Z */
+                    /* WARNING: Could not recover jumptable at 0x000180553267. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 0x18) + 0x3c8))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: NeedUpdateWhenInvisible
+ADDRESS: 180553270
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::NeedUpdateWhenInvisible(void)const __ptr64 */
+
+bool __thiscall IUIElementTimeLine::NeedUpdateWhenInvisible(IUIElementTimeLine *this)
+
+{
+                    /* 0x553270  4084  ?NeedUpdateWhenInvisible@IUIElementTimeLine@@QEBA_NXZ */
+  return (bool)(*(byte *)(*(longlong *)(this + 0x18) + 0x98) >> 7);
+}
+
+
+
+
+==================================================
+FUNCTION: SetNeedUpdateWhenInvisible
+ADDRESS: 180553280
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetNeedUpdateWhenInvisible(bool) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetNeedUpdateWhenInvisible(IUIElementTimeLine *this,bool param_1)
+
+{
+  byte *pbVar1;
+  longlong lVar2;
+  
+                    /* 0x553280  5485  ?SetNeedUpdateWhenInvisible@IUIElementTimeLine@@QEAAX_N@Z */
+  lVar2 = *(longlong *)(this + 0x18);
+  pbVar1 = (byte *)(lVar2 + 0x98);
+  *pbVar1 = *pbVar1 & 0x7f;
+  pbVar1 = (byte *)(lVar2 + 0x98);
+  *pbVar1 = *pbVar1 | param_1 << 7;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetNeedUpdateWhenInvisibleForChildren
+ADDRESS: 1805532a0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetNeedUpdateWhenInvisibleForChildren(bool) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetNeedUpdateWhenInvisibleForChildren(IUIElementTimeLine *this,bool param_1)
+
+{
+                    /* 0x5532a0  5486
+                       ?SetNeedUpdateWhenInvisibleForChildren@IUIElementTimeLine@@QEAAX_N@Z */
+                    /* WARNING: Could not recover jumptable at 0x0001805532a7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 0x18) + 0x3d0))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: CanUpdateAnims
+ADDRESS: 1805532b0
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::CanUpdateAnims(void)const __ptr64 */
+
+bool __thiscall IUIElementTimeLine::CanUpdateAnims(IUIElementTimeLine *this)
+
+{
+                    /* 0x5532b0  1603  ?CanUpdateAnims@IUIElementTimeLine@@QEBA_NXZ */
+  return (bool)(*(byte *)(*(longlong *)(this + 0x18) + 0x99) & 1);
+}
+
+
+
+
+==================================================
+FUNCTION: SetCanUpdateAnims
+ADDRESS: 1805532c0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetCanUpdateAnims(bool) __ptr64 */
+
+void __thiscall IUIElementTimeLine::SetCanUpdateAnims(IUIElementTimeLine *this,bool param_1)
+
+{
+  byte *pbVar1;
+  longlong lVar2;
+  
+                    /* 0x5532c0  5113  ?SetCanUpdateAnims@IUIElementTimeLine@@QEAAX_N@Z */
+  lVar2 = *(longlong *)(this + 0x18);
+  pbVar1 = (byte *)(lVar2 + 0x99);
+  *pbVar1 = *pbVar1 & 0xfe;
+  pbVar1 = (byte *)(lVar2 + 0x99);
+  *pbVar1 = *pbVar1 | param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetCanUpdateAnimsForChildren
+ADDRESS: 1805532e0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetCanUpdateAnimsForChildren(bool) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::SetCanUpdateAnimsForChildren(IUIElementTimeLine *this,bool param_1)
+
+{
+                    /* 0x5532e0  5114  ?SetCanUpdateAnimsForChildren@IUIElementTimeLine@@QEAAX_N@Z
+                        */
+                    /* WARNING: Could not recover jumptable at 0x0001805532e7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 0x18) + 0x3c0))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsAnimationForward
+ADDRESS: 1805532f0
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::IsAnimationForward(void)const __ptr64 */
+
+bool __thiscall IUIElementTimeLine::IsAnimationForward(IUIElementTimeLine *this)
+
+{
+                    /* 0x5532f0  3669  ?IsAnimationForward@IUIElementTimeLine@@QEBA_NXZ */
+  return (bool)(*(byte *)(*(longlong *)(this + 0x18) + 0x98) >> 4 & 1);
+}
+
+
+
+
+==================================================
+FUNCTION: SetAnimationDirection
+ADDRESS: 180553310
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::SetAnimationDirection(bool) __ptr64 */
+
+void __thiscall IUIElementTimeLine::SetAnimationDirection(IUIElementTimeLine *this,bool param_1)
+
+{
+  byte *pbVar1;
+  longlong lVar2;
+  
+                    /* 0x553310  5073  ?SetAnimationDirection@IUIElementTimeLine@@QEAAX_N@Z */
+  lVar2 = *(longlong *)(this + 0x18);
+  pbVar1 = (byte *)(lVar2 + 0x98);
+  *pbVar1 = *pbVar1 & 0xef;
+  pbVar1 = (byte *)(lVar2 + 0x98);
+  *pbVar1 = *pbVar1 | param_1 << 4;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetCurrentAnimationProgress
+ADDRESS: 180553330
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetCurrentAnimationProgress(void) __ptr64 */
+
+float __thiscall IUIElementTimeLine::GetCurrentAnimationProgress(IUIElementTimeLine *this)
+
+{
+  float fVar1;
+  
+                    /* 0x553330  2588  ?GetCurrentAnimationProgress@IUIElementTimeLine@@QEAAMXZ */
+  fVar1 = (float)FUN_180595e70(*(undefined8 *)(this + 0x18));
+  return fVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: ResumeAnimation
+ADDRESS: 180553340
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::ResumeAnimation(class ttl::string_base<char> const &
+   __ptr64,float,bool) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::ResumeAnimation
+          (IUIElementTimeLine *this,string_base<char> *param_1,float param_2,bool param_3)
+
+{
+  bool bVar1;
+  
+                    /* 0x553340  4917
+                       ?ResumeAnimation@IUIElementTimeLine@@QEAA_NAEBV?$string_base@D@ttl@@M_N@Z */
+  bVar1 = (bool)FUN_180595d30(*(undefined8 *)(this + 0x18));
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: ResumeAnimation
+ADDRESS: 180553350
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::ResumeAnimation(class ttl::string_base<char> const &
+   __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::ResumeAnimation(IUIElementTimeLine *this,string_base<char> *param_1)
+
+{
+  bool bVar1;
+  float fVar2;
+  float fVar3;
+  
+                    /* 0x553350  4916
+                       ?ResumeAnimation@IUIElementTimeLine@@QEAA_NAEBV?$string_base@D@ttl@@@Z */
+  fVar2 = (float)FUN_180595e70(*(undefined8 *)(this + 0x18));
+  fVar3 = 0.0;
+  if (0.0 <= fVar2) {
+    fVar3 = DAT_18080efec - fVar2;
+  }
+  bVar1 = (bool)FUN_180595d30(*(undefined8 *)(this + 0x18),param_1,fVar3);
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: StartAnimation
+ADDRESS: 1805533a0
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::StartAnimation(class ttl::string_base<char> const &
+   __ptr64,bool) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::StartAnimation(IUIElementTimeLine *this,string_base<char> *param_1,bool param_2)
+
+{
+  bool bVar1;
+  
+                    /* 0x5533a0  5854
+                       ?StartAnimation@IUIElementTimeLine@@QEAA_NAEBV?$string_base@D@ttl@@_N@Z */
+  bVar1 = (bool)FUN_180595c80(*(undefined8 *)(this + 0x18));
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetCurrentAnimation
+ADDRESS: 1805533b0
+==================================================
+
+
+/* public: class ttl::string_base<char> const & __ptr64 __cdecl
+   IUIElementTimeLine::GetCurrentAnimation(void) __ptr64 */
+
+string_base<char> * __thiscall IUIElementTimeLine::GetCurrentAnimation(IUIElementTimeLine *this)
+
+{
+                    /* 0x5533b0  2585
+                       ?GetCurrentAnimation@IUIElementTimeLine@@QEAAAEBV?$string_base@D@ttl@@XZ */
+  if (*(longlong *)(*(longlong *)(this + 0x18) + 0xa0) == 0) {
+    return (string_base<char> *)&DAT_180ad1c48;
+  }
+  return (string_base<char> *)(*(longlong *)(*(longlong *)(this + 0x18) + 0xa0) + 8);
+}
+
+
+
+
+==================================================
+FUNCTION: GetCurrentAnimationLength
+ADDRESS: 1805533d0
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetCurrentAnimationLength(void) __ptr64 */
+
+float __thiscall IUIElementTimeLine::GetCurrentAnimationLength(IUIElementTimeLine *this)
+
+{
+  float fVar1;
+  
+                    /* 0x5533d0  2586  ?GetCurrentAnimationLength@IUIElementTimeLine@@QEAAMXZ */
+  fVar1 = (float)FUN_180595fa0(*(longlong *)(this + 0x18),
+                               *(undefined8 *)(*(longlong *)(this + 0x18) + 0xa0));
+  return fVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetCurrentAnimationPosition
+ADDRESS: 1805533e0
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetCurrentAnimationPosition(void) __ptr64 */
+
+float __thiscall IUIElementTimeLine::GetCurrentAnimationPosition(IUIElementTimeLine *this)
+
+{
+  float fVar1;
+  
+                    /* 0x5533e0  2587  ?GetCurrentAnimationPosition@IUIElementTimeLine@@QEAAMXZ */
+  fVar1 = (float)FUN_1805961f0(*(undefined8 *)(this + 0x18));
+  return fVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: RecalculateAnimTime
+ADDRESS: 1805533f0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::RecalculateAnimTime(void) __ptr64 */
+
+void __thiscall IUIElementTimeLine::RecalculateAnimTime(IUIElementTimeLine *this)
+
+{
+                    /* 0x5533f0  4622  ?RecalculateAnimTime@IUIElementTimeLine@@QEAAXXZ */
+  FUN_180592930(*(undefined8 *)(this + 0x18));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetAnimatingPropertyType
+ADDRESS: 180553400
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x000180553444) */
+/* public: enum EUIAnimatingPropertyType::TYPE __cdecl
+   IUIElementTimeLine::GetAnimatingPropertyType(class ttl::string_base<char>) __ptr64 */
+
+TYPE __thiscall IUIElementTimeLine::GetAnimatingPropertyType(undefined8 param_1,longlong *param_2)
+
+{
+  byte bVar1;
+  char *_Src;
+  char *pcVar2;
+  byte *_Dst;
+  byte *pbVar3;
+  TYPE TVar4;
+  uint uVar5;
+  int iVar6;
+  size_t _Size;
+  
+                    /* 0x553400  2392
+                       ?GetAnimatingPropertyType@IUIElementTimeLine@@QEAA?AW4TYPE@EUIAnimatingPropertyType@@V?$string_base@D@ttl@@@Z
+                        */
+  TVar4 = 0;
+  do {
+    _Src = EUIAnimatingPropertyType::ToFieldName(TVar4);
+    _Size = 0;
+    pcVar2 = _Src;
+    do {
+      if (*pcVar2 == '\0') break;
+      uVar5 = (int)_Size + 1;
+      _Size = (size_t)uVar5;
+      pcVar2 = pcVar2 + 1;
+    } while (uVar5 != 0xffffffff);
+    iVar6 = (int)_Size;
+    if (iVar6 == 0) {
+      _Dst = (byte *)0x0;
+LAB_18055349c:
+      iVar6 = iVar6 - (int)param_2[1];
+    }
+    else {
+      _Dst = malloc((ulonglong)(iVar6 + 1));
+      memcpy(_Dst,_Src,_Size);
+      _Dst[_Size] = 0;
+      if ((_Dst == (byte *)0x0) || (*param_2 == 0)) goto LAB_18055349c;
+      pbVar3 = _Dst;
+      do {
+        bVar1 = *pbVar3;
+        if (bVar1 != pbVar3[*param_2 - (longlong)_Dst]) {
+          uVar5 = (uint)(bVar1 < pbVar3[*param_2 - (longlong)_Dst]);
+          iVar6 = (1 - uVar5) - (uint)(uVar5 != 0);
+          goto LAB_1805534a0;
+        }
+        pbVar3 = pbVar3 + 1;
+      } while (bVar1 != 0);
+      iVar6 = 0;
+    }
+LAB_1805534a0:
+    free(_Dst);
+    if (iVar6 == 0) {
+      free((void *)*param_2);
+      goto LAB_1805534d2;
+    }
+    TVar4 = TVar4 + 1;
+    if (0x25 < (int)TVar4) {
+      free((void *)*param_2);
+      TVar4 = 0;
+LAB_1805534d2:
+      *param_2 = 0;
+      return TVar4;
+    }
+  } while( true );
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyCount
+ADDRESS: 180553500
+==================================================
+
+
+/* public: unsigned int __cdecl IUIElementTimeLine::GetPropertyKeyCount(enum
+   EUIAnimatingPropertyType::TYPE) __ptr64 */
+
+uint __thiscall IUIElementTimeLine::GetPropertyKeyCount(IUIElementTimeLine *this,TYPE param_1)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  uint uVar3;
+  longlong *plVar4;
+  
+                    /* 0x553500  3218
+                       ?GetPropertyKeyCount@IUIElementTimeLine@@QEAAIW4TYPE@EUIAnimatingPropertyType@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar4 = (longlong *)*plVar1, plVar4 != plVar4 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar4 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar4;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar4 == 0) {
+          return 0;
+        }
+        plVar1 = (longlong *)(*plVar4 + -8);
+        if (plVar1 == (longlong *)0x0) {
+          return 0;
+        }
+                    /* WARNING: Could not recover jumptable at 0x00018055356a. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        uVar3 = (**(code **)(*plVar1 + 0x58))();
+        return uVar3;
+      }
+      plVar4 = plVar4 + 1;
+    } while (plVar4 != plVar1);
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyIndex
+ADDRESS: 180553570
+==================================================
+
+
+/* public: int __cdecl IUIElementTimeLine::GetPropertyKeyIndex(enum
+   EUIAnimatingPropertyType::TYPE,float) __ptr64 */
+
+int __thiscall
+IUIElementTimeLine::GetPropertyKeyIndex(IUIElementTimeLine *this,TYPE param_1,float param_2)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  int iVar3;
+  longlong *plVar4;
+  
+                    /* 0x553570  3219
+                       ?GetPropertyKeyIndex@IUIElementTimeLine@@QEAAHW4TYPE@EUIAnimatingPropertyType@@M@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar4 = (longlong *)*plVar1, plVar4 != plVar4 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar4 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar4;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar4 == 0) {
+          return -1;
+        }
+        plVar1 = (longlong *)(*plVar4 + -8);
+        if (plVar1 == (longlong *)0x0) {
+          return -1;
+        }
+                    /* WARNING: Could not recover jumptable at 0x0001805535de. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        iVar3 = (**(code **)(*plVar1 + 0x68))(plVar1,param_2);
+        return iVar3;
+      }
+      plVar4 = plVar4 + 1;
+    } while (plVar4 != plVar1);
+  }
+  return -1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyTime
+ADDRESS: 1805535f0
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetPropertyKeyTime(enum
+   EUIAnimatingPropertyType::TYPE,int) __ptr64 */
+
+float __thiscall
+IUIElementTimeLine::GetPropertyKeyTime(IUIElementTimeLine *this,TYPE param_1,int param_2)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  float fVar4;
+  
+                    /* 0x5535f0  3221
+                       ?GetPropertyKeyTime@IUIElementTimeLine@@QEAAMW4TYPE@EUIAnimatingPropertyType@@H@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar3 = (longlong *)*plVar1, plVar3 != plVar3 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar3 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar3;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar3 == 0) {
+          return DAT_1808dab44;
+        }
+        plVar1 = (longlong *)(*plVar3 + -8);
+        if (plVar1 == (longlong *)0x0) {
+          return DAT_1808dab44;
+        }
+                    /* WARNING: Could not recover jumptable at 0x000180553663. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        fVar4 = (float)(**(code **)(*plVar1 + 0x60))(plVar1,param_2);
+        return fVar4;
+      }
+      plVar3 = plVar3 + 1;
+    } while (plVar3 != plVar1);
+  }
+  return DAT_1808dab44;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyValue
+ADDRESS: 180553670
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyKeyValue(enum
+   EUIAnimatingPropertyType::TYPE,int,float & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyKeyValue
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,float *param_3)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  float fVar4;
+  
+                    /* 0x553670  3222
+                       ?GetPropertyKeyValue@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@HAEAM@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar3 = (longlong *)*plVar1, plVar3 != plVar3 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar3 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar3;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar3 != 0) {
+          lVar2 = *plVar3 + -8;
+          goto LAB_1805536e2;
+        }
+        break;
+      }
+      plVar3 = plVar3 + 1;
+    } while (plVar3 != plVar1);
+  }
+  lVar2 = 0;
+LAB_1805536e2:
+  lVar2 = __RTDynamicCast(lVar2,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c5c0,0);
+  if (lVar2 == 0) {
+    return false;
+  }
+  fVar4 = (float)FUN_18059ac10(lVar2,param_2,*(undefined8 *)(this + 0x18));
+  *param_3 = fVar4;
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyValue
+ADDRESS: 180553750
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyKeyValue(enum
+   EUIAnimatingPropertyType::TYPE,int,class vec3 & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyKeyValue
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,vec3 *param_3)
+
+{
+  undefined4 uVar1;
+  longlong *plVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong *plVar6;
+  longlong lVar7;
+  float fVar8;
+  float fVar9;
+  
+                    /* 0x553750  3225
+                       ?GetPropertyKeyValue@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@HAEAVvec3@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar2 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar2 != (longlong *)0x0)) &&
+      ((int)plVar2[1] != 0)) &&
+     (plVar6 = (longlong *)*plVar2, plVar6 != plVar6 + *(uint *)(plVar2 + 1))) {
+    plVar2 = plVar6 + *(uint *)(plVar2 + 1);
+    do {
+      lVar4 = *plVar6;
+      if (((lVar4 != 0) && (lVar4 != 8)) && (*(byte *)(lVar4 + 0x11) == param_1)) {
+        if (*plVar6 != 0) {
+          lVar4 = *plVar6 + -8;
+          goto LAB_1805537c6;
+        }
+        break;
+      }
+      plVar6 = plVar6 + 1;
+    } while (plVar6 != plVar2);
+  }
+  lVar4 = 0;
+LAB_1805537c6:
+  lVar4 = __RTDynamicCast(lVar4,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c5e8,0);
+  if (lVar4 == 0) {
+    return false;
+  }
+  lVar5 = *(longlong *)(*(longlong *)(lVar4 + 0x20) + 0x38);
+  lVar7 = (longlong)param_2 * 0x44;
+  fVar8 = *(float *)(lVar7 + 4 + lVar5);
+  fVar9 = *(float *)(lVar7 + 8 + lVar5);
+  uVar1 = *(undefined4 *)(lVar7 + 0xc + lVar5);
+  if ((*(byte *)(lVar4 + 0x18) & 2) != 0) {
+    lVar4 = *(longlong *)(*(longlong *)(this + 0x18) + 0x210);
+    iVar3 = FUN_180017b70();
+    if ((iVar3 == 1) || (lVar5 = lVar4 + 0x19c, iVar3 == 0)) {
+      lVar5 = lVar4 + 0x160;
+    }
+    fVar8 = fVar8 * *(float *)(lVar5 + 0xc);
+    fVar9 = fVar9 * *(float *)(lVar5 + 0x10);
+  }
+  *(float *)param_3 = fVar8;
+  *(float *)(param_3 + 4) = fVar9;
+  *(undefined4 *)(param_3 + 8) = uVar1;
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyValue
+ADDRESS: 1805538b0
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyKeyValue(enum
+   EUIAnimatingPropertyType::TYPE,int,class vec4 & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyKeyValue
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,vec4 *param_3)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  undefined4 *puVar3;
+  longlong *plVar4;
+  undefined1 local_18 [16];
+  
+                    /* 0x5538b0  3226
+                       ?GetPropertyKeyValue@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@HAEAVvec4@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar4 = (longlong *)*plVar1, plVar4 != plVar4 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar4 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar4;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar4 != 0) {
+          lVar2 = *plVar4 + -8;
+          goto LAB_180553922;
+        }
+        break;
+      }
+      plVar4 = plVar4 + 1;
+    } while (plVar4 != plVar1);
+  }
+  lVar2 = 0;
+LAB_180553922:
+  lVar2 = __RTDynamicCast(lVar2,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c610,0);
+  if (lVar2 == 0) {
+    return false;
+  }
+  puVar3 = (undefined4 *)FUN_1805ecc60(lVar2,local_18,param_2,*(undefined8 *)(this + 0x18));
+  *(undefined4 *)param_3 = *puVar3;
+  *(undefined4 *)(param_3 + 4) = puVar3[1];
+  *(undefined4 *)(param_3 + 8) = puVar3[2];
+  *(undefined4 *)(param_3 + 0xc) = puVar3[3];
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyValue
+ADDRESS: 1805539a0
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyKeyValue(enum
+   EUIAnimatingPropertyType::TYPE,int,bool & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyKeyValue
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,bool *param_3)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  
+                    /* 0x5539a0  3227
+                       ?GetPropertyKeyValue@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@HAEA_N@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar3 = (longlong *)*plVar1, plVar3 != plVar3 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar3 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar3;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar3 != 0) {
+          lVar2 = *plVar3 + -8;
+          goto LAB_180553a05;
+        }
+        break;
+      }
+      plVar3 = plVar3 + 1;
+    } while (plVar3 != plVar1);
+  }
+  lVar2 = 0;
+LAB_180553a05:
+  lVar2 = __RTDynamicCast(lVar2,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c638,0);
+  if (lVar2 == 0) {
+    return false;
+  }
+  *param_3 = *(bool *)(**(longlong **)(lVar2 + 0x20) + 4 + (longlong)param_2 * 8);
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyValue
+ADDRESS: 180553a60
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyKeyValue(enum
+   EUIAnimatingPropertyType::TYPE,int,class ttl::string_base<char> & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyKeyValue
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,string_base<char> *param_3)
+
+{
+  bool bVar1;
+  longlong *plVar2;
+  string_base<char> *psVar3;
+  longlong *plVar4;
+  longlong lVar5;
+  void *local_18 [2];
+  
+                    /* 0x553a60  3223
+                       ?GetPropertyKeyValue@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@HAEAV?$string_base@D@ttl@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar2 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar2 != (longlong *)0x0)) &&
+      ((int)plVar2[1] != 0)) &&
+     (plVar4 = (longlong *)*plVar2, plVar4 != plVar4 + *(uint *)(plVar2 + 1))) {
+    plVar2 = plVar4 + *(uint *)(plVar2 + 1);
+    do {
+      lVar5 = *plVar4;
+      if (((lVar5 != 0) && (lVar5 != 8)) && (*(byte *)(lVar5 + 0x11) == param_1)) {
+        if (*plVar4 != 0) {
+          lVar5 = *plVar4 + -8;
+          goto LAB_180553ad8;
+        }
+        break;
+      }
+      plVar4 = plVar4 + 1;
+    } while (plVar4 != plVar2);
+  }
+  lVar5 = 0;
+LAB_180553ad8:
+  plVar2 = (longlong *)__RTDynamicCast(lVar5,0,&PTR_PTR_180a38708,&PTR_PTR_180a38730,0);
+  bVar1 = false;
+  if (plVar2 != (longlong *)0x0) {
+    psVar3 = (string_base<char> *)
+             (**(code **)(*plVar2 + 0x70))(plVar2,local_18,param_2,*(undefined8 *)(this + 0x18));
+    if (param_3 != psVar3) {
+      free(*(void **)param_3);
+      *(undefined8 *)(param_3 + 8) = 0;
+      *(undefined8 *)param_3 = 0;
+      *(undefined8 *)param_3 = *(undefined8 *)psVar3;
+      *(undefined4 *)(param_3 + 8) = *(undefined4 *)(psVar3 + 8);
+      *(undefined4 *)(param_3 + 0xc) = *(undefined4 *)(psVar3 + 0xc);
+      *(undefined8 *)psVar3 = 0;
+      *(undefined8 *)(psVar3 + 8) = 0;
+    }
+    free(local_18[0]);
+    bVar1 = true;
+  }
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyKeyValue
+ADDRESS: 180553b80
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyKeyValue(enum
+   EUIAnimatingPropertyType::TYPE,int,class quat & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyKeyValue
+          (IUIElementTimeLine *this,TYPE param_1,int param_2,quat *param_3)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  longlong *plVar4;
+  longlong lVar5;
+  longlong *plVar6;
+  longlong lVar7;
+  
+                    /* 0x553b80  3224
+                       ?GetPropertyKeyValue@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@HAEAVquat@@@Z
+                        */
+  lVar7 = (longlong)param_2;
+  if ((((param_1 != 0) &&
+       (plVar4 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar4 != (longlong *)0x0)) &&
+      ((int)plVar4[1] != 0)) &&
+     (plVar6 = (longlong *)*plVar4, plVar6 != plVar6 + *(uint *)(plVar4 + 1))) {
+    plVar4 = plVar6 + *(uint *)(plVar4 + 1);
+    do {
+      lVar5 = *plVar6;
+      if (((lVar5 != 0) && (lVar5 != 8)) && (*(byte *)(lVar5 + 0x11) == param_1)) {
+        if (*plVar6 != 0) {
+          lVar5 = *plVar6 + -8;
+          goto LAB_180553be5;
+        }
+        break;
+      }
+      plVar6 = plVar6 + 1;
+    } while (plVar6 != plVar4);
+  }
+  lVar5 = 0;
+LAB_180553be5:
+  lVar5 = __RTDynamicCast(lVar5,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c660,0);
+  if (lVar5 == 0) {
+    return false;
+  }
+  lVar5 = *(longlong *)(lVar5 + 0x28);
+  uVar1 = *(undefined4 *)(lVar5 + 8 + lVar7 * 0x14);
+  uVar2 = *(undefined4 *)(lVar5 + 0xc + lVar7 * 0x14);
+  uVar3 = *(undefined4 *)(lVar5 + 0x10 + lVar7 * 0x14);
+  *(undefined4 *)param_3 = *(undefined4 *)(lVar5 + 4 + lVar7 * 0x14);
+  *(undefined4 *)(param_3 + 4) = uVar1;
+  *(undefined4 *)(param_3 + 8) = uVar2;
+  *(undefined4 *)(param_3 + 0xc) = uVar3;
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyAtTime
+ADDRESS: 180553c60
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyAtTime(enum
+   EUIAnimatingPropertyType::TYPE,float,float & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyAtTime
+          (IUIElementTimeLine *this,TYPE param_1,float param_2,float *param_3)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  float fVar4;
+  
+                    /* 0x553c60  3212
+                       ?GetPropertyAtTime@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@MAEAM@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar3 = (longlong *)*plVar1, plVar3 != plVar3 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar3 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar3;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar3 != 0) {
+          lVar2 = *plVar3 + -8;
+          goto LAB_180553cd2;
+        }
+        break;
+      }
+      plVar3 = plVar3 + 1;
+    } while (plVar3 != plVar1);
+  }
+  lVar2 = 0;
+LAB_180553cd2:
+  lVar2 = __RTDynamicCast(lVar2,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c5c0,0);
+  if (lVar2 == 0) {
+    return false;
+  }
+  fVar4 = (float)FUN_18059ad30(lVar2,param_2,*(undefined8 *)(this + 0x18));
+  *param_3 = fVar4;
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyAtTime
+ADDRESS: 180553d40
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyAtTime(enum
+   EUIAnimatingPropertyType::TYPE,float,bool & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyAtTime
+          (IUIElementTimeLine *this,TYPE param_1,float param_2,bool *param_3)
+
+{
+  longlong *plVar1;
+  bool bVar2;
+  longlong lVar3;
+  longlong *plVar4;
+  
+                    /* 0x553d40  3217
+                       ?GetPropertyAtTime@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@MAEA_N@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar4 = (longlong *)*plVar1, plVar4 != plVar4 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar4 + *(uint *)(plVar1 + 1);
+    do {
+      lVar3 = *plVar4;
+      if (((lVar3 != 0) && (lVar3 != 8)) && (*(byte *)(lVar3 + 0x11) == param_1)) {
+        if (*plVar4 != 0) {
+          lVar3 = *plVar4 + -8;
+          goto LAB_180553da6;
+        }
+        break;
+      }
+      plVar4 = plVar4 + 1;
+    } while (plVar4 != plVar1);
+  }
+  lVar3 = 0;
+LAB_180553da6:
+  lVar3 = __RTDynamicCast(lVar3,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c638,0);
+  if (lVar3 == 0) {
+    return false;
+  }
+  bVar2 = (bool)FUN_180569c80(lVar3,param_2);
+  *param_3 = bVar2;
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyAtTime
+ADDRESS: 180553e00
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyAtTime(enum
+   EUIAnimatingPropertyType::TYPE,float,class vec4 & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyAtTime
+          (IUIElementTimeLine *this,TYPE param_1,float param_2,vec4 *param_3)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  undefined4 *puVar3;
+  longlong *plVar4;
+  undefined1 local_28 [32];
+  
+                    /* 0x553e00  3216
+                       ?GetPropertyAtTime@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@MAEAVvec4@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar4 = (longlong *)*plVar1, plVar4 != plVar4 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar4 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar4;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar4 != 0) {
+          lVar2 = *plVar4 + -8;
+          goto LAB_180553e72;
+        }
+        break;
+      }
+      plVar4 = plVar4 + 1;
+    } while (plVar4 != plVar1);
+  }
+  lVar2 = 0;
+LAB_180553e72:
+  lVar2 = __RTDynamicCast(lVar2,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c610,0);
+  if (lVar2 == 0) {
+    return false;
+  }
+  puVar3 = (undefined4 *)FUN_1805ecd70(lVar2,local_28,param_2,*(undefined8 *)(this + 0x18));
+  *(undefined4 *)param_3 = *puVar3;
+  *(undefined4 *)(param_3 + 4) = puVar3[1];
+  *(undefined4 *)(param_3 + 8) = puVar3[2];
+  *(undefined4 *)(param_3 + 0xc) = puVar3[3];
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyAtTime
+ADDRESS: 180553ef0
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyAtTime(enum
+   EUIAnimatingPropertyType::TYPE,float,class vec3 & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyAtTime
+          (IUIElementTimeLine *this,TYPE param_1,float param_2,vec3 *param_3)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  bool bVar3;
+  int iVar4;
+  longlong lVar5;
+  longlong *plVar6;
+  float local_28;
+  float local_24;
+  undefined4 local_20;
+  
+                    /* 0x553ef0  3215
+                       ?GetPropertyAtTime@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@MAEAVvec3@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar6 = (longlong *)*plVar1, plVar6 != plVar6 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar6 + *(uint *)(plVar1 + 1);
+    do {
+      lVar5 = *plVar6;
+      if (((lVar5 != 0) && (lVar5 != 8)) && (*(byte *)(lVar5 + 0x11) == param_1)) {
+        if (*plVar6 != 0) {
+          lVar5 = *plVar6 + -8;
+          goto LAB_180553f62;
+        }
+        break;
+      }
+      plVar6 = plVar6 + 1;
+    } while (plVar6 != plVar1);
+  }
+  lVar5 = 0;
+LAB_180553f62:
+  lVar5 = __RTDynamicCast(lVar5,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c5e8,0);
+  bVar3 = false;
+  if (lVar5 != 0) {
+    lVar2 = *(longlong *)(this + 0x18);
+    FUN_1805ea090(*(undefined8 *)(lVar5 + 0x20),param_2,&local_28);
+    if ((*(byte *)(lVar5 + 0x18) & 2) != 0) {
+      lVar5 = *(longlong *)(lVar2 + 0x210);
+      iVar4 = FUN_180017b70();
+      if ((iVar4 == 1) || (iVar4 == 0)) {
+        lVar5 = lVar5 + 0x160;
+      }
+      else {
+        lVar5 = lVar5 + 0x19c;
+      }
+      local_28 = local_28 * *(float *)(lVar5 + 0xc);
+      local_24 = local_24 * *(float *)(lVar5 + 0x10);
+    }
+    *(float *)param_3 = local_28;
+    *(float *)(param_3 + 4) = local_24;
+    bVar3 = true;
+    *(undefined4 *)(param_3 + 8) = local_20;
+  }
+  return bVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyAtTime
+ADDRESS: 180554030
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyAtTime(enum
+   EUIAnimatingPropertyType::TYPE,float,class ttl::string_base<char> & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyAtTime
+          (IUIElementTimeLine *this,TYPE param_1,float param_2,string_base<char> *param_3)
+
+{
+  bool bVar1;
+  longlong *plVar2;
+  string_base<char> *psVar3;
+  longlong *plVar4;
+  longlong lVar5;
+  void *local_28 [4];
+  
+                    /* 0x554030  3213
+                       ?GetPropertyAtTime@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@MAEAV?$string_base@D@ttl@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar2 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar2 != (longlong *)0x0)) &&
+      ((int)plVar2[1] != 0)) &&
+     (plVar4 = (longlong *)*plVar2, plVar4 != plVar4 + *(uint *)(plVar2 + 1))) {
+    plVar2 = plVar4 + *(uint *)(plVar2 + 1);
+    do {
+      lVar5 = *plVar4;
+      if (((lVar5 != 0) && (lVar5 != 8)) && (*(byte *)(lVar5 + 0x11) == param_1)) {
+        if (*plVar4 != 0) {
+          lVar5 = *plVar4 + -8;
+          goto LAB_1805540a8;
+        }
+        break;
+      }
+      plVar4 = plVar4 + 1;
+    } while (plVar4 != plVar2);
+  }
+  lVar5 = 0;
+LAB_1805540a8:
+  plVar2 = (longlong *)__RTDynamicCast(lVar5,0,&PTR_PTR_180a38708,&PTR_PTR_180a38730,0);
+  bVar1 = false;
+  if (plVar2 != (longlong *)0x0) {
+    psVar3 = (string_base<char> *)
+             (**(code **)(*plVar2 + 0x78))(plVar2,local_28,param_2,*(undefined8 *)(this + 0x18));
+    if (param_3 != psVar3) {
+      free(*(void **)param_3);
+      *(undefined8 *)(param_3 + 8) = 0;
+      *(undefined8 *)param_3 = 0;
+      *(undefined8 *)param_3 = *(undefined8 *)psVar3;
+      *(undefined4 *)(param_3 + 8) = *(undefined4 *)(psVar3 + 8);
+      *(undefined4 *)(param_3 + 0xc) = *(undefined4 *)(psVar3 + 0xc);
+      *(undefined8 *)psVar3 = 0;
+      *(undefined8 *)(psVar3 + 8) = 0;
+    }
+    free(local_28[0]);
+    bVar1 = true;
+  }
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPropertyAtTime
+ADDRESS: 180554150
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::GetPropertyAtTime(enum
+   EUIAnimatingPropertyType::TYPE,float,class quat & __ptr64) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::GetPropertyAtTime
+          (IUIElementTimeLine *this,TYPE param_1,float param_2,quat *param_3)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  undefined4 local_28;
+  undefined4 local_24;
+  undefined4 local_20;
+  undefined4 local_1c;
+  
+                    /* 0x554150  3214
+                       ?GetPropertyAtTime@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@MAEAVquat@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar3 = (longlong *)*plVar1, plVar3 != plVar3 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar3 + *(uint *)(plVar1 + 1);
+    do {
+      lVar2 = *plVar3;
+      if (((lVar2 != 0) && (lVar2 != 8)) && (*(byte *)(lVar2 + 0x11) == param_1)) {
+        if (*plVar3 != 0) {
+          lVar2 = *plVar3 + -8;
+          goto LAB_1805541b6;
+        }
+        break;
+      }
+      plVar3 = plVar3 + 1;
+    } while (plVar3 != plVar1);
+  }
+  lVar2 = 0;
+LAB_1805541b6:
+  lVar2 = __RTDynamicCast(lVar2,0,&PTR_PTR_180a38708,&PTR_PTR_180a3c660,0);
+  if (lVar2 == 0) {
+    return false;
+  }
+  FUN_1805d3720(lVar2,&local_28,param_2);
+  *(undefined4 *)param_3 = local_28;
+  *(undefined4 *)(param_3 + 4) = local_24;
+  *(undefined4 *)(param_3 + 8) = local_20;
+  *(undefined4 *)(param_3 + 0xc) = local_1c;
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetTotalTrackLength
+ADDRESS: 180554230
+==================================================
+
+
+/* public: float __cdecl IUIElementTimeLine::GetTotalTrackLength(void) __ptr64 */
+
+float __thiscall IUIElementTimeLine::GetTotalTrackLength(IUIElementTimeLine *this)
+
+{
+                    /* 0x554230  3476  ?GetTotalTrackLength@IUIElementTimeLine@@QEAAMXZ */
+  FUN_180592930(*(undefined8 *)(this + 0x18));
+  return *(float *)(*(longlong *)(this + 0x18) + 0x68);
+}
+
+
+
+
+==================================================
+FUNCTION: JumpToTimeAndStopThisObjectOnly
+ADDRESS: 180554260
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::JumpToTimeAndStopThisObjectOnly(float,float) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::JumpToTimeAndStopThisObjectOnly
+          (IUIElementTimeLine *this,float param_1,float param_2)
+
+{
+                    /* 0x554260  3887
+                       ?JumpToTimeAndStopThisObjectOnly@IUIElementTimeLine@@QEAAXMM@Z */
+  FUN_180591f30(*(undefined8 *)(this + 0x18));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: InsertPropertyKey
+ADDRESS: 180554270
+==================================================
+
+
+/* public: int __cdecl IUIElementTimeLine::InsertPropertyKey(enum
+   EUIAnimatingPropertyType::TYPE,float) __ptr64 */
+
+int __thiscall
+IUIElementTimeLine::InsertPropertyKey(IUIElementTimeLine *this,TYPE param_1,float param_2)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  longlong *plVar4;
+  
+                    /* 0x554270  3655
+                       ?InsertPropertyKey@IUIElementTimeLine@@QEAAHW4TYPE@EUIAnimatingPropertyType@@M@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar3 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar3 != (longlong *)0x0)) &&
+      ((int)plVar3[1] != 0)) &&
+     (plVar4 = (longlong *)*plVar3, plVar4 != plVar4 + *(uint *)(plVar3 + 1))) {
+    plVar3 = plVar4 + *(uint *)(plVar3 + 1);
+    do {
+      lVar1 = *plVar4;
+      if (((lVar1 != 0) && (lVar1 != 8)) && (*(byte *)(lVar1 + 0x11) == param_1)) {
+        if ((*plVar4 != 0) && (plVar3 = (longlong *)(*plVar4 + -8), plVar3 != (longlong *)0x0))
+        goto LAB_180554300;
+        break;
+      }
+      plVar4 = plVar4 + 1;
+    } while (plVar4 != plVar3);
+  }
+  FUN_1805923d0(*(longlong *)(this + 0x18),param_1);
+  plVar3 = (longlong *)FUN_180592c00(*(undefined8 *)(this + 0x18),param_1);
+  if (plVar3 == (longlong *)0x0) {
+    return -1;
+  }
+LAB_180554300:
+                    /* WARNING: Could not recover jumptable at 0x000180554318. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  iVar2 = (**(code **)(*plVar3 + 200))(plVar3,param_2);
+  return iVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: DeletePropertyKey
+ADDRESS: 180554340
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::DeletePropertyKey(enum
+   EUIAnimatingPropertyType::TYPE,float) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::DeletePropertyKey(IUIElementTimeLine *this,TYPE param_1,float param_2)
+
+{
+  bool bVar1;
+  int iVar2;
+  
+                    /* 0x554340  1921
+                       ?DeletePropertyKey@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@M@Z
+                        */
+  iVar2 = GetPropertyKeyIndex(this,param_1,param_2);
+  bVar1 = DeletePropertyKeyIndex(this,param_1,iVar2);
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: DeletePropertyKeyIndex
+ADDRESS: 180554370
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::DeletePropertyKeyIndex(enum
+   EUIAnimatingPropertyType::TYPE,int) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::DeletePropertyKeyIndex(IUIElementTimeLine *this,TYPE param_1,int param_2)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  int iVar3;
+  longlong *plVar4;
+  
+                    /* 0x554370  1922
+                       ?DeletePropertyKeyIndex@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@H@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar1 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar1 != (longlong *)0x0)) &&
+      ((int)plVar1[1] != 0)) &&
+     (plVar4 = (longlong *)*plVar1, plVar4 != plVar4 + *(uint *)(plVar1 + 1))) {
+    plVar1 = plVar4 + *(uint *)(plVar1 + 1);
+    while (((lVar2 = *plVar4, lVar2 == 0 || (lVar2 == 8)) || (*(byte *)(lVar2 + 0x11) != param_1)))
+    {
+      plVar4 = plVar4 + 1;
+      if (plVar4 == plVar1) {
+        return false;
+      }
+    }
+    if ((*plVar4 != 0) && (plVar1 = (longlong *)(*plVar4 + -8), plVar1 != (longlong *)0x0)) {
+      (**(code **)(*plVar1 + 0xd0))(plVar1,param_2);
+      iVar3 = (**(code **)(*plVar1 + 0x58))(plVar1);
+      if (iVar3 == 0) {
+        FUN_1805924f0(*(undefined8 *)(this + 0x18),param_1);
+      }
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: RemoveAllKeyframes
+ADDRESS: 180554440
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::RemoveAllKeyframes(enum EUIAnimatingPropertyType::TYPE)
+   __ptr64 */
+
+bool __thiscall IUIElementTimeLine::RemoveAllKeyframes(IUIElementTimeLine *this,TYPE param_1)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  longlong *plVar3;
+  
+                    /* 0x554440  4729
+                       ?RemoveAllKeyframes@IUIElementTimeLine@@QEAA_NW4TYPE@EUIAnimatingPropertyType@@@Z
+                        */
+  if ((((param_1 != 0) &&
+       (plVar3 = *(longlong **)(*(longlong *)(this + 0x18) + 0x78), plVar3 != (longlong *)0x0)) &&
+      ((int)plVar3[1] != 0)) &&
+     (plVar2 = (longlong *)*plVar3, plVar2 != plVar2 + *(uint *)(plVar3 + 1))) {
+    plVar3 = plVar2 + *(uint *)(plVar3 + 1);
+    do {
+      lVar1 = *plVar2;
+      if (((lVar1 != 0) && (lVar1 != 8)) && (*(byte *)(lVar1 + 0x11) == param_1)) {
+        if (*plVar2 == 0) {
+          return false;
+        }
+        plVar3 = (longlong *)(*plVar2 + -8);
+        if (plVar3 == (longlong *)0x0) {
+          return false;
+        }
+        (**(code **)(*plVar3 + 0xd8))();
+        return true;
+      }
+      plVar2 = plVar2 + 1;
+    } while (plVar2 != plVar3);
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: AssingNewNamedFrameId
+ADDRESS: 1805544c0
+==================================================
+
+
+/* public: int __cdecl IUIElementTimeLine::AssingNewNamedFrameId(class ttl::string_base<char>)
+   __ptr64 */
+
+int __thiscall
+IUIElementTimeLine::AssingNewNamedFrameId(IUIElementTimeLine *this,undefined8 *param_2)
+
+{
+  int iVar1;
+  
+                    /* 0x5544c0  1454
+                       ?AssingNewNamedFrameId@IUIElementTimeLine@@QEAAHV?$string_base@D@ttl@@@Z */
+  if (*(longlong *)(this + 0x18) == 0) {
+    free((void *)*param_2);
+    *param_2 = 0;
+    return -1;
+  }
+  iVar1 = FUN_1805cfa00(*(longlong *)(*(longlong *)(this + 0x18) + 0x28) + 0x418);
+  free((void *)*param_2);
+  *param_2 = 0;
+  return iVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetNamedFrameJumpTarget
+ADDRESS: 180554520
+==================================================
+
+
+/* public: bool __cdecl IUIElementTimeLine::SetNamedFrameJumpTarget(int,int,bool) __ptr64 */
+
+bool __thiscall
+IUIElementTimeLine::SetNamedFrameJumpTarget
+          (IUIElementTimeLine *this,int param_1,int param_2,bool param_3)
+
+{
+  int iVar1;
+  longlong lVar2;
+  
+                    /* 0x554520  5484  ?SetNamedFrameJumpTarget@IUIElementTimeLine@@QEAA_NHH_N@Z */
+  if (*(longlong **)(this + 0x18) != (longlong *)0x0) {
+    lVar2 = **(longlong **)(this + 0x18);
+    if (param_3) {
+      lVar2 = (**(code **)(lVar2 + 0x428))();
+    }
+    else {
+      lVar2 = (**(code **)(lVar2 + 0x420))();
+    }
+    if (lVar2 != 0) {
+      iVar1 = FUN_1805cf090(lVar2,param_1,param_2);
+      return 0 < iVar1;
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: GetFieldsHiddenFromInspector
+ADDRESS: 180554580
+==================================================
+
+
+/* public: virtual void __cdecl IUIElementTimeLine::GetFieldsHiddenFromInspector(class
+   ttl::list<class ttl::string_base<char>,class ttl::allocator> & __ptr64) __ptr64 */
+
+void __thiscall
+IUIElementTimeLine::GetFieldsHiddenFromInspector
+          (IUIElementTimeLine *this,list<ttl::string_base<char>,ttl::allocator> *param_1)
+
+{
+                    /* 0x554580  2783
+                       ?GetFieldsHiddenFromInspector@IUIElementTimeLine@@UEAAXAEAV?$list@V?$string_base@D@ttl@@Vallocator@2@@ttl@@@Z
+                        */
+  if (*(longlong **)(this + 0x18) != (longlong *)0x0) {
+    (**(code **)(**(longlong **)(this + 0x18) + 0x480))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetIUIManager
+ADDRESS: 1805545a0
+==================================================
+
+
+/* public: class IUIManager * __ptr64 __cdecl IUIElementTimeLine::GetIUIManager(void)const __ptr64
+    */
+
+IUIManager * __thiscall IUIElementTimeLine::GetIUIManager(IUIElementTimeLine *this)
+
+{
+                    /* 0x5545a0  2851  ?GetIUIManager@IUIElementTimeLine@@QEBAPEAVIUIManager@@XZ */
+  return *(IUIManager **)(*(longlong *)(*(longlong *)(this + 0x18) + 0x28) + 6000);
+}
+
+
+
+
+==================================================
+FUNCTION: DuplicateProperties
+ADDRESS: 1805545b0
+==================================================
+
+
+/* public: void __cdecl IUIElementTimeLine::DuplicateProperties(void) __ptr64 */
+
+void __thiscall IUIElementTimeLine::DuplicateProperties(IUIElementTimeLine *this)
+
+{
+                    /* 0x5545b0  2006  ?DuplicateProperties@IUIElementTimeLine@@QEAAXXZ */
+  FUN_180593a00(*(undefined8 *)(this + 0x18));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_1805545c0
+ADDRESS: 1805545c0
+==================================================
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+CRTTIGameScript<IUIElementTimeLine> * FUN_1805545c0(void)
+
+{
+  CRTTI::CRTTI((CRTTI *)&IUIElementTimeLine::m_RTTI,"IUIElementTimeLine",0x10003,IPhBody::~IPhBody,
+               (CRTTI *)&IGSObject::m_RTTI,&CUIElementTimeLine::m_RTTI,(IScriptManager *)0x0,false,
+               false,0x28,0x4d);
+  _m_RTTI = &PTR_FUN_180896500;
+  return &IUIElementTimeLine::m_RTTI;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180554640
+ADDRESS: 180554640
+==================================================
+
+
+void FUN_180554640(void)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = malloc(0x28);
+  if (puVar1 == (undefined8 *)0x0) {
+    return;
+  }
+  puVar1[3] = 0;
+  *puVar1 = &IUIElementTimeLine::_vftable__for__CRTTIObject__;
+  puVar1[1] = &IUIElementTimeLine::_vftable__for__ILobbyScannerCallback__;
+  puVar1[2] = &IUIElementTimeLine::_vftable__for__IConsolesKeyboardCallback__;
+  puVar1[4] = &IUIElementTimeLine::_vftable_;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_1805546a0
+ADDRESS: 1805546a0
+==================================================
+
+
+void FUN_1805546a0(longlong param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+  lVar1 = param_1 + 0x250;
+  if (0xfffffffd < *(uint *)(param_1 + 600)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1);
+  }
+  *(undefined4 *)(param_1 + 0x260) = param_2;
+  if (0xfffffffd < *(uint *)(param_1 + 600)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1);
+  }
+  *(undefined4 *)(param_1 + 0x264) = param_3;
+  if (0xfffffffd < *(uint *)(param_1 + 600)) {
+    uVar2 = FUN_18002ee00();
+    FUN_18002ec80(uVar2,lVar1);
+  }
+  *(undefined4 *)(param_1 + 0x268) = param_4;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180554740
+ADDRESS: 180554740
+==================================================
+
+
+void FUN_180554740(longlong param_1,uint *param_2,uint param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint *puVar4;
+  uint uVar5;
+  uint uVar6;
+  undefined8 uVar7;
+  ulonglong uVar8;
+  void *pvVar9;
+  uint *puVar10;
+  uint uVar11;
+  
+  if (0xfffffffd < *(uint *)(param_1 + 600)) {
+    uVar7 = FUN_18002ee00();
+    FUN_18002ec80(uVar7,param_1 + 0x250);
+  }
+  uVar11 = *(uint *)(param_1 + 0x2a8);
+  uVar8 = 0;
+  if (uVar11 != 0) {
+    puVar4 = *(uint **)(param_1 + 0x2a0);
+    puVar10 = puVar4;
+    do {
+      if (*puVar10 == (param_3 & 0xff)) {
+        puVar4[uVar8 * 5 + 1] = *param_2;
+        puVar4[uVar8 * 5 + 2] = param_2[1];
+        puVar4[uVar8 * 5 + 3] = param_2[2];
+        puVar4[uVar8 * 5 + 4] = param_2[3];
+        return;
+      }
+      uVar5 = (int)uVar8 + 1;
+      uVar8 = (ulonglong)uVar5;
+      puVar10 = puVar10 + 5;
+    } while (uVar5 < uVar11);
+  }
+  uVar5 = *param_2;
+  uVar1 = param_2[1];
+  uVar11 = uVar11 + 1;
+  uVar2 = param_2[2];
+  uVar3 = param_2[3];
+  if (*(uint *)(param_1 + 0x2ac) < uVar11) {
+    uVar6 = (*(uint *)(param_1 + 0x2ac) * 10 >> 3) + 0x10 & 0xfffffff0;
+    if (uVar6 < uVar11) {
+      uVar6 = uVar11;
+    }
+    *(uint *)(param_1 + 0x2ac) = uVar6;
+    pvVar9 = realloc(*(void **)(param_1 + 0x2a0),(ulonglong)(uVar6 * 0x14));
+    *(void **)(param_1 + 0x2a0) = pvVar9;
+  }
+  puVar4 = (uint *)(*(longlong *)(param_1 + 0x2a0) + (ulonglong)*(uint *)(param_1 + 0x2a8) * 0x14);
+  if (puVar4 != (uint *)0x0) {
+    *puVar4 = param_3 & 0xff;
+    puVar4[1] = uVar5;
+    puVar4[2] = uVar1;
+    puVar4[3] = uVar2;
+    puVar4[4] = uVar3;
+  }
+  *(int *)(param_1 + 0x2a8) = *(int *)(param_1 + 0x2a8) + 1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180554890
+ADDRESS: 180554890
+==================================================
+
+
+uint * FUN_180554890(longlong param_1,uint param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  uint *puVar5;
+  
+  iVar1 = FUN_180017b70();
+  if ((iVar1 == 1) || (lVar4 = param_1 + 0x2c0, iVar1 == 0)) {
+    lVar4 = param_1 + 0x260;
+  }
+  uVar3 = 0;
+  if (*(uint *)(lVar4 + 0x48) != 0) {
+    puVar5 = *(uint **)(lVar4 + 0x40);
+    do {
+      if (*puVar5 == (param_2 & 0xff)) {
+        return *(uint **)(lVar4 + 0x40) + uVar3 * 5 + 1;
+      }
+      uVar2 = (int)uVar3 + 1;
+      uVar3 = (ulonglong)uVar2;
+      puVar5 = puVar5 + 5;
+    } while (uVar2 < *(uint *)(lVar4 + 0x48));
+  }
+  return &DAT_180a521d0;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNativeClass
+ADDRESS: 180554910
+==================================================
+
+
+/* public: static class CRTTI const * __ptr64 __cdecl IUIElementView::GetNativeClass(void) */
+
+CRTTI * __cdecl IUIElementView::GetNativeClass(void)
+
+{
+                    /* 0x554910  3055  ?GetNativeClass@IUIElementView@@SAPEBVCRTTI@@XZ */
+  return &CUIElementView::m_RTTI;
+}
+
+
+
+
+==================================================
+FUNCTION: GetRTTI
+ADDRESS: 180554920
+==================================================
+
+
+/* public: virtual class CRTTI const * __ptr64 __cdecl IUIElementView::GetRTTI(void)const __ptr64 */
+
+CRTTI * __thiscall IUIElementView::GetRTTI(IUIElementView *this)
+
+{
+                    /* 0x554920  3261  ?GetRTTI@IUIElementView@@UEBAPEBVCRTTI@@XZ */
+  return (CRTTI *)&m_RTTI;
+}
+
+
+
+
+==================================================
+FUNCTION: GetEngineRTTI
+ADDRESS: 180554930
+==================================================
+
+
+/* public: virtual class CRTTI const * __ptr64 __cdecl IUIElementView::GetEngineRTTI(void)const
+   __ptr64 */
+
+CRTTI * __thiscall IUIElementView::GetEngineRTTI(IUIElementView *this)
+
+{
+                    /* 0x554930  2691  ?GetEngineRTTI@IUIElementView@@UEBAPEBVCRTTI@@XZ */
+  return DAT_180ac90e0;
+}
+
+
+
+
+==================================================
+FUNCTION: SetColor
+ADDRESS: 180554940
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetColor(float,float,float) __ptr64 */
+
+void __thiscall
+IUIElementView::SetColor(IUIElementView *this,float param_1,float param_2,float param_3)
+
+{
+                    /* 0x554940  5153  ?SetColor@IUIElementView@@QEAAXMMM@Z */
+  if (*(longlong *)(this + 0x18) != 0) {
+    FUN_1805546a0();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetColor
+ADDRESS: 180554960
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetColor(float,float,float,float) __ptr64 */
+
+void __thiscall
+IUIElementView::SetColor
+          (IUIElementView *this,float param_1,float param_2,float param_3,float param_4)
+
+{
+  longlong *plVar1;
+  undefined8 uVar2;
+  
+                    /* 0x554960  5154  ?SetColor@IUIElementView@@QEAAXMMMM@Z */
+  if (*(longlong *)(this + 0x18) != 0) {
+    FUN_1805546a0();
+    plVar1 = *(longlong **)(this + 0x18);
+    if (0xfffffffd < *(uint *)(plVar1 + 0x2b)) {
+      uVar2 = FUN_18002ee00();
+      FUN_18002ec80(uVar2,plVar1 + 0x2a);
+    }
+    *(float *)((longlong)plVar1 + 0x194) = param_4;
+    (**(code **)(*plVar1 + 0x748))(plVar1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetColor
+ADDRESS: 1805549d0
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetColor(class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall IUIElementView::SetColor(IUIElementView *this,vec3 *param_1)
+
+{
+                    /* 0x5549d0  5151  ?SetColor@IUIElementView@@QEAAXAEBVvec3@@@Z */
+  if (*(longlong *)(this + 0x18) != 0) {
+    FUN_1805546a0(*(longlong *)(this + 0x18),*(undefined4 *)param_1,*(undefined4 *)(param_1 + 4),
+                  *(undefined4 *)(param_1 + 8));
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetColor
+ADDRESS: 180554a00
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetColor(class vec4 const & __ptr64) __ptr64 */
+
+void __thiscall IUIElementView::SetColor(IUIElementView *this,vec4 *param_1)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+                    /* 0x554a00  5152  ?SetColor@IUIElementView@@QEAAXAEBVvec4@@@Z */
+  lVar1 = *(longlong *)(this + 0x18);
+  if (lVar1 != 0) {
+    if (0xfffffffd < *(uint *)(lVar1 + 600)) {
+      uVar2 = FUN_18002ee00();
+      FUN_18002ec80(uVar2,lVar1 + 0x250);
+    }
+    *(undefined4 *)(lVar1 + 0x260) = *(undefined4 *)param_1;
+    *(undefined4 *)(lVar1 + 0x264) = *(undefined4 *)(param_1 + 4);
+    *(undefined4 *)(lVar1 + 0x268) = *(undefined4 *)(param_1 + 8);
+    *(undefined4 *)(lVar1 + 0x26c) = *(undefined4 *)(param_1 + 0xc);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetColor
+ADDRESS: 180554a70
+==================================================
+
+
+/* public: class vec3 __cdecl IUIElementView::GetColor(void)const __ptr64 */
+
+void __thiscall IUIElementView::GetColor(IUIElementView *this)
+
+{
+  longlong lVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  undefined4 *in_RDX;
+  longlong lVar6;
+  longlong lVar7;
+  
+                    /* 0x554a70  2526  ?GetColor@IUIElementView@@QEBA?AVvec3@@XZ */
+  uVar2 = DAT_180a521c4;
+  lVar1 = *(longlong *)(this + 0x18);
+  if (lVar1 == 0) {
+    *in_RDX = DAT_180a521c0;
+    uVar3 = DAT_180a521c8;
+    in_RDX[1] = uVar2;
+    in_RDX[2] = uVar3;
+    return;
+  }
+  iVar4 = FUN_180017b70();
+  if ((iVar4 == 1) || (lVar7 = lVar1 + 0x2c0, iVar4 == 0)) {
+    lVar7 = lVar1 + 0x260;
+  }
+  lVar1 = *(longlong *)(this + 0x18);
+  iVar4 = FUN_180017b70();
+  if ((iVar4 == 1) || (lVar6 = lVar1 + 0x2c0, iVar4 == 0)) {
+    lVar6 = lVar1 + 0x260;
+  }
+  lVar1 = *(longlong *)(this + 0x18);
+  iVar4 = FUN_180017b70();
+  if ((iVar4 == 1) || (puVar5 = (undefined4 *)(lVar1 + 0x2c0), iVar4 == 0)) {
+    puVar5 = (undefined4 *)(lVar1 + 0x260);
+  }
+  *in_RDX = *puVar5;
+  in_RDX[1] = *(undefined4 *)(lVar6 + 4);
+  in_RDX[2] = *(undefined4 *)(lVar7 + 8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetAlpha
+ADDRESS: 180554b60
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetAlpha(float) __ptr64 */
+
+void __thiscall IUIElementView::SetAlpha(IUIElementView *this,float param_1)
+
+{
+  longlong *plVar1;
+  undefined8 uVar2;
+  
+                    /* 0x554b60  5061  ?SetAlpha@IUIElementView@@QEAAXM@Z
+                       0x554b60  5501  ?SetOpacity@IUIElement@@QEAAXM@Z */
+  plVar1 = *(longlong **)(this + 0x18);
+  if (plVar1 != (longlong *)0x0) {
+    if (0xfffffffd < *(uint *)(plVar1 + 0x2b)) {
+      uVar2 = FUN_18002ee00();
+      FUN_18002ec80(uVar2,plVar1 + 0x2a);
+    }
+    *(float *)((longlong)plVar1 + 0x194) = param_1;
+    (**(code **)(*plVar1 + 0x748))(plVar1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetAlpha
+ADDRESS: 180554bc0
+==================================================
+
+
+/* public: float __cdecl IUIElementView::GetAlpha(void)const __ptr64 */
+
+float __thiscall IUIElementView::GetAlpha(IUIElementView *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  
+                    /* 0x554bc0  2361  ?GetAlpha@IUIElementView@@QEBAMXZ */
+  lVar1 = *(longlong *)(this + 0x18);
+  if (lVar1 == 0) {
+    return DAT_1808dab44;
+  }
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (iVar2 == 0)) {
+    return *(float *)(lVar1 + 0x194);
+  }
+  return *(float *)(lVar1 + 0x1d0);
+}
+
+
+
+
+==================================================
+FUNCTION: AddMask
+ADDRESS: 180554c10
+==================================================
+
+
+/* public: unsigned __int64 __cdecl IUIElementView::AddMask(class ttl::string_base<char> const &
+   __ptr64) __ptr64 */
+
+__uint64 __thiscall IUIElementView::AddMask(IUIElementView *this,string_base<char> *param_1)
+
+{
+  ENUM EVar1;
+  TYPE TVar2;
+  __uint64 _Var3;
+  longlong *plVar4;
+  undefined1 *puVar5;
+  char *pcVar6;
+  void *local_18 [2];
+  
+                    /* 0x554c10  1375  ?AddMask@IUIElementView@@QEAA_KAEBV?$string_base@D@ttl@@@Z */
+  if (*(longlong *)(this + 0x18) == 0) {
+    return 0;
+  }
+  puVar5 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar5 = *(undefined1 **)param_1;
+  }
+  _Var3 = FUN_1806f9340(&DAT_180ad3fc0,puVar5,5,0,"IUIElementView::AddMask");
+  if (_Var3 == 0) {
+    EVar1 = _CLFilter(0x434c4f47);
+    if (EVar1 != 0) {
+      puVar5 = &DAT_1807fe9f9;
+      if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+        puVar5 = *(undefined1 **)param_1;
+      }
+      plVar4 = (longlong *)_CLogCategoryFromLabel((uint)local_18);
+      pcVar6 = "";
+      if ((char *)*plVar4 != (char *)0x0) {
+        pcVar6 = (char *)*plVar4;
+      }
+      TVar2 = _CLogLevelFromId(0x434c4f47);
+      _CLog(TVar2,pcVar6,
+            "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine\\UI\\IUIElementView.cpp",
+            0x61,EVar1,1,"AddTextureClamp : no texture %s",puVar5);
+      free(local_18[0]);
+    }
+    _Var3 = 0;
+  }
+  return _Var3;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMask
+ADDRESS: 180554d10
+==================================================
+
+
+/* public: bool __cdecl IUIElementView::SetMask(unsigned __int64,struct FloatRect const & __ptr64)
+   __ptr64 */
+
+bool __thiscall IUIElementView::SetMask(IUIElementView *this,__uint64 param_1,FloatRect *param_2)
+
+{
+  longlong lVar1;
+  
+                    /* 0x554d10  5450  ?SetMask@IUIElementView@@QEAA_N_KAEBUFloatRect@@@Z */
+  if (*(longlong *)(this + 0x18) == 0) {
+    return false;
+  }
+  *(__uint64 *)(*(longlong *)(this + 0x18) + 800) = param_1;
+  lVar1 = *(longlong *)(this + 0x18);
+  *(undefined4 *)(lVar1 + 0x338) = *(undefined4 *)param_2;
+  *(undefined4 *)(lVar1 + 0x33c) = *(undefined4 *)(param_2 + 4);
+  *(undefined4 *)(lVar1 + 0x340) = *(undefined4 *)(param_2 + 8);
+  *(undefined4 *)(lVar1 + 0x344) = *(undefined4 *)(param_2 + 0xc);
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: MaskSetPosition
+ADDRESS: 180554d60
+==================================================
+
+
+/* public: void __cdecl IUIElementView::MaskSetPosition(class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall IUIElementView::MaskSetPosition(IUIElementView *this,vec3 *param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0x554d60  4039  ?MaskSetPosition@IUIElementView@@QEAAXAEBVvec3@@@Z */
+  if (*(longlong *)(this + 0x18) != 0) {
+    lVar1 = *(longlong *)(this + 0x18);
+    *(undefined4 *)(lVar1 + 0x348) = *(undefined4 *)param_1;
+    *(undefined4 *)(lVar1 + 0x34c) = *(undefined4 *)(param_1 + 4);
+    *(undefined4 *)(lVar1 + 0x350) = *(undefined4 *)(param_1 + 8);
+    *(byte *)(lVar1 + 0x364) = *(byte *)(lVar1 + 0x364) | 1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MaskSetRotation
+ADDRESS: 180554d90
+==================================================
+
+
+/* public: void __cdecl IUIElementView::MaskSetRotation(float) __ptr64 */
+
+void __thiscall IUIElementView::MaskSetRotation(IUIElementView *this,float param_1)
+
+{
+                    /* 0x554d90  4040  ?MaskSetRotation@IUIElementView@@QEAAXM@Z */
+  if (*(longlong *)(this + 0x18) != 0) {
+    *(float *)(*(longlong *)(this + 0x18) + 0x360) = param_1;
+    *(byte *)(*(longlong *)(this + 0x18) + 0x364) =
+         *(byte *)(*(longlong *)(this + 0x18) + 0x364) | 1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MaskSetScale
+ADDRESS: 180554db0
+==================================================
+
+
+/* public: void __cdecl IUIElementView::MaskSetScale(float,float) __ptr64 */
+
+void __thiscall IUIElementView::MaskSetScale(IUIElementView *this,float param_1,float param_2)
+
+{
+  longlong lVar1;
+  
+                    /* 0x554db0  4041  ?MaskSetScale@IUIElementView@@QEAAXMM@Z */
+  if (*(longlong *)(this + 0x18) != 0) {
+    lVar1 = *(longlong *)(this + 0x18);
+    *(float *)(lVar1 + 0x354) = param_1;
+    *(float *)(lVar1 + 0x358) = param_2;
+    *(undefined4 *)(lVar1 + 0x35c) = 0;
+    *(byte *)(lVar1 + 0x364) = *(byte *)(lVar1 + 0x364) | 1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMaskTexture
+ADDRESS: 180554de0
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetMaskTexture(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+void __thiscall IUIElementView::SetMaskTexture(IUIElementView *this,string_base<char> *param_1)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 local_18 [16];
+  
+                    /* 0x554de0  5455
+                       ?SetMaskTexture@IUIElementView@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  uVar1 = *(undefined8 *)(this + 0x18);
+  uVar2 = FUN_180001b80(local_18);
+  FUN_180597fe0(uVar1,uVar2);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMaskTextureAndCoords
+ADDRESS: 180554e10
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetMaskTextureAndCoords(class ttl::string_base<char> const &
+   __ptr64) __ptr64 */
+
+void __thiscall
+IUIElementView::SetMaskTextureAndCoords(IUIElementView *this,string_base<char> *param_1)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 local_18 [16];
+  
+                    /* 0x554e10  5456
+                       ?SetMaskTextureAndCoords@IUIElementView@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  uVar1 = *(undefined8 *)(this + 0x18);
+  uVar2 = FUN_180001b80(local_18);
+  FUN_1805980b0(uVar1,uVar2);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMaskPositionFrom
+ADDRESS: 180554e40
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetMaskPositionFrom(class IUIElement * __ptr64) __ptr64 */
+
+void __thiscall IUIElementView::SetMaskPositionFrom(IUIElementView *this,IUIElement *param_1)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  float fVar3;
+  float local_28;
+  float local_24;
+  undefined4 local_20;
+  float local_1c;
+  float local_18;
+  
+                    /* 0x554e40  5453  ?SetMaskPositionFrom@IUIElementView@@QEAAXPEAVIUIElement@@@Z
+                        */
+  if ((*(longlong *)(this + 0x18) != 0) && (param_1 != (IUIElement *)0x0)) {
+    plVar1 = *(longlong **)(param_1 + 0x18);
+    if (plVar1 != (longlong *)0x0) {
+      (**(code **)(*plVar1 + 0x580))(plVar1);
+      (**(code **)(*plVar1 + 0x598))(plVar1);
+      (**(code **)(*plVar1 + 0x5a0))(plVar1);
+    }
+    plVar1 = *(longlong **)(this + 0x18);
+    if (plVar1 != (longlong *)0x0) {
+      (**(code **)(*plVar1 + 0x580))(plVar1);
+      (**(code **)(*plVar1 + 0x598))(plVar1);
+      (**(code **)(*plVar1 + 0x5a0))(plVar1);
+    }
+    plVar1 = *(longlong **)(param_1 + 0x18);
+    if (plVar1 == (longlong *)0x0) {
+      local_28 = DAT_180a521c0;
+      local_24 = DAT_180a521c4;
+      local_20 = DAT_180a521c8;
+    }
+    else {
+      (**(code **)(*plVar1 + 0x5e8))(plVar1,&local_28);
+    }
+    if (*(longlong *)(this + 0x18) != 0) {
+      lVar2 = *(longlong *)(this + 0x18);
+      *(float *)(lVar2 + 0x348) = local_28;
+      *(float *)(lVar2 + 0x34c) = local_24;
+      *(undefined4 *)(lVar2 + 0x350) = local_20;
+      *(byte *)(lVar2 + 0x364) = *(byte *)(lVar2 + 0x364) | 1;
+    }
+    plVar1 = *(longlong **)(param_1 + 0x18);
+    if (plVar1 == (longlong *)0x0) {
+      local_28 = DAT_180a521c0;
+      local_24 = DAT_180a521c4;
+      local_20 = DAT_180a521c8;
+    }
+    else {
+      (**(code **)(*plVar1 + 0x630))(plVar1,&local_28);
+    }
+    plVar1 = *(longlong **)(this + 0x18);
+    if (plVar1 == (longlong *)0x0) {
+      local_1c = DAT_180a521c0;
+      local_18 = DAT_180a521c4;
+    }
+    else {
+      (**(code **)(*plVar1 + 0x630))(plVar1,&local_1c);
+    }
+    if (*(longlong *)(this + 0x18) != 0) {
+      lVar2 = *(longlong *)(this + 0x18);
+      *(float *)(lVar2 + 0x354) = local_1c / local_28;
+      *(float *)(lVar2 + 0x358) = local_18 / local_24;
+      *(undefined4 *)(lVar2 + 0x35c) = 0;
+      *(byte *)(lVar2 + 0x364) = *(byte *)(lVar2 + 0x364) | 1;
+    }
+    fVar3 = IUIElement::GetRotationZ(param_1);
+    if (*(longlong *)(this + 0x18) != 0) {
+      *(float *)(*(longlong *)(this + 0x18) + 0x360) = fVar3;
+      *(byte *)(*(longlong *)(this + 0x18) + 0x364) =
+           *(byte *)(*(longlong *)(this + 0x18) + 0x364) | 1;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMaskPositionFrom
+ADDRESS: 180555030
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetMaskPositionFrom(class vec3,class vec3,float) __ptr64 */
+
+void __thiscall
+IUIElementView::SetMaskPositionFrom
+          (IUIElementView *this,undefined4 *param_2,float *param_3,undefined4 param_4)
+
+{
+  float fVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  float local_28;
+  float local_24;
+  
+                    /* 0x555030  5454  ?SetMaskPositionFrom@IUIElementView@@QEAAXVvec3@@0M@Z */
+  if (*(longlong *)(this + 0x18) != 0) {
+    lVar2 = *(longlong *)(this + 0x18);
+    *(undefined4 *)(lVar2 + 0x348) = *param_2;
+    *(undefined4 *)(lVar2 + 0x34c) = param_2[1];
+    *(undefined4 *)(lVar2 + 0x350) = param_2[2];
+    *(byte *)(lVar2 + 0x364) = *(byte *)(lVar2 + 0x364) | 1;
+    plVar3 = *(longlong **)(this + 0x18);
+    if (plVar3 == (longlong *)0x0) {
+      local_28 = DAT_180a521c0;
+      local_24 = DAT_180a521c4;
+    }
+    else {
+      (**(code **)(*plVar3 + 0x630))(plVar3,&local_28);
+    }
+    fVar1 = param_3[1];
+    if (*(longlong *)(this + 0x18) != 0) {
+      lVar2 = *(longlong *)(this + 0x18);
+      *(float *)(lVar2 + 0x354) = local_28 / *param_3;
+      *(float *)(lVar2 + 0x358) = local_24 / fVar1;
+      *(undefined4 *)(lVar2 + 0x35c) = 0;
+      *(byte *)(lVar2 + 0x364) = *(byte *)(lVar2 + 0x364) | 1;
+      if (*(longlong *)(this + 0x18) != 0) {
+        *(undefined4 *)(*(longlong *)(this + 0x18) + 0x360) = param_4;
+        *(byte *)(*(longlong *)(this + 0x18) + 0x364) =
+             *(byte *)(*(longlong *)(this + 0x18) + 0x364) | 1;
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetSpriteMaterial
+ADDRESS: 180555120
+==================================================
+
+
+/* public: void __cdecl IUIElementView::SetSpriteMaterial(class ttl::string_base<char> const &
+   __ptr64) __ptr64 */
+
+void __thiscall IUIElementView::SetSpriteMaterial(IUIElementView *this,string_base<char> *param_1)
+
+{
+  longlong *plVar1;
+  undefined1 *puVar2;
+  
+                    /* 0x555120  5633
+                       ?SetSpriteMaterial@IUIElementView@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  plVar1 = *(longlong **)(this + 0x18);
+  if (plVar1 != (longlong *)0x0) {
+    puVar2 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar2 = *(undefined1 **)param_1;
+    }
+    (**(code **)(*plVar1 + 0x848))(plVar1,puVar2);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSpriteMaterial
+ADDRESS: 180555150
+==================================================
+
+
+/* public: class ttl::string_base<char> __cdecl IUIElementView::GetSpriteMaterial(void)const __ptr64
+    */
+
+void __thiscall IUIElementView::GetSpriteMaterial(IUIElementView *this)
+
+{
+  longlong *plVar1;
+  bool bVar2;
+  bool bVar3;
+  uint uVar4;
+  void *_Dst;
+  void *local_28;
+  void *local_18 [2];
+  
+                    /* 0x555150  3381
+                       ?GetSpriteMaterial@IUIElementView@@QEBA?AV?$string_base@D@ttl@@XZ */
+  plVar1 = *(longlong **)(this + 0x18);
+  _Dst = (void *)0x0;
+  if (plVar1 == (longlong *)0x0) {
+    bVar3 = false;
+    bVar2 = true;
+    if (DAT_180ad1c50 != 0) {
+      uVar4 = DAT_180ad1c50 + 1;
+      _Dst = malloc((ulonglong)uVar4);
+      memcpy(_Dst,DAT_180ad1c48,(ulonglong)uVar4);
+    }
+  }
+  else {
+    bVar3 = true;
+    bVar2 = false;
+    (**(code **)(*plVar1 + 0x858))(plVar1,local_18);
+    _Dst = local_28;
+  }
+  FUN_180001b80();
+  if (bVar2) {
+    free(_Dst);
+  }
+  if (bVar3) {
+    free(local_18[0]);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MaskSetCoords
+ADDRESS: 180555230
+==================================================
+
+
+/* public: void __cdecl IUIElementView::MaskSetCoords(struct FloatRect const & __ptr64) __ptr64 */
+
+void __thiscall IUIElementView::MaskSetCoords(IUIElementView *this,FloatRect *param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0x555230  4038  ?MaskSetCoords@IUIElementView@@QEAAXAEBUFloatRect@@@Z
+                       0x555230  5452  ?SetMaskCoords@IUIElementView@@QEAAXAEBUFloatRect@@@Z */
+  lVar1 = *(longlong *)(this + 0x18);
+  if (lVar1 != 0) {
+    *(undefined4 *)(lVar1 + 0x338) = *(undefined4 *)param_1;
+    *(undefined4 *)(lVar1 + 0x33c) = *(undefined4 *)(param_1 + 4);
+    *(undefined4 *)(lVar1 + 0x340) = *(undefined4 *)(param_1 + 8);
+    *(undefined4 *)(lVar1 + 0x344) = *(undefined4 *)(param_1 + 0xc);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetMaskXForm
+ADDRESS: 180555270
+==================================================
+
+
+/* public: class mtx34 __cdecl IUIAARectangle::GetMaskXForm(void) __ptr64 */
+
+void __thiscall IUIAARectangle::GetMaskXForm(IUIAARectangle *this)
+
+{
+  int iVar1;
+  undefined4 *in_RDX;
+  longlong lVar2;
+  
+                    /* 0x555270  2930  ?GetMaskXForm@IUIAARectangle@@QEAA?AVmtx34@@XZ
+                       0x555270  2931  ?GetMaskXForm@IUIElementView@@QEAA?AVmtx34@@XZ
+                       0x555270  2932  ?GetMaskXForm@IUIShape@@QEAA?AVmtx34@@XZ */
+  lVar2 = *(longlong *)(this + 0x18);
+  iVar1 = FUN_180017b70();
+  if ((iVar1 == 1) || (iVar1 == 0)) {
+    lVar2 = lVar2 + 0x260;
+  }
+  else {
+    lVar2 = lVar2 + 0x2c0;
+  }
+  *in_RDX = *(undefined4 *)(lVar2 + 0x10);
+  in_RDX[1] = *(undefined4 *)(lVar2 + 0x14);
+  in_RDX[2] = *(undefined4 *)(lVar2 + 0x18);
+  in_RDX[3] = *(undefined4 *)(lVar2 + 0x1c);
+  in_RDX[4] = *(undefined4 *)(lVar2 + 0x20);
+  in_RDX[5] = *(undefined4 *)(lVar2 + 0x24);
+  in_RDX[6] = *(undefined4 *)(lVar2 + 0x28);
+  in_RDX[7] = *(undefined4 *)(lVar2 + 0x2c);
+  in_RDX[8] = *(undefined4 *)(lVar2 + 0x30);
+  in_RDX[9] = *(undefined4 *)(lVar2 + 0x34);
+  in_RDX[10] = *(undefined4 *)(lVar2 + 0x38);
+  in_RDX[0xb] = *(undefined4 *)(lVar2 + 0x3c);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: CalculateMaskXForm
+ADDRESS: 180555300
+==================================================
+
+
+/* public: class mtx34 __cdecl IUIElementView::CalculateMaskXForm(class IUIElement * __ptr64)
+   __ptr64 */
+
+IUIElement * __thiscall IUIElementView::CalculateMaskXForm(IUIElementView *this,IUIElement *param_1)
+
+{
+  float fVar1;
+  float fVar2;
+  longlong *plVar3;
+  uint uVar4;
+  int iVar5;
+  float *pfVar6;
+  longlong lVar7;
+  longlong *plVar8;
+  longlong lVar9;
+  longlong in_R8;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  uint local_e8;
+  uint local_e4;
+  uint local_e0;
+  float local_d8;
+  float local_d4;
+  float local_d0;
+  undefined4 local_cc;
+  float local_c8 [6];
+  undefined4 local_b0;
+  undefined4 local_ac;
+  undefined4 local_a8;
+  undefined4 local_a4;
+  float local_a0;
+  undefined4 local_9c;
+  undefined4 local_98;
+  undefined4 local_94;
+  undefined4 local_90;
+  undefined4 local_8c;
+  undefined4 local_88;
+  undefined4 local_84;
+  undefined4 local_80;
+  undefined4 local_7c;
+  undefined4 local_78;
+  undefined4 local_74;
+  undefined4 local_70;
+  undefined4 local_6c;
+  
+                    /* 0x555300  1503
+                       ?CalculateMaskXForm@IUIElementView@@QEAA?AVmtx34@@PEAVIUIElement@@@Z */
+  plVar8 = *(longlong **)(in_R8 + 0x18);
+  *(undefined8 *)param_1 = 0x3f800000;
+  *(undefined8 *)(param_1 + 0x14) = 0x3f800000;
+  *(undefined8 *)(param_1 + 0x28) = 0x3f800000;
+  *(undefined8 *)(param_1 + 8) = 0;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  *(undefined8 *)(param_1 + 0x1c) = 0;
+  *(undefined4 *)(param_1 + 0x24) = 0;
+  (**(code **)(*plVar8 + 0x580))();
+  plVar8 = *(longlong **)(in_R8 + 0x18);
+  (**(code **)(*plVar8 + 0x5a0))(plVar8);
+  iVar5 = FUN_180017b70();
+  if ((iVar5 == 1) || (iVar5 == 0)) {
+    plVar8 = plVar8 + 0x2c;
+  }
+  else {
+    plVar8 = (longlong *)((longlong)plVar8 + 0x19c);
+  }
+  fVar11 = *(float *)(plVar8 + 3);
+  fVar12 = *(float *)((longlong)plVar8 + 0x1c);
+  plVar8 = *(longlong **)(this + 0x18);
+  (**(code **)(*plVar8 + 0x5a0))(plVar8);
+  iVar5 = FUN_180017b70();
+  if ((iVar5 == 1) || (iVar5 == 0)) {
+    plVar8 = plVar8 + 0x2c;
+  }
+  else {
+    plVar8 = (longlong *)((longlong)plVar8 + 0x19c);
+  }
+  fVar11 = *(float *)(plVar8 + 3) / fVar11;
+  plVar3 = *(longlong **)(this + 0x18);
+  fVar12 = *(float *)((longlong)plVar8 + 0x1c) / fVar12;
+  if (*(longlong **)(in_R8 + 0x18) == (longlong *)0x0) {
+    fVar13 = DAT_180a521c0;
+    fVar14 = DAT_180a521c4;
+  }
+  else {
+    pfVar6 = (float *)(**(code **)(**(longlong **)(in_R8 + 0x18) + 0x5e0))();
+    fVar13 = *pfVar6;
+    fVar14 = pfVar6[1];
+  }
+  pfVar6 = (float *)(**(code **)(*plVar3 + 0x5e0))(plVar3);
+  lVar9 = *(longlong *)(in_R8 + 0x18);
+  fVar1 = *pfVar6;
+  fVar2 = pfVar6[1];
+  *(float *)param_1 = fVar11 * *(float *)param_1;
+  *(float *)(param_1 + 0x10) = fVar11 * *(float *)(param_1 + 0x10);
+  *(float *)(param_1 + 0x20) = fVar11 * *(float *)(param_1 + 0x20);
+  *(float *)(param_1 + 4) = fVar12 * *(float *)(param_1 + 4);
+  *(float *)(param_1 + 0x14) = fVar12 * *(float *)(param_1 + 0x14);
+  *(float *)(param_1 + 0x24) = fVar12 * *(float *)(param_1 + 0x24);
+  *(undefined4 *)(param_1 + 8) = *(undefined4 *)(param_1 + 8);
+  *(undefined4 *)(param_1 + 0x18) = *(undefined4 *)(param_1 + 0x18);
+  *(undefined4 *)(param_1 + 0x28) = *(undefined4 *)(param_1 + 0x28);
+  uVar4 = DAT_1808dab50;
+  fVar11 = DAT_18080efec;
+  if (lVar9 == 0) {
+    local_e8 = DAT_180a27ea0;
+    local_e4 = DAT_180a27ea4;
+    local_e0 = DAT_180a27ea8;
+    local_cc = DAT_180a27eac;
+  }
+  else {
+    local_e8 = *(uint *)(lVar9 + 0x1e8);
+    local_e4 = *(uint *)(lVar9 + 0x1ec);
+    local_e0 = *(uint *)(lVar9 + 0x1f0);
+    local_cc = *(undefined4 *)(lVar9 + 500);
+  }
+  local_d0 = (float)(local_e0 ^ DAT_1808dab50);
+  local_d8 = (float)(local_e8 ^ DAT_1808dab50);
+  local_d4 = (float)(local_e4 ^ DAT_1808dab50);
+  if (((local_d0 != 0.0) || (local_d8 != 0.0)) || (local_d4 != 0.0)) {
+    lVar9 = *(longlong *)(this + 0x18);
+    iVar5 = FUN_180017b70();
+    if ((iVar5 == 1) || (iVar5 == 0)) {
+      lVar9 = lVar9 + 0x160;
+    }
+    else {
+      lVar9 = lVar9 + 0x19c;
+    }
+    fVar12 = *(float *)(lVar9 + 0xc);
+    lVar9 = *(longlong *)(this + 0x18);
+    iVar5 = FUN_180017b70();
+    if ((iVar5 == 1) || (iVar5 == 0)) {
+      lVar9 = lVar9 + 0x160;
+    }
+    else {
+      lVar9 = lVar9 + 0x19c;
+    }
+    fVar12 = fVar12 / *(float *)(lVar9 + 0x10);
+    *(undefined4 *)param_1 = *(undefined4 *)param_1;
+    local_c8[0] = fVar11;
+    local_c8[1] = 0.0;
+    local_c8[2] = 0.0;
+    local_c8[3] = 0.0;
+    local_c8[4] = 0.0;
+    local_c8[5] = fVar11;
+    *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(param_1 + 0x10);
+    local_b0 = 0;
+    local_ac = 0;
+    local_a8 = 0;
+    *(undefined4 *)(param_1 + 0x20) = *(undefined4 *)(param_1 + 0x20);
+    local_a4 = 0;
+    local_a0 = fVar11;
+    local_9c = 0;
+    *(float *)(param_1 + 4) = fVar12 * *(float *)(param_1 + 4);
+    *(float *)(param_1 + 0x14) = fVar12 * *(float *)(param_1 + 0x14);
+    *(float *)(param_1 + 0x24) = fVar12 * *(float *)(param_1 + 0x24);
+    *(undefined4 *)(param_1 + 8) = *(undefined4 *)(param_1 + 8);
+    *(undefined4 *)(param_1 + 0x18) = *(undefined4 *)(param_1 + 0x18);
+    *(undefined4 *)(param_1 + 0x28) = *(undefined4 *)(param_1 + 0x28);
+    FUN_1805837a0(&local_d8,local_c8);
+    FUN_180657fb0(&local_98,param_1,local_c8);
+    lVar9 = *(longlong *)(this + 0x18);
+    *(undefined4 *)(param_1 + 8) = local_90;
+    *(undefined4 *)(param_1 + 0xc) = local_8c;
+    *(undefined4 *)(param_1 + 0x10) = local_88;
+    *(undefined4 *)(param_1 + 0x14) = local_84;
+    *(undefined4 *)(param_1 + 0x18) = local_80;
+    *(undefined4 *)(param_1 + 0x1c) = local_7c;
+    *(undefined4 *)(param_1 + 0x20) = local_78;
+    *(undefined4 *)(param_1 + 0x24) = local_74;
+    *(undefined4 *)(param_1 + 0x28) = local_70;
+    *(undefined4 *)(param_1 + 0x2c) = local_6c;
+    *(undefined4 *)param_1 = local_98;
+    *(undefined4 *)(param_1 + 4) = local_94;
+    iVar5 = FUN_180017b70();
+    if ((iVar5 == 1) || (lVar7 = lVar9 + 0x19c, iVar5 == 0)) {
+      lVar7 = lVar9 + 0x160;
+    }
+    fVar12 = *(float *)(lVar7 + 0x10);
+    lVar9 = *(longlong *)(this + 0x18);
+    iVar5 = FUN_180017b70();
+    if ((iVar5 == 1) || (iVar5 == 0)) {
+      lVar9 = lVar9 + 0x160;
+    }
+    else {
+      lVar9 = lVar9 + 0x19c;
+    }
+    fVar12 = fVar12 / *(float *)(lVar9 + 0xc);
+    *(undefined4 *)param_1 = *(undefined4 *)param_1;
+    *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(param_1 + 0x10);
+    *(undefined4 *)(param_1 + 0x20) = *(undefined4 *)(param_1 + 0x20);
+    *(float *)(param_1 + 4) = fVar12 * *(float *)(param_1 + 4);
+    *(float *)(param_1 + 0x14) = fVar12 * *(float *)(param_1 + 0x14);
+    *(float *)(param_1 + 0x24) = fVar12 * *(float *)(param_1 + 0x24);
+    *(undefined4 *)(param_1 + 8) = *(undefined4 *)(param_1 + 8);
+    *(undefined4 *)(param_1 + 0x18) = *(undefined4 *)(param_1 + 0x18);
+    *(undefined4 *)(param_1 + 0x28) = *(undefined4 *)(param_1 + 0x28);
+  }
+  plVar8 = *(longlong **)(this + 0x18);
+  (**(code **)(*plVar8 + 0x5a0))(plVar8);
+  iVar5 = FUN_180017b70();
+  if ((iVar5 == 1) || (iVar5 == 0)) {
+    plVar8 = plVar8 + 0x2c;
+  }
+  else {
+    plVar8 = (longlong *)((longlong)plVar8 + 0x19c);
+  }
+  fVar12 = *(float *)(plVar8 + 3);
+  plVar8 = *(longlong **)(this + 0x18);
+  (**(code **)(*plVar8 + 0x5a0))(plVar8);
+  iVar5 = FUN_180017b70();
+  if ((iVar5 == 1) || (iVar5 == 0)) {
+    plVar8 = plVar8 + 0x2c;
+  }
+  else {
+    plVar8 = (longlong *)((longlong)plVar8 + 0x19c);
+  }
+  if ((float)((uint)fVar12 & DAT_1808dac40) <= DAT_180863e58) {
+    fVar12 = fVar11;
+  }
+  fVar10 = *(float *)((longlong)plVar8 + 0x1c);
+  if ((float)((uint)*(float *)((longlong)plVar8 + 0x1c) & DAT_1808dac40) <= DAT_180863e58) {
+    fVar10 = fVar11;
+  }
+  fVar12 = (float)((uint)((fVar13 - fVar1) / fVar12) ^ uVar4);
+  fVar11 = (DAT_1808dab44 / fVar10) * (fVar14 - fVar2);
+  *(float *)(param_1 + 0xc) =
+       fVar11 * *(float *)(param_1 + 4) + fVar12 * *(float *)param_1 + *(float *)(param_1 + 8) * 0.0
+       + *(float *)(param_1 + 0xc);
+  *(float *)(param_1 + 0x2c) =
+       fVar11 * *(float *)(param_1 + 0x24) + fVar12 * *(float *)(param_1 + 0x20) +
+       *(float *)(param_1 + 0x28) * 0.0 + *(float *)(param_1 + 0x2c);
+  *(float *)(param_1 + 0x1c) =
+       fVar11 * *(float *)(param_1 + 0x14) + fVar12 * *(float *)(param_1 + 0x10) +
+       *(float *)(param_1 + 0x18) * 0.0 + *(float *)(param_1 + 0x1c);
+  return param_1;
+}
+
+
+

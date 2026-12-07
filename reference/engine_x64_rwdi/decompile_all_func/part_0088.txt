@@ -1,0 +1,2971 @@
+
+==================================================
+FUNCTION: TimerStart
+ADDRESS: 18028c590
+==================================================
+
+
+/* public: void __cdecl ILevel::TimerStart(void) __ptr64 */
+
+void __thiscall ILevel::TimerStart(ILevel *this)
+
+{
+                    /* 0x28c590  5928  ?TimerStart@ILevel@@QEAAXXZ */
+  *(undefined1 *)(*(longlong *)(this + 8) + 0xf50) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsTimerFrozen
+ADDRESS: 18028c5a0
+==================================================
+
+
+/* public: bool __cdecl ILevel::IsTimerFrozen(void)const __ptr64 */
+
+bool __thiscall ILevel::IsTimerFrozen(ILevel *this)
+
+{
+                    /* 0x28c5a0  3854  ?IsTimerFrozen@ILevel@@QEBA_NXZ */
+  if ((*(char *)(*(longlong *)(this + 8) + 0xf50) == '\0') ||
+     (*(char *)(*(longlong *)(this + 8) + 0xf68) != '\0')) {
+    return false;
+  }
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: TimerSetSpeedUp
+ADDRESS: 18028c5c0
+==================================================
+
+
+/* public: void __cdecl ILevel::TimerSetSpeedUp(float) __ptr64 */
+
+void __thiscall ILevel::TimerSetSpeedUp(ILevel *this,float param_1)
+
+{
+                    /* 0x28c5c0  5927  ?TimerSetSpeedUp@ILevel@@QEAAXM@Z */
+  *(float *)(*(longlong *)(this + 8) + 0xf48) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TimerGetSpeedUp
+ADDRESS: 18028c5d0
+==================================================
+
+
+/* public: float __cdecl ILevel::TimerGetSpeedUp(void)const __ptr64 */
+
+float __thiscall ILevel::TimerGetSpeedUp(ILevel *this)
+
+{
+                    /* 0x28c5d0  5921  ?TimerGetSpeedUp@ILevel@@QEBAMXZ */
+  return *(float *)(*(longlong *)(this + 8) + 0xf48);
+}
+
+
+
+
+==================================================
+FUNCTION: TimerSetSmoothing
+ADDRESS: 18028c5e0
+==================================================
+
+
+/* public: void __cdecl ILevel::TimerSetSmoothing(int) __ptr64 */
+
+void __thiscall ILevel::TimerSetSmoothing(ILevel *this,int param_1)
+
+{
+                    /* 0x28c5e0  5926  ?TimerSetSmoothing@ILevel@@QEAAXH@Z */
+  FUN_180017aa0(*(longlong *)(this + 8) + 0xf20);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TimerSetForceFromGameTimer
+ADDRESS: 18028c5f0
+==================================================
+
+
+/* public: void __cdecl ILevel::TimerSetForceFromGameTimer(bool) __ptr64 */
+
+void __thiscall ILevel::TimerSetForceFromGameTimer(ILevel *this,bool param_1)
+
+{
+                    /* 0x28c5f0  5924  ?TimerSetForceFromGameTimer@ILevel@@QEAAX_N@Z */
+  *(bool *)(*(longlong *)(this + 8) + 0xf68) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: TimerSetLimitDelta
+ADDRESS: 18028c600
+==================================================
+
+
+/* public: void __cdecl ILevel::TimerSetLimitDelta(bool) __ptr64 */
+
+void __thiscall ILevel::TimerSetLimitDelta(ILevel *this,bool param_1)
+
+{
+                    /* 0x28c600  5925  ?TimerSetLimitDelta@ILevel@@QEAAX_N@Z */
+  *(bool *)(*(longlong *)(this + 8) + 0xf69) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetLevelPath
+ADDRESS: 18028c610
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x00018028c642) */
+/* public: class ttl::string_base<char> __cdecl ILevel::GetLevelPath(void)const __ptr64 */
+
+void __thiscall ILevel::GetLevelPath(ILevel *this)
+
+{
+  longlong lVar1;
+  char *pcVar2;
+  void *_Dst;
+  undefined8 *in_RDX;
+  uint uVar3;
+  
+                    /* 0x28c610  2896  ?GetLevelPath@ILevel@@QEBA?AV?$string_base@D@ttl@@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  uVar3 = 0;
+  pcVar2 = (char *)(lVar1 + 0xb60);
+  do {
+    if (*pcVar2 == '\0') break;
+    uVar3 = uVar3 + 1;
+    pcVar2 = pcVar2 + 1;
+  } while (uVar3 != 0xffffffff);
+  *(uint *)((longlong)in_RDX + 0xc) = uVar3;
+  *(uint *)(in_RDX + 1) = uVar3;
+  if (uVar3 == 0) {
+    *in_RDX = 0;
+    return;
+  }
+  _Dst = malloc((ulonglong)(uVar3 + 1));
+  *in_RDX = _Dst;
+  memcpy(_Dst,(void *)(lVar1 + 0xb60),(ulonglong)uVar3);
+  *(undefined1 *)((ulonglong)uVar3 + (longlong)_Dst) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: InitTerrainTypeMap
+ADDRESS: 18028c6b0
+==================================================
+
+
+/* public: bool __cdecl ILevel::InitTerrainTypeMap(class ttl::string_base<char> const &
+   __ptr64,float,float,float,float) __ptr64 */
+
+bool __thiscall
+ILevel::InitTerrainTypeMap
+          (ILevel *this,string_base<char> *param_1,float param_2,float param_3,float param_4,
+          float param_5)
+
+{
+  undefined1 uVar1;
+  undefined1 *puVar2;
+  
+                    /* 0x28c6b0  3645
+                       ?InitTerrainTypeMap@ILevel@@QEAA_NAEBV?$string_base@D@ttl@@MMMM@Z */
+  puVar2 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar2 = *(undefined1 **)param_1;
+  }
+  uVar1 = FUN_1802a9d60(*(longlong *)(this + 8) + 0x5c8,puVar2,param_2,param_3,param_4,param_5);
+  return (bool)uVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetTerrainType
+ADDRESS: 18028c700
+==================================================
+
+
+/* public: void __cdecl ILevel::SetTerrainType(float,float,int) __ptr64 */
+
+void __thiscall ILevel::SetTerrainType(ILevel *this,float param_1,float param_2,int param_3)
+
+{
+                    /* 0x28c700  5647  ?SetTerrainType@ILevel@@QEAAXMMH@Z */
+  FUN_1802aa230(*(longlong *)(this + 8) + 0x5c8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetTerrainType
+ADDRESS: 18028c710
+==================================================
+
+
+/* public: int __cdecl ILevel::GetTerrainType(float,float)const __ptr64 */
+
+int __thiscall ILevel::GetTerrainType(ILevel *this,float param_1,float param_2)
+
+{
+  int iVar1;
+  
+                    /* 0x28c710  3422  ?GetTerrainType@ILevel@@QEBAHMM@Z */
+  iVar1 = FUN_1802aa340(*(longlong *)(this + 8) + 0x5c8);
+  return iVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetTerrainTypeSmooth
+ADDRESS: 18028c720
+==================================================
+
+
+/* public: int __cdecl ILevel::GetTerrainTypeSmooth(float,float,int)const __ptr64 */
+
+int __thiscall ILevel::GetTerrainTypeSmooth(ILevel *this,float param_1,float param_2,int param_3)
+
+{
+  int iVar1;
+  
+                    /* 0x28c720  3423  ?GetTerrainTypeSmooth@ILevel@@QEBAHMMH@Z */
+  iVar1 = FUN_1802aa470(*(longlong *)(this + 8) + 0x5c8);
+  return iVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: InitTerrainMap
+ADDRESS: 18028c730
+==================================================
+
+
+/* public: class CTerrainType * __ptr64 __cdecl ILevel::InitTerrainMap(class ttl::string_base<char>
+   const & __ptr64,float,float,float,float) __ptr64 */
+
+CTerrainType * __thiscall
+ILevel::InitTerrainMap
+          (ILevel *this,string_base<char> *param_1,float param_2,float param_3,float param_4,
+          float param_5)
+
+{
+  undefined8 *puVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  char cVar4;
+  ENUM EVar5;
+  TYPE TVar6;
+  CTerrainType *pCVar7;
+  longlong *plVar8;
+  undefined8 *puVar9;
+  undefined1 *puVar10;
+  char *pcVar11;
+  void *local_38 [6];
+  
+                    /* 0x28c730  3644
+                       ?InitTerrainMap@ILevel@@QEAAPEAVCTerrainType@@AEBV?$string_base@D@ttl@@MMMM@Z
+                        */
+  pCVar7 = malloc(0x188);
+  if (pCVar7 == (CTerrainType *)0x0) {
+    pCVar7 = (CTerrainType *)0x0;
+  }
+  else {
+    uVar2 = *(undefined8 *)(this + 8);
+    *(undefined8 *)(pCVar7 + 0x118) = 0;
+    *(undefined ***)pCVar7 = &PTR_FUN_1808753e8;
+    *(undefined8 *)(pCVar7 + 0x178) = 0;
+    *(undefined8 *)(pCVar7 + 0x180) = 0;
+    *(undefined8 *)(pCVar7 + 8) = uVar2;
+    *(undefined4 *)(pCVar7 + 0x170) = 0;
+    pCVar7[0x10] = (CTerrainType)0x0;
+  }
+  puVar10 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar10 = *(undefined1 **)param_1;
+  }
+  cVar4 = FUN_1802a9d60(pCVar7,puVar10,param_2,param_3,param_4,param_5);
+  if (cVar4 == '\0') {
+    EVar5 = _CLFilter(0x434c4f47);
+    if (EVar5 != 0) {
+      puVar10 = &DAT_1807fe9f9;
+      if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+        puVar10 = *(undefined1 **)param_1;
+      }
+      plVar8 = (longlong *)_CLogCategoryFromLabel((uint)local_38);
+      pcVar11 = "";
+      if ((char *)*plVar8 != (char *)0x0) {
+        pcVar11 = (char *)*plVar8;
+      }
+      TVar6 = _CLogLevelFromId(0x434c4f47);
+      _CLog(TVar6,pcVar11,
+            "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine\\Levels\\ILevel.cpp",0x2eb,
+            EVar5,1,"ERROR Cannot initialize terrain map %s\n",puVar10);
+      free(local_38[0]);
+    }
+    if (pCVar7 != (CTerrainType *)0x0) {
+      (*(code *)**(undefined8 **)pCVar7)(pCVar7,1);
+    }
+    pCVar7 = (CTerrainType *)0x0;
+  }
+  else {
+    lVar3 = *(longlong *)(this + 8);
+    puVar9 = malloc(0x18);
+    if (puVar9 != (undefined8 *)0x0) {
+      *puVar9 = pCVar7;
+    }
+    puVar1 = puVar9 + 1;
+    puVar9[2] = *(undefined8 *)(lVar3 + 0x758);
+    *puVar1 = 0;
+    if (*(undefined8 **)(lVar3 + 0x758) == (undefined8 *)0x0) {
+      *(undefined8 **)(lVar3 + 0x750) = puVar1;
+    }
+    else {
+      **(undefined8 **)(lVar3 + 0x758) = puVar1;
+    }
+    *(int *)(lVar3 + 0x760) = *(int *)(lVar3 + 0x760) + 1;
+    *(undefined8 **)(lVar3 + 0x758) = puVar1;
+  }
+  return pCVar7;
+}
+
+
+
+
+==================================================
+FUNCTION: InitTerrainMap
+ADDRESS: 18028c910
+==================================================
+
+
+/* public: class CTerrainType * __ptr64 __cdecl ILevel::InitTerrainMap(class ttl::string_base<char>
+   const & __ptr64) __ptr64 */
+
+CTerrainType * __thiscall ILevel::InitTerrainMap(ILevel *this,string_base<char> *param_1)
+
+{
+  undefined8 *puVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  char cVar4;
+  ENUM EVar5;
+  TYPE TVar6;
+  float *pfVar7;
+  CTerrainType *pCVar8;
+  longlong *plVar9;
+  undefined8 *puVar10;
+  undefined1 *puVar11;
+  char *pcVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  void *local_58 [10];
+  
+                    /* 0x28c910  3643
+                       ?InitTerrainMap@ILevel@@QEAAPEAVCTerrainType@@AEBV?$string_base@D@ttl@@@Z */
+  if (*(longlong **)(*(longlong *)(this + 8) + 0x580) == (longlong *)0x0) {
+    return (CTerrainType *)0x0;
+  }
+  pfVar7 = (float *)(**(code **)(**(longlong **)(*(longlong *)(this + 8) + 0x580) + 0x3f8))();
+  fVar16 = *pfVar7;
+  if (fVar16 <= 0.0) {
+    fVar14 = 0.0;
+  }
+  else {
+    fVar14 = fVar16;
+    fVar16 = 0.0;
+  }
+  fVar15 = pfVar7[2];
+  if (fVar15 <= 0.0) {
+    fVar13 = 0.0;
+  }
+  else {
+    fVar13 = fVar15;
+    fVar15 = 0.0;
+  }
+  pCVar8 = malloc(0x188);
+  if (pCVar8 == (CTerrainType *)0x0) {
+    pCVar8 = (CTerrainType *)0x0;
+  }
+  else {
+    uVar2 = *(undefined8 *)(this + 8);
+    *(undefined8 *)(pCVar8 + 0x118) = 0;
+    *(undefined ***)pCVar8 = &PTR_FUN_1808753e8;
+    *(undefined8 *)(pCVar8 + 0x178) = 0;
+    *(undefined8 *)(pCVar8 + 0x180) = 0;
+    *(undefined8 *)(pCVar8 + 8) = uVar2;
+    *(undefined4 *)(pCVar8 + 0x170) = 0;
+    pCVar8[0x10] = (CTerrainType)0x0;
+  }
+  puVar11 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar11 = *(undefined1 **)param_1;
+  }
+  cVar4 = FUN_1802a9d60(pCVar8,puVar11,fVar14 - fVar16,fVar13 - fVar15,fVar16,fVar15);
+  if (cVar4 == '\0') {
+    EVar5 = _CLFilter(0x434c4f47);
+    if (EVar5 != 0) {
+      puVar11 = &DAT_1807fe9f9;
+      if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+        puVar11 = *(undefined1 **)param_1;
+      }
+      plVar9 = (longlong *)_CLogCategoryFromLabel((uint)local_58);
+      pcVar12 = "";
+      if ((char *)*plVar9 != (char *)0x0) {
+        pcVar12 = (char *)*plVar9;
+      }
+      TVar6 = _CLogLevelFromId(0x434c4f47);
+      _CLog(TVar6,pcVar12,
+            "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine\\Levels\\ILevel.cpp",0x301,
+            EVar5,1,"ERROR Cannot initialize terrain map %s\n",puVar11);
+      free(local_58[0]);
+    }
+    if (pCVar8 != (CTerrainType *)0x0) {
+      (*(code *)**(undefined8 **)pCVar8)(pCVar8,1);
+    }
+    pCVar8 = (CTerrainType *)0x0;
+  }
+  else {
+    lVar3 = *(longlong *)(this + 8);
+    puVar10 = malloc(0x18);
+    if (puVar10 != (undefined8 *)0x0) {
+      *puVar10 = pCVar8;
+    }
+    puVar1 = puVar10 + 1;
+    puVar10[2] = *(undefined8 *)(lVar3 + 0x758);
+    *puVar1 = 0;
+    if (*(undefined8 **)(lVar3 + 0x758) == (undefined8 *)0x0) {
+      *(undefined8 **)(lVar3 + 0x750) = puVar1;
+    }
+    else {
+      **(undefined8 **)(lVar3 + 0x758) = puVar1;
+    }
+    *(int *)(lVar3 + 0x760) = *(int *)(lVar3 + 0x760) + 1;
+    *(undefined8 **)(lVar3 + 0x758) = puVar1;
+  }
+  return pCVar8;
+}
+
+
+
+
+==================================================
+FUNCTION: RemoveTerrainMap
+ADDRESS: 18028cb70
+==================================================
+
+
+/* public: void __cdecl ILevel::RemoveTerrainMap(class CTerrainType * __ptr64) __ptr64 */
+
+void __thiscall ILevel::RemoveTerrainMap(ILevel *this,CTerrainType *param_1)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  longlong *plVar3;
+  
+                    /* 0x28cb70  4758  ?RemoveTerrainMap@ILevel@@QEAAXPEAVCTerrainType@@@Z */
+  if (param_1 != (CTerrainType *)0x0) {
+    lVar1 = *(longlong *)(this + 8);
+    plVar3 = *(longlong **)(lVar1 + 0x750);
+    while (plVar3 != (longlong *)0x0) {
+      if ((CTerrainType *)plVar3[-1] == param_1) {
+        plVar2 = (longlong *)*plVar3;
+        if ((undefined8 *)plVar3[1] == (undefined8 *)0x0) {
+          *(longlong **)(lVar1 + 0x750) = plVar2;
+        }
+        else {
+          *(undefined8 *)plVar3[1] = plVar2;
+        }
+        if (*plVar3 == 0) {
+          *(longlong *)(lVar1 + 0x758) = plVar3[1];
+        }
+        else {
+          *(longlong *)(*plVar3 + 8) = plVar3[1];
+        }
+        *(int *)(lVar1 + 0x760) = *(int *)(lVar1 + 0x760) + -1;
+        free(plVar3 + -1);
+        plVar3 = plVar2;
+      }
+      else {
+        plVar3 = (longlong *)*plVar3;
+      }
+    }
+    (*(code *)**(undefined8 **)param_1)(param_1,1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetTerrainMapValue
+ADDRESS: 18028cc20
+==================================================
+
+
+/* public: void __cdecl ILevel::SetTerrainMapValue(class CTerrainType * __ptr64,float,float,int)
+   __ptr64 */
+
+void __thiscall
+ILevel::SetTerrainMapValue
+          (ILevel *this,CTerrainType *param_1,float param_2,float param_3,int param_4)
+
+{
+  ENUM EVar1;
+  TYPE TVar2;
+  longlong *plVar3;
+  char *pcVar4;
+  void *local_18 [2];
+  
+                    /* 0x28cc20  5646  ?SetTerrainMapValue@ILevel@@QEAAXPEAVCTerrainType@@MMH@Z */
+  if (param_1 != (CTerrainType *)0x0) {
+    FUN_1802aa230(param_1,param_2,param_3,(undefined1)param_4);
+    return;
+  }
+  EVar1 = _CLFilter(0x434c4f47);
+  if (EVar1 != 0) {
+    plVar3 = (longlong *)_CLogCategoryFromLabel((uint)local_18);
+    pcVar4 = "";
+    if ((char *)*plVar3 != (char *)0x0) {
+      pcVar4 = (char *)*plVar3;
+    }
+    TVar2 = _CLogLevelFromId(0x434c4f47);
+    _CLog(TVar2,pcVar4,
+          "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine\\Levels\\ILevel.cpp",0x31d,
+          EVar1,1,"WARNING [SetTerrainMapValue] map id == 0\n");
+    free(local_18[0]);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetTerrainMapValue
+ADDRESS: 18028cce0
+==================================================
+
+
+/* public: int __cdecl ILevel::GetTerrainMapValue(class CTerrainType * __ptr64,float,float) __ptr64
+    */
+
+int __thiscall
+ILevel::GetTerrainMapValue(ILevel *this,CTerrainType *param_1,float param_2,float param_3)
+
+{
+  ENUM EVar1;
+  TYPE TVar2;
+  int iVar3;
+  longlong *plVar4;
+  char *pcVar5;
+  void *local_18 [2];
+  
+                    /* 0x28cce0  3419  ?GetTerrainMapValue@ILevel@@QEAAHPEAVCTerrainType@@MM@Z */
+  if (param_1 != (CTerrainType *)0x0) {
+    iVar3 = FUN_1802aa340(param_1,param_2,param_3);
+    return iVar3;
+  }
+  EVar1 = _CLFilter(0x434c4f47);
+  if (EVar1 != 0) {
+    plVar4 = (longlong *)_CLogCategoryFromLabel((uint)local_18);
+    pcVar5 = "";
+    if ((char *)*plVar4 != (char *)0x0) {
+      pcVar5 = (char *)*plVar4;
+    }
+    TVar2 = _CLogLevelFromId(0x434c4f47);
+    _CLog(TVar2,pcVar5,
+          "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine\\Levels\\ILevel.cpp",0x32c,
+          EVar1,1,"WARNING [GetTerrainMapValue] map id == 0\n");
+    free(local_18[0]);
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: GetTerrainMapValueSmooth
+ADDRESS: 18028cda0
+==================================================
+
+
+/* public: int __cdecl ILevel::GetTerrainMapValueSmooth(class CTerrainType *
+   __ptr64,float,float,int) __ptr64 */
+
+int __thiscall
+ILevel::GetTerrainMapValueSmooth
+          (ILevel *this,CTerrainType *param_1,float param_2,float param_3,int param_4)
+
+{
+  ENUM EVar1;
+  TYPE TVar2;
+  int iVar3;
+  longlong *plVar4;
+  char *pcVar5;
+  void *local_18 [2];
+  
+                    /* 0x28cda0  3420
+                       ?GetTerrainMapValueSmooth@ILevel@@QEAAHPEAVCTerrainType@@MMH@Z */
+  if (param_1 != (CTerrainType *)0x0) {
+    iVar3 = FUN_1802aa470(param_1,param_2,param_3,(undefined1)param_4);
+    return iVar3;
+  }
+  EVar1 = _CLFilter(0x434c4f47);
+  if (EVar1 != 0) {
+    plVar4 = (longlong *)_CLogCategoryFromLabel((uint)local_18);
+    pcVar5 = "";
+    if ((char *)*plVar4 != (char *)0x0) {
+      pcVar5 = (char *)*plVar4;
+    }
+    TVar2 = _CLogLevelFromId(0x434c4f47);
+    _CLog(TVar2,pcVar5,
+          "e:\\Hudson\\workspace\\DIDE_Build_Main\\src\\engine\\engine\\Levels\\ILevel.cpp",0x33b,
+          EVar1,1,"WARNING [GetTerrainMapValueSmooth] map id == 0\n");
+    free(local_18[0]);
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: GetComment
+ADDRESS: 18028ce60
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x00018028ceb1) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* public: class ttl::string_base<wchar_t> const & __ptr64 __cdecl ILevel::GetComment(void)const
+   __ptr64 */
+
+string_base<wchar_t> * __thiscall ILevel::GetComment(ILevel *this)
+
+{
+  size_t _Size;
+  short *psVar1;
+  undefined8 *puVar2;
+  undefined1 *puVar3;
+  uint uVar4;
+  void *local_28;
+  uint local_20;
+  void *local_18 [2];
+  
+                    /* 0x28ce60  2531  ?GetComment@ILevel@@QEBAAEBV?$string_base@_W@ttl@@XZ */
+  if ((DAT_180ade1d0 & 1) == 0) {
+    DAT_180ade1d0 = DAT_180ade1d0 | 1;
+    uVar4 = 0;
+    psVar1 = &DAT_180811790;
+    do {
+      if (*psVar1 == 0) break;
+      uVar4 = uVar4 + 1;
+      psVar1 = psVar1 + 1;
+    } while (uVar4 != 0xffffffff);
+    _DAT_180ade1c8 = CONCAT44(uVar4,uVar4);
+    if (uVar4 == 0) {
+      DAT_180ade1c0 = (undefined2 *)0x0;
+    }
+    else {
+      DAT_180ade1c0 = malloc((ulonglong)(uVar4 + 1) * 2);
+      memcpy(DAT_180ade1c0,&DAT_180811790,(ulonglong)uVar4 * 2);
+      DAT_180ade1c0[_DAT_180ade1c8 & 0xffffffff] = 0;
+    }
+    atexit(FUN_1807c1430);
+  }
+  if (*(longlong *)(this + 8) == 0) {
+    if (DAT_180ade1c0 != &DAT_180811790) {
+      FUN_18012ed30(&DAT_180ade1c0,&DAT_180811790);
+    }
+  }
+  else {
+    puVar2 = (undefined8 *)
+             (**(code **)(**(longlong **)(this + 8) + 0x6a8))(*(longlong **)(this + 8),local_18);
+    puVar3 = &DAT_1807fe9f9;
+    if ((undefined1 *)*puVar2 != (undefined1 *)0x0) {
+      puVar3 = (undefined1 *)*puVar2;
+    }
+    FUN_180606dd0(&local_28,puVar3);
+    if (local_20 == 0) {
+      free(DAT_180ade1c0);
+      DAT_180ade1c0 = (undefined2 *)0x0;
+      _DAT_180ade1c8 = 0;
+    }
+    else if (DAT_180ade1cc < local_20) {
+      free(DAT_180ade1c0);
+      _DAT_180ade1c8 = CONCAT44(local_20,local_20);
+      _Size = (ulonglong)(local_20 + 1) * 2;
+      DAT_180ade1c0 = malloc(_Size);
+      memcpy(DAT_180ade1c0,local_28,_Size);
+    }
+    else {
+      _DAT_180ade1c8 = CONCAT44(DAT_180ade1cc,local_20);
+      memcpy(DAT_180ade1c0,local_28,(ulonglong)(local_20 + 1) * 2);
+    }
+    free(local_28);
+    free(local_18[0]);
+  }
+  return (string_base<wchar_t> *)&DAT_180ade1c0;
+}
+
+
+
+
+==================================================
+FUNCTION: DeleteAllSounds
+ADDRESS: 18028d020
+==================================================
+
+
+/* public: void __cdecl ILevel::DeleteAllSounds(void) __ptr64 */
+
+void __thiscall ILevel::DeleteAllSounds(ILevel *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28d020  1914  ?DeleteAllSounds@ILevel@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 != 0) && (DAT_180a4df98 != (longlong *)0x0)) {
+    (**(code **)(*DAT_180a4df98 + 0xb8))(DAT_180a4df98,lVar1);
+    (**(code **)(*DAT_180a4df98 + 0x90))(DAT_180a4df98,lVar1);
+    (**(code **)(*DAT_180a4df98 + 0xa8))(DAT_180a4df98,lVar1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: UnMuteAllSounds
+ADDRESS: 18028d080
+==================================================
+
+
+/* public: void __cdecl ILevel::UnMuteAllSounds(void) __ptr64 */
+
+void __thiscall ILevel::UnMuteAllSounds(ILevel *this)
+
+{
+  longlong lVar1;
+  undefined1 local_res8 [32];
+  
+                    /* 0x28d080  6130  ?UnMuteAllSounds@ILevel@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    *(undefined2 *)(lVar1 + 0xf80) = 0;
+    local_res8[0] = 0;
+    (**(code **)(*(longlong *)(lVar1 + 0x358) + 0x30))
+              ((longlong *)(lVar1 + 0x358),FUN_1802950a0,local_res8);
+    if (DAT_180a4df98 != (longlong *)0x0) {
+      (**(code **)(*DAT_180a4df98 + 0x170))(DAT_180a4df98,lVar1);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MuteAllSounds
+ADDRESS: 18028d0e0
+==================================================
+
+
+/* public: void __cdecl ILevel::MuteAllSounds(void) __ptr64 */
+
+void __thiscall ILevel::MuteAllSounds(ILevel *this)
+
+{
+  longlong lVar1;
+  undefined1 local_res8 [32];
+  
+                    /* 0x28d0e0  4067  ?MuteAllSounds@ILevel@@QEAAXXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    *(undefined1 *)(lVar1 + 0xf80) = 1;
+    local_res8[0] = 1;
+    (**(code **)(*(longlong *)(lVar1 + 0x358) + 0x30))
+              ((longlong *)(lVar1 + 0x358),FUN_1802950a0,local_res8);
+    if (DAT_180a4df98 != (longlong *)0x0) {
+      (**(code **)(*DAT_180a4df98 + 0x168))(DAT_180a4df98,lVar1);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsSoundMuted
+ADDRESS: 18028d140
+==================================================
+
+
+/* public: bool __cdecl ILevel::IsSoundMuted(void)const __ptr64 */
+
+bool __thiscall ILevel::IsSoundMuted(ILevel *this)
+
+{
+                    /* 0x28d140  3842  ?IsSoundMuted@ILevel@@QEBA_NXZ */
+  if (*(longlong *)(this + 8) == 0) {
+    return false;
+  }
+  return (bool)*(undefined1 *)(*(longlong *)(this + 8) + 0xf80);
+}
+
+
+
+
+==================================================
+FUNCTION: IsMuteMaster
+ADDRESS: 18028d160
+==================================================
+
+
+/* public: bool __cdecl ILevel::IsMuteMaster(void)const __ptr64 */
+
+bool __thiscall ILevel::IsMuteMaster(ILevel *this)
+
+{
+                    /* 0x28d160  3789  ?IsMuteMaster@ILevel@@QEBA_NXZ */
+  if (*(longlong *)(this + 8) == 0) {
+    return false;
+  }
+  return (bool)*(undefined1 *)(*(longlong *)(this + 8) + 0xf83);
+}
+
+
+
+
+==================================================
+FUNCTION: MuteMaster
+ADDRESS: 18028d180
+==================================================
+
+
+/* public: void __cdecl ILevel::MuteMaster(bool) __ptr64 */
+
+void __thiscall ILevel::MuteMaster(ILevel *this,bool param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28d180  4070  ?MuteMaster@ILevel@@QEAAX_N@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if ((lVar1 != 0) && (DAT_180a4df98 != (longlong *)0x0)) {
+    (**(code **)(*DAT_180a4df98 + 0x180))();
+    *(bool *)(lVar1 + 0xf83) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MuteLevelSounds
+ADDRESS: 18028d1c0
+==================================================
+
+
+/* public: void __cdecl ILevel::MuteLevelSounds(void) __ptr64 */
+
+void __thiscall ILevel::MuteLevelSounds(ILevel *this)
+
+{
+                    /* 0x28d1c0  4068  ?MuteLevelSounds@ILevel@@QEAAXXZ
+                       0x28d1c0  4069  ?MuteLevelStreams@ILevel@@QEAAXXZ */
+  if (*(longlong *)(this + 8) != 0) {
+    *(undefined1 *)(*(longlong *)(this + 8) + 0xf81) = 1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: UnMuteLevelSounds
+ADDRESS: 18028d1e0
+==================================================
+
+
+/* public: void __cdecl ILevel::UnMuteLevelSounds(void) __ptr64 */
+
+void __thiscall ILevel::UnMuteLevelSounds(ILevel *this)
+
+{
+                    /* 0x28d1e0  6131  ?UnMuteLevelSounds@ILevel@@QEAAXXZ
+                       0x28d1e0  6132  ?UnMuteLevelStreams@ILevel@@QEAAXXZ */
+  if (*(longlong *)(this + 8) != 0) {
+    *(undefined1 *)(*(longlong *)(this + 8) + 0xf81) = 0;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: UnPauseLevelSounds
+ADDRESS: 18028d200
+==================================================
+
+
+/* public: void __cdecl ILevel::UnPauseLevelSounds(void) __ptr64 */
+
+void __thiscall ILevel::UnPauseLevelSounds(ILevel *this)
+
+{
+                    /* 0x28d200  6133  ?UnPauseLevelSounds@ILevel@@QEAAXXZ
+                       0x28d200  6134  ?UnPauseLevelStreams@ILevel@@QEAAXXZ */
+  if (*(longlong *)(this + 8) != 0) {
+    *(undefined1 *)(*(longlong *)(this + 8) + 0xf82) = 0;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: PauseLevelSounds
+ADDRESS: 18028d220
+==================================================
+
+
+/* public: void __cdecl ILevel::PauseLevelSounds(void) __ptr64 */
+
+void __thiscall ILevel::PauseLevelSounds(ILevel *this)
+
+{
+                    /* 0x28d220  4510  ?PauseLevelSounds@ILevel@@QEAAXXZ
+                       0x28d220  4511  ?PauseLevelStreams@ILevel@@QEAAXXZ */
+  if (*(longlong *)(this + 8) != 0) {
+    *(undefined1 *)(*(longlong *)(this + 8) + 0xf82) = 1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: PauseSoundCategory
+ADDRESS: 18028d240
+==================================================
+
+
+/* public: void __cdecl ILevel::PauseSoundCategory(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+void __thiscall ILevel::PauseSoundCategory(ILevel *this,string_base<char> *param_1)
+
+{
+  undefined1 *puVar1;
+  
+                    /* 0x28d240  4512  ?PauseSoundCategory@ILevel@@QEAAXAEBV?$string_base@D@ttl@@@Z
+                        */
+  if (*(longlong *)(this + 8) != 0) {
+    puVar1 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar1 = *(undefined1 **)param_1;
+    }
+    if (DAT_180a4df98 != (longlong *)0x0) {
+      (**(code **)(*DAT_180a4df98 + 400))(DAT_180a4df98,puVar1);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: UnPauseSoundCategory
+ADDRESS: 18028d280
+==================================================
+
+
+/* public: void __cdecl ILevel::UnPauseSoundCategory(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+void __thiscall ILevel::UnPauseSoundCategory(ILevel *this,string_base<char> *param_1)
+
+{
+  undefined1 *puVar1;
+  
+                    /* 0x28d280  6135
+                       ?UnPauseSoundCategory@ILevel@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    puVar1 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar1 = *(undefined1 **)param_1;
+    }
+    if (DAT_180a4df98 != (longlong *)0x0) {
+      (**(code **)(*DAT_180a4df98 + 0x198))(DAT_180a4df98,puVar1);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: OnStaticSwitchToDynamic
+ADDRESS: 18028d2c0
+==================================================
+
+
+/* public: void __cdecl ILevel::OnStaticSwitchToDynamic(int) __ptr64 */
+
+void __thiscall ILevel::OnStaticSwitchToDynamic(ILevel *this,int param_1)
+
+{
+                    /* 0x28d2c0  4432  ?OnStaticSwitchToDynamic@ILevel@@QEAAXH@Z */
+  if ((*(longlong *)(this + 8) != 0) && (*(longlong *)(*(longlong *)(this + 8) + 0x790) != 0)) {
+    FUN_1802bcf30();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: OnDynamicSwitchToStatic
+ADDRESS: 18028d2f0
+==================================================
+
+
+/* public: void __cdecl ILevel::OnDynamicSwitchToStatic(int) __ptr64 */
+
+void __thiscall ILevel::OnDynamicSwitchToStatic(ILevel *this,int param_1)
+
+{
+  int *piVar1;
+  longlong lVar2;
+  int iVar3;
+  int *_Dst;
+  
+                    /* 0x28d2f0  4191  ?OnDynamicSwitchToStatic@ILevel@@QEAAXH@Z */
+  if ((*(longlong *)(this + 8) != 0) &&
+     (lVar2 = *(longlong *)(*(longlong *)(this + 8) + 0x790), lVar2 != 0)) {
+    piVar1 = (int *)(*(longlong *)(lVar2 + 0x68) + (ulonglong)*(uint *)(lVar2 + 0x70) * 4);
+    for (_Dst = *(int **)(lVar2 + 0x68); _Dst != piVar1; _Dst = _Dst + 1) {
+      if (*_Dst == param_1) goto LAB_18028d330;
+    }
+    _Dst = piVar1;
+LAB_18028d330:
+    if ((_Dst != piVar1) && (_Dst != (int *)0x0)) {
+      iVar3 = (*(int *)(lVar2 + 0x70) * 4 - (int)(_Dst + 1)) + *(int *)(lVar2 + 0x68);
+      if (0 < iVar3) {
+        memmove(_Dst,_Dst + 1,(longlong)iVar3);
+      }
+      *(int *)(lVar2 + 0x70) = *(int *)(lVar2 + 0x70) + -1;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNextIDValue
+ADDRESS: 18028d360
+==================================================
+
+
+/* public: int __cdecl ILevel::GetNextIDValue(void)const __ptr64 */
+
+int __thiscall ILevel::GetNextIDValue(ILevel *this)
+
+{
+                    /* 0x28d360  3089  ?GetNextIDValue@ILevel@@QEBAHXZ */
+  if (*(longlong *)(this + 8) == 0) {
+    return 0;
+  }
+  return *(int *)(*(longlong *)(this + 8) + 0xd74);
+}
+
+
+
+
+==================================================
+FUNCTION: SetNextIDValue
+ADDRESS: 18028d380
+==================================================
+
+
+/* public: void __cdecl ILevel::SetNextIDValue(int) __ptr64 */
+
+void __thiscall ILevel::SetNextIDValue(ILevel *this,int param_1)
+
+{
+                    /* 0x28d380  5489  ?SetNextIDValue@ILevel@@QEAAXH@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    *(int *)(*(longlong *)(this + 8) + 0xd74) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DisableAllCallMethods
+ADDRESS: 18028d3a0
+==================================================
+
+
+/* public: void __cdecl ILevel::DisableAllCallMethods(int) __ptr64 */
+
+void __thiscall ILevel::DisableAllCallMethods(ILevel *this,int param_1)
+
+{
+                    /* 0x28d3a0  1956  ?DisableAllCallMethods@ILevel@@QEAAXH@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    (**(code **)(*(longlong *)(*(longlong *)(this + 8) + 0x840) + 0x40))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableInputs
+ADDRESS: 18028d3c0
+==================================================
+
+
+/* public: void __cdecl ILevel::EnableInputs(bool) __ptr64 */
+
+void __thiscall ILevel::EnableInputs(ILevel *this,bool param_1)
+
+{
+                    /* 0x28d3c0  2044  ?EnableInputs@ILevel@@QEAAX_N@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    *(bool *)(*(longlong *)(this + 8) + 0x7e0) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: InputsEnabled
+ADDRESS: 18028d3e0
+==================================================
+
+
+/* public: bool __cdecl ILevel::InputsEnabled(void)const __ptr64 */
+
+bool __thiscall ILevel::InputsEnabled(ILevel *this)
+
+{
+                    /* 0x28d3e0  3653  ?InputsEnabled@ILevel@@QEBA_NXZ */
+  if (*(longlong *)(this + 8) == 0) {
+    return false;
+  }
+  return (bool)*(undefined1 *)(*(longlong *)(this + 8) + 0x7e0);
+}
+
+
+
+
+==================================================
+FUNCTION: SetLevelUnImportanceFactor
+ADDRESS: 18028d400
+==================================================
+
+
+/* public: void __cdecl ILevel::SetLevelUnImportanceFactor(float) __ptr64 */
+
+void __thiscall ILevel::SetLevelUnImportanceFactor(ILevel *this,float param_1)
+
+{
+                    /* 0x28d400  5415  ?SetLevelUnImportanceFactor@ILevel@@QEAAXM@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    *(float *)(*(longlong *)(this + 8) + 0xdb0) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetLevelUnImportanceFactor
+ADDRESS: 18028d420
+==================================================
+
+
+/* public: float __cdecl ILevel::GetLevelUnImportanceFactor(void)const __ptr64 */
+
+float __thiscall ILevel::GetLevelUnImportanceFactor(ILevel *this)
+
+{
+                    /* 0x28d420  2897  ?GetLevelUnImportanceFactor@ILevel@@QEBAMXZ */
+  if (*(longlong *)(this + 8) == 0) {
+    return 0.0;
+  }
+  return *(float *)(*(longlong *)(this + 8) + 0xdb0);
+}
+
+
+
+
+==================================================
+FUNCTION: InitODE
+ADDRESS: 18028d440
+==================================================
+
+
+/* public: void __cdecl ILevel::InitODE(void) __ptr64 */
+
+void __thiscall ILevel::InitODE(ILevel *this)
+
+{
+                    /* 0x28d440  3639  ?InitODE@ILevel@@QEAAXXZ */
+  if (*(longlong *)(this + 8) != 0) {
+    FUN_18029f140();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ODEEnable
+ADDRESS: 18028d460
+==================================================
+
+
+/* public: void __cdecl ILevel::ODEEnable(bool) __ptr64 */
+
+void __thiscall ILevel::ODEEnable(ILevel *this,bool param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28d460  4095  ?ODEEnable@ILevel@@QEAAX_N@Z */
+  if ((*(longlong *)(this + 8) != 0) &&
+     (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x770), lVar1 != 0)) {
+    *(bool *)(lVar1 + 0x379) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsODEEnable
+ADDRESS: 18028d480
+==================================================
+
+
+/* public: bool __cdecl ILevel::IsODEEnable(void)const __ptr64 */
+
+bool __thiscall ILevel::IsODEEnable(ILevel *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28d480  3792  ?IsODEEnable@ILevel@@QEBA_NXZ */
+  if ((*(longlong *)(this + 8) == 0) ||
+     (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x770), lVar1 == 0)) {
+    return false;
+  }
+  return (bool)*(undefined1 *)(lVar1 + 0x379);
+}
+
+
+
+
+==================================================
+FUNCTION: SetPhysicsDebugRenderMode
+ADDRESS: 18028d4a0
+==================================================
+
+
+/* public: void __cdecl ILevel::SetPhysicsDebugRenderMode(unsigned short) __ptr64 */
+
+void __thiscall ILevel::SetPhysicsDebugRenderMode(ILevel *this,ushort param_1)
+
+{
+                    /* 0x28d4a0  5521  ?SetPhysicsDebugRenderMode@ILevel@@QEAAXG@Z */
+  if ((*(longlong *)(this + 8) != 0) && (*(longlong *)(*(longlong *)(this + 8) + 0x770) != 0)) {
+    FUN_180320b10();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetPhysicsDebugRenderMode
+ADDRESS: 18028d4d0
+==================================================
+
+
+/* public: unsigned short __cdecl ILevel::GetPhysicsDebugRenderMode(void)const __ptr64 */
+
+ushort __thiscall ILevel::GetPhysicsDebugRenderMode(ILevel *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28d4d0  3162  ?GetPhysicsDebugRenderMode@ILevel@@QEBAGXZ */
+  if ((*(longlong *)(this + 8) == 0) ||
+     (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x770), lVar1 == 0)) {
+    return 0;
+  }
+  return *(ushort *)(lVar1 + 0x37a);
+}
+
+
+
+
+==================================================
+FUNCTION: EnableODESafetyValve
+ADDRESS: 18028d4f0
+==================================================
+
+
+/* public: void __cdecl ILevel::EnableODESafetyValve(bool) __ptr64 */
+
+void __thiscall ILevel::EnableODESafetyValve(ILevel *this,bool param_1)
+
+{
+                    /* 0x28d4f0  2048  ?EnableODESafetyValve@ILevel@@QEAAX_N@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    *(bool *)(*(longlong *)(this + 8) + 0x7b0) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DisableSaveGameTime
+ADDRESS: 18028d510
+==================================================
+
+
+/* public: void __cdecl ILevel::DisableSaveGameTime(void) __ptr64 */
+
+void __thiscall ILevel::DisableSaveGameTime(ILevel *this)
+
+{
+                    /* 0x28d510  1971  ?DisableSaveGameTime@ILevel@@QEAAXXZ */
+  if (*(longlong *)(this + 8) != 0) {
+    *(undefined1 *)(*(longlong *)(this + 8) + 0xfa8) = 1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: NativeUpdateState
+ADDRESS: 18028d530
+==================================================
+
+
+/* public: void __cdecl ILevel::NativeUpdateState(void) __ptr64 */
+
+void __thiscall ILevel::NativeUpdateState(ILevel *this)
+
+{
+                    /* 0x28d530  4078  ?NativeUpdateState@ILevel@@QEAAXXZ */
+  if (*(longlong *)(this + 8) != 0) {
+    (**(code **)(**(longlong **)(this + 8) + 0x748))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetWindForceAtPos
+ADDRESS: 18028d550
+==================================================
+
+
+/* public: class vec3 __cdecl ILevel::GetWindForceAtPos(class vec3 const & __ptr64) __ptr64 */
+
+vec3 * __thiscall ILevel::GetWindForceAtPos(ILevel *this,vec3 *param_1)
+
+{
+                    /* 0x28d550  3570  ?GetWindForceAtPos@ILevel@@QEAA?AVvec3@@AEBV2@@Z */
+  FUN_180017b70();
+  FUN_1802a9060(param_1);
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetWindPower
+ADDRESS: 18028d5b0
+==================================================
+
+
+/* public: void __cdecl ILevel::SetWindPower(float) __ptr64 */
+
+void __thiscall ILevel::SetWindPower(ILevel *this,float param_1)
+
+{
+                    /* 0x28d5b0  5786  ?SetWindPower@ILevel@@QEAAXM@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    FUN_18029bcc0();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetWindPower
+ADDRESS: 18028d5d0
+==================================================
+
+
+/* public: float __cdecl ILevel::GetWindPower(void)const __ptr64 */
+
+float __thiscall ILevel::GetWindPower(ILevel *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong lVar3;
+  
+                    /* 0x28d5d0  3571  ?GetWindPower@ILevel@@QEBAMXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0.0;
+  }
+  lVar3 = lVar1 + 0x110;
+  iVar2 = FUN_180017b70();
+  if ((iVar2 != 1) && (iVar2 != 0)) {
+    lVar3 = lVar1 + 0x1a8;
+  }
+  return *(float *)(lVar3 + 0x28);
+}
+
+
+
+
+==================================================
+FUNCTION: GetRainStrength
+ADDRESS: 18028d610
+==================================================
+
+
+/* public: float __cdecl ILevel::GetRainStrength(void)const __ptr64 */
+
+float __thiscall ILevel::GetRainStrength(ILevel *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong lVar3;
+  
+                    /* 0x28d610  3285  ?GetRainStrength@ILevel@@QEBAMXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0.0;
+  }
+  lVar3 = lVar1 + 0x110;
+  iVar2 = FUN_180017b70();
+  if ((iVar2 != 1) && (iVar2 != 0)) {
+    lVar3 = lVar1 + 0x1a8;
+  }
+  return *(float *)(lVar3 + 0x2c);
+}
+
+
+
+
+==================================================
+FUNCTION: StopAllSpeeches
+ADDRESS: 18028d650
+==================================================
+
+
+/* public: void __cdecl ILevel::StopAllSpeeches(void) __ptr64 */
+
+void __thiscall ILevel::StopAllSpeeches(ILevel *this)
+
+{
+                    /* 0x28d650  5876  ?StopAllSpeeches@ILevel@@QEAAXXZ */
+  if (DAT_180a51f38 != 0) {
+    FUN_1802e1ae0();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: LoadSpeechData
+ADDRESS: 18028d670
+==================================================
+
+
+/* public: void __cdecl ILevel::LoadSpeechData(class ttl::string_base<char> const & __ptr64,char
+   const * __ptr64) __ptr64 */
+
+void __thiscall ILevel::LoadSpeechData(ILevel *this,string_base<char> *param_1,char *param_2)
+
+{
+  undefined1 *puVar1;
+  
+                    /* 0x28d670  3971  ?LoadSpeechData@ILevel@@QEAAXAEBV?$string_base@D@ttl@@PEBD@Z
+                        */
+  if (DAT_180a51f38 != 0) {
+    puVar1 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar1 = *(undefined1 **)param_1;
+    }
+    FUN_1802e1e20(DAT_180a51f38,puVar1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: RemoveSpeechData
+ADDRESS: 18028d6a0
+==================================================
+
+
+/* public: void __cdecl ILevel::RemoveSpeechData(class ttl::string_base<char> const & __ptr64)
+   __ptr64 */
+
+void __thiscall ILevel::RemoveSpeechData(ILevel *this,string_base<char> *param_1)
+
+{
+  char *pcVar1;
+  char cVar2;
+  longlong *plVar3;
+  
+                    /* 0x28d6a0  4757  ?RemoveSpeechData@ILevel@@QEAAXAEBV?$string_base@D@ttl@@@Z */
+  if ((((DAT_180a51f38 != 0) && (pcVar1 = *(char **)param_1, pcVar1 != (char *)0x0)) &&
+      (*pcVar1 != '\0')) &&
+     (plVar3 = *(longlong **)(DAT_180a51f38 + 0x58), plVar3 != (longlong *)0x0)) {
+    while (cVar2 = FUN_1802e0a70(plVar3[-1],pcVar1), cVar2 == '\0') {
+      plVar3 = (longlong *)*plVar3;
+      if (plVar3 == (longlong *)0x0) {
+        return;
+      }
+    }
+    if (plVar3 != (longlong *)0x0) {
+      FUN_1802e2b40(plVar3[-1]);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ResetAllMimics
+ADDRESS: 18028d710
+==================================================
+
+
+/* public: void __cdecl ILevel::ResetAllMimics(class IModelObject * __ptr64,bool) __ptr64 */
+
+void __thiscall ILevel::ResetAllMimics(ILevel *this,IModelObject *param_1,bool param_2)
+
+{
+  longlong *plVar1;
+  
+                    /* 0x28d710  4878  ?ResetAllMimics@ILevel@@QEAAXPEAVIModelObject@@_N@Z */
+  if ((*(longlong *)(this + 8) != 0) &&
+     (plVar1 = *(longlong **)(*(longlong *)(this + 8) + 0x348), plVar1 != (longlong *)0x0)) {
+    if (param_1 != (IModelObject *)0x0) {
+                    /* WARNING: Could not recover jumptable at 0x00018028d739. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (**(code **)(*plVar1 + 0x30))(plVar1,*(undefined8 *)(param_1 + 8));
+      return;
+    }
+    (**(code **)(*plVar1 + 0x30))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetFaceMimicPresetsNames
+ADDRESS: 18028d750
+==================================================
+
+
+/* public: virtual bool __cdecl ILevel::GetFaceMimicPresetsNames(class ttl::list<class
+   ttl::string_base<char>,class ttl::allocator> & __ptr64) __ptr64 */
+
+bool __thiscall
+ILevel::GetFaceMimicPresetsNames(ILevel *this,list<ttl::string_base<char>,ttl::allocator> *param_1)
+
+{
+  longlong lVar1;
+  char cVar2;
+  
+                    /* 0x28d750  2734
+                       ?GetFaceMimicPresetsNames@ILevel@@UEAA_NAEAV?$list@V?$string_base@D@ttl@@Vallocator@2@@ttl@@@Z
+                        */
+  if (*(longlong *)(this + 8) == 0) {
+    return false;
+  }
+  lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x350);
+  if ((*(int *)(lVar1 + 0x78) == 0) && (cVar2 = FUN_1802c64a0(lVar1 + 0x68), cVar2 == '\0')) {
+    return false;
+  }
+  FUN_1802c67a0(lVar1 + 0x68,param_1);
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: SetSceneRenderScript
+ADDRESS: 18028d7b0
+==================================================
+
+
+/* public: virtual void __cdecl ILevel::SetSceneRenderScript(class ttl::string_base<char> const &
+   __ptr64) __ptr64 */
+
+void __thiscall ILevel::SetSceneRenderScript(ILevel *this,string_base<char> *param_1)
+
+{
+  undefined1 *puVar1;
+  
+                    /* 0x28d7b0  5591
+                       ?SetSceneRenderScript@ILevel@@UEAAXAEBV?$string_base@D@ttl@@@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    puVar1 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+      puVar1 = *(undefined1 **)param_1;
+    }
+    (**(code **)(**(longlong **)(this + 8) + 0x540))(*(longlong **)(this + 8),puVar1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSceneRenderScript
+ADDRESS: 18028d7e0
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x00018028d830) */
+/* public: virtual class ttl::string_base<char> __cdecl ILevel::GetSceneRenderScript(void)const
+   __ptr64 */
+
+void __thiscall ILevel::GetSceneRenderScript(ILevel *this)
+
+{
+  char *pcVar1;
+  void *_Dst;
+  undefined8 *in_RDX;
+  uint uVar2;
+  char *_Src;
+  
+                    /* 0x28d7e0  3322  ?GetSceneRenderScript@ILevel@@UEBA?AV?$string_base@D@ttl@@XZ
+                        */
+  _Src = "";
+  if ((*(longlong *)(this + 8) != 0) &&
+     (pcVar1 = (char *)(**(code **)(**(longlong **)(this + 8) + 0x548))(), pcVar1 != (char *)0x0)) {
+    _Src = pcVar1;
+  }
+  uVar2 = 0;
+  pcVar1 = _Src;
+  do {
+    if (*pcVar1 == '\0') break;
+    uVar2 = uVar2 + 1;
+    pcVar1 = pcVar1 + 1;
+  } while (uVar2 != 0xffffffff);
+  *(uint *)((longlong)in_RDX + 0xc) = uVar2;
+  *(uint *)(in_RDX + 1) = uVar2;
+  if (uVar2 == 0) {
+    *in_RDX = 0;
+    return;
+  }
+  _Dst = malloc((ulonglong)(uVar2 + 1));
+  *in_RDX = _Dst;
+  memcpy(_Dst,_Src,(ulonglong)uVar2);
+  *(undefined1 *)((ulonglong)uVar2 + (longlong)_Dst) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSceneRenderScripts
+ADDRESS: 18028d8a0
+==================================================
+
+
+/* public: virtual void __cdecl ILevel::GetSceneRenderScripts(class ttl::vector<class
+   ttl::string_base<char> > & __ptr64)const __ptr64 */
+
+void __thiscall ILevel::GetSceneRenderScripts(ILevel *this,vector<ttl::string_base<char>_> *param_1)
+
+{
+                    /* 0x28d8a0  3323
+                       ?GetSceneRenderScripts@ILevel@@UEBAXAEAV?$vector@V?$string_base@D@ttl@@@ttl@@@Z
+                        */
+  if (*(longlong *)(this + 8) != 0) {
+    (**(code **)(**(longlong **)(this + 8) + 0x550))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetRenderCounter
+ADDRESS: 18028d8c0
+==================================================
+
+
+/* public: int __cdecl ILevel::GetRenderCounter(void)const __ptr64 */
+
+int __thiscall ILevel::GetRenderCounter(ILevel *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  int *piVar3;
+  
+                    /* 0x28d8c0  3295  ?GetRenderCounter@ILevel@@QEBAHXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  piVar3 = (int *)(lVar1 + 0x248);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 != 2) && (iVar2 != 0)) {
+    piVar3 = (int *)(lVar1 + 0x250);
+  }
+  return *piVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: GetFramesCounter
+ADDRESS: 18028d900
+==================================================
+
+
+/* public: int __cdecl ILevel::GetFramesCounter(void)const __ptr64 */
+
+int __thiscall ILevel::GetFramesCounter(ILevel *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong lVar3;
+  
+                    /* 0x28d900  2812  ?GetFramesCounter@ILevel@@QEBAHXZ */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 == 0) {
+    return 0;
+  }
+  lVar3 = lVar1 + 0x110;
+  iVar2 = FUN_180017b70();
+  if ((iVar2 != 1) && (iVar2 != 0)) {
+    lVar3 = lVar1 + 0x1a8;
+  }
+  return *(int *)(lVar3 + 0x24);
+}
+
+
+
+
+==================================================
+FUNCTION: SetObjectsVisibilityRange
+ADDRESS: 18028d940
+==================================================
+
+
+/* public: void __cdecl ILevel::SetObjectsVisibilityRange(float) __ptr64 */
+
+void __thiscall ILevel::SetObjectsVisibilityRange(ILevel *this,float param_1)
+
+{
+  byte bVar1;
+  uint uVar2;
+  longlong lVar3;
+  longlong *plVar4;
+  undefined ***pppuVar5;
+  uint uVar6;
+  undefined **local_48;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  float local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  
+                    /* 0x28d940  5500  ?SetObjectsVisibilityRange@ILevel@@QEAAXM@Z */
+  lVar3 = (**(code **)(*DAT_180a520f0 + 0x58))();
+  local_48 = &PTR_LAB_1808d2450;
+  local_40 = *(undefined4 *)(lVar3 + 8);
+  local_3c = *(undefined4 *)(lVar3 + 0xc);
+  local_38 = *(undefined4 *)(lVar3 + 0x10);
+  local_30 = *(undefined4 *)(lVar3 + 0x18);
+  local_2c = *(undefined4 *)(lVar3 + 0x1c);
+  local_28 = *(undefined4 *)(lVar3 + 0x20);
+  local_24 = *(undefined4 *)(lVar3 + 0x24);
+  local_34 = param_1;
+  bVar1 = (**(code **)(*DAT_180a520f0 + 0x68))();
+  (**(code **)(*DAT_180a520f0 + 0x50))(DAT_180a520f0,&local_48,bVar1 & 0xf7);
+  uVar2 = (**(code **)*DAT_180a520f0)();
+  uVar6 = 0;
+  if (uVar2 != 0) {
+    do {
+      plVar4 = (longlong *)(**(code **)(*DAT_180a520f0 + 0x10))(DAT_180a520f0,uVar6);
+      if (plVar4 != (longlong *)0x0) {
+        pppuVar5 = (undefined ***)(**(code **)(*plVar4 + 600))(plVar4);
+        if (&local_48 != pppuVar5) {
+          local_40 = *(undefined4 *)(pppuVar5 + 1);
+          local_3c = *(undefined4 *)((longlong)pppuVar5 + 0xc);
+          local_38 = *(undefined4 *)(pppuVar5 + 2);
+          local_30 = *(undefined4 *)(pppuVar5 + 3);
+          local_2c = *(undefined4 *)((longlong)pppuVar5 + 0x1c);
+          local_28 = *(undefined4 *)(pppuVar5 + 4);
+          local_24 = *(undefined4 *)((longlong)pppuVar5 + 0x24);
+        }
+        local_34 = param_1;
+        (**(code **)(*plVar4 + 0x178))(plVar4,&local_48);
+      }
+      uVar6 = uVar6 + 1;
+    } while (uVar6 < uVar2);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetObjectsVisibilityRange
+ADDRESS: 18028dab0
+==================================================
+
+
+/* public: float __cdecl ILevel::GetObjectsVisibilityRange(void)const __ptr64 */
+
+float __thiscall ILevel::GetObjectsVisibilityRange(ILevel *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28dab0  3119  ?GetObjectsVisibilityRange@ILevel@@QEBAMXZ */
+  lVar1 = (**(code **)(*DAT_180a520f0 + 0x58))();
+  return *(float *)(lVar1 + 0x14);
+}
+
+
+
+
+==================================================
+FUNCTION: SetFXVisibilityRange
+ADDRESS: 18028dad0
+==================================================
+
+
+/* public: void __cdecl ILevel::SetFXVisibilityRange(float) __ptr64 */
+
+void __thiscall ILevel::SetFXVisibilityRange(ILevel *this,float param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  float *pfVar3;
+  undefined8 uVar4;
+  
+                    /* 0x28dad0  5292  ?SetFXVisibilityRange@ILevel@@QEAAXM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    lVar2 = *(longlong *)(lVar1 + 0xf0);
+    pfVar3 = (float *)FUN_18071fa10(lVar2,*(undefined4 *)(*(longlong *)(lVar1 + 0x278) + 0x50),4);
+    if ((pfVar3 != (float *)0x0) && (*pfVar3 = param_1, 0xfffffffd < *(uint *)(lVar2 + 8))) {
+      uVar4 = FUN_18002ee00();
+      FUN_18002ec80(uVar4,lVar2);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetFXSimulationRange
+ADDRESS: 18028db40
+==================================================
+
+
+/* public: void __cdecl ILevel::SetFXSimulationRange(float) __ptr64 */
+
+void __thiscall ILevel::SetFXSimulationRange(ILevel *this,float param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  float *pfVar3;
+  undefined8 uVar4;
+  
+                    /* 0x28db40  5291  ?SetFXSimulationRange@ILevel@@QEAAXM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    lVar2 = *(longlong *)(lVar1 + 0xf0);
+    pfVar3 = (float *)FUN_18071fa10(lVar2,*(undefined4 *)(*(longlong *)(lVar1 + 0x7c8) + 0x50),4);
+    if ((pfVar3 != (float *)0x0) && (*pfVar3 = param_1, 0xfffffffd < *(uint *)(lVar2 + 8))) {
+      uVar4 = FUN_18002ee00();
+      FUN_18002ec80(uVar4,lVar2);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: InitUIManager
+ADDRESS: 18028dbb0
+==================================================
+
+
+/* public: void __cdecl ILevel::InitUIManager(void) __ptr64 */
+
+void __thiscall ILevel::InitUIManager(ILevel *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28dbb0  3646  ?InitUIManager@ILevel@@QEAAXXZ */
+  lVar1 = 0;
+  if (*(longlong *)(this + 8) != 0) {
+    lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x568);
+  }
+  if (lVar1 != 0) {
+    FUN_1805bfdf0();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ShowUIManager
+ADDRESS: 18028dbe0
+==================================================
+
+
+/* public: void __cdecl ILevel::ShowUIManager(bool) __ptr64 */
+
+void __thiscall ILevel::ShowUIManager(ILevel *this,bool param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28dbe0  5830  ?ShowUIManager@ILevel@@QEAAX_N@Z */
+  lVar1 = 0;
+  if (*(longlong *)(this + 8) != 0) {
+    lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x568);
+  }
+  if (lVar1 != 0) {
+    *(byte *)(lVar1 + 0x2e0) = *(byte *)(lVar1 + 0x2e0) & 0xfe;
+    *(byte *)(lVar1 + 0x2e0) = *(byte *)(lVar1 + 0x2e0) | param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetKeepElementsToRenderOnNextShow
+ADDRESS: 18028dc10
+==================================================
+
+
+/* public: void __cdecl ILevel::SetKeepElementsToRenderOnNextShow(bool) __ptr64 */
+
+void __thiscall ILevel::SetKeepElementsToRenderOnNextShow(ILevel *this,bool param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28dc10  5409  ?SetKeepElementsToRenderOnNextShow@ILevel@@QEAAX_N@Z */
+  lVar1 = 0;
+  if (*(longlong *)(this + 8) != 0) {
+    lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x568);
+  }
+  if (lVar1 != 0) {
+    *(bool *)(lVar1 + 0x1768) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SpriteClearScreen
+ADDRESS: 18028dc30
+==================================================
+
+
+/* public: void __cdecl ILevel::SpriteClearScreen(bool) __ptr64 */
+
+void __thiscall ILevel::SpriteClearScreen(ILevel *this,bool param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28dc30  5850  ?SpriteClearScreen@ILevel@@QEAAX_N@Z */
+  lVar1 = 0;
+  if (*(longlong *)(this + 8) != 0) {
+    lVar1 = *(longlong *)(*(longlong *)(this + 8) + 0x568);
+  }
+  if (lVar1 != 0) {
+    *(byte *)(lVar1 + 0x2e0) = *(byte *)(lVar1 + 0x2e0) & 0xfd;
+    *(byte *)(lVar1 + 0x2e0) = *(byte *)(lVar1 + 0x2e0) | param_1 * '\x02';
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SpriteClearColor
+ADDRESS: 18028dc60
+==================================================
+
+
+/* public: void __cdecl ILevel::SpriteClearColor(class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall ILevel::SpriteClearColor(ILevel *this,vec3 *param_1)
+
+{
+                    /* 0x28dc60  5849  ?SpriteClearColor@ILevel@@QEAAXAEBVvec3@@@Z */
+  DAT_180a52198 = *(undefined4 *)param_1;
+  DAT_180a5219c = *(undefined4 *)(param_1 + 4);
+  DAT_180a521a0 = *(undefined4 *)(param_1 + 8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ViewRenderTerrain
+ADDRESS: 18028dc90
+==================================================
+
+
+/* public: void __cdecl ILevel::ViewRenderTerrain(class CLevelView * __ptr64,bool) __ptr64 */
+
+void __thiscall ILevel::ViewRenderTerrain(ILevel *this,CLevelView *param_1,bool param_2)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x28dc90  6242  ?ViewRenderTerrain@ILevel@@QEAAXPEAVCLevelView@@_N@Z */
+  if (param_1 != (CLevelView *)0x0) {
+    if (param_2) {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) | 2;
+    }
+    else {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) & 0xfffffffd;
+    }
+    if (0xfffffffd < *(uint *)(param_1 + 0x903a8)) {
+      uVar1 = FUN_18002ee00();
+      FUN_18002ec80(uVar1,param_1 + 0x903a0);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ViewRenderTinyObjects
+ADDRESS: 18028dce0
+==================================================
+
+
+/* public: void __cdecl ILevel::ViewRenderTinyObjects(class CLevelView * __ptr64,bool) __ptr64 */
+
+void __thiscall ILevel::ViewRenderTinyObjects(ILevel *this,CLevelView *param_1,bool param_2)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x28dce0  6243  ?ViewRenderTinyObjects@ILevel@@QEAAXPEAVCLevelView@@_N@Z */
+  if (param_1 != (CLevelView *)0x0) {
+    if (param_2) {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) | 0x10;
+    }
+    else {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) & 0xffffffef;
+    }
+    if (0xfffffffd < *(uint *)(param_1 + 0x903a8)) {
+      uVar1 = FUN_18002ee00();
+      FUN_18002ec80(uVar1,param_1 + 0x903a0);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ViewRenderTrees
+ADDRESS: 18028dd30
+==================================================
+
+
+/* public: void __cdecl ILevel::ViewRenderTrees(class CLevelView * __ptr64,bool) __ptr64 */
+
+void __thiscall ILevel::ViewRenderTrees(ILevel *this,CLevelView *param_1,bool param_2)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x28dd30  6244  ?ViewRenderTrees@ILevel@@QEAAXPEAVCLevelView@@_N@Z */
+  if (param_1 != (CLevelView *)0x0) {
+    if (param_2) {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) | 4;
+    }
+    else {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) & 0xfffffffb;
+    }
+    if (0xfffffffd < *(uint *)(param_1 + 0x903a8)) {
+      uVar1 = FUN_18002ee00();
+      FUN_18002ec80(uVar1,param_1 + 0x903a0);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableSimpleObjectsRendering
+ADDRESS: 18028dd80
+==================================================
+
+
+/* public: void __cdecl ILevel::EnableSimpleObjectsRendering(bool) __ptr64 */
+
+void __thiscall ILevel::EnableSimpleObjectsRendering(ILevel *this,bool param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  
+                    /* 0x28dd80  2063  ?EnableSimpleObjectsRendering@ILevel@@QEAAX_N@Z */
+  lVar1 = *(longlong *)(this + 8);
+  if (lVar1 != 0) {
+    lVar2 = *(longlong *)(lVar1 + 0x240);
+    if (0xfffffffd < *(uint *)(lVar2 + 8)) {
+      uVar3 = FUN_18002ee00();
+      FUN_18002ec80(uVar3,lVar2);
+    }
+    *(bool *)(lVar1 + 0x128) = param_1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ViewRenderWater
+ADDRESS: 18028dde0
+==================================================
+
+
+/* public: void __cdecl ILevel::ViewRenderWater(class CLevelView * __ptr64,bool) __ptr64 */
+
+void __thiscall ILevel::ViewRenderWater(ILevel *this,CLevelView *param_1,bool param_2)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x28dde0  6245  ?ViewRenderWater@ILevel@@QEAAXPEAVCLevelView@@_N@Z */
+  if (param_1 != (CLevelView *)0x0) {
+    if (param_2) {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) | 0x20;
+    }
+    else {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) & 0xffffffdf;
+    }
+    if (0xfffffffd < *(uint *)(param_1 + 0x903a8)) {
+      uVar1 = FUN_18002ee00();
+      FUN_18002ec80(uVar1,param_1 + 0x903a0);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ViewRenderObjects
+ADDRESS: 18028de30
+==================================================
+
+
+/* public: void __cdecl ILevel::ViewRenderObjects(class CLevelView * __ptr64,bool) __ptr64 */
+
+void __thiscall ILevel::ViewRenderObjects(ILevel *this,CLevelView *param_1,bool param_2)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x28de30  6241  ?ViewRenderObjects@ILevel@@QEAAXPEAVCLevelView@@_N@Z */
+  if (param_1 != (CLevelView *)0x0) {
+    if (param_2) {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) | 1;
+    }
+    else {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) & 0xfffffffe;
+    }
+    if (0xfffffffd < *(uint *)(param_1 + 0x903a8)) {
+      uVar1 = FUN_18002ee00();
+      FUN_18002ec80(uVar1,param_1 + 0x903a0);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ViewRenderGrass
+ADDRESS: 18028de80
+==================================================
+
+
+/* public: void __cdecl ILevel::ViewRenderGrass(class CLevelView * __ptr64,bool) __ptr64 */
+
+void __thiscall ILevel::ViewRenderGrass(ILevel *this,CLevelView *param_1,bool param_2)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x28de80  6240  ?ViewRenderGrass@ILevel@@QEAAXPEAVCLevelView@@_N@Z */
+  if (param_1 != (CLevelView *)0x0) {
+    if (param_2) {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) | 8;
+    }
+    else {
+      *(uint *)(param_1 + 0x903cc) = *(uint *)(param_1 + 0x903cc) & 0xfffffff7;
+    }
+    if (0xfffffffd < *(uint *)(param_1 + 0x903a8)) {
+      uVar1 = FUN_18002ee00();
+      FUN_18002ec80(uVar1,param_1 + 0x903a0);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ListenerOnViewActive
+ADDRESS: 18028ded0
+==================================================
+
+
+/* public: void __cdecl ILevel::ListenerOnViewActive(class CLevelView * __ptr64,bool) __ptr64 */
+
+void __thiscall ILevel::ListenerOnViewActive(ILevel *this,CLevelView *param_1,bool param_2)
+
+{
+                    /* 0x28ded0  3891  ?ListenerOnViewActive@ILevel@@QEAAXPEAVCLevelView@@_N@Z */
+  if (*(longlong *)(this + 8) != 0) {
+    FUN_18002d0e0(*(longlong *)(this + 8) + 0x7f8);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FindView
+ADDRESS: 18028def0
+==================================================
+
+
+/* public: class CLevelView * __ptr64 __cdecl ILevel::FindView(class ttl::string_base<char> const &
+   __ptr64) __ptr64 */
+
+CLevelView * __thiscall ILevel::FindView(ILevel *this,string_base<char> *param_1)
+
+{
+  CLevelView *pCVar1;
+  undefined1 *puVar2;
+  
+                    /* 0x28def0  2133
+                       ?FindView@ILevel@@QEAAPEAVCLevelView@@AEBV?$string_base@D@ttl@@@Z */
+  puVar2 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar2 = *(undefined1 **)param_1;
+  }
+  pCVar1 = (CLevelView *)FUN_18002d990(*(longlong *)(this + 8) + 0x7f8,puVar2);
+  return pCVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: IsAnyViewActive
+ADDRESS: 18028df20
+==================================================
+
+
+/* public: bool __cdecl ILevel::IsAnyViewActive(void)const __ptr64 */
+
+bool __thiscall ILevel::IsAnyViewActive(ILevel *this)
+
+{
+  int iVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
+                    /* 0x28df20  3673  ?IsAnyViewActive@ILevel@@QEBA_NXZ */
+  lVar3 = *(longlong *)(this + 8);
+  iVar1 = FUN_180017b70();
+  if (iVar1 == 2) {
+    lVar3 = *(longlong *)(lVar3 + 0x828);
+  }
+  else {
+    lVar3 = *(longlong *)(lVar3 + 0x830);
+  }
+  if (lVar3 == 0) {
+    lVar3 = 0;
+  }
+  else {
+    iVar1 = FUN_180017b70();
+    if ((iVar1 == 1) || (lVar2 = lVar3 + 0x903d8, iVar1 == 0)) {
+      lVar2 = lVar3 + 0x903b0;
+    }
+    if (*(char *)(lVar2 + 0x24) == '\0') {
+      lVar3 = FUN_18002d880(lVar3,1);
+      return lVar3 != 0;
+    }
+  }
+  return lVar3 != 0;
+}
+
+
+
+
+==================================================
+FUNCTION: GetActiveCamera
+ADDRESS: 18028dfb0
+==================================================
+
+
+/* public: class IBaseCamera * __ptr64 __cdecl ILevel::GetActiveCamera(void)const __ptr64 */
+
+IBaseCamera * __thiscall ILevel::GetActiveCamera(ILevel *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  IBaseCamera *pIVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong *plVar6;
+  longlong lVar7;
+  uint uVar8;
+  
+                    /* 0x28dfb0  2350  ?GetActiveCamera@ILevel@@QEBAPEAVIBaseCamera@@XZ */
+  pIVar3 = (IBaseCamera *)FUN_1802a0a70(*(undefined8 *)(this + 8));
+  lVar1 = DAT_180a4fa38;
+  if (pIVar3 == (IBaseCamera *)0x0) {
+    plVar6 = (longlong *)(DAT_180a4fa38 + 0xe0);
+    if ((plVar6 != (longlong *)0x0) && (uVar8 = 0, *(int *)(DAT_180a4fa38 + 0xe8) != 0)) {
+      lVar7 = 0;
+      do {
+        lVar5 = *plVar6;
+        if (*(longlong *)(lVar5 + lVar7) != 0) {
+          lVar5 = *(longlong *)(lVar5 + lVar7);
+          iVar2 = FUN_180017b70();
+          if (iVar2 == 2) {
+            lVar5 = *(longlong *)(lVar5 + 0x828);
+          }
+          else {
+            lVar5 = *(longlong *)(lVar5 + 0x830);
+          }
+          if (lVar5 != 0) {
+            iVar2 = FUN_180017b70();
+            if ((iVar2 == 1) || (lVar4 = lVar5 + 0x903d8, iVar2 == 0)) {
+              lVar4 = lVar5 + 0x903b0;
+            }
+            if (*(char *)(lVar4 + 0x24) == '\0') {
+              lVar5 = FUN_18002d880(lVar5,1);
+            }
+            if ((lVar5 != 0) && (*(longlong *)(lVar5 + 0x90390) != 0)) {
+              return *(IBaseCamera **)(*(longlong *)(lVar5 + 0x90390) + 0x2b0);
+            }
+          }
+        }
+        uVar8 = uVar8 + 1;
+        lVar7 = lVar7 + 8;
+      } while (uVar8 < *(uint *)(lVar1 + 0xe8));
+    }
+    pIVar3 = (IBaseCamera *)0x0;
+  }
+  return pIVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: AddView
+ADDRESS: 18028e0a0
+==================================================
+
+
+/* public: class CLevelView * __ptr64 __cdecl ILevel::AddView(class ttl::string_base<char> const &
+   __ptr64,class IBaseCamera * __ptr64,int,int,int,int,bool) __ptr64 */
+
+CLevelView * __thiscall
+ILevel::AddView(ILevel *this,string_base<char> *param_1,IBaseCamera *param_2,int param_3,int param_4
+               ,int param_5,int param_6,bool param_7)
+
+{
+  CLevelView *pCVar1;
+  undefined1 *puVar2;
+  undefined8 uVar3;
+  
+                    /* 0x28e0a0  1418
+                       ?AddView@ILevel@@QEAAPEAVCLevelView@@AEBV?$string_base@D@ttl@@PEAVIBaseCamera@@HHHH_N@Z
+                        */
+  uVar3 = 0;
+  if (param_2 != (IBaseCamera *)0x0) {
+    uVar3 = *(undefined8 *)(param_2 + 8);
+  }
+  puVar2 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar2 = *(undefined1 **)param_1;
+  }
+  pCVar1 = (CLevelView *)
+           FUN_18002c920(*(longlong *)(this + 8) + 0x7f8,puVar2,uVar3,param_3,param_4,param_5,
+                         param_6);
+  pCVar1[0x92290] = (CLevelView)param_7;
+  FUN_18002d410(*(longlong *)(this + 8) + 0x7f8,pCVar1);
+  return pCVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: AddView
+ADDRESS: 18028e130
+==================================================
+
+
+/* public: class CLevelView * __ptr64 __cdecl ILevel::AddView(class ttl::string_base<char> const &
+   __ptr64,class IBaseCamera * __ptr64,float,float,float,float,bool) __ptr64 */
+
+CLevelView * __thiscall
+ILevel::AddView(ILevel *this,string_base<char> *param_1,IBaseCamera *param_2,float param_3,
+               float param_4,float param_5,float param_6,bool param_7)
+
+{
+  CLevelView *pCVar1;
+  undefined1 *puVar2;
+  undefined8 uVar3;
+  
+                    /* 0x28e130  1419
+                       ?AddView@ILevel@@QEAAPEAVCLevelView@@AEBV?$string_base@D@ttl@@PEAVIBaseCamera@@MMMM_N@Z
+                        */
+  uVar3 = 0;
+  if (param_2 != (IBaseCamera *)0x0) {
+    uVar3 = *(undefined8 *)(param_2 + 8);
+  }
+  puVar2 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar2 = *(undefined1 **)param_1;
+  }
+  pCVar1 = (CLevelView *)
+           FUN_18002cb10(*(longlong *)(this + 8) + 0x7f8,puVar2,uVar3,param_3,param_4,param_5,
+                         param_6);
+  pCVar1[0x92290] = (CLevelView)param_7;
+  FUN_18002d410(*(longlong *)(this + 8) + 0x7f8,pCVar1);
+  return pCVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: RemoveView
+ADDRESS: 18028e1c0
+==================================================
+
+
+/* public: void __cdecl ILevel::RemoveView(class CLevelView * __ptr64) __ptr64 */
+
+void __thiscall ILevel::RemoveView(ILevel *this,CLevelView *param_1)
+
+{
+                    /* 0x28e1c0  4760  ?RemoveView@ILevel@@QEAAXPEAVCLevelView@@@Z */
+  FUN_18002d4e0(*(longlong *)(this + 8) + 0x7f8);
+  FUN_18002ccd0(*(longlong *)(this + 8) + 0x7f8,param_1,1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ActivateView
+ADDRESS: 18028e200
+==================================================
+
+
+/* public: void __cdecl ILevel::ActivateView(class CLevelView * __ptr64) __ptr64 */
+
+void __thiscall ILevel::ActivateView(ILevel *this,CLevelView *param_1)
+
+{
+                    /* 0x28e200  1350  ?ActivateView@ILevel@@QEAAXPEAVCLevelView@@@Z */
+  FUN_18002d410(*(longlong *)(this + 8) + 0x7f8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DeactivateView
+ADDRESS: 18028e210
+==================================================
+
+
+/* public: void __cdecl ILevel::DeactivateView(class CLevelView * __ptr64) __ptr64 */
+
+void __thiscall ILevel::DeactivateView(ILevel *this,CLevelView *param_1)
+
+{
+                    /* 0x28e210  1905  ?DeactivateView@ILevel@@QEAAXPEAVCLevelView@@@Z */
+  FUN_18002d4e0(*(longlong *)(this + 8) + 0x7f8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MoveViewToTop
+ADDRESS: 18028e220
+==================================================
+
+
+/* public: void __cdecl ILevel::MoveViewToTop(class CLevelView * __ptr64) __ptr64 */
+
+void __thiscall ILevel::MoveViewToTop(ILevel *this,CLevelView *param_1)
+
+{
+                    /* 0x28e220  4065  ?MoveViewToTop@ILevel@@QEAAXPEAVCLevelView@@@Z */
+  FUN_18002d270(*(longlong *)(this + 8) + 0x7f8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: MoveViewToBottom
+ADDRESS: 18028e230
+==================================================
+
+
+/* public: void __cdecl ILevel::MoveViewToBottom(class CLevelView * __ptr64) __ptr64 */
+
+void __thiscall ILevel::MoveViewToBottom(ILevel *this,CLevelView *param_1)
+
+{
+                    /* 0x28e230  4064  ?MoveViewToBottom@ILevel@@QEAAXPEAVCLevelView@@@Z */
+  FUN_18002d340(*(longlong *)(this + 8) + 0x7f8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetViewOrigin
+ADDRESS: 18028e240
+==================================================
+
+
+/* public: void __cdecl ILevel::SetViewOrigin(class CLevelView * __ptr64,int,int) __ptr64 */
+
+void __thiscall ILevel::SetViewOrigin(ILevel *this,CLevelView *param_1,int param_2,int param_3)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+                    /* 0x28e240  5767  ?SetViewOrigin@ILevel@@QEAAXPEAVCLevelView@@HH@Z */
+  if (param_1 != (CLevelView *)0x0) {
+    lVar1 = *(longlong *)(this + 8);
+    if (0xfffffffd < *(uint *)(param_1 + 0x903a8)) {
+      uVar2 = FUN_18002ee00();
+      FUN_18002ec80(uVar2,param_1 + 0x903a0);
+    }
+    *(int *)(param_1 + 0x903bc) = param_2;
+    *(int *)(param_1 + 0x903c0) = param_3;
+    FUN_18002d190(lVar1 + 0x7f8);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetViewOrigin
+ADDRESS: 18028e2b0
+==================================================
+
+
+/* public: void __cdecl ILevel::SetViewOrigin(class CLevelView * __ptr64,float,float) __ptr64 */
+
+void __thiscall ILevel::SetViewOrigin(ILevel *this,CLevelView *param_1,float param_2,float param_3)
+
+{
+                    /* 0x28e2b0  5768  ?SetViewOrigin@ILevel@@QEAAXPEAVCLevelView@@MM@Z */
+  FUN_18002cee0(*(longlong *)(this + 8) + 0x7f8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetViewSize
+ADDRESS: 18028e2c0
+==================================================
+
+
+/* public: void __cdecl ILevel::SetViewSize(class CLevelView * __ptr64,int,int) __ptr64 */
+
+void __thiscall ILevel::SetViewSize(ILevel *this,CLevelView *param_1,int param_2,int param_3)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  
+                    /* 0x28e2c0  5769  ?SetViewSize@ILevel@@QEAAXPEAVCLevelView@@HH@Z */
+  if (param_1 != (CLevelView *)0x0) {
+    lVar1 = *(longlong *)(this + 8);
+    if (0xfffffffd < *(uint *)(param_1 + 0x903a8)) {
+      uVar2 = FUN_18002ee00();
+      FUN_18002ec80(uVar2,param_1 + 0x903a0);
+    }
+    *(int *)(param_1 + 0x903c4) = param_2;
+    *(int *)(param_1 + 0x903c8) = param_3;
+    FUN_18002d190(lVar1 + 0x7f8);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetViewSize
+ADDRESS: 18028e330
+==================================================
+
+
+/* public: void __cdecl ILevel::SetViewSize(class CLevelView * __ptr64,float,float) __ptr64 */
+
+void __thiscall ILevel::SetViewSize(ILevel *this,CLevelView *param_1,float param_2,float param_3)
+
+{
+                    /* 0x28e330  5770  ?SetViewSize@ILevel@@QEAAXPEAVCLevelView@@MM@Z */
+  FUN_18002cfe0(*(longlong *)(this + 8) + 0x7f8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetViewOriginX
+ADDRESS: 18028e340
+==================================================
+
+
+/* public: int __cdecl ILevel::GetViewOriginX(class CLevelView * __ptr64)const __ptr64 */
+
+int __thiscall ILevel::GetViewOriginX(ILevel *this,CLevelView *param_1)
+
+{
+  int iVar1;
+  
+                    /* 0x28e340  3542  ?GetViewOriginX@ILevel@@QEBAHPEAVCLevelView@@@Z */
+  iVar1 = FUN_180017b70();
+  if ((iVar1 == 1) || (iVar1 == 0)) {
+    return *(int *)(param_1 + 0x903bc);
+  }
+  return *(int *)(param_1 + 0x903e4);
+}
+
+
+
+
+==================================================
+FUNCTION: GetViewOriginY
+ADDRESS: 18028e370
+==================================================
+
+
+/* public: int __cdecl ILevel::GetViewOriginY(class CLevelView * __ptr64)const __ptr64 */
+
+int __thiscall ILevel::GetViewOriginY(ILevel *this,CLevelView *param_1)
+
+{
+  int iVar1;
+  
+                    /* 0x28e370  3543  ?GetViewOriginY@ILevel@@QEBAHPEAVCLevelView@@@Z */
+  iVar1 = FUN_180017b70();
+  if ((iVar1 == 1) || (iVar1 == 0)) {
+    return *(int *)(param_1 + 0x903c0);
+  }
+  return *(int *)(param_1 + 0x903e8);
+}
+
+
+
+
+==================================================
+FUNCTION: GetViewSizeX
+ADDRESS: 18028e3a0
+==================================================
+
+
+/* public: int __cdecl ILevel::GetViewSizeX(class CLevelView * __ptr64)const __ptr64 */
+
+int __thiscall ILevel::GetViewSizeX(ILevel *this,CLevelView *param_1)
+
+{
+  int iVar1;
+  
+                    /* 0x28e3a0  3544  ?GetViewSizeX@ILevel@@QEBAHPEAVCLevelView@@@Z */
+  iVar1 = FUN_180017b70();
+  if ((iVar1 == 1) || (iVar1 == 0)) {
+    return *(int *)(param_1 + 0x903c4);
+  }
+  return *(int *)(param_1 + 0x903ec);
+}
+
+
+
+
+==================================================
+FUNCTION: GetViewSizeY
+ADDRESS: 18028e3d0
+==================================================
+
+
+/* public: int __cdecl ILevel::GetViewSizeY(class CLevelView * __ptr64)const __ptr64 */
+
+int __thiscall ILevel::GetViewSizeY(ILevel *this,CLevelView *param_1)
+
+{
+  int iVar1;
+  
+                    /* 0x28e3d0  3545  ?GetViewSizeY@ILevel@@QEBAHPEAVCLevelView@@@Z */
+  iVar1 = FUN_180017b70();
+  if ((iVar1 == 1) || (iVar1 == 0)) {
+    return *(int *)(param_1 + 0x903c8);
+  }
+  return *(int *)(param_1 + 0x903f0);
+}
+
+
+
+
+==================================================
+FUNCTION: SetViewCamera
+ADDRESS: 18028e400
+==================================================
+
+
+/* public: void __cdecl ILevel::SetViewCamera(class CLevelView * __ptr64,class IBaseCamera *
+   __ptr64) __ptr64 */
+
+void __thiscall ILevel::SetViewCamera(ILevel *this,CLevelView *param_1,IBaseCamera *param_2)
+
+{
+  longlong lVar1;
+  
+                    /* 0x28e400  5766
+                       ?SetViewCamera@ILevel@@QEAAXPEAVCLevelView@@PEAVIBaseCamera@@@Z */
+  if ((param_2 != (IBaseCamera *)0x0) &&
+     (lVar1 = *(longlong *)(param_2 + 8), param_1 != (CLevelView *)0x0)) {
+    if (*(longlong *)(param_1 + 0x90390) != 0) {
+      (**(code **)(**(longlong **)(*(longlong *)(param_1 + 0x90390) + 0x2b0) + 0x18))();
+    }
+    if (*(longlong *)(param_1 + 0x90390) != 0) {
+      *(undefined8 *)(*(longlong *)(param_1 + 0x90390) + 800) = 0;
+    }
+    *(longlong *)(param_1 + 0x90390) = lVar1;
+    if (lVar1 != 0) {
+      *(CLevelView **)(lVar1 + 800) = param_1;
+    }
+    (**(code **)(*(longlong *)param_2 + 0x10))(param_2);
+    (**(code **)(*(longlong *)param_2 + 0x20))(param_2,param_1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetViewCamera
+ADDRESS: 18028e4a0
+==================================================
+
+
+/* public: class IBaseCamera * __ptr64 __cdecl ILevel::GetViewCamera(class CLevelView * __ptr64)
+   __ptr64 */
+
+IBaseCamera * __thiscall ILevel::GetViewCamera(ILevel *this,CLevelView *param_1)
+
+{
+                    /* 0x28e4a0  3539
+                       ?GetViewCamera@ILevel@@QEAAPEAVIBaseCamera@@PEAVCLevelView@@@Z */
+  if ((param_1 == (CLevelView *)0x0) || (*(longlong *)(param_1 + 0x90390) == 0)) {
+    return (IBaseCamera *)0x0;
+  }
+  return *(IBaseCamera **)(*(longlong *)(param_1 + 0x90390) + 0x2b0);
+}
+
+
+
+
+==================================================
+FUNCTION: GetFirstActiveViewCamera
+ADDRESS: 18028e4c0
+==================================================
+
+
+/* public: class IBaseCamera * __ptr64 __cdecl ILevel::GetFirstActiveViewCamera(void) __ptr64 */
+
+IBaseCamera * __thiscall ILevel::GetFirstActiveViewCamera(ILevel *this)
+
+{
+  IBaseCamera *pIVar1;
+  
+                    /* 0x28e4c0  2788  ?GetFirstActiveViewCamera@ILevel@@QEAAPEAVIBaseCamera@@XZ */
+  pIVar1 = (IBaseCamera *)FUN_1802a0a70(*(undefined8 *)(this + 8));
+  return pIVar1;
+}
+
+
+

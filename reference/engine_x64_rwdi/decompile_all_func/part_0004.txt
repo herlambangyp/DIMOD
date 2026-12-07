@@ -1,0 +1,2832 @@
+
+==================================================
+FUNCTION: SetPresetsLoaded
+ADDRESS: 18000a700
+==================================================
+
+
+/* public: void __cdecl CRTTI::SetPresetsLoaded(bool)const __ptr64 */
+
+void __thiscall CRTTI::SetPresetsLoaded(CRTTI *this,bool param_1)
+
+{
+                    /* 0xa700  5539  ?SetPresetsLoaded@CRTTI@@QEBAX_N@Z */
+  if (param_1) {
+    *(uint *)(this + 0x150) = *(uint *)(this + 0x150) | 0x200;
+    return;
+  }
+  *(uint *)(this + 0x150) = *(uint *)(this + 0x150) & 0xfffffdff;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSizeofClass
+ADDRESS: 18000a720
+==================================================
+
+
+/* public: int __cdecl CRTTI::GetSizeofClass(void)const __ptr64 */
+
+int __thiscall CRTTI::GetSizeofClass(CRTTI *this)
+
+{
+                    /* 0xa720  3357  ?GetSizeofClass@CRTTI@@QEBAHXZ */
+  return *(int *)(this + 0x1d8);
+}
+
+
+
+
+==================================================
+FUNCTION: GetMemCategory
+ADDRESS: 18000a730
+==================================================
+
+
+/* public: enum EMem::TYPE __cdecl CRTTI::GetMemCategory(void)const __ptr64 */
+
+TYPE __thiscall CRTTI::GetMemCategory(CRTTI *this)
+
+{
+                    /* 0xa730  2954  ?GetMemCategory@CRTTI@@QEBA?AW4TYPE@EMem@@XZ */
+  return *(TYPE *)(this + 0x1dc);
+}
+
+
+
+
+==================================================
+FUNCTION: IsExactClass
+ADDRESS: 18000a740
+==================================================
+
+
+/* public: bool __cdecl CRTTI::IsExactClass(class CRTTI const * __ptr64)const __ptr64 */
+
+bool __thiscall CRTTI::IsExactClass(CRTTI *this,CRTTI *param_1)
+
+{
+                    /* 0xa740  3724  ?IsExactClass@CRTTI@@QEBA_NPEBV1@@Z */
+  return param_1 == this;
+}
+
+
+
+
+==================================================
+FUNCTION: IsExactClass
+ADDRESS: 18000a750
+==================================================
+
+
+/* public: bool __cdecl CRTTI::IsExactClass(char const * __ptr64)const __ptr64 */
+
+bool __thiscall CRTTI::IsExactClass(CRTTI *this,char *param_1)
+
+{
+  char cVar1;
+  char cVar2;
+  undefined1 *puVar4;
+  longlong lVar3;
+  
+                    /* 0xa750  3723  ?IsExactClass@CRTTI@@QEBA_NPEBD@Z */
+  puVar4 = &DAT_1807fe9f9;
+  if (*(undefined1 **)(this + 0x98) != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)(this + 0x98);
+  }
+  lVar3 = (longlong)puVar4 - (longlong)param_1;
+  do {
+    cVar1 = *param_1;
+    cVar2 = param_1[lVar3];
+    if (cVar1 != cVar2) break;
+    param_1 = param_1 + 1;
+  } while (cVar2 != '\0');
+  return cVar1 == cVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: GetImplementingClasses
+ADDRESS: 18000a790
+==================================================
+
+
+/* public: class ttl::list<class CRTTI const * __ptr64,class ttl::allocator> const & __ptr64 __cdecl
+   CRTTI::GetImplementingClasses(void)const __ptr64 */
+
+list<CRTTI_const*___ptr64,ttl::allocator> * __thiscall CRTTI::GetImplementingClasses(CRTTI *this)
+
+{
+                    /* 0xa790  2861
+                       ?GetImplementingClasses@CRTTI@@QEBAAEBV?$list@PEBVCRTTI@@Vallocator@ttl@@@ttl@@XZ
+                        */
+  return (list<CRTTI_const*___ptr64,ttl::allocator> *)(this + 0x178);
+}
+
+
+
+
+==================================================
+FUNCTION: GetFields
+ADDRESS: 18000a7a0
+==================================================
+
+
+/* public: class ttl::vector<class CRTTIField const * __ptr64> const & __ptr64 __cdecl
+   CRTTI::GetFields(void)const __ptr64 */
+
+vector<CRTTIField_const*___ptr64> * __thiscall CRTTI::GetFields(CRTTI *this)
+
+{
+                    /* 0xa7a0  2782  ?GetFields@CRTTI@@QEBAAEBV?$vector@PEBVCRTTIField@@@ttl@@XZ
+                       0xa7a0  3233  ?GetQuaternion@IPhBody@@QEBAAEBVquat@@XZ */
+  return (vector<CRTTIField_const*___ptr64> *)(this + 200);
+}
+
+
+
+
+==================================================
+FUNCTION: GetReplicatedFields
+ADDRESS: 18000a7b0
+==================================================
+
+
+/* public: class ttl::vector<class CRTTIField const * __ptr64> const & __ptr64 __cdecl
+   CRTTI::GetReplicatedFields(void)const __ptr64 */
+
+vector<CRTTIField_const*___ptr64> * __thiscall CRTTI::GetReplicatedFields(CRTTI *this)
+
+{
+                    /* 0xa7b0  3297
+                       ?GetReplicatedFields@CRTTI@@QEBAAEBV?$vector@PEBVCRTTIField@@@ttl@@XZ */
+  return (vector<CRTTIField_const*___ptr64> *)(this + 0x120);
+}
+
+
+
+
+==================================================
+FUNCTION: NameGreater
+ADDRESS: 18000a7c0
+==================================================
+
+
+/* public: static bool __cdecl CRTTI::NameGreater(class CRTTI const * __ptr64,class CRTTI const *
+   __ptr64) */
+
+bool __cdecl CRTTI::NameGreater(CRTTI *param_1,CRTTI *param_2)
+
+{
+  byte bVar1;
+  longlong lVar2;
+  byte *pbVar3;
+  uint uVar4;
+  
+                    /* 0xa7c0  4074  ?NameGreater@CRTTI@@SA_NPEBV1@0@Z */
+  lVar2 = (**(code **)(*(longlong *)param_2 + 8))(param_2);
+  pbVar3 = (byte *)(**(code **)(*(longlong *)param_1 + 8))(param_1);
+  lVar2 = lVar2 - (longlong)pbVar3;
+  do {
+    bVar1 = *pbVar3;
+    uVar4 = (uint)pbVar3[lVar2];
+    if (bVar1 != uVar4) break;
+    pbVar3 = pbVar3 + 1;
+  } while (uVar4 != 0);
+  return (int)(bVar1 - uVar4) < 0;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNetInfo
+ADDRESS: 18000a810
+==================================================
+
+
+/* public: class Net::Repl::CRttiInfo * __ptr64 __cdecl CRTTI::GetNetInfo(void) __ptr64 */
+
+CRttiInfo * __thiscall CRTTI::GetNetInfo(CRTTI *this)
+
+{
+                    /* 0xa810  3077  ?GetNetInfo@CRTTI@@QEAAPEAVCRttiInfo@Repl@Net@@XZ
+                       0xa810  3078  ?GetNetInfo@CRTTI@@QEBAPEBVCRttiInfo@Repl@Net@@XZ */
+  return *(CRttiInfo **)(this + 0x1d0);
+}
+
+
+
+
+==================================================
+FUNCTION: SetFactory
+ADDRESS: 18000a820
+==================================================
+
+
+/* public: void __cdecl CRTTI::SetFactory(class IScriptManager * __ptr64) __ptr64 */
+
+void __thiscall CRTTI::SetFactory(CRTTI *this,IScriptManager *param_1)
+
+{
+                    /* 0xa820  5296  ?SetFactory@CRTTI@@QEAAXPEAVIScriptManager@@@Z */
+  *(IScriptManager **)(this + 0x198) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetFactory
+ADDRESS: 18000a830
+==================================================
+
+
+/* public: class IScriptManager * __ptr64 __cdecl CRTTI::GetFactory(void)const __ptr64 */
+
+IScriptManager * __thiscall CRTTI::GetFactory(CRTTI *this)
+
+{
+                    /* 0xa830  2736  ?GetFactory@CRTTI@@QEBAPEAVIScriptManager@@XZ */
+  return *(IScriptManager **)(this + 0x198);
+}
+
+
+
+
+==================================================
+FUNCTION: CheckDuplicated
+ADDRESS: 18000a840
+==================================================
+
+
+/* public: static void __cdecl CRTTI::CheckDuplicated(bool) */
+
+void __cdecl CRTTI::CheckDuplicated(bool param_1)
+
+{
+                    /* 0xa840  1620  ?CheckDuplicated@CRTTI@@SAX_N@Z */
+  s_CheckDuplicated = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: CRTTI
+ADDRESS: 18000a850
+==================================================
+
+
+/* public: __cdecl CRTTI::CRTTI(class CRTTI const & __ptr64) __ptr64 */
+
+CRTTI * __thiscall CRTTI::CRTTI(CRTTI *this,CRTTI *param_1)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0xa850  188  ??0CRTTI@@QEAA@AEBV0@@Z */
+  *(undefined ***)this = &_vftable_;
+  FUN_18000ad00(this + 8,param_1 + 8);
+  uVar1 = FUN_180013260(*(undefined8 *)(param_1 + 0x98));
+  *(undefined8 *)(this + 0x98) = uVar1;
+  uVar1 = FUN_180013260(*(undefined8 *)(param_1 + 0xa0));
+  *(undefined8 *)(this + 0xa0) = uVar1;
+  *(undefined8 *)(this + 0xa8) = *(undefined8 *)(param_1 + 0xa8);
+  *(undefined4 *)(this + 0xb0) = *(undefined4 *)(param_1 + 0xb0);
+  *(undefined8 *)(this + 0xb8) = *(undefined8 *)(param_1 + 0xb8);
+  *(undefined8 *)(this + 0xc0) = *(undefined8 *)(param_1 + 0xc0);
+  FUN_18066f100(this + 200,param_1 + 200);
+  *(undefined8 *)(this + 0xe0) = 0;
+  *(undefined8 *)(this + 0xe8) = 0;
+  *(undefined4 *)(this + 0xf0) = 0;
+  *(undefined4 *)(this + 0xf8) = *(undefined4 *)(param_1 + 0xf8);
+  FUN_180012290();
+  FUN_1800c91f0(this + 0x100,param_1 + 0x100);
+  this[0x118] = param_1[0x118];
+  FUN_18066f100(this + 0x120,param_1 + 0x120);
+  FUN_18066f100(this + 0x138,param_1 + 0x138);
+  *(undefined4 *)(this + 0x150) = *(undefined4 *)(param_1 + 0x150);
+  *(undefined8 *)(this + 0x158) = 0;
+  *(undefined8 *)(this + 0x160) = 0;
+  *(undefined4 *)(this + 0x168) = 0;
+  *(undefined4 *)(this + 0x170) = *(undefined4 *)(param_1 + 0x170);
+  FUN_180012290();
+  *(undefined8 *)(this + 0x178) = 0;
+  *(undefined8 *)(this + 0x180) = 0;
+  *(undefined4 *)(this + 0x188) = 0;
+  *(undefined4 *)(this + 400) = *(undefined4 *)(param_1 + 400);
+  FUN_180012290();
+  *(undefined8 *)(this + 0x198) = *(undefined8 *)(param_1 + 0x198);
+  *(undefined ***)(this + 0x1a0) = &PTR_FUN_1808033a8;
+  *(undefined8 *)(this + 0x1a8) = 0;
+  *(undefined8 *)(this + 0x1b0) = 0;
+  *(undefined4 *)(this + 0x1b8) = 0;
+  *(undefined4 *)(this + 0x1c0) = *(undefined4 *)(param_1 + 0x1c0);
+  FUN_180012290();
+  *(undefined8 *)(this + 0x1c8) = *(undefined8 *)(param_1 + 0x1c8);
+  *(undefined8 *)(this + 0x1d0) = *(undefined8 *)(param_1 + 0x1d0);
+  *(undefined4 *)(this + 0x1d8) = *(undefined4 *)(param_1 + 0x1d8);
+  *(undefined4 *)(this + 0x1dc) = *(undefined4 *)(param_1 + 0x1dc);
+  *(undefined8 *)(this + 0x1e0) = *(undefined8 *)(param_1 + 0x1e0);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: operator=
+ADDRESS: 18000aa40
+==================================================
+
+
+/* public: class CRTTI & __ptr64 __cdecl CRTTI::operator=(class CRTTI const & __ptr64) __ptr64 */
+
+CRTTI * __thiscall CRTTI::operator=(CRTTI *this,CRTTI *param_1)
+
+{
+  void *pvVar1;
+  undefined8 uVar2;
+  
+                    /* 0xaa40  841  ??4CRTTI@@QEAAAEAV0@AEBV0@@Z */
+  FUN_18000c760(this + 8,param_1 + 8);
+  FUN_18000c760(this + 0x20,param_1 + 0x20);
+  FUN_18000c200(this + 0x38,param_1 + 0x38);
+  FUN_18000c200(this + 0x58,param_1 + 0x58);
+  FUN_18000c200(this + 0x78,param_1 + 0x78);
+  pvVar1 = *(void **)(param_1 + 0x98);
+  if (*(void **)(this + 0x98) != pvVar1) {
+    operator_delete__(*(void **)(this + 0x98));
+    *(undefined8 *)(this + 0x98) = 0;
+    uVar2 = FUN_180013260(pvVar1);
+    *(undefined8 *)(this + 0x98) = uVar2;
+  }
+  pvVar1 = *(void **)(param_1 + 0xa0);
+  if (*(void **)(this + 0xa0) != pvVar1) {
+    operator_delete__(*(void **)(this + 0xa0));
+    *(undefined8 *)(this + 0xa0) = 0;
+    uVar2 = FUN_180013260(pvVar1);
+    *(undefined8 *)(this + 0xa0) = uVar2;
+  }
+  *(undefined8 *)(this + 0xa8) = *(undefined8 *)(param_1 + 0xa8);
+  *(undefined4 *)(this + 0xb0) = *(undefined4 *)(param_1 + 0xb0);
+  *(undefined8 *)(this + 0xb8) = *(undefined8 *)(param_1 + 0xb8);
+  *(undefined8 *)(this + 0xc0) = *(undefined8 *)(param_1 + 0xc0);
+  FUN_18000c760(this + 200,param_1 + 200);
+  FUN_180012290(this + 0xe0,param_1 + 0xe0);
+  FUN_180158070(this + 0x100,param_1 + 0x100);
+  this[0x118] = param_1[0x118];
+  FUN_18000c760(this + 0x120,param_1 + 0x120);
+  FUN_18000c760(this + 0x138,param_1 + 0x138);
+  *(undefined4 *)(this + 0x150) = *(undefined4 *)(param_1 + 0x150);
+  FUN_180012290(this + 0x158,param_1 + 0x158);
+  FUN_180012290(this + 0x178,param_1 + 0x178);
+  *(undefined8 *)(this + 0x198) = *(undefined8 *)(param_1 + 0x198);
+  FUN_180012290(this + 0x1a8,param_1 + 0x1a8);
+  *(undefined8 *)(this + 0x1c8) = *(undefined8 *)(param_1 + 0x1c8);
+  *(undefined8 *)(this + 0x1d0) = *(undefined8 *)(param_1 + 0x1d0);
+  *(undefined4 *)(this + 0x1d8) = *(undefined4 *)(param_1 + 0x1d8);
+  *(undefined4 *)(this + 0x1dc) = *(undefined4 *)(param_1 + 0x1dc);
+  *(undefined8 *)(this + 0x1e0) = *(undefined8 *)(param_1 + 0x1e0);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000ac50
+ADDRESS: 18000ac50
+==================================================
+
+
+CRTTI * FUN_18000ac50(CRTTI *param_1,uint param_2)
+
+{
+  int iVar1;
+  CRTTI *this;
+  
+  if ((param_2 & 2) == 0) {
+    CRTTI::~CRTTI(param_1);
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar1 = *(int *)(param_1 + -8);
+  this = param_1 + (longlong)iVar1 * 0x1e8;
+  while (iVar1 = iVar1 + -1, -1 < iVar1) {
+    this = this + -0x1e8;
+    CRTTI::~CRTTI(this);
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -8);
+  }
+  return param_1 + -8;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000ad00
+ADDRESS: 18000ad00
+==================================================
+
+
+longlong FUN_18000ad00(longlong param_1,longlong param_2)
+
+{
+  FUN_18066f100();
+  FUN_18066f100(param_1 + 0x18,param_2 + 0x18);
+  *(undefined8 *)(param_1 + 0x30) = 0;
+  *(undefined8 *)(param_1 + 0x38) = 0;
+  *(undefined4 *)(param_1 + 0x40) = 0;
+  *(undefined4 *)(param_1 + 0x48) = *(undefined4 *)(param_2 + 0x48);
+  FUN_18000c200((undefined8 *)(param_1 + 0x30),param_2 + 0x30);
+  *(undefined8 *)(param_1 + 0x50) = 0;
+  *(undefined8 *)(param_1 + 0x58) = 0;
+  *(undefined4 *)(param_1 + 0x60) = 0;
+  *(undefined4 *)(param_1 + 0x68) = *(undefined4 *)(param_2 + 0x68);
+  FUN_18000c200((undefined8 *)(param_1 + 0x50),param_2 + 0x50);
+  *(undefined8 *)(param_1 + 0x70) = 0;
+  *(undefined8 *)(param_1 + 0x78) = 0;
+  *(undefined4 *)(param_1 + 0x80) = 0;
+  *(undefined4 *)(param_1 + 0x88) = *(undefined4 *)(param_2 + 0x88);
+  FUN_18000c200();
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: ~IProgressIndicator
+ADDRESS: 18000ada0
+==================================================
+
+
+/* public: virtual __cdecl IProgressIndicator::~IProgressIndicator(void) __ptr64 */
+
+void __thiscall IProgressIndicator::~IProgressIndicator(IProgressIndicator *this)
+
+{
+                    /* 0xada0  712  ??1IProgressIndicator@@UEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IProgressIndicator
+ADDRESS: 18000adb0
+==================================================
+
+
+/* public: __cdecl IProgressIndicator::IProgressIndicator(class IProgressIndicator const & __ptr64)
+   __ptr64 */
+
+IProgressIndicator * __thiscall
+IProgressIndicator::IProgressIndicator(IProgressIndicator *this,IProgressIndicator *param_1)
+
+{
+                    /* 0xadb0  414  ??0IProgressIndicator@@QEAA@AEBV0@@Z
+                       0xadb0  415  ??0IProgressIndicator@@QEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000adc0
+ADDRESS: 18000adc0
+==================================================
+
+
+undefined8 * FUN_18000adc0(undefined8 *param_1,byte param_2)
+
+{
+  int iVar1;
+  undefined8 *puVar2;
+  
+  if ((param_2 & 2) == 0) {
+    *param_1 = &IProgressIndicator::_vftable_;
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar1 = *(int *)(param_1 + -1);
+  puVar2 = param_1 + iVar1;
+  while (iVar1 = iVar1 + -1, -1 < iVar1) {
+    puVar2 = puVar2 + -1;
+    *puVar2 = &IProgressIndicator::_vftable_;
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -1);
+  }
+  return param_1 + -1;
+}
+
+
+
+
+==================================================
+FUNCTION: ~CValidateFuncData
+ADDRESS: 18000ae40
+==================================================
+
+
+/* public: __cdecl CValidateFuncData::~CValidateFuncData(void) __ptr64 */
+
+void __thiscall CValidateFuncData::~CValidateFuncData(CValidateFuncData *this)
+
+{
+                    /* 0xae40  663  ??1CValidateFuncData@@QEAA@XZ */
+  *(undefined4 *)(this + 0x40) = 0;
+                    /* WARNING: Could not recover jumptable at 0x00018000ae4b. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  free(*(void **)(this + 0x38));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: CValidateFuncData
+ADDRESS: 18000ae60
+==================================================
+
+
+/* public: __cdecl CValidateFuncData::CValidateFuncData(class CValidateFuncData const & __ptr64)
+   __ptr64 */
+
+CValidateFuncData * __thiscall
+CValidateFuncData::CValidateFuncData(CValidateFuncData *this,CValidateFuncData *param_1)
+
+{
+                    /* 0xae60  318  ??0CValidateFuncData@@QEAA@AEBV0@@Z */
+  *(undefined8 *)this = *(undefined8 *)param_1;
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
+  *(undefined8 *)(this + 0x28) = *(undefined8 *)(param_1 + 0x28);
+  *(undefined8 *)(this + 0x30) = *(undefined8 *)(param_1 + 0x30);
+  FUN_18066f100();
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: operator=
+ADDRESS: 18000aec0
+==================================================
+
+
+/* public: class CValidateFuncData & __ptr64 __cdecl CValidateFuncData::operator=(class
+   CValidateFuncData const & __ptr64) __ptr64 */
+
+CValidateFuncData * __thiscall
+CValidateFuncData::operator=(CValidateFuncData *this,CValidateFuncData *param_1)
+
+{
+                    /* 0xaec0  903  ??4CValidateFuncData@@QEAAAEAV0@AEBV0@@Z */
+  *(undefined8 *)this = *(undefined8 *)param_1;
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
+  *(undefined8 *)(this + 0x28) = *(undefined8 *)(param_1 + 0x28);
+  *(undefined8 *)(this + 0x30) = *(undefined8 *)(param_1 + 0x30);
+  FUN_18046a3b0();
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: CValidationIssueTemplate
+ADDRESS: 18000af20
+==================================================
+
+
+/* public: __cdecl CValidationIssueTemplate::CValidationIssueTemplate(void) __ptr64 */
+
+CValidationIssueTemplate * __thiscall
+CValidationIssueTemplate::CValidationIssueTemplate(CValidationIssueTemplate *this)
+
+{
+                    /* 0xaf20  321  ??0CValidationIssueTemplate@@QEAA@XZ */
+  *(undefined8 *)this = 0;
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined8 *)(this + 0x18) = 0;
+  *(undefined8 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x28) = 0x17;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: ~CValidationIssueTemplate
+ADDRESS: 18000af40
+==================================================
+
+
+/* public: __cdecl CValidationIssueTemplate::~CValidationIssueTemplate(void) __ptr64 */
+
+void __thiscall CValidationIssueTemplate::~CValidationIssueTemplate(CValidationIssueTemplate *this)
+
+{
+                    /* 0xaf40  664  ??1CValidationIssueTemplate@@QEAA@XZ */
+  FUN_180012890(this + 0x18);
+  free(*(void **)(this + 0x18));
+  free(*(void **)this);
+  *(undefined8 *)this = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: CValidationIssueTemplate
+ADDRESS: 18000af80
+==================================================
+
+
+/* public: __cdecl CValidationIssueTemplate::CValidationIssueTemplate(class CValidationIssueTemplate
+   const & __ptr64) __ptr64 */
+
+CValidationIssueTemplate * __thiscall
+CValidationIssueTemplate::CValidationIssueTemplate
+          (CValidationIssueTemplate *this,CValidationIssueTemplate *param_1)
+
+{
+                    /* 0xaf80  320  ??0CValidationIssueTemplate@@QEAA@AEBV0@@Z */
+  FUN_180001b80();
+  *(undefined4 *)(this + 0x10) = *(undefined4 *)(param_1 + 0x10);
+  FUN_180012320(this + 0x18,param_1 + 0x18);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: operator=
+ADDRESS: 18000afc0
+==================================================
+
+
+/* public: class CValidationIssueTemplate & __ptr64 __cdecl
+   CValidationIssueTemplate::operator=(class CValidationIssueTemplate const & __ptr64) __ptr64 */
+
+CValidationIssueTemplate * __thiscall
+CValidationIssueTemplate::operator=
+          (CValidationIssueTemplate *this,CValidationIssueTemplate *param_1)
+
+{
+                    /* 0xafc0  904  ??4CValidationIssueTemplate@@QEAAAEAV0@AEBV0@@Z */
+  FUN_180001ad0();
+  *(undefined4 *)(this + 0x10) = *(undefined4 *)(param_1 + 0x10);
+  FUN_180012480(this + 0x18,param_1 + 0x18);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: ~IBaseValidator
+ADDRESS: 18000b000
+==================================================
+
+
+/* public: virtual __cdecl IBaseValidator::~IBaseValidator(void) __ptr64 */
+
+void __thiscall IBaseValidator::~IBaseValidator(IBaseValidator *this)
+
+{
+                    /* 0xb000  669  ??1IBaseValidator@@UEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IBaseValidator
+ADDRESS: 18000b010
+==================================================
+
+
+/* public: __cdecl IBaseValidator::IBaseValidator(class IBaseValidator const & __ptr64) __ptr64 */
+
+IBaseValidator * __thiscall
+IBaseValidator::IBaseValidator(IBaseValidator *this,IBaseValidator *param_1)
+
+{
+                    /* 0xb010  330  ??0IBaseValidator@@QEAA@AEBV0@@Z
+                       0xb010  331  ??0IBaseValidator@@QEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000b020
+ADDRESS: 18000b020
+==================================================
+
+
+undefined8 * FUN_18000b020(undefined8 *param_1,byte param_2)
+
+{
+  int iVar1;
+  undefined8 *puVar2;
+  
+  if ((param_2 & 2) == 0) {
+    *param_1 = &IBaseValidator::_vftable_;
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar1 = *(int *)(param_1 + -1);
+  puVar2 = param_1 + iVar1;
+  while (iVar1 = iVar1 + -1, -1 < iVar1) {
+    puVar2 = puVar2 + -1;
+    *puVar2 = &IBaseValidator::_vftable_;
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -1);
+  }
+  return param_1 + -1;
+}
+
+
+
+
+==================================================
+FUNCTION: UniversalID
+ADDRESS: 18000b0a0
+==================================================
+
+
+/* public: __cdecl UniversalID::UniversalID(class UniversalID const & __ptr64) __ptr64 */
+
+UniversalID * __thiscall UniversalID::UniversalID(UniversalID *this,UniversalID *param_1)
+
+{
+                    /* 0xb0a0  508  ??0UniversalID@@QEAA@AEBV0@@Z */
+  *(undefined ***)this = &_vftable_;
+  *(undefined4 *)(this + 8) = *(undefined4 *)(param_1 + 8);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: TAnimId
+ADDRESS: 18000b0c0
+==================================================
+
+
+/* public: __cdecl TAnimId::TAnimId(enum EGameDlc::TYPE,unsigned int) __ptr64 */
+
+TAnimId * __thiscall TAnimId::TAnimId(TAnimId *this,TYPE param_1,uint param_2)
+
+{
+                    /* 0xb0c0  502  ??0TAnimId@@QEAA@W4TYPE@EGameDlc@@I@Z */
+  *(TYPE *)this = param_1 * 0x10000 + 0x20000 | param_2;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSource
+ADDRESS: 18000b0e0
+==================================================
+
+
+/* public: enum EGameDlc::TYPE __cdecl TAnimId::GetSource(void)const __ptr64 */
+
+TYPE __thiscall TAnimId::GetSource(TAnimId *this)
+
+{
+                    /* 0xb0e0  3374  ?GetSource@TAnimId@@QEBA?AW4TYPE@EGameDlc@@XZ */
+  return (int)*(short *)(this + 2) - 2;
+}
+
+
+
+
+==================================================
+FUNCTION: Pack
+ADDRESS: 18000b0f0
+==================================================
+
+
+/* protected: int __cdecl TAnimId::Pack(enum EGameDlc::TYPE,int)const __ptr64 */
+
+int __thiscall TAnimId::Pack(TAnimId *this,TYPE param_1,int param_2)
+
+{
+                    /* 0xb0f0  4474  ?Pack@TAnimId@@IEBAHW4TYPE@EGameDlc@@H@Z */
+  return (param_1 + 2) * 0x10000 | param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: TAnimId
+ADDRESS: 18000b100
+==================================================
+
+
+/* public: __cdecl TAnimId::TAnimId(struct TAnimId const & __ptr64) __ptr64 */
+
+TBaseAnimId<unsigned_int> * __thiscall
+TAnimId::TAnimId(TAnimId *this,TBaseAnimId<unsigned_int> *param_1)
+
+{
+                    /* 0xb100  501  ??0TAnimId@@QEAA@AEBU0@@Z
+                       0xb100  796  ??4?$TBaseAnimId@I@@QEAAAEAU0@AEBU0@@Z
+                       0xb100  1000  ??4QuestUid@Quests@@QEAAAEAV01@AEBV01@@Z
+                       0xb100  1004  ??4TAnimId@@QEAAAEAU0@AEBU0@@Z */
+  *(undefined4 *)this = *(undefined4 *)param_1;
+  return (TBaseAnimId<unsigned_int> *)this;
+}
+
+
+
+
+==================================================
+FUNCTION: CEditorContextMenuItemDescriptor
+ADDRESS: 18000b110
+==================================================
+
+
+/* public: __cdecl CEditorContextMenuItemDescriptor::CEditorContextMenuItemDescriptor(void) __ptr64
+    */
+
+CEditorContextMenuItemDescriptor * __thiscall
+CEditorContextMenuItemDescriptor::CEditorContextMenuItemDescriptor
+          (CEditorContextMenuItemDescriptor *this)
+
+{
+                    /* 0xb110  144  ??0CEditorContextMenuItemDescriptor@@QEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined8 *)(this + 0x10) = 0;
+  *(undefined8 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x20) = 0xffffffff;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: CEditorContextMenuItemDescriptor
+ADDRESS: 18000b140
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x00018000b188) */
+/* public: __cdecl CEditorContextMenuItemDescriptor::CEditorContextMenuItemDescriptor(class
+   IGSObject * __ptr64,int,char const * __ptr64) __ptr64 */
+
+CEditorContextMenuItemDescriptor * __thiscall
+CEditorContextMenuItemDescriptor::CEditorContextMenuItemDescriptor
+          (CEditorContextMenuItemDescriptor *this,IGSObject *param_1,int param_2,char *param_3)
+
+{
+  char *pcVar1;
+  void *_Dst;
+  uint uVar2;
+  
+                    /* 0xb140  143  ??0CEditorContextMenuItemDescriptor@@QEAA@PEAVIGSObject@@HPEBD@Z
+                        */
+  uVar2 = 0;
+  *(undefined ***)this = &_vftable_;
+  pcVar1 = param_3;
+  do {
+    if (*pcVar1 == '\0') break;
+    uVar2 = uVar2 + 1;
+    pcVar1 = pcVar1 + 1;
+  } while (uVar2 != 0xffffffff);
+  *(uint *)(this + 0x14) = uVar2;
+  *(uint *)(this + 0x10) = uVar2;
+  if (uVar2 == 0) {
+    *(undefined8 *)(this + 8) = 0;
+  }
+  else {
+    _Dst = malloc((ulonglong)(uVar2 + 1));
+    *(void **)(this + 8) = _Dst;
+    memcpy(_Dst,param_3,(ulonglong)uVar2);
+    *(undefined1 *)((ulonglong)*(uint *)(this + 0x10) + *(longlong *)(this + 8)) = 0;
+  }
+  *(IGSObject **)(this + 0x18) = param_1;
+  *(int *)(this + 0x20) = param_2;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: ~CEditorContextMenuItemDescriptor
+ADDRESS: 18000b1f0
+==================================================
+
+
+/* public: virtual __cdecl CEditorContextMenuItemDescriptor::~CEditorContextMenuItemDescriptor(void)
+   __ptr64 */
+
+void __thiscall
+CEditorContextMenuItemDescriptor::~CEditorContextMenuItemDescriptor
+          (CEditorContextMenuItemDescriptor *this)
+
+{
+                    /* 0xb1f0  580  ??1CEditorContextMenuItemDescriptor@@UEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  free(*(void **)(this + 8));
+  *(undefined8 *)(this + 8) = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetMenuItemText
+ADDRESS: 18000b220
+==================================================
+
+
+/* protected: void __cdecl CEditorContextMenuItemDescriptor::SetMenuItemText(char const * __ptr64)
+   __ptr64 */
+
+void __thiscall
+CEditorContextMenuItemDescriptor::SetMenuItemText
+          (CEditorContextMenuItemDescriptor *this,char *param_1)
+
+{
+                    /* 0xb220  5464  ?SetMenuItemText@CEditorContextMenuItemDescriptor@@IEAAXPEBD@Z
+                        */
+  FUN_1800018a0(this + 8);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: CEditorContextMenuItemDescriptor
+ADDRESS: 18000b230
+==================================================
+
+
+/* public: __cdecl CEditorContextMenuItemDescriptor::CEditorContextMenuItemDescriptor(class
+   CEditorContextMenuItemDescriptor const & __ptr64) __ptr64 */
+
+CEditorContextMenuItemDescriptor * __thiscall
+CEditorContextMenuItemDescriptor::CEditorContextMenuItemDescriptor
+          (CEditorContextMenuItemDescriptor *this,CEditorContextMenuItemDescriptor *param_1)
+
+{
+                    /* 0xb230  142  ??0CEditorContextMenuItemDescriptor@@QEAA@AEBV0@@Z */
+  *(undefined ***)this = &_vftable_;
+  FUN_180001b80(this + 8,param_1 + 8);
+  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined4 *)(this + 0x20) = *(undefined4 *)(param_1 + 0x20);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: operator=
+ADDRESS: 18000b280
+==================================================
+
+
+/* public: class CEditorContextMenuItemDescriptor & __ptr64 __cdecl
+   CEditorContextMenuItemDescriptor::operator=(class CEditorContextMenuItemDescriptor const &
+   __ptr64) __ptr64 */
+
+CEditorContextMenuItemDescriptor * __thiscall
+CEditorContextMenuItemDescriptor::operator=
+          (CEditorContextMenuItemDescriptor *this,CEditorContextMenuItemDescriptor *param_1)
+
+{
+                    /* 0xb280  819  ??4CEditorContextMenuItemDescriptor@@QEAAAEAV0@AEBV0@@Z */
+  FUN_180001ad0(this + 8,param_1 + 8);
+  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined4 *)(this + 0x20) = *(undefined4 *)(param_1 + 0x20);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000b2c0
+ADDRESS: 18000b2c0
+==================================================
+
+
+int * FUN_18000b2c0(int *param_1,uint param_2)
+
+{
+  int *piVar1;
+  int *piVar3;
+  int *piVar2;
+  int iVar4;
+  
+  if ((param_2 & 2) == 0) {
+    *(undefined ***)param_1 = &CEditorContextMenuItemDescriptor::_vftable_;
+    free(*(void **)(param_1 + 2));
+    param_1[2] = 0;
+    param_1[3] = 0;
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  piVar1 = param_1 + -2;
+  iVar4 = *piVar1 + -1;
+  if (-1 < iVar4) {
+    piVar2 = param_1 + (longlong)*piVar1 * 10 + 2;
+    do {
+      piVar3 = piVar2 + -10;
+      *(undefined ***)(piVar2 + -0xc) = &CEditorContextMenuItemDescriptor::_vftable_;
+      free(*(void **)piVar3);
+      iVar4 = iVar4 + -1;
+      piVar3[0] = 0;
+      piVar3[1] = 0;
+      piVar2 = piVar3;
+    } while (-1 < iVar4);
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(piVar1);
+  }
+  return piVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: IObject
+ADDRESS: 18000b380
+==================================================
+
+
+/* public: __cdecl IObject::IObject(class IObject const & __ptr64) __ptr64 */
+
+IObject * __thiscall IObject::IObject(IObject *this,IObject *param_1)
+
+{
+                    /* 0xb380  367  ??0IObject@@QEAA@AEBV0@@Z
+                       0xb380  368  ??0IObject@@QEAA@AEBVClassReaderResolve@@@Z
+                       0xb380  369  ??0IObject@@QEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: IsExactClass
+ADDRESS: 18000b390
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::IsExactClass(class CRTTI const * __ptr64)const __ptr64 */
+
+bool __thiscall CRTTIObject::IsExactClass(CRTTIObject *this,CRTTI *param_1)
+
+{
+  CRTTI *pCVar1;
+  
+                    /* 0xb390  3727  ?IsExactClass@CRTTIObject@@QEBA_NPEBVCRTTI@@@Z */
+  pCVar1 = (CRTTI *)(**(code **)(*(longlong *)this + 0x10))();
+  return param_1 == pCVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: IsExactClass
+ADDRESS: 18000b3b0
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::IsExactClass(char const * __ptr64)const __ptr64 */
+
+bool __thiscall CRTTIObject::IsExactClass(CRTTIObject *this,char *param_1)
+
+{
+  char cVar1;
+  char cVar2;
+  longlong lVar3;
+  undefined1 *puVar4;
+  
+                    /* 0xb3b0  3726  ?IsExactClass@CRTTIObject@@QEBA_NPEBD@Z */
+  lVar3 = (**(code **)(*(longlong *)this + 0x10))();
+  puVar4 = &DAT_1807fe9f9;
+  if (*(undefined1 **)(lVar3 + 0x98) != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)(lVar3 + 0x98);
+  }
+  lVar3 = (longlong)puVar4 - (longlong)param_1;
+  do {
+    cVar1 = *param_1;
+    cVar2 = param_1[lVar3];
+    if (cVar1 != cVar2) break;
+    param_1 = param_1 + 1;
+  } while (cVar2 != '\0');
+  return cVar1 == cVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: IsExactClass
+ADDRESS: 18000b400
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::IsExactClass(int)const __ptr64 */
+
+bool __thiscall CRTTIObject::IsExactClass(CRTTIObject *this,int param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0xb400  3725  ?IsExactClass@CRTTIObject@@QEBA_NH@Z */
+  lVar1 = (**(code **)(*(longlong *)this + 0x10))();
+  if (param_1 == *(int *)(lVar1 + 0xb0)) {
+    return true;
+  }
+  if (*(longlong *)(lVar1 + 0xc0) == 0) {
+    return false;
+  }
+  return *(int *)(*(longlong *)(lVar1 + 0xc0) + 0xb0) == param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: IsExactEngineClass
+ADDRESS: 18000b440
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::IsExactEngineClass(int)const __ptr64 */
+
+bool __thiscall CRTTIObject::IsExactEngineClass(CRTTIObject *this,int param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0xb440  3728  ?IsExactEngineClass@CRTTIObject@@QEBA_NH@Z */
+  lVar1 = (**(code **)(*(longlong *)this + 0x18))();
+  if (lVar1 != 0) {
+    lVar1 = (**(code **)(*(longlong *)this + 0x18))(this);
+    if ((param_1 == *(int *)(lVar1 + 0xb0)) ||
+       ((*(longlong *)(lVar1 + 0xc0) != 0 &&
+        (*(int *)(*(longlong *)(lVar1 + 0xc0) + 0xb0) == param_1)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: FromClass
+ADDRESS: 18000b4a0
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::FromClass(class CRTTI const * __ptr64)const __ptr64 */
+
+bool __thiscall CRTTIObject::FromClass(CRTTIObject *this,CRTTI *param_1)
+
+{
+  CRTTI *pCVar1;
+  CRTTI *pCVar2;
+  CRTTI *pCVar3;
+  
+                    /* 0xb4a0  2206  ?FromClass@CRTTIObject@@QEBA_NPEBVCRTTI@@@Z */
+  pCVar3 = (CRTTI *)(**(code **)(*(longlong *)this + 0x10))();
+  pCVar2 = pCVar3;
+  while( true ) {
+    pCVar1 = pCVar2;
+    if (pCVar1 == (CRTTI *)0x0) {
+      return false;
+    }
+    if (param_1 == pCVar1) break;
+    pCVar2 = *(CRTTI **)(pCVar1 + 0xb8);
+    if (*(CRTTI **)(pCVar1 + 0xb8) == (CRTTI *)0x0) {
+      if (*(int *)(pCVar1 + 0xb0) < 0x10000) {
+        return false;
+      }
+      pCVar2 = *(CRTTI **)(pCVar3 + 0xc0);
+    }
+  }
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: FromClass
+ADDRESS: 18000b500
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::FromClass(char const * __ptr64)const __ptr64 */
+
+bool __thiscall CRTTIObject::FromClass(CRTTIObject *this,char *param_1)
+
+{
+  bool bVar1;
+  CRTTI *this_00;
+  
+                    /* 0xb500  2205  ?FromClass@CRTTIObject@@QEBA_NPEBD@Z */
+  this_00 = (CRTTI *)(**(code **)(*(longlong *)this + 0x10))();
+  bVar1 = CRTTI::FromClass(this_00,param_1);
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: FromClass
+ADDRESS: 18000b520
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::FromClass(int)const __ptr64 */
+
+bool __thiscall CRTTIObject::FromClass(CRTTIObject *this,int param_1)
+
+{
+  int *piVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
+                    /* 0xb520  2204  ?FromClass@CRTTIObject@@QEBA_NH@Z */
+  lVar2 = (**(code **)(*(longlong *)this + 0x10))();
+  lVar3 = lVar2;
+  do {
+    if (lVar3 == 0) {
+      return false;
+    }
+    do {
+      piVar1 = (int *)(lVar3 + 0xb0);
+      if ((param_1 == *piVar1) ||
+         ((*(longlong *)(lVar3 + 0xc0) != 0 &&
+          (*(int *)(*(longlong *)(lVar3 + 0xc0) + 0xb0) == param_1)))) {
+        return true;
+      }
+      lVar3 = *(longlong *)(lVar3 + 0xb8);
+    } while (lVar3 != 0);
+    if (*piVar1 < 0x10000) {
+      return false;
+    }
+    lVar3 = *(longlong *)(lVar2 + 0xc0);
+  } while( true );
+}
+
+
+
+
+==================================================
+FUNCTION: FromEngineClass
+ADDRESS: 18000b5a0
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::FromEngineClass(int)const __ptr64 */
+
+bool __thiscall CRTTIObject::FromEngineClass(CRTTIObject *this,int param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0xb5a0  2214  ?FromEngineClass@CRTTIObject@@QEBA_NH@Z */
+  lVar1 = (**(code **)(*(longlong *)this + 0x18))();
+  if (lVar1 != 0) {
+    lVar1 = (**(code **)(*(longlong *)this + 0x18))(this);
+    if (*(longlong *)(lVar1 + 0xc0) != 0) {
+      lVar1 = *(longlong *)(lVar1 + 0xc0);
+    }
+    for (; lVar1 != 0; lVar1 = *(longlong *)(lVar1 + 0xb8)) {
+      if ((param_1 == *(int *)(lVar1 + 0xb0)) ||
+         ((*(longlong *)(lVar1 + 0xc0) != 0 &&
+          (*(int *)(*(longlong *)(lVar1 + 0xc0) + 0xb0) == param_1)))) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: FromClassOrInterface
+ADDRESS: 18000b620
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::FromClassOrInterface(class CRTTI const * __ptr64)const __ptr64
+    */
+
+bool __thiscall CRTTIObject::FromClassOrInterface(CRTTIObject *this,CRTTI *param_1)
+
+{
+  CRTTI *pCVar1;
+  CRTTI *pCVar2;
+  bool bVar3;
+  CRTTI *this_00;
+  
+                    /* 0xb620  2212  ?FromClassOrInterface@CRTTIObject@@QEBA_NPEBVCRTTI@@@Z */
+  this_00 = (CRTTI *)(**(code **)(*(longlong *)this + 0x10))();
+  pCVar2 = this_00;
+  while (pCVar1 = pCVar2, pCVar1 != (CRTTI *)0x0) {
+    if (param_1 == pCVar1) {
+      return true;
+    }
+    pCVar2 = *(CRTTI **)(pCVar1 + 0xb8);
+    if (*(CRTTI **)(pCVar1 + 0xb8) == (CRTTI *)0x0) {
+      if (*(int *)(pCVar1 + 0xb0) < 0x10000) break;
+      pCVar2 = *(CRTTI **)(this_00 + 0xc0);
+    }
+  }
+  bVar3 = CRTTI::IsImplementingInterface(this_00,param_1);
+  return bVar3;
+}
+
+
+
+
+==================================================
+FUNCTION: FromClassOrInterface
+ADDRESS: 18000b680
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::FromClassOrInterface(char const * __ptr64)const __ptr64 */
+
+bool __thiscall CRTTIObject::FromClassOrInterface(CRTTIObject *this,char *param_1)
+
+{
+  bool bVar1;
+  CRTTI *this_00;
+  
+                    /* 0xb680  2211  ?FromClassOrInterface@CRTTIObject@@QEBA_NPEBD@Z */
+  this_00 = (CRTTI *)(**(code **)(*(longlong *)this + 0x10))();
+  bVar1 = CRTTI::FromClass(this_00,param_1);
+  if (bVar1) {
+    return true;
+  }
+  bVar1 = CRTTI::IsImplementingInterface(this_00,param_1);
+  return bVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: FromClassOrInterface
+ADDRESS: 18000b6d0
+==================================================
+
+
+/* public: bool __cdecl CRTTIObject::FromClassOrInterface(int)const __ptr64 */
+
+bool __thiscall CRTTIObject::FromClassOrInterface(CRTTIObject *this,int param_1)
+
+{
+  CRTTI *pCVar1;
+  bool bVar2;
+  CRTTI *this_00;
+  CRTTI *pCVar3;
+  
+                    /* 0xb6d0  2210  ?FromClassOrInterface@CRTTIObject@@QEBA_NH@Z */
+  this_00 = (CRTTI *)(**(code **)(*(longlong *)this + 0x10))();
+  pCVar3 = this_00;
+  while (pCVar3 != (CRTTI *)0x0) {
+    do {
+      pCVar1 = pCVar3 + 0xb0;
+      if ((param_1 == *(int *)pCVar1) ||
+         ((*(longlong *)(pCVar3 + 0xc0) != 0 &&
+          (*(int *)(*(longlong *)(pCVar3 + 0xc0) + 0xb0) == param_1)))) {
+        return true;
+      }
+      pCVar3 = *(CRTTI **)(pCVar3 + 0xb8);
+    } while (pCVar3 != (CRTTI *)0x0);
+    if (*(int *)pCVar1 < 0x10000) break;
+    pCVar3 = *(CRTTI **)(this_00 + 0xc0);
+  }
+  bVar2 = CRTTI::IsImplementingInterface(this_00,param_1);
+  return bVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: GetClassNameA
+ADDRESS: 18000b750
+==================================================
+
+
+/* public: char const * __ptr64 __cdecl CRTTIObject::GetClassNameA(void)const __ptr64 */
+
+char * __thiscall CRTTIObject::GetClassNameA(CRTTIObject *this)
+
+{
+  longlong *plVar1;
+  char *pcVar2;
+  
+                    /* 0xb750  2502  ?GetClassNameA@CRTTIObject@@QEBAPEBDXZ */
+  plVar1 = (longlong *)(**(code **)(*(longlong *)this + 0x10))();
+                    /* WARNING: Could not recover jumptable at 0x00018000b764. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  pcVar2 = (char *)(**(code **)(*plVar1 + 8))(plVar1);
+  return pcVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: FindMethod
+ADDRESS: 18000b770
+==================================================
+
+
+/* public: class CRTTIMethod const * __ptr64 __cdecl CRTTIObject::FindMethod(char const *
+   __ptr64)const __ptr64 */
+
+CRTTIMethod * __thiscall CRTTIObject::FindMethod(CRTTIObject *this,char *param_1)
+
+{
+  CRTTI *this_00;
+  CRTTIMethod *pCVar1;
+  
+                    /* 0xb770  2111  ?FindMethod@CRTTIObject@@QEBAPEBVCRTTIMethod@@PEBD@Z */
+  this_00 = (CRTTI *)(**(code **)(*(longlong *)this + 0x10))();
+  pCVar1 = CRTTI::FindMethod(this_00,param_1);
+  return pCVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: FindField
+ADDRESS: 18000b790
+==================================================
+
+
+/* public: class CRTTIField const * __ptr64 __cdecl CRTTIObject::FindField(char const *
+   __ptr64)const __ptr64 */
+
+CRTTIField * __thiscall CRTTIObject::FindField(CRTTIObject *this,char *param_1)
+
+{
+  CRTTI *this_00;
+  CRTTIField *pCVar1;
+  
+                    /* 0xb790  2107  ?FindField@CRTTIObject@@QEBAPEBVCRTTIField@@PEBD@Z */
+  this_00 = (CRTTI *)(**(code **)(*(longlong *)this + 0x10))();
+  pCVar1 = CRTTI::FindField(this_00,param_1);
+  return pCVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNetPointer
+ADDRESS: 18000b7b0
+==================================================
+
+
+/* public: virtual struct SRttiNetPointer __cdecl CRTTIObject::GetNetPointer(void)const __ptr64 */
+
+void __thiscall CRTTIObject::GetNetPointer(CRTTIObject *this)
+
+{
+  undefined8 *in_RDX;
+  
+                    /* 0xb7b0  3083  ?GetNetPointer@CRTTIObject@@UEBA?AUSRttiNetPointer@@XZ */
+  *in_RDX = 0xffffffffffffffff;
+  *(undefined1 *)(in_RDX + 1) = 0xff;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: OnFieldChanged2
+ADDRESS: 18000b7c0
+==================================================
+
+
+/* public: virtual bool __cdecl CRTTIObject::OnFieldChanged2(class CRTTIField const * __ptr64)
+   __ptr64 */
+
+bool __thiscall CRTTIObject::OnFieldChanged2(CRTTIObject *this,CRTTIField *param_1)
+
+{
+  undefined1 uVar1;
+  
+                    /* 0xb7c0  4206  ?OnFieldChanged2@CRTTIObject@@UEAA_NPEBVCRTTIField@@@Z */
+                    /* WARNING: Could not recover jumptable at 0x00018000b7c3. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  uVar1 = (**(code **)(*(longlong *)this + 0x328))();
+  return (bool)uVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: CRTTIObject
+ADDRESS: 18000b7d0
+==================================================
+
+
+/* public: __cdecl CRTTIObject::CRTTIObject(class CRTTIObject const & __ptr64) __ptr64 */
+
+CRTTIObject * __thiscall CRTTIObject::CRTTIObject(CRTTIObject *this,CRTTIObject *param_1)
+
+{
+                    /* 0xb7d0  300  ??0CRTTIObject@@QEAA@AEBV0@@Z
+                       0xb7d0  301  ??0CRTTIObject@@QEAA@AEBVClassReaderResolve@@@Z
+                       0xb7d0  302  ??0CRTTIObject@@QEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000b7e0
+ADDRESS: 18000b7e0
+==================================================
+
+
+undefined8 * FUN_18000b7e0(undefined8 *param_1,byte param_2)
+
+{
+  int iVar1;
+  undefined8 *puVar2;
+  
+  if ((param_2 & 2) == 0) {
+    *param_1 = &IObject::_vftable_;
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar1 = *(int *)(param_1 + -1);
+  puVar2 = param_1 + iVar1;
+  while (iVar1 = iVar1 + -1, -1 < iVar1) {
+    puVar2 = puVar2 + -1;
+    *puVar2 = &IObject::_vftable_;
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -1);
+  }
+  return param_1 + -1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetLoadedGSObjectsList
+ADDRESS: 18000b860
+==================================================
+
+
+/* public: static class ttl::list<class CGSObject * __ptr64,class ttl::allocator> * __ptr64 __cdecl
+   CSerializableObject::GetLoadedGSObjectsList(void) */
+
+list<CGSObject*___ptr64,ttl::allocator> * __cdecl CSerializableObject::GetLoadedGSObjectsList(void)
+
+{
+                    /* 0xb860  2905
+                       ?GetLoadedGSObjectsList@CSerializableObject@@SAPEAV?$list@PEAVCGSObject@@Vallocator@ttl@@@ttl@@XZ
+                        */
+  return DAT_180a51d80;
+}
+
+
+
+
+==================================================
+FUNCTION: SetLoadedGSObjectsList
+ADDRESS: 18000b870
+==================================================
+
+
+/* public: static void __cdecl CSerializableObject::SetLoadedGSObjectsList(class ttl::list<class
+   CGSObject * __ptr64,class ttl::allocator> * __ptr64) */
+
+void __cdecl
+CSerializableObject::SetLoadedGSObjectsList(list<CGSObject*___ptr64,ttl::allocator> *param_1)
+
+{
+                    /* 0xb870  5421
+                       ?SetLoadedGSObjectsList@CSerializableObject@@SAXPEAV?$list@PEAVCGSObject@@Vallocator@ttl@@@ttl@@@Z
+                        */
+  DAT_180a51d80 = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetFieldPtrResolver
+ADDRESS: 18000b880
+==================================================
+
+
+/* public: static class IPtrResolver * __ptr64 __cdecl
+   CSerializableObject::GetFieldPtrResolver(void) */
+
+IPtrResolver * __cdecl CSerializableObject::GetFieldPtrResolver(void)
+
+{
+                    /* 0xb880  2760
+                       ?GetFieldPtrResolver@CSerializableObject@@SAPEAVIPtrResolver@@XZ */
+  return DAT_180a51d88;
+}
+
+
+
+
+==================================================
+FUNCTION: SetFieldPtrResolver
+ADDRESS: 18000b890
+==================================================
+
+
+/* public: static void __cdecl CSerializableObject::SetFieldPtrResolver(class IPtrResolver *
+   __ptr64) */
+
+void __cdecl CSerializableObject::SetFieldPtrResolver(IPtrResolver *param_1)
+
+{
+                    /* 0xb890  5320
+                       ?SetFieldPtrResolver@CSerializableObject@@SAXPEAVIPtrResolver@@@Z */
+  DAT_180a51d88 = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IGSObject
+ADDRESS: 18000b8a0
+==================================================
+
+
+/* protected: __cdecl IGSObject::IGSObject(void) __ptr64 */
+
+IGSObject * __thiscall IGSObject::IGSObject(IGSObject *this)
+
+{
+                    /* 0xb8a0  336  ??0IGSObject@@IEAA@XZ */
+  this[0x28] = (IGSObject)0x1;
+  *(undefined ***)this = &_vftable__for__CRTTIObject__;
+  *(undefined ***)(this + 8) = &_vftable__for__ILobbyScannerCallback__;
+  *(undefined ***)(this + 0x10) = &_vftable__for__IConsolesKeyboardCallback__;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined8 *)(this + 0x20) = 0;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: IGSObject
+ADDRESS: 18000b8e0
+==================================================
+
+
+/* public: __cdecl IGSObject::IGSObject(class ClassReaderResolve const & __ptr64) __ptr64 */
+
+IGSObject * __thiscall IGSObject::IGSObject(IGSObject *this,ClassReaderResolve *param_1)
+
+{
+                    /* 0xb8e0  338  ??0IGSObject@@QEAA@AEBVClassReaderResolve@@@Z */
+  *(undefined8 *)(this + 0x20) = 0;
+  *(undefined ***)this = &_vftable__for__CRTTIObject__;
+  *(undefined ***)(this + 8) = &_vftable__for__ILobbyScannerCallback__;
+  *(undefined ***)(this + 0x10) = &_vftable__for__IConsolesKeyboardCallback__;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: CanBeEnabled
+ADDRESS: 18000b910
+==================================================
+
+
+/* public: virtual bool __cdecl IUIElementControl::CanBeEnabled(void) __ptr64 */
+
+bool __cdecl IUIElementControl::CanBeEnabled(void)
+
+{
+                    /* 0xb910  1536  ?CanBeEnabled@IUIElementControl@@UEAA_NXZ
+                       0xb910  1539  ?CanChangeOwner@IGSObject@@UEAA_NXZ
+                       0xb910  1543  ?CanGroup@IUIElementControl@@UEBA_NXZ
+                       0xb910  1544  ?CanGroup@IUIGroup@@UEBA_NXZ
+                       0xb910  1545  ?CanGroup@IUIVisual@@UEBA_NXZ
+                       0xb910  1546  ?CanLoadCommonAnimsPack@ILevel@@UEAA_NXZ
+                       0xb910  1547  ?CanLoadCommonTexturesPack@ILevel@@UEAA_NXZ
+                       0xb910  1548  ?CanLoadMeshesPack@ILevel@@UEAA_NXZ
+                       0xb910  1555
+                       ?CanSetFieldBoolEditor@CRTTIObject@@UEBA_NPEBD_NAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1556
+                       ?CanSetFieldBoolEditor@IGSObject@@UEBA_NPEBD_NAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1557
+                       ?CanSetFieldCharEditor@CRTTIObject@@UEBA_NPEBDDAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1558
+                       ?CanSetFieldCharEditor@IGSObject@@UEBA_NPEBDDAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1559
+                       ?CanSetFieldDoubleEditor@CRTTIObject@@UEBA_NPEBDNAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1560
+                       ?CanSetFieldDoubleEditor@IGSObject@@UEBA_NPEBDNAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1562
+                       ?CanSetFieldEnumEditor@CRTTIObject@@UEBA_NPEBDHAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1563
+                       ?CanSetFieldEnumEditor@IGSObject@@UEBA_NPEBDHAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1564
+                       ?CanSetFieldFlagsEditor@CRTTIObject@@UEBA_NPEBDHAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1565
+                       ?CanSetFieldFlagsEditor@IGSObject@@UEBA_NPEBDHAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1566
+                       ?CanSetFieldFloatEditor@CRTTIObject@@UEBA_NPEBDMAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1567
+                       ?CanSetFieldFloatEditor@IGSObject@@UEBA_NPEBDMAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1568
+                       ?CanSetFieldInt64Editor@CRTTIObject@@UEBA_NPEBD_JAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1569
+                       ?CanSetFieldInt64Editor@IGSObject@@UEBA_NPEBD_JAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1570
+                       ?CanSetFieldIntEditor@CRTTIObject@@UEBA_NPEBDHAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1571
+                       ?CanSetFieldIntEditor@IGSObject@@UEBA_NPEBDHAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1572
+                       ?CanSetFieldMtx34Editor@CRTTIObject@@UEBA_NPEBDAEBVmtx34@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1573
+                       ?CanSetFieldMtx34Editor@IGSObject@@UEBA_NPEBDAEBVmtx34@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1574
+                       ?CanSetFieldMtx44Editor@CRTTIObject@@UEBA_NPEBDAEBVmtx44@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1575
+                       ?CanSetFieldMtx44Editor@IGSObject@@UEBA_NPEBDAEBVmtx44@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1576
+                       ?CanSetFieldPtrContainerEditor@CRTTIObject@@UEBA_NPEBDAEBV?$vector@PEAVIGSObject@@@ttl@@AEAV?$string_base@D@3@@Z
+                       0xb910  1577
+                       ?CanSetFieldPtrContainerEditor@IGSObject@@UEBA_NPEBDAEBV?$vector@PEAVIGSObject@@@ttl@@AEAV?$string_base@D@3@@Z
+                       0xb910  1578
+                       ?CanSetFieldPtrEditor@CRTTIObject@@UEBA_NPEBDPEBVIGSObject@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1579
+                       ?CanSetFieldPtrEditor@IGSObject@@UEBA_NPEBDPEBV1@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1580
+                       ?CanSetFieldShortEditor@CRTTIObject@@UEBA_NPEBDFAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1581
+                       ?CanSetFieldShortEditor@IGSObject@@UEBA_NPEBDFAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1582
+                       ?CanSetFieldStringEditor@CRTTIObject@@UEBA_NPEBDAEBV?$string_base@D@ttl@@AEAV23@@Z
+                       0xb910  1583
+                       ?CanSetFieldStringEditor@IGSObject@@UEBA_NPEBDAEBV?$string_base@D@ttl@@AEAV23@@Z
+                       0xb910  1584
+                       ?CanSetFieldStringVectorEditor@CRTTIObject@@UEBA_NPEBDAEBV?$vector@V?$string_base@D@ttl@@@ttl@@AEAV?$string_base@D@3@@Z
+                       0xb910  1585
+                       ?CanSetFieldStringVectorEditor@IGSObject@@UEBA_NPEBDAEBV?$vector@V?$string_base@D@ttl@@@ttl@@AEAV?$string_base@D@3@@Z
+                       0xb910  1586
+                       ?CanSetFieldUCharEditor@CRTTIObject@@UEBA_NPEBDEAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1587
+                       ?CanSetFieldUCharEditor@IGSObject@@UEBA_NPEBDEAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1588
+                       ?CanSetFieldUInt64Editor@CRTTIObject@@UEBA_NPEBD_KAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1589
+                       ?CanSetFieldUInt64Editor@IGSObject@@UEBA_NPEBD_KAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1590
+                       ?CanSetFieldUIntEditor@CRTTIObject@@UEBA_NPEBDIAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1591
+                       ?CanSetFieldUIntEditor@IGSObject@@UEBA_NPEBDIAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1592
+                       ?CanSetFieldUShortEditor@CRTTIObject@@UEBA_NPEBDGAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1593
+                       ?CanSetFieldUShortEditor@IGSObject@@UEBA_NPEBDGAEAV?$string_base@D@ttl@@@Z
+                       0xb910  1594
+                       ?CanSetFieldVec2Editor@CRTTIObject@@UEBA_NPEBDAEBVvec2@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1595
+                       ?CanSetFieldVec2Editor@IGSObject@@UEBA_NPEBDAEBVvec2@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1596
+                       ?CanSetFieldVec3Editor@CRTTIObject@@UEBA_NPEBDAEBVvec3@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1597
+                       ?CanSetFieldVec3Editor@IGSObject@@UEBA_NPEBDAEBVvec3@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1598
+                       ?CanSetFieldVec4Editor@CRTTIObject@@UEBA_NPEBDAEBVvec4@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1599
+                       ?CanSetFieldVec4Editor@IGSObject@@UEBA_NPEBDAEBVvec4@@AEAV?$string_base@D@ttl@@@Z
+                       0xb910  1604  ?CanUseClipMasks@IUIElement@@UEBA_NXZ
+                       0xb910  3659  ?IsAARectangle@IUIAARectangle@@UEBA_NXZ
+                       0xb910  3677  ?IsBackButtonPairedWithB@IGame@@UEBA_NXZ
+                       0xb910  3692  ?IsControl@IUIElementControl@@UEBA_NXZ
+                       0xb910  3731  ?IsFieldChanged@CDynamicRTTIObject@@UEBA_NPEBVCRTTIField@@@Z
+                       0xb910  3734  ?IsFieldExpanded@CDynamicRTTIObject@@UEBA_NPEBVCRTTIField@@H@Z
+                       0xb910  3735  ?IsFieldExpanded@CRTTIObject@@UEBA_NPEBVCRTTIField@@H@Z
+                       0xb910  3752  ?IsForcefulChangeUserFromAccountPickerEnabled@IGame@@UEAA_NXZ
+                       0xb910  3763  ?IsImage@IUIImage@@UEBA_NXZ
+                       0xb910  3779  ?IsLetterBoxMode@IUIScreen@@UEBA_NXZ
+                       0xb910  3827  ?IsReplicatedOnStart@IGSObject@@UEBA_NXZ
+                       0xb910  3844  ?IsStartButtonPairedWithA@IGame@@UEBA_NXZ
+                       0xb910  3853  ?IsText@IUIText@@UEBA_NXZ
+                       0xb910  4011  ?Lobby_IsGameVisibleByScannerThread@IGame@@UEAA_NXZ
+                       0xb910  4079
+                       ?NavMeshBuilder_GetGeom@IControlObject@@UEAA_NAEBVaabb@@PEAV?$vector@Vcoll_tri@@@ttl@@PEAV?$vector@Ucoll_primitive@@@4@@Z
+                       0xb910  4081
+                       ?NavMeshBuilder_IsPhysicsCollisionFlagRespected@IControlObject@@UEAA_NXZ
+                       0xb910  4169  ?OnDemoTimeoutPassed@IGame@@UEAA_NXZ
+                       0xb910  4453  ?OnValidateCRC@IGSObject@@UEAA_NHH@Z
+                       0xb910  4912  ?RestoreVarlistOnCameraChange@IMovie@@UEBA_NXZ
+                       0xb910  5807  ?ShouldSaveField@CRTTIObject@@UEBA_NPEBVCRTTIField@@@Z
+                       0xb910  5848  ?SpeechMorphEnabled@IGSObject@@UEBA_NXZ
+                       0xb910  5887
+                       ?StopSimulationIfFieldChanged@CBaseRTTI@Editor@Anim@@UEAA_NPEBVCRTTIField@@@Z
+                       0xb910  6206  ?ValidateFloat@IGSObject@@SA_NPEBV1@AEBM@Z
+                       0xb910  6208  ?ValidateMtx34@IGSObject@@SA_NPEBV1@AEBVmtx34@@@Z
+                       0xb910  6210  ?ValidateVec2@IGSObject@@SA_NPEBV1@AEBVvec2@@@Z
+                       0xb910  6211  ?ValidateVec3@IGSObject@@SA_NPEBV1@AEBVvec3@@@Z
+                       0xb910  6212  ?ValidateVec4@IGSObject@@SA_NPEBV1@AEBVvec4@@@Z */
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: CreateObject
+ADDRESS: 18000b920
+==================================================
+
+
+/* public: class IGSObject * __ptr64 __cdecl IGSObject::CreateObject(class CRTTI const *
+   __ptr64,bool,class ttl::string_base<char> const * __ptr64) __ptr64 */
+
+IGSObject * __thiscall
+IGSObject::CreateObject(IGSObject *this,CRTTI *param_1,bool param_2,string_base<char> *param_3)
+
+{
+  IGSObject *pIVar1;
+  undefined1 *puVar2;
+  undefined8 uVar3;
+  
+                    /* 0xb920  1877
+                       ?CreateObject@IGSObject@@QEAAPEAV1@PEBVCRTTI@@_NPEBV?$string_base@D@ttl@@@Z
+                       0xb920  1880
+                       ?CreateObjectNet@IGSObject@@QEAAPEAV1@AEBVCRTTI@@_NPEBV?$string_base@D@ttl@@@Z
+                       0xb920  1881
+                       ?CreateObjectNet@IGSObject@@QEAAPEAV1@PEBVCRTTI@@_NPEBV?$string_base@D@ttl@@@Z
+                        */
+  if (param_3 == (string_base<char> *)0x0) {
+    pIVar1 = (IGSObject *)(**(code **)(*DAT_180a51ed8 + 0x10))();
+    return pIVar1;
+  }
+  pIVar1 = (IGSObject *)
+           (**(code **)(*DAT_180a51ed8 + 0x10))
+                     (DAT_180a51ed8,param_1,this,0,0xff,0xffffffffffffffff,1);
+  if (pIVar1 != (IGSObject *)0x0) {
+    puVar2 = &DAT_1807fe9f9;
+    if (*(undefined1 **)param_3 != (undefined1 *)0x0) {
+      puVar2 = *(undefined1 **)param_3;
+    }
+    (**(code **)(**(longlong **)(pIVar1 + 0x20) + 0x450))(*(longlong **)(pIVar1 + 0x20),puVar2);
+    if (param_2) {
+      if (this == (IGSObject *)0x0) {
+        uVar3 = 0;
+      }
+      else {
+        uVar3 = *(undefined8 *)(this + 0x20);
+      }
+      (**(code **)(**(longlong **)(pIVar1 + 0x20) + 1000))(*(longlong **)(pIVar1 + 0x20),uVar3);
+    }
+  }
+  return pIVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: IsPointerGuarded
+ADDRESS: 18000b930
+==================================================
+
+
+/* public: bool __cdecl IGSObject::IsPointerGuarded(void) __ptr64 */
+
+bool __thiscall IGSObject::IsPointerGuarded(IGSObject *this)
+
+{
+                    /* 0xb930  3805  ?IsPointerGuarded@IGSObject@@QEAA_NXZ */
+  return 0 < *(int *)(this + 0x18);
+}
+
+
+
+
+==================================================
+FUNCTION: IGSObject
+ADDRESS: 18000b940
+==================================================
+
+
+/* public: __cdecl IGSObject::IGSObject(class IGSObject const & __ptr64) __ptr64 */
+
+IGSObject * __thiscall IGSObject::IGSObject(IGSObject *this,IGSObject *param_1)
+
+{
+                    /* 0xb940  337  ??0IGSObject@@QEAA@AEBV0@@Z */
+  *(undefined ***)this = &_vftable__for__CRTTIObject__;
+  *(undefined ***)(this + 8) = &_vftable__for__ILobbyScannerCallback__;
+  *(undefined ***)(this + 0x10) = &_vftable__for__IConsolesKeyboardCallback__;
+  *(undefined4 *)(this + 0x18) = *(undefined4 *)(param_1 + 0x18);
+  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
+  this[0x28] = param_1[0x28];
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: operator=
+ADDRESS: 18000b980
+==================================================
+
+
+/* public: class IGSObject & __ptr64 __cdecl IGSObject::operator=(class IGSObject const & __ptr64)
+   __ptr64 */
+
+IGSObject * __thiscall IGSObject::operator=(IGSObject *this,IGSObject *param_1)
+
+{
+                    /* 0xb980  912  ??4IGSObject@@QEAAAEAV0@AEBV0@@Z */
+  *(undefined4 *)(this + 0x18) = *(undefined4 *)(param_1 + 0x18);
+  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
+  this[0x28] = param_1[0x28];
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000b9a0
+ADDRESS: 18000b9a0
+==================================================
+
+
+undefined8 * FUN_18000b9a0(undefined8 *param_1,byte param_2)
+
+{
+  undefined8 *puVar1;
+  int iVar2;
+  
+  if ((param_2 & 2) == 0) {
+    param_1[1] = &IGSObject::_vftable__for__ILobbyScannerCallback__;
+    param_1[2] = &IGSObject::_vftable__for__IConsolesKeyboardCallback__;
+    *param_1 = &IObject::_vftable_;
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar2 = *(int *)(param_1 + -1) + -1;
+  if (-1 < iVar2) {
+    puVar1 = param_1 + (longlong)*(int *)(param_1 + -1) * 6 + 2;
+    do {
+      iVar2 = iVar2 + -1;
+      puVar1[-7] = &IGSObject::_vftable__for__ILobbyScannerCallback__;
+      puVar1[-6] = &IGSObject::_vftable__for__IConsolesKeyboardCallback__;
+      puVar1[-8] = &IObject::_vftable_;
+      puVar1 = puVar1 + -6;
+    } while (-1 < iVar2);
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -1);
+  }
+  return param_1 + -1;
+}
+
+
+
+
+==================================================
+FUNCTION: IBaseCamera
+ADDRESS: 18000ba50
+==================================================
+
+
+/* protected: __cdecl IBaseCamera::IBaseCamera(void) __ptr64 */
+
+IBaseCamera * __thiscall IBaseCamera::IBaseCamera(IBaseCamera *this)
+
+{
+                    /* 0xba50  328  ??0IBaseCamera@@IEAA@XZ */
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined ***)this = &_vftable_;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: ~IBaseCamera
+ADDRESS: 18000ba70
+==================================================
+
+
+/* protected: virtual __cdecl IBaseCamera::~IBaseCamera(void) __ptr64 */
+
+void __thiscall IBaseCamera::~IBaseCamera(IBaseCamera *this)
+
+{
+                    /* 0xba70  668  ??1IBaseCamera@@MEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IBaseCamera
+ADDRESS: 18000ba80
+==================================================
+
+
+/* public: __cdecl IBaseCamera::IBaseCamera(class IBaseCamera const & __ptr64) __ptr64 */
+
+IBaseCamera * __thiscall IBaseCamera::IBaseCamera(IBaseCamera *this,IBaseCamera *param_1)
+
+{
+                    /* 0xba80  329  ??0IBaseCamera@@QEAA@AEBV0@@Z */
+  *(undefined ***)this = &_vftable_;
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: operator=
+ADDRESS: 18000baa0
+==================================================
+
+
+/* public: class IBaseCamera & __ptr64 __cdecl IBaseCamera::operator=(class IBaseCamera const &
+   __ptr64) __ptr64 */
+
+IBaseCamera * __thiscall IBaseCamera::operator=(IBaseCamera *this,IBaseCamera *param_1)
+
+{
+                    /* 0xbaa0  908  ??4IBaseCamera@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  911  ??4IControlObject@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  913  ??4IGame@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  914  ??4IGroupingObject@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  916  ??4ILevel@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  917  ??4ILightObject@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  918  ??4ILodObject@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  921  ??4IMarkerObject@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  923  ??4IMovie@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  924  ??4IMovieFunctionObject@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  961  ??4IReportingTool@@QEAAAEAV0@AEBV0@@Z
+                       0xbaa0  963  ??4ISelectionObject@@QEAAAEAV0@AEBV0@@Z */
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000bab0
+ADDRESS: 18000bab0
+==================================================
+
+
+undefined8 * FUN_18000bab0(undefined8 *param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  undefined8 *puVar2;
+  
+  if ((param_2 & 2) == 0) {
+    *param_1 = &IBaseCamera::_vftable_;
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar1 = *(int *)(param_1 + -1);
+  puVar2 = param_1 + (longlong)iVar1 * 2;
+  while (iVar1 = iVar1 + -1, -1 < iVar1) {
+    puVar2 = puVar2 + -2;
+    *puVar2 = &IBaseCamera::_vftable_;
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -1);
+  }
+  return param_1 + -1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetIconsMgr
+ADDRESS: 18000bb30
+==================================================
+
+
+/* public: static class IIconsMgr * __ptr64 __cdecl CIcons::GetIconsMgr(void) */
+
+IIconsMgr * __cdecl CIcons::GetIconsMgr(void)
+
+{
+                    /* 0xbb30  2852  ?GetIconsMgr@CIcons@@SAPEAVIIconsMgr@@XZ */
+  return s_IconsMgr;
+}
+
+
+
+
+==================================================
+FUNCTION: CIcons
+ADDRESS: 18000bb40
+==================================================
+
+
+/* public: __cdecl CIcons::CIcons(class CIcons const & __ptr64) __ptr64 */
+
+CIcons * __thiscall CIcons::CIcons(CIcons *this,CIcons *param_1)
+
+{
+                    /* 0xbb40  152  ??0CIcons@@QEAA@AEBV0@@Z */
+  *(undefined ***)this = &_vftable_;
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: operator=
+ADDRESS: 18000bb70
+==================================================
+
+
+/* public: class CIcons & __ptr64 __cdecl CIcons::operator=(class CIcons const & __ptr64) __ptr64 */
+
+CIcons * __thiscall CIcons::operator=(CIcons *this,CIcons *param_1)
+
+{
+                    /* 0xbb70  824  ??4CIcons@@QEAAAEAV0@AEBV0@@Z */
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000bba0
+ADDRESS: 18000bba0
+==================================================
+
+
+CIcons * FUN_18000bba0(CIcons *param_1,uint param_2)
+
+{
+  int iVar1;
+  CIcons *this;
+  
+  if ((param_2 & 2) == 0) {
+    CIcons::~CIcons(param_1);
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar1 = *(int *)(param_1 + -8);
+  this = param_1 + (longlong)iVar1 * 0x28;
+  while (iVar1 = iVar1 + -1, -1 < iVar1) {
+    this = this + -0x28;
+    CIcons::~CIcons(this);
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -8);
+  }
+  return param_1 + -8;
+}
+
+
+
+
+==================================================
+FUNCTION: GetProcessMtxChangedHandlerOnFrameEditor
+ADDRESS: 18000bc30
+==================================================
+
+
+/* public: static bool __cdecl CLevel::GetProcessMtxChangedHandlerOnFrameEditor(void) */
+
+bool __cdecl CLevel::GetProcessMtxChangedHandlerOnFrameEditor(void)
+
+{
+                    /* 0xbc30  3207  ?GetProcessMtxChangedHandlerOnFrameEditor@CLevel@@SA_NXZ */
+  return (bool)DAT_180a51f20;
+}
+
+
+
+
+==================================================
+FUNCTION: SetProcessMtxChangedHandlerOnFrameEditor
+ADDRESS: 18000bc40
+==================================================
+
+
+/* public: static void __cdecl CLevel::SetProcessMtxChangedHandlerOnFrameEditor(bool) */
+
+void __cdecl CLevel::SetProcessMtxChangedHandlerOnFrameEditor(bool param_1)
+
+{
+                    /* 0xbc40  5543  ?SetProcessMtxChangedHandlerOnFrameEditor@CLevel@@SAX_N@Z */
+  DAT_180a51f20 = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IReportingTool
+ADDRESS: 18000bc50
+==================================================
+
+
+/* protected: __cdecl IReportingTool::IReportingTool(void) __ptr64 */
+
+IReportingTool * __thiscall IReportingTool::IReportingTool(IReportingTool *this)
+
+{
+                    /* 0xbc50  416  ??0IReportingTool@@IEAA@XZ */
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined ***)this = &_vftable_;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: ~IReportingTool
+ADDRESS: 18000bc70
+==================================================
+
+
+/* protected: virtual __cdecl IReportingTool::~IReportingTool(void) __ptr64 */
+
+void __thiscall IReportingTool::~IReportingTool(IReportingTool *this)
+
+{
+                    /* 0xbc70  713  ??1IReportingTool@@MEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetExeFileName
+ADDRESS: 18000bc80
+==================================================
+
+
+/* protected: static char const * __ptr64 __cdecl IReportingTool::GetExeFileName(void) */
+
+char * __cdecl IReportingTool::GetExeFileName(void)
+
+{
+                    /* 0xbc80  2719  ?GetExeFileName@IReportingTool@@KAPEBDXZ */
+  return "ReportingTool.exe";
+}
+
+
+
+
+==================================================
+FUNCTION: IReportingTool
+ADDRESS: 18000bc90
+==================================================
+
+
+/* public: __cdecl IReportingTool::IReportingTool(class IReportingTool const & __ptr64) __ptr64 */
+
+IReportingTool * __thiscall
+IReportingTool::IReportingTool(IReportingTool *this,IReportingTool *param_1)
+
+{
+                    /* 0xbc90  417  ??0IReportingTool@@QEAA@AEBV0@@Z */
+  *(undefined ***)this = &_vftable_;
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000bcb0
+ADDRESS: 18000bcb0
+==================================================
+
+
+undefined8 * FUN_18000bcb0(undefined8 *param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  undefined8 *puVar2;
+  
+  if ((param_2 & 2) == 0) {
+    *param_1 = &IReportingTool::_vftable_;
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar1 = *(int *)(param_1 + -1);
+  puVar2 = param_1 + (longlong)iVar1 * 2;
+  while (iVar1 = iVar1 + -1, -1 < iVar1) {
+    puVar2 = puVar2 + -2;
+    *puVar2 = &IReportingTool::_vftable_;
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -1);
+  }
+  return param_1 + -1;
+}
+
+
+
+
+==================================================
+FUNCTION: ~SChromeSyncConnectionParams
+ADDRESS: 18000bd30
+==================================================
+
+
+/* public: __cdecl SChromeSyncConnectionParams::~SChromeSyncConnectionParams(void) __ptr64 */
+
+void __thiscall
+SChromeSyncConnectionParams::~SChromeSyncConnectionParams(SChromeSyncConnectionParams *this)
+
+{
+                    /* 0xbd30  745  ??1SChromeSyncConnectionParams@@QEAA@XZ */
+  free(*(void **)(this + 0x10));
+  *(undefined8 *)(this + 0x10) = 0;
+  free(*(void **)this);
+  *(undefined8 *)this = 0;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SChromeSyncConnectionParams
+ADDRESS: 18000bd70
+==================================================
+
+
+/* public: __cdecl SChromeSyncConnectionParams::SChromeSyncConnectionParams(struct
+   SChromeSyncConnectionParams const & __ptr64) __ptr64 */
+
+SChromeSyncConnectionParams * __thiscall
+SChromeSyncConnectionParams::SChromeSyncConnectionParams
+          (SChromeSyncConnectionParams *this,SChromeSyncConnectionParams *param_1)
+
+{
+                    /* 0xbd70  493  ??0SChromeSyncConnectionParams@@QEAA@AEBU0@@Z */
+  FUN_180001b80();
+  FUN_180001b80(this + 0x10,param_1 + 0x10);
+  *(undefined4 *)(this + 0x20) = *(undefined4 *)(param_1 + 0x20);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: operator=
+ADDRESS: 18000bdb0
+==================================================
+
+
+/* public: struct SChromeSyncConnectionParams & __ptr64 __cdecl
+   SChromeSyncConnectionParams::operator=(struct SChromeSyncConnectionParams const & __ptr64)
+   __ptr64 */
+
+SChromeSyncConnectionParams * __thiscall
+SChromeSyncConnectionParams::operator=
+          (SChromeSyncConnectionParams *this,SChromeSyncConnectionParams *param_1)
+
+{
+                    /* 0xbdb0  1001  ??4SChromeSyncConnectionParams@@QEAAAEAU0@AEBU0@@Z */
+  FUN_180001ad0();
+  FUN_180001ad0(this + 0x10,param_1 + 0x10);
+  *(undefined4 *)(this + 0x20) = *(undefined4 *)(param_1 + 0x20);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: IsEnable
+ADDRESS: 18000bdf0
+==================================================
+
+
+/* public: virtual bool __cdecl IChromeSync::IsEnable(void) __ptr64 */
+
+bool __thiscall IChromeSync::IsEnable(IChromeSync *this)
+
+{
+                    /* 0xbdf0  3718  ?IsEnable@IChromeSync@@UEAA_NXZ */
+  return (bool)this[0x38];
+}
+
+
+
+
+==================================================
+FUNCTION: IsActive
+ADDRESS: 18000be00
+==================================================
+
+
+/* public: virtual bool __cdecl IChromeSync::IsActive(void) __ptr64 */
+
+bool __thiscall IChromeSync::IsActive(IChromeSync *this)
+
+{
+                    /* 0xbe00  3664  ?IsActive@IChromeSync@@UEAA_NXZ */
+  return (bool)this[0x39];
+}
+
+
+
+
+==================================================
+FUNCTION: GetConnectionParams
+ADDRESS: 18000be10
+==================================================
+
+
+/* public: struct SChromeSyncConnectionParams & __ptr64 __cdecl
+   IChromeSync::GetConnectionParams(void) __ptr64 */
+
+SChromeSyncConnectionParams * __thiscall IChromeSync::GetConnectionParams(IChromeSync *this)
+
+{
+                    /* 0xbe10  2572
+                       ?GetConnectionParams@IChromeSync@@QEAAAEAUSChromeSyncConnectionParams@@XZ */
+  return (SChromeSyncConnectionParams *)(this + 0x40);
+}
+
+
+
+
+==================================================
+FUNCTION: IChromeSync
+ADDRESS: 18000be20
+==================================================
+
+
+/* public: __cdecl IChromeSync::IChromeSync(class IChromeSync const & __ptr64) __ptr64 */
+
+IChromeSync * __thiscall IChromeSync::IChromeSync(IChromeSync *this,IChromeSync *param_1)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  void *pvVar3;
+  undefined8 *puVar4;
+  longlong lVar5;
+  uint uVar6;
+  
+                    /* 0xbe20  333  ??0IChromeSync@@QEAA@AEBV0@@Z */
+  *(undefined ***)this = &_vftable_;
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
+  *(undefined8 *)(this + 0x28) = *(undefined8 *)(param_1 + 0x28);
+  *(undefined8 *)(this + 0x30) = *(undefined8 *)(param_1 + 0x30);
+  this[0x38] = param_1[0x38];
+  this[0x39] = param_1[0x39];
+  FUN_180001b80();
+  FUN_180001b80(this + 0x50,param_1 + 0x50);
+  *(undefined4 *)(this + 0x60) = *(undefined4 *)(param_1 + 0x60);
+  FUN_18066f100(this + 0x68,param_1 + 0x68);
+  FUN_18066f100(this + 0x80,param_1 + 0x80);
+  uVar1 = *(undefined4 *)(param_1 + 0xa8);
+  uVar6 = 0;
+  *(undefined8 *)(this + 0x98) = 0;
+  *(undefined8 *)(this + 0xa0) = 0;
+  *(undefined4 *)(this + 0xa8) = uVar1;
+  iVar2 = *(int *)(param_1 + 0xa0);
+  if (iVar2 != 0) {
+    *(int *)(this + 0xa4) = iVar2;
+    pvVar3 = realloc((void *)0x0,(ulonglong)(uint)(iVar2 << 3));
+    *(void **)(this + 0x98) = pvVar3;
+  }
+  puVar4 = *(undefined8 **)(this + 0x98);
+  if (*(int *)(param_1 + 0xa0) != 0) {
+    lVar5 = *(longlong *)(param_1 + 0x98) - (longlong)puVar4;
+    do {
+      if (puVar4 != (undefined8 *)0x0) {
+        *puVar4 = *(undefined8 *)(lVar5 + (longlong)puVar4);
+      }
+      uVar6 = uVar6 + 1;
+      puVar4 = puVar4 + 1;
+    } while (uVar6 < *(uint *)(param_1 + 0xa0));
+  }
+  *(undefined4 *)(this + 0xa0) = *(undefined4 *)(param_1 + 0xa0);
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: operator=
+ADDRESS: 18000bf60
+==================================================
+
+
+/* public: class IChromeSync & __ptr64 __cdecl IChromeSync::operator=(class IChromeSync const &
+   __ptr64) __ptr64 */
+
+IChromeSync * __thiscall IChromeSync::operator=(IChromeSync *this,IChromeSync *param_1)
+
+{
+  IChromeSync *pIVar1;
+  uint uVar2;
+  void *pvVar3;
+  undefined8 *puVar4;
+  longlong lVar5;
+  uint uVar6;
+  
+                    /* 0xbf60  910  ??4IChromeSync@@QEAAAEAV0@AEBV0@@Z */
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
+  *(undefined8 *)(this + 0x28) = *(undefined8 *)(param_1 + 0x28);
+  *(undefined8 *)(this + 0x30) = *(undefined8 *)(param_1 + 0x30);
+  this[0x38] = param_1[0x38];
+  this[0x39] = param_1[0x39];
+  FUN_180001ad0();
+  FUN_180001ad0(this + 0x50,param_1 + 0x50);
+  *(undefined4 *)(this + 0x60) = *(undefined4 *)(param_1 + 0x60);
+  FUN_18000c760(this + 0x68,param_1 + 0x68);
+  FUN_18000c760(this + 0x80,param_1 + 0x80);
+  pIVar1 = this + 0x98;
+  if (pIVar1 != param_1 + 0x98) {
+    uVar6 = 0;
+    *(undefined4 *)(this + 0xa0) = 0;
+    uVar2 = *(uint *)(param_1 + 0xa0);
+    if (*(uint *)(this + 0xa4) < uVar2) {
+      *(uint *)(this + 0xa4) = uVar2;
+      pvVar3 = realloc(*(void **)pIVar1,(ulonglong)(uVar2 << 3));
+      *(void **)pIVar1 = pvVar3;
+    }
+    puVar4 = *(undefined8 **)pIVar1;
+    if (*(int *)(param_1 + 0xa0) != 0) {
+      lVar5 = *(longlong *)(param_1 + 0x98) - (longlong)puVar4;
+      do {
+        if (puVar4 != (undefined8 *)0x0) {
+          *puVar4 = *(undefined8 *)(lVar5 + (longlong)puVar4);
+        }
+        uVar6 = uVar6 + 1;
+        puVar4 = puVar4 + 1;
+      } while (uVar6 < *(uint *)(param_1 + 0xa0));
+    }
+    *(undefined4 *)(this + 0xa0) = *(undefined4 *)(param_1 + 0xa0);
+  }
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000c080
+ADDRESS: 18000c080
+==================================================
+
+
+IChromeSync * FUN_18000c080(IChromeSync *param_1,uint param_2)
+
+{
+  IChromeSync *pIVar1;
+  int iVar2;
+  
+  if ((param_2 & 2) == 0) {
+    IChromeSync::~IChromeSync(param_1);
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar2 = *(int *)(param_1 + -8) + -1;
+  if (-1 < iVar2) {
+    pIVar1 = param_1 + (longlong)*(int *)(param_1 + -8) * 0xb0 + 0x88;
+    do {
+      *(undefined ***)(pIVar1 + -0x138) = &IChromeSync::_vftable_;
+      DeleteCriticalSection((LPCRITICAL_SECTION)(pIVar1 + -0x128));
+      *(undefined4 *)(pIVar1 + -0x98) = 0;
+      free(*(void **)(pIVar1 + -0xa0));
+      *(undefined4 *)(pIVar1 + -0xb0) = 0;
+      free(*(void **)(pIVar1 + -0xb8));
+      *(undefined4 *)(pIVar1 + -200) = 0;
+      free(*(void **)(pIVar1 + -0xd0));
+      free(*(void **)(pIVar1 + -0xe8));
+      *(undefined8 *)(pIVar1 + -0xe8) = 0;
+      free(*(void **)(pIVar1 + -0xf8));
+      iVar2 = iVar2 + -1;
+      *(undefined8 *)(pIVar1 + -0xf8) = 0;
+      pIVar1 = pIVar1 + -0xb0;
+    } while (-1 < iVar2);
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -8);
+  }
+  return param_1 + -8;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000c190
+ADDRESS: 18000c190
+==================================================
+
+
+/* WARNING: Removing unreachable block (ram,0x00018000c1c3) */
+
+void FUN_18000c190(longlong *param_1,char *param_2)
+
+{
+  char cVar1;
+  int iVar2;
+  longlong lVar3;
+  char *pcVar4;
+  
+  if (param_2 != (char *)0x0) {
+    lVar3 = -1;
+    pcVar4 = param_2;
+    do {
+      if (lVar3 == 0) break;
+      lVar3 = lVar3 + -1;
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    iVar2 = ~(uint)lVar3 - 1;
+    if (iVar2 != 0) {
+      FUN_180012600(param_1,iVar2 + (int)param_1[1]);
+      memcpy((void *)((ulonglong)*(uint *)(param_1 + 1) + *param_1),param_2,(ulonglong)~(uint)lVar3)
+      ;
+      *(int *)(param_1 + 1) = (int)param_1[1] + iVar2;
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18000c200
+ADDRESS: 18000c200
+==================================================
+
+
+undefined8 * FUN_18000c200(undefined8 *param_1,undefined8 *param_2)
+
+{
+  undefined8 *puVar1;
+  void *pvVar2;
+  
+  if (param_2 != param_1) {
+    FUN_1800126c0();
+    for (param_2 = (undefined8 *)*param_2; param_2 != (undefined8 *)0x0;
+        param_2 = (undefined8 *)*param_2) {
+      pvVar2 = malloc(0x20);
+      if (pvVar2 != (void *)0x0) {
+        FUN_180001b80(pvVar2,param_2 + -2);
+      }
+      puVar1 = (undefined8 *)((longlong)pvVar2 + 0x10);
+      *(undefined8 *)((longlong)pvVar2 + 0x18) = param_1[1];
+      *puVar1 = 0;
+      if ((undefined8 *)param_1[1] == (undefined8 *)0x0) {
+        *param_1 = puVar1;
+      }
+      else {
+        *(undefined8 *)param_1[1] = puVar1;
+      }
+      *(int *)(param_1 + 2) = *(int *)(param_1 + 2) + 1;
+      param_1[1] = puVar1;
+    }
+  }
+  return param_1;
+}
+
+
+

@@ -1,0 +1,3310 @@
+
+==================================================
+FUNCTION: FUN_18012eef0
+ADDRESS: 18012eef0
+==================================================
+
+
+void FUN_18012eef0(longlong *param_1,undefined8 *param_2)
+
+{
+  uint uVar1;
+  void *pvVar2;
+  byte bVar3;
+  uint uVar4;
+  undefined8 *puVar5;
+  
+  uVar4 = (int)param_1[1] + 1;
+  if (*(uint *)((longlong)param_1 + 0xc) < uVar4) {
+    uVar1 = (*(uint *)((longlong)param_1 + 0xc) * 10 >> 3) + 0x10 & 0xfffffff0;
+    if (uVar1 < uVar4) {
+      uVar1 = uVar4;
+    }
+    *(uint *)((longlong)param_1 + 0xc) = uVar1;
+    pvVar2 = realloc((void *)*param_1,(ulonglong)(uVar1 << 5));
+    *param_1 = (longlong)pvVar2;
+  }
+  puVar5 = (undefined8 *)((ulonglong)*(uint *)(param_1 + 1) * 0x20 + *param_1);
+  if (puVar5 != (undefined8 *)0x0) {
+    *puVar5 = *param_2;
+    *(undefined4 *)(puVar5 + 1) = *(undefined4 *)(param_2 + 1);
+    *(byte *)((longlong)puVar5 + 0xc) =
+         *(byte *)((longlong)puVar5 + 0xc) ^
+         (*(byte *)((longlong)puVar5 + 0xc) ^ *(byte *)((longlong)param_2 + 0xc)) & 1;
+    bVar3 = (*(byte *)((longlong)puVar5 + 0xc) ^ *(byte *)((longlong)param_2 + 0xc)) & 2 ^
+            *(byte *)((longlong)puVar5 + 0xc);
+    *(byte *)((longlong)puVar5 + 0xc) = bVar3;
+    bVar3 = (bVar3 ^ *(byte *)((longlong)param_2 + 0xc)) & 4 ^ bVar3;
+    *(byte *)((longlong)puVar5 + 0xc) = bVar3;
+    bVar3 = (bVar3 ^ *(byte *)((longlong)param_2 + 0xc)) & 8 ^ bVar3;
+    *(byte *)((longlong)puVar5 + 0xc) = bVar3;
+    *(byte *)((longlong)puVar5 + 0xc) = (bVar3 ^ *(byte *)((longlong)param_2 + 0xc)) & 0x10 ^ bVar3;
+    *(undefined4 *)(puVar5 + 2) = *(undefined4 *)(param_2 + 2);
+    *(undefined4 *)((longlong)puVar5 + 0x14) = *(undefined4 *)((longlong)param_2 + 0x14);
+    *(undefined4 *)(puVar5 + 3) = *(undefined4 *)(param_2 + 3);
+  }
+  *(int *)(param_1 + 1) = (int)param_1[1] + 1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012efc0
+ADDRESS: 18012efc0
+==================================================
+
+
+longlong * FUN_18012efc0(longlong param_1)
+
+{
+  char *pcVar1;
+  longlong lVar2;
+  longlong *plVar3;
+  longlong lVar4;
+  
+  pcVar1 = *(char **)(param_1 + 0x18);
+  *(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + 1;
+  if (*pcVar1 == '\0') {
+    InitializeCriticalSection((LPCRITICAL_SECTION)(pcVar1 + 8));
+    *pcVar1 = '\x01';
+  }
+  EnterCriticalSection((LPCRITICAL_SECTION)(pcVar1 + 8));
+  lVar2 = *(longlong *)(*(longlong *)(param_1 + 0x18) + 0x30);
+  if (*(longlong *)(lVar2 + 8) == 0) {
+    FUN_18012f1b0(lVar2);
+  }
+  plVar3 = *(longlong **)(lVar2 + 8);
+  lVar4 = plVar3[1];
+  *(int *)(lVar2 + 0x10) = *(int *)(lVar2 + 0x10) + 1;
+  *(longlong *)(lVar2 + 8) = lVar4;
+  *plVar3 = lVar2;
+  pcVar1 = *(char **)(param_1 + 0x18);
+  if (*pcVar1 == '\0') {
+    InitializeCriticalSection((LPCRITICAL_SECTION)(pcVar1 + 8));
+    *pcVar1 = '\x01';
+  }
+  LeaveCriticalSection((LPCRITICAL_SECTION)(pcVar1 + 8));
+  return plVar3 + 1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012f060
+ADDRESS: 18012f060
+==================================================
+
+
+void FUN_18012f060(longlong *param_1)
+
+{
+  int iVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
+  iVar1 = (int)param_1[2];
+  while (iVar1 != 0) {
+    lVar2 = param_1[1];
+    free(*(void **)(lVar2 + -0x10));
+    *(undefined8 *)(lVar2 + -0x10) = 0;
+    lVar3 = param_1[1];
+    if (*param_1 == lVar3) {
+      *param_1 = 0;
+      param_1[1] = 0;
+    }
+    else {
+      **(undefined8 **)(lVar3 + 8) = 0;
+      param_1[1] = *(longlong *)(lVar3 + 8);
+    }
+    *(int *)(param_1 + 2) = (int)param_1[2] + -1;
+    free((void *)(lVar2 + -0x18));
+    iVar1 = (int)param_1[2];
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012f0e0
+ADDRESS: 18012f0e0
+==================================================
+
+
+void FUN_18012f0e0(undefined8 *param_1,undefined8 *param_2)
+
+{
+  undefined8 *puVar1;
+  
+  FUN_18012f140(param_2);
+  puVar1 = param_1;
+  while( true ) {
+    if (puVar1 == (undefined8 *)0x0) {
+      if (param_1[1] != 0) {
+        param_2[3] = param_1[1];
+        *(undefined8 **)(param_1[1] + 0x10) = param_2;
+      }
+      param_1[1] = param_2;
+      *param_2 = param_1;
+      return;
+    }
+    if (puVar1 == param_2) break;
+    puVar1 = (undefined8 *)*puVar1;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012f140
+ADDRESS: 18012f140
+==================================================
+
+
+void FUN_18012f140(longlong *param_1)
+
+{
+  longlong lVar1;
+  
+  lVar1 = *param_1;
+  if (lVar1 != 0) {
+    if (param_1[2] == 0) {
+      if (param_1[3] != 0) {
+        *(longlong *)(lVar1 + 8) = param_1[3];
+        *(undefined8 *)(param_1[3] + 0x10) = 0;
+        *param_1 = 0;
+        param_1[2] = 0;
+        param_1[3] = 0;
+        return;
+      }
+      *(undefined8 *)(lVar1 + 8) = 0;
+    }
+    else {
+      *(longlong *)(param_1[2] + 0x18) = param_1[3];
+      if (param_1[3] != 0) {
+        *(longlong *)(param_1[3] + 0x10) = param_1[2];
+        *param_1 = 0;
+        param_1[2] = 0;
+        param_1[3] = 0;
+        return;
+      }
+    }
+    *param_1 = 0;
+    param_1[2] = 0;
+    param_1[3] = 0;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012f1b0
+ADDRESS: 18012f1b0
+==================================================
+
+
+void FUN_18012f1b0(longlong *param_1)
+
+{
+  int iVar1;
+  void *pvVar2;
+  undefined8 *puVar3;
+  longlong lVar4;
+  longlong lVar5;
+  
+  pvVar2 = malloc(0xc90);
+  if (pvVar2 != (void *)0x0) {
+    iVar1 = 1;
+    lVar5 = 99;
+    puVar3 = (undefined8 *)((longlong)pvVar2 + 8);
+    do {
+      lVar4 = (longlong)iVar1;
+      iVar1 = iVar1 + 1;
+      lVar5 = lVar5 + -1;
+      *puVar3 = (void *)(lVar4 * 0x20 + (longlong)pvVar2);
+      puVar3 = puVar3 + 4;
+    } while (lVar5 != 0);
+    *(undefined8 *)((longlong)pvVar2 + 0xc68) = 0;
+    *(undefined8 *)((longlong)pvVar2 + 0xc88) = 0;
+    *(undefined8 *)((longlong)pvVar2 + 0xc80) = 0;
+  }
+  *(undefined8 *)((longlong)pvVar2 + 0xc88) = 0;
+  *(longlong *)((longlong)pvVar2 + 0xc80) = *param_1;
+  if (*param_1 != 0) {
+    *(void **)(*param_1 + 0xc88) = pvVar2;
+  }
+  param_1[1] = (longlong)pvVar2;
+  *param_1 = (longlong)pvVar2;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012f280
+ADDRESS: 18012f280
+==================================================
+
+
+void FUN_18012f280(float *param_1,float *param_2,float *param_3)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  uint uVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  float fVar18;
+  float fVar19;
+  
+  uVar7 = DAT_1808dac40;
+  fVar12 = param_1[5];
+  fVar19 = param_1[9];
+  fVar1 = param_1[6];
+  fVar2 = param_1[10];
+  fVar15 = (param_3[3] + *param_3) * DAT_18080ecc4;
+  fVar13 = (param_3[4] + param_3[1]) * DAT_18080ecc4;
+  fVar14 = (param_3[5] + param_3[2]) * DAT_18080ecc4;
+  fVar3 = param_1[4];
+  fVar4 = param_1[8];
+  fVar8 = param_3[3] - fVar15;
+  fVar10 = param_3[5] - fVar14;
+  fVar9 = param_3[4] - fVar13;
+  fVar5 = param_1[7];
+  fVar6 = param_1[0xb];
+  fVar16 = (float)((uint)fVar12 & DAT_1808dac40);
+  fVar17 = param_1[1] * fVar13 + *param_1 * fVar15 + param_1[2] * fVar14 + param_1[3];
+  fVar18 = (float)((uint)*param_1 & DAT_1808dac40) * fVar8 +
+           (float)((uint)param_1[1] & DAT_1808dac40) * fVar9 +
+           (float)((uint)param_1[2] & DAT_1808dac40) * fVar10;
+  fVar11 = (float)((uint)fVar3 & DAT_1808dac40);
+  param_2[3] = fVar17;
+  param_2[4] = fVar12 * fVar13 + fVar3 * fVar15 + fVar1 * fVar14 + fVar5;
+  param_2[5] = fVar19 * fVar13 + fVar4 * fVar15 + fVar2 * fVar14 + fVar6;
+  *param_2 = fVar17;
+  param_2[1] = param_2[4];
+  param_2[2] = param_2[5];
+  *param_2 = fVar17 - fVar18;
+  fVar12 = fVar11 * fVar8 + fVar16 * fVar9 + (float)((uint)fVar1 & uVar7) * fVar10;
+  fVar19 = (float)((uint)fVar4 & uVar7) * fVar8 + (float)((uint)fVar19 & uVar7) * fVar9 +
+           (float)((uint)fVar2 & uVar7) * fVar10;
+  param_2[1] = param_2[1] - fVar12;
+  param_2[2] = param_2[2] - fVar19;
+  param_2[3] = fVar18 + param_2[3];
+  param_2[5] = fVar19 + param_2[5];
+  param_2[4] = fVar12 + param_2[4];
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012f510
+ADDRESS: 18012f510
+==================================================
+
+
+void FUN_18012f510(undefined4 *param_1,undefined8 param_2)
+
+{
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  undefined4 local_20;
+  undefined4 local_1c;
+  undefined4 local_18;
+  undefined4 local_14;
+  undefined4 local_10;
+  undefined4 local_c;
+  
+  local_38 = *param_1;
+  local_34 = param_1[1];
+  local_30 = param_1[2];
+  local_2c = param_1[3];
+  local_28 = param_1[4];
+  local_24 = param_1[5];
+  local_20 = param_1[6];
+  local_1c = param_1[7];
+  local_18 = param_1[8];
+  local_14 = param_1[9];
+  local_10 = param_1[10];
+  local_c = param_1[0xb];
+  FUN_180657fb0(local_10,&local_38,param_2);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012f5a0
+ADDRESS: 18012f5a0
+==================================================
+
+
+void FUN_18012f5a0(float *param_1)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  
+  fVar1 = param_1[1];
+  fVar2 = *param_1;
+  fVar3 = param_1[2];
+  fVar4 = param_1[3];
+  fVar5 = SQRT(fVar2 * fVar2 + fVar1 * fVar1 + fVar3 * fVar3 + fVar4 * fVar4);
+  if (DAT_18087bb20 < fVar5) {
+    fVar5 = DAT_18080efec / fVar5;
+    *param_1 = fVar2 * fVar5;
+    param_1[1] = fVar1 * fVar5;
+    param_1[2] = fVar3 * fVar5;
+    param_1[3] = fVar4 * fVar5;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: to_string
+ADDRESS: 18012f630
+==================================================
+
+
+/* char const * __ptr64 __cdecl COFlags::to_string(enum COFlags::TYPE) */
+
+char * __cdecl COFlags::to_string(TYPE param_1)
+
+{
+  char *pcVar1;
+  
+                    /* 0x12f630  6468  ?to_string@COFlags@@YAPEBDW4TYPE@1@@Z */
+  if (param_1 == 0) {
+    return "NO_FLAGS";
+  }
+  if (param_1 == 1) {
+    return "OCCLUDER";
+  }
+  if (param_1 == 2) {
+    return "MODEL_OBJECT";
+  }
+  if (param_1 == 4) {
+    return "NO_ANIMATION";
+  }
+  if (param_1 == 8) {
+    return "RAYTRACE_COLLISION";
+  }
+  if (param_1 == 0x10) {
+    return "CREATE_DEFAULT_ANIM_SLOT";
+  }
+  if (param_1 == 0x20) {
+    return "PHYSICS_COLLISION";
+  }
+  if (param_1 == 0x40) {
+    return "GRID_RENDERABLE";
+  }
+  if (param_1 == 0x80) {
+    return "IGNORE_OCCLUDERS";
+  }
+  if (param_1 == 0x100) {
+    return "RENDERABLE";
+  }
+  if (param_1 == 0x200) {
+    return "TERRAIN_OBJECT";
+  }
+  if (param_1 == 0x400) {
+    return "SEEDABLE";
+  }
+  if (param_1 == 0x1000) {
+    return "NO_SEED";
+  }
+  if (param_1 == 0x800) {
+    return "SOUND_OCCLUDER";
+  }
+  if (param_1 == 0x2000) {
+    return "FXPARTICLE_COLLISION";
+  }
+  if (param_1 == 0x8000) {
+    return "CAST_SHADOWS0";
+  }
+  if (param_1 == 0x10000) {
+    return "CAST_SHADOWS1";
+  }
+  if (param_1 == 0x20000) {
+    return "CAST_SHADOWS2";
+  }
+  if (param_1 == 0x40000) {
+    return "CAST_SHADOWS_SPOT";
+  }
+  if (param_1 == 0x80000) {
+    return "CAST_SHADOWS3";
+  }
+  if (param_1 == 0x100000) {
+    return "NOT_STATIC";
+  }
+  if (param_1 == 0x200000) {
+    return "HORIZON";
+  }
+  if (param_1 == 0x400000) {
+    return "NO_CULL_BY_SIZE";
+  }
+  if (param_1 == 0x800000) {
+    return "NAVMESH_TRANSPARENT";
+  }
+  if (param_1 == 0x2000000) {
+    return "NAVMESH_CONNECT";
+  }
+  if (param_1 == 0x4000) {
+    return "NAVMESH_IMPASSABLE";
+  }
+  if (param_1 == 0x1000000) {
+    return "NAVMESH_ROAD";
+  }
+  if (param_1 == 0x8000000) {
+    return "NAVMESH_HARD_TO_PASS";
+  }
+  if (param_1 == 0x4000000) {
+    return "IS_REFERENCED";
+  }
+  if (param_1 == 0x10000000) {
+    return "MOVIE_OBJECT";
+  }
+  if (param_1 == 0x20000000) {
+    return "FXTRACE_LINKED";
+  }
+  if (param_1 == 0x40000000) {
+    return "GETS_FXTRACE";
+  }
+  pcVar1 = "WATER_CURRENT";
+  if (param_1 != 0x80000000) {
+    pcVar1 = "ERROR";
+  }
+  return pcVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: from_string
+ADDRESS: 18012f830
+==================================================
+
+
+/* enum COFlags::TYPE __cdecl COFlags::from_string(char const * __ptr64) */
+
+TYPE __cdecl COFlags::from_string(char *param_1)
+
+{
+  int iVar1;
+  TYPE TVar2;
+  
+                    /* 0x12f830  6304  ?from_string@COFlags@@YA?AW4TYPE@1@PEBD@Z */
+  if (param_1 != (char *)0x0) {
+    iVar1 = _stricmp(param_1,"NO_FLAGS");
+    if (iVar1 != 0) {
+      iVar1 = _stricmp(param_1,"OCCLUDER");
+      if (iVar1 == 0) {
+        return 1;
+      }
+      iVar1 = _stricmp(param_1,"MODEL_OBJECT");
+      if (iVar1 == 0) {
+        return 2;
+      }
+      iVar1 = _stricmp(param_1,"NO_ANIMATION");
+      if (iVar1 == 0) {
+        return 4;
+      }
+      iVar1 = _stricmp(param_1,"RAYTRACE_COLLISION");
+      if (iVar1 == 0) {
+        return 8;
+      }
+      iVar1 = _stricmp(param_1,"CREATE_DEFAULT_ANIM_SLOT");
+      if (iVar1 == 0) {
+        return 0x10;
+      }
+      iVar1 = _stricmp(param_1,"PHYSICS_COLLISION");
+      if (iVar1 == 0) {
+        return 0x20;
+      }
+      iVar1 = _stricmp(param_1,"GRID_RENDERABLE");
+      if (iVar1 == 0) {
+        return 0x40;
+      }
+      iVar1 = _stricmp(param_1,"IGNORE_OCCLUDERS");
+      if (iVar1 == 0) {
+        return 0x80;
+      }
+      iVar1 = _stricmp(param_1,"RENDERABLE");
+      if (iVar1 == 0) {
+        return 0x100;
+      }
+      iVar1 = _stricmp(param_1,"TERRAIN_OBJECT");
+      if (iVar1 == 0) {
+        return 0x200;
+      }
+      iVar1 = _stricmp(param_1,"SEEDABLE");
+      if (iVar1 == 0) {
+        return 0x400;
+      }
+      iVar1 = _stricmp(param_1,"NO_SEED");
+      if (iVar1 == 0) {
+        return 0x1000;
+      }
+      iVar1 = _stricmp(param_1,"SOUND_OCCLUDER");
+      if (iVar1 == 0) {
+        return 0x800;
+      }
+      iVar1 = _stricmp(param_1,"FXPARTICLE_COLLISION");
+      if (iVar1 == 0) {
+        return 0x2000;
+      }
+      iVar1 = _stricmp(param_1,"CAST_SHADOWS0");
+      if (iVar1 == 0) {
+        return 0x8000;
+      }
+      iVar1 = _stricmp(param_1,"CAST_SHADOWS1");
+      if (iVar1 == 0) {
+        return 0x10000;
+      }
+      iVar1 = _stricmp(param_1,"CAST_SHADOWS2");
+      if (iVar1 == 0) {
+        return 0x20000;
+      }
+      iVar1 = _stricmp(param_1,"CAST_SHADOWS_SPOT");
+      if (iVar1 == 0) {
+        return 0x40000;
+      }
+      iVar1 = _stricmp(param_1,"CAST_SHADOWS3");
+      if (iVar1 == 0) {
+        return 0x80000;
+      }
+      iVar1 = _stricmp(param_1,"NOT_STATIC");
+      if (iVar1 == 0) {
+        return 0x100000;
+      }
+      iVar1 = _stricmp(param_1,"HORIZON");
+      if (iVar1 == 0) {
+        return 0x200000;
+      }
+      iVar1 = _stricmp(param_1,"NO_CULL_BY_SIZE");
+      if (iVar1 == 0) {
+        return 0x400000;
+      }
+      iVar1 = _stricmp(param_1,"NAVMESH_TRANSPARENT");
+      if (iVar1 == 0) {
+        return 0x800000;
+      }
+      iVar1 = _stricmp(param_1,"NAVMESH_CONNECT");
+      if (iVar1 == 0) {
+        return 0x2000000;
+      }
+      iVar1 = _stricmp(param_1,"NAVMESH_IMPASSABLE");
+      if (iVar1 == 0) {
+        return 0x4000;
+      }
+      iVar1 = _stricmp(param_1,"NAVMESH_ROAD");
+      if (iVar1 == 0) {
+        return 0x1000000;
+      }
+      iVar1 = _stricmp(param_1,"NAVMESH_HARD_TO_PASS");
+      if (iVar1 == 0) {
+        return 0x8000000;
+      }
+      iVar1 = _stricmp(param_1,"IS_REFERENCED");
+      if (iVar1 == 0) {
+        return 0x4000000;
+      }
+      iVar1 = _stricmp(param_1,"MOVIE_OBJECT");
+      if (iVar1 == 0) {
+        return 0x10000000;
+      }
+      iVar1 = _stricmp(param_1,"FXTRACE_LINKED");
+      if (iVar1 == 0) {
+        return 0x20000000;
+      }
+      iVar1 = _stricmp(param_1,"GETS_FXTRACE");
+      if (iVar1 == 0) {
+        return 0x40000000;
+      }
+      iVar1 = _stricmp(param_1,"WATER_CURRENT");
+      TVar2 = 0;
+      if (iVar1 == 0) {
+        TVar2 = 0x80000000;
+      }
+      return TVar2;
+    }
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+FUNCTION: ~IAreaObject
+ADDRESS: 18012fc40
+==================================================
+
+
+/* public: virtual __cdecl IAreaObject::~IAreaObject(void) __ptr64 */
+
+void __thiscall IAreaObject::~IAreaObject(IAreaObject *this)
+
+{
+                    /* 0x12fc40  667  ??1IAreaObject@@UEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IAreaObject
+ADDRESS: 18012fc50
+==================================================
+
+
+/* public: __cdecl IAreaObject::IAreaObject(class IAreaObject const & __ptr64) __ptr64 */
+
+IAreaObject * __thiscall IAreaObject::IAreaObject(IAreaObject *this,IAreaObject *param_1)
+
+{
+                    /* 0x12fc50  326  ??0IAreaObject@@QEAA@AEBV0@@Z
+                       0x12fc50  327  ??0IAreaObject@@QEAA@XZ */
+  *(undefined ***)this = &_vftable_;
+  return this;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012fc60
+ADDRESS: 18012fc60
+==================================================
+
+
+undefined8 * FUN_18012fc60(undefined8 *param_1,byte param_2)
+
+{
+  int iVar1;
+  undefined8 *puVar2;
+  
+  if ((param_2 & 2) == 0) {
+    *param_1 = &IAreaObject::_vftable_;
+    if ((param_2 & 1) != 0) {
+      operator_delete(param_1);
+    }
+    return param_1;
+  }
+  iVar1 = *(int *)(param_1 + -1);
+  puVar2 = param_1 + iVar1;
+  while (iVar1 = iVar1 + -1, -1 < iVar1) {
+    puVar2 = puVar2 + -1;
+    *puVar2 = &IAreaObject::_vftable_;
+  }
+  if ((param_2 & 1) != 0) {
+    operator_delete__(param_1 + -1);
+  }
+  return param_1 + -1;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012fce0
+ADDRESS: 18012fce0
+==================================================
+
+
+float * FUN_18012fce0(longlong param_1,float *param_2,float *param_3)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float local_48;
+  float local_44;
+  float local_40;
+  float local_38;
+  float local_34;
+  float local_30;
+  float local_28;
+  float local_24;
+  float local_20;
+  
+  FUN_180487280(*(undefined8 *)(param_1 + 0xe8),&local_48);
+  fVar1 = *param_3;
+  fVar2 = param_3[1];
+  fVar3 = param_3[2];
+  *param_2 = fVar1 * local_48 + fVar2 * local_44 + fVar3 * local_40;
+  param_2[2] = fVar1 * local_28 + fVar2 * local_24 + fVar3 * local_20;
+  param_2[1] = fVar2 * local_34 + fVar1 * local_38 + fVar3 * local_30;
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012fda0
+ADDRESS: 18012fda0
+==================================================
+
+
+float * FUN_18012fda0(longlong param_1,float *param_2,float *param_3)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float *pfVar8;
+  
+  pfVar8 = (float *)FUN_180486bf0(*(undefined8 *)(param_1 + 0xe8));
+  fVar1 = *param_3;
+  fVar2 = param_3[1];
+  fVar3 = param_3[2];
+  fVar4 = pfVar8[8];
+  *param_2 = fVar2 * pfVar8[1] + fVar1 * *pfVar8 + fVar3 * pfVar8[2];
+  fVar5 = pfVar8[4];
+  fVar6 = pfVar8[5];
+  fVar7 = pfVar8[6];
+  param_2[2] = fVar1 * fVar4 + fVar2 * pfVar8[9] + fVar3 * pfVar8[10];
+  param_2[1] = fVar1 * fVar5 + fVar2 * fVar6 + fVar3 * fVar7;
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012fe50
+ADDRESS: 18012fe50
+==================================================
+
+
+float * FUN_18012fe50(longlong param_1,float *param_2,float *param_3)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float local_48;
+  float local_44;
+  float local_40;
+  float local_3c;
+  float local_38;
+  float local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  float local_1c;
+  
+  FUN_180487280(*(undefined8 *)(param_1 + 0xe8),&local_48);
+  fVar1 = *param_3;
+  fVar2 = param_3[1];
+  fVar3 = param_3[2];
+  *param_2 = fVar1 * local_48 + fVar2 * local_44 + fVar3 * local_40 + local_3c;
+  param_2[2] = fVar1 * local_28 + fVar2 * local_24 + fVar3 * local_20 + local_1c;
+  param_2[1] = fVar1 * local_38 + fVar2 * local_34 + fVar3 * local_30 + local_2c;
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012ff20
+ADDRESS: 18012ff20
+==================================================
+
+
+float * FUN_18012ff20(longlong param_1,float *param_2,float *param_3)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float *pfVar10;
+  
+  pfVar10 = (float *)FUN_180486bf0(*(undefined8 *)(param_1 + 0xe8));
+  fVar1 = *param_3;
+  fVar2 = param_3[1];
+  fVar3 = param_3[2];
+  fVar4 = pfVar10[8];
+  fVar5 = pfVar10[4];
+  fVar6 = pfVar10[9];
+  fVar7 = pfVar10[5];
+  *param_2 = fVar2 * pfVar10[1] + fVar1 * *pfVar10 + fVar3 * pfVar10[2] + pfVar10[3];
+  fVar8 = pfVar10[6];
+  fVar9 = pfVar10[7];
+  param_2[2] = fVar1 * fVar4 + fVar2 * fVar6 + fVar3 * pfVar10[10] + pfVar10[0xb];
+  param_2[1] = fVar1 * fVar5 + fVar2 * fVar7 + fVar3 * fVar8 + fVar9;
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_18012ffe0
+ADDRESS: 18012ffe0
+==================================================
+
+
+float * FUN_18012ffe0(longlong param_1,float *param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float fVar5;
+  
+  pfVar4 = (float *)FUN_180486bf0(*(undefined8 *)(param_1 + 0xe8));
+  fVar1 = *pfVar4;
+  fVar2 = pfVar4[4];
+  fVar3 = pfVar4[8];
+  fVar5 = SQRT(fVar1 * fVar1 + fVar2 * fVar2 + fVar3 * fVar3);
+  if (DAT_18087bb20 < fVar5) {
+    fVar5 = DAT_18080efec / fVar5;
+    param_2[2] = fVar5 * fVar3;
+    *param_2 = fVar5 * fVar1;
+    param_2[1] = fVar5 * fVar2;
+    return param_2;
+  }
+  *param_2 = fVar1;
+  param_2[1] = fVar2;
+  param_2[2] = fVar3;
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180130080
+ADDRESS: 180130080
+==================================================
+
+
+float * FUN_180130080(longlong param_1,float *param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  longlong lVar4;
+  float fVar5;
+  
+  lVar4 = FUN_180486bf0(*(undefined8 *)(param_1 + 0xe8));
+  fVar1 = *(float *)(lVar4 + 4);
+  fVar2 = *(float *)(lVar4 + 0x14);
+  fVar3 = *(float *)(lVar4 + 0x24);
+  fVar5 = SQRT(fVar1 * fVar1 + fVar2 * fVar2 + fVar3 * fVar3);
+  if (DAT_18087bb20 < fVar5) {
+    fVar5 = DAT_18080efec / fVar5;
+    param_2[2] = fVar5 * fVar3;
+    *param_2 = fVar5 * fVar1;
+    param_2[1] = fVar5 * fVar2;
+    return param_2;
+  }
+  *param_2 = fVar1;
+  param_2[1] = fVar2;
+  param_2[2] = fVar3;
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: FUN_180130120
+ADDRESS: 180130120
+==================================================
+
+
+float * FUN_180130120(longlong param_1,float *param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  longlong lVar4;
+  float fVar5;
+  
+  lVar4 = FUN_180486bf0(*(undefined8 *)(param_1 + 0xe8));
+  fVar1 = *(float *)(lVar4 + 8);
+  fVar2 = *(float *)(lVar4 + 0x18);
+  fVar3 = *(float *)(lVar4 + 0x28);
+  fVar5 = SQRT(fVar1 * fVar1 + fVar2 * fVar2 + fVar3 * fVar3);
+  if (DAT_18087bb20 < fVar5) {
+    fVar5 = DAT_18080efec / fVar5;
+    param_2[2] = fVar5 * fVar3;
+    *param_2 = fVar5 * fVar1;
+    param_2[1] = fVar5 * fVar2;
+    return param_2;
+  }
+  *param_2 = fVar1;
+  param_2[1] = fVar2;
+  param_2[2] = fVar3;
+  return param_2;
+}
+
+
+
+
+==================================================
+FUNCTION: GetNativeClass
+ADDRESS: 1801301c0
+==================================================
+
+
+/* public: static class CRTTI const * __ptr64 __cdecl IControlObject::GetNativeClass(void) */
+
+CRTTI * __cdecl IControlObject::GetNativeClass(void)
+
+{
+                    /* 0x1301c0  3032  ?GetNativeClass@IControlObject@@SAPEBVCRTTI@@XZ */
+  return &CControlObject::m_RTTI;
+}
+
+
+
+
+==================================================
+FUNCTION: GetDefaultCOFlags
+ADDRESS: 1801301d0
+==================================================
+
+
+/* public: static enum COFlags::TYPE const __cdecl IControlObject::GetDefaultCOFlags(void) */
+
+TYPE __cdecl IControlObject::GetDefaultCOFlags(void)
+
+{
+                    /* 0x1301d0  2612  ?GetDefaultCOFlags@IControlObject@@SA?BW4TYPE@COFlags@@XZ */
+  return 0x40002068;
+}
+
+
+
+
+==================================================
+FUNCTION: SetEngineObject
+ADDRESS: 1801301e0
+==================================================
+
+
+/* protected: virtual void __cdecl IControlObject::SetEngineObject(class CGSObject * __ptr64)
+   __ptr64 */
+
+void __thiscall IControlObject::SetEngineObject(IControlObject *this,CGSObject *param_1)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x1301e0  5241  ?SetEngineObject@IControlObject@@MEAAXPEAVCGSObject@@@Z */
+  uVar1 = __RTDynamicCast(param_1,0,&PTR_PTR_180a340d0,&PTR_PTR_180a32910,0);
+  *(undefined8 *)(this + 8) = uVar1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetLocalXform
+ADDRESS: 180130220
+==================================================
+
+
+/* public: class mtx34 const & __ptr64 __cdecl IControlObject::GetLocalXform(void)const __ptr64 */
+
+mtx34 * __thiscall IControlObject::GetLocalXform(IControlObject *this)
+
+{
+  mtx34 *pmVar1;
+  
+                    /* 0x130220  2919  ?GetLocalXform@IControlObject@@QEBAAEBVmtx34@@XZ */
+  pmVar1 = (mtx34 *)FUN_180486aa0(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+  return pmVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetWorldXform
+ADDRESS: 180130230
+==================================================
+
+
+/* public: class mtx34 const & __ptr64 __cdecl IControlObject::GetWorldXform(void)const __ptr64 */
+
+mtx34 * __thiscall IControlObject::GetWorldXform(IControlObject *this)
+
+{
+  mtx34 *pmVar1;
+  
+                    /* 0x130230  3576  ?GetWorldXform@IControlObject@@QEBAAEBVmtx34@@XZ */
+  pmVar1 = (mtx34 *)FUN_180486bf0(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+  return pmVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: GetInvWorldXform
+ADDRESS: 180130240
+==================================================
+
+
+/* public: void __cdecl IControlObject::GetInvWorldXform(class mtx34 & __ptr64)const __ptr64 */
+
+void __thiscall IControlObject::GetInvWorldXform(IControlObject *this,mtx34 *param_1)
+
+{
+                    /* 0x130240  2873  ?GetInvWorldXform@IControlObject@@QEBAXAEAVmtx34@@@Z */
+  FUN_180487280(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetLocalXform
+ADDRESS: 180130250
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetLocalXform(class mtx34 const & __ptr64) __ptr64 */
+
+void __thiscall IControlObject::SetLocalXform(IControlObject *this,mtx34 *param_1)
+
+{
+  longlong *plVar1;
+  
+                    /* 0x130250  5434  ?SetLocalXform@IControlObject@@QEAAXAEBVmtx34@@@Z */
+  plVar1 = *(longlong **)(this + 8);
+  FUN_180124f60(plVar1[0x1d],(char)param_1);
+                    /* WARNING: Could not recover jumptable at 0x000180130279. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*plVar1 + 0x548))(plVar1,1,3);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetWorldXform
+ADDRESS: 180130280
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetWorldXform(class mtx34 const & __ptr64) __ptr64 */
+
+void __thiscall IControlObject::SetWorldXform(IControlObject *this,mtx34 *param_1)
+
+{
+  longlong *plVar1;
+  
+                    /* 0x130280  5794  ?SetWorldXform@IControlObject@@QEAAXAEBVmtx34@@@Z */
+  plVar1 = *(longlong **)(this + 8);
+  FUN_180125020(plVar1[0x1d],(char)param_1);
+                    /* WARNING: Could not recover jumptable at 0x0001801302a9. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*plVar1 + 0x548))(plVar1,1,3);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetWorldXformNoPropagate
+ADDRESS: 1801302b0
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetWorldXformNoPropagate(class mtx34 const & __ptr64)
+   __ptr64 */
+
+void __thiscall IControlObject::SetWorldXformNoPropagate(IControlObject *this,mtx34 *param_1)
+
+{
+  longlong *plVar1;
+  
+                    /* 0x1302b0  5796  ?SetWorldXformNoPropagate@IControlObject@@QEAAXAEBVmtx34@@@Z
+                        */
+  plVar1 = *(longlong **)(this + 8);
+  FUN_1801250c0(plVar1[0x1d],(char)param_1);
+                    /* WARNING: Could not recover jumptable at 0x0001801302d6. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*plVar1 + 0x548))(plVar1,1,0);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetWorldPosition
+ADDRESS: 1801302e0
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::GetWorldPosition(void)const __ptr64 */
+
+void __thiscall IControlObject::GetWorldPosition(IControlObject *this)
+
+{
+  undefined4 uVar1;
+  longlong lVar2;
+  undefined4 *in_RDX;
+  
+                    /* 0x1302e0  3574  ?GetWorldPosition@IControlObject@@QEBA?AVvec3@@XZ */
+  lVar2 = FUN_180486bf0(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+  *in_RDX = *(undefined4 *)(lVar2 + 0xc);
+  uVar1 = *(undefined4 *)(lVar2 + 0x1c);
+  in_RDX[2] = *(undefined4 *)(lVar2 + 0x2c);
+  in_RDX[1] = uVar1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetLocalPosition
+ADDRESS: 180130320
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::GetLocalPosition(void)const __ptr64 */
+
+void __thiscall IControlObject::GetLocalPosition(IControlObject *this)
+
+{
+  undefined4 uVar1;
+  longlong lVar2;
+  undefined4 *in_RDX;
+  
+                    /* 0x130320  2912  ?GetLocalPosition@IControlObject@@QEBA?AVvec3@@XZ */
+  lVar2 = FUN_180486aa0(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+  *in_RDX = *(undefined4 *)(lVar2 + 0xc);
+  uVar1 = *(undefined4 *)(lVar2 + 0x1c);
+  in_RDX[2] = *(undefined4 *)(lVar2 + 0x2c);
+  in_RDX[1] = uVar1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetWorldPosition
+ADDRESS: 180130360
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetWorldPosition(class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall IControlObject::SetWorldPosition(IControlObject *this,vec3 *param_1)
+
+{
+                    /* 0x130360  5792  ?SetWorldPosition@IControlObject@@QEAAXAEBVvec3@@@Z */
+  FUN_180128650(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetLocalPosition
+ADDRESS: 180130370
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetLocalPosition(class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall IControlObject::SetLocalPosition(IControlObject *this,vec3 *param_1)
+
+{
+                    /* 0x130370  5430  ?SetLocalPosition@IControlObject@@QEAAXAEBVvec3@@@Z */
+  FUN_180128460(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetLeftVector
+ADDRESS: 180130380
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::GetLeftVector(void)const __ptr64 */
+
+void __thiscall IControlObject::GetLeftVector(IControlObject *this)
+
+{
+                    /* 0x130380  2887  ?GetLeftVector@IControlObject@@QEBA?AVvec3@@XZ */
+  FUN_18012ffe0(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetUpVector
+ADDRESS: 1801303a0
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::GetUpVector(void)const __ptr64 */
+
+void __thiscall IControlObject::GetUpVector(IControlObject *this)
+
+{
+                    /* 0x1303a0  3519  ?GetUpVector@IControlObject@@QEBA?AVvec3@@XZ */
+  FUN_180130080(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetForwardVector
+ADDRESS: 1801303c0
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::GetForwardVector(void)const __ptr64 */
+
+void __thiscall IControlObject::GetForwardVector(IControlObject *this)
+
+{
+                    /* 0x1303c0  2809  ?GetForwardVector@IControlObject@@QEBA?AVvec3@@XZ */
+  FUN_180130120(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetLocalScale
+ADDRESS: 1801303e0
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetLocalScale(class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall IControlObject::SetLocalScale(IControlObject *this,vec3 *param_1)
+
+{
+                    /* 0x1303e0  5432  ?SetLocalScale@IControlObject@@QEAAXAEBVvec3@@@Z */
+  FUN_1801285e0(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetLocalScale
+ADDRESS: 1801303f0
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::GetLocalScale(void)const __ptr64 */
+
+void __thiscall IControlObject::GetLocalScale(IControlObject *this)
+
+{
+  undefined8 uVar1;
+  
+                    /* 0x1303f0  2915  ?GetLocalScale@IControlObject@@QEBA?AVvec3@@XZ */
+  uVar1 = FUN_180486aa0(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+  FUN_180016410(uVar1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: AlignToGround
+ADDRESS: 180130420
+==================================================
+
+
+/* public: void __cdecl IControlObject::AlignToGround(void) __ptr64 */
+
+void __thiscall IControlObject::AlignToGround(IControlObject *this)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  char cVar6;
+  longlong lVar7;
+  float *pfVar8;
+  ulonglong uVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float local_148;
+  float local_144;
+  float local_140;
+  float local_138;
+  float local_134;
+  float local_130;
+  float local_128;
+  float local_124;
+  float local_120;
+  undefined8 local_118;
+  undefined2 local_110;
+  undefined2 local_10e;
+  float local_10c;
+  float local_108;
+  float local_104;
+  undefined4 local_f0;
+  undefined8 local_e8;
+  undefined4 local_e0;
+  undefined8 local_d8;
+  undefined8 local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined8 local_b8;
+  
+                    /* 0x130420  1424  ?AlignToGround@IControlObject@@QEAAXXZ */
+  if (*(longlong *)(*(longlong *)(this + 8) + 0x48) != 0) {
+    local_10e = 1;
+    local_118 = 0;
+    local_f0 = 0;
+    local_e8 = 0;
+    local_e0 = 0;
+    local_110 = 2;
+    local_d8 = 0;
+    local_d0 = 0;
+    local_c8 = 0;
+    local_c0 = 0;
+    local_b8 = 0;
+    lVar7 = FUN_180486bf0(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+    local_144 = *(float *)(lVar7 + 0x1c);
+    local_140 = *(float *)(lVar7 + 0x2c);
+    local_148 = *(float *)(lVar7 + 0xc);
+    local_134 = local_144 - DAT_18080efec;
+    local_138 = local_148;
+    local_130 = local_140;
+    cVar6 = (**(code **)(**(longlong **)(*(longlong *)(this + 8) + 0x48) + 0x6f8))
+                      (*(longlong **)(*(longlong *)(this + 8) + 0x48),
+                       CONCAT71((int7)((ulonglong)&local_118 >> 8),0x31),&local_148,&local_138,
+                       &local_118,0);
+    if (cVar6 != '\0') {
+      FUN_180130120(*(undefined8 *)(this + 8),&local_128);
+      fVar5 = local_140;
+      fVar4 = local_144;
+      fVar3 = local_148;
+      fVar11 = local_108 * local_120 - local_104 * local_124;
+      fVar12 = local_104 * local_128 - local_10c * local_120;
+      fVar13 = local_10c * local_124 - local_108 * local_128;
+      fVar10 = SQRT(fVar12 * fVar12 + fVar11 * fVar11 + fVar13 * fVar13);
+      if (DAT_18087bb20 < fVar10) {
+        fVar10 = DAT_18080efec / fVar10;
+        fVar11 = fVar11 * fVar10;
+        fVar12 = fVar12 * fVar10;
+        fVar13 = fVar13 * fVar10;
+      }
+      plVar1 = *(longlong **)(this + 8);
+      lVar7 = plVar1[0x1d];
+      FUN_180486650(lVar7);
+      lVar2 = *(longlong *)(*(longlong *)(lVar7 + 0x20) + 0x40);
+      uVar9 = (ulonglong)(*(uint *)(lVar7 + 0x28) & 0xfff);
+      pfVar8 = (float *)(uVar9 * 0x30 + *(longlong *)(*(longlong *)(lVar7 + 0x20) + 0x30));
+      pfVar8[5] = local_108;
+      *pfVar8 = fVar11;
+      pfVar8[9] = local_104;
+      pfVar8[1] = local_10c;
+      pfVar8[2] = local_104 * fVar12 - local_108 * fVar13;
+      pfVar8[3] = fVar3;
+      pfVar8[4] = fVar12;
+      pfVar8[6] = local_10c * fVar13 - local_104 * fVar11;
+      pfVar8[7] = fVar4;
+      pfVar8[8] = fVar13;
+      pfVar8[10] = local_108 * fVar11 - local_10c * fVar12;
+      pfVar8[0xb] = fVar5;
+      *(byte *)(uVar9 + lVar2) = *(byte *)(uVar9 + lVar2) & 0xfd | 0xd;
+      (**(code **)(*plVar1 + 0x548))(plVar1,CONCAT71((int7)((ulonglong)pfVar8 >> 8),1),3);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetLocalDir
+ADDRESS: 180130790
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetLocalDir(class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall IControlObject::SetLocalDir(IControlObject *this,vec3 *param_1)
+
+{
+                    /* 0x130790  5423  ?SetLocalDir@IControlObject@@QEAAXAEBVvec3@@@Z */
+  FUN_1801287f0(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetWorldPosDir
+ADDRESS: 1801307a0
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetWorldPosDir(class vec3 const & __ptr64,class vec3 const &
+   __ptr64) __ptr64 */
+
+void __thiscall IControlObject::SetWorldPosDir(IControlObject *this,vec3 *param_1,vec3 *param_2)
+
+{
+                    /* 0x1307a0  5790  ?SetWorldPosDir@IControlObject@@QEAAXAEBVvec3@@0@Z */
+  FUN_180128a30(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetWorldDir
+ADDRESS: 1801307b0
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetWorldDir(class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall IControlObject::SetWorldDir(IControlObject *this,vec3 *param_1)
+
+{
+                    /* 0x1307b0  5788  ?SetWorldDir@IControlObject@@QEAAXAEBVvec3@@@Z */
+  FUN_180128c60(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: FromUpForwardPos
+ADDRESS: 1801307c0
+==================================================
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* public: void __cdecl IControlObject::FromUpForwardPos(class vec3 const & __ptr64,class vec3 const
+   & __ptr64,class vec3 const & __ptr64) __ptr64 */
+
+void __thiscall
+IControlObject::FromUpForwardPos(IControlObject *this,vec3 *param_1,vec3 *param_2,vec3 *param_3)
+
+{
+  float fVar1;
+  float fVar2;
+  longlong *plVar3;
+  longlong lVar4;
+  longlong lVar5;
+  uint uVar6;
+  float *pfVar7;
+  ulonglong uVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float local_res8;
+  float local_res10;
+  float local_b8 [44];
+  
+                    /* 0x1307c0  2284  ?FromUpForwardPos@IControlObject@@QEAAXAEBVvec3@@00@Z */
+  fVar12 = *(float *)(param_1 + 4);
+  fVar11 = *(float *)param_1;
+  fVar13 = *(float *)(param_1 + 8);
+  fVar10 = SQRT(fVar12 * fVar12 + fVar11 * fVar11 + fVar13 * fVar13);
+  if (DAT_18087bb20 < fVar10) {
+    fVar10 = DAT_18080efec / fVar10;
+    fVar11 = fVar11 * fVar10;
+    fVar12 = fVar12 * fVar10;
+    fVar13 = fVar13 * fVar10;
+  }
+  fVar10 = *(float *)param_2;
+  if (_DAT_1808daf74 <
+      (float)((uint)(*(float *)(param_2 + 4) * fVar12 + fVar10 * fVar11 +
+                    *(float *)(param_2 + 8) * fVar13) & DAT_1808dac40)) {
+    fVar13 = (float)((uint)*(float *)(param_2 + 4) & DAT_1808dac40);
+    fVar11 = (float)((uint)fVar10 & DAT_1808dac40);
+    local_b8[0] = 0.0;
+    local_b8[1] = 0.0;
+    local_b8[2] = 0.0;
+    fVar12 = fVar11;
+    if (fVar13 < fVar11) {
+      fVar12 = fVar13;
+    }
+    uVar6 = (uint)(fVar13 < fVar11);
+    if ((float)((uint)*(float *)(param_2 + 8) & DAT_1808dac40) < fVar12) {
+      uVar6 = 2;
+    }
+    fVar12 = *(float *)(param_2 + 4);
+    fVar13 = *(float *)(param_2 + 8);
+    local_b8[(int)uVar6] = 1.0;
+    fVar9 = fVar12 * local_b8[1] + fVar10 * local_b8[0] + fVar13 * local_b8[2];
+    fVar11 = local_b8[0] - fVar10 * fVar9;
+    fVar12 = local_b8[1] - fVar12 * fVar9;
+    fVar13 = local_b8[2] - fVar13 * fVar9;
+  }
+  local_res10 = fVar10 * fVar13 - *(float *)(param_2 + 8) * fVar11;
+  local_res8 = *(float *)(param_2 + 8) * fVar12 - *(float *)(param_2 + 4) * fVar13;
+  fVar9 = *(float *)(param_2 + 4) * fVar11 - fVar10 * fVar12;
+  fVar10 = SQRT(local_res10 * local_res10 + local_res8 * local_res8 + fVar9 * fVar9);
+  if (DAT_18087bb20 < fVar10) {
+    fVar10 = DAT_18080efec / fVar10;
+    local_res8 = local_res8 * fVar10;
+    local_res10 = local_res10 * fVar10;
+    fVar9 = fVar9 * fVar10;
+  }
+  fVar14 = local_res10 * fVar13 - fVar9 * fVar12;
+  fVar15 = fVar9 * fVar11 - fVar13 * local_res8;
+  fVar16 = fVar12 * local_res8 - local_res10 * fVar11;
+  fVar10 = SQRT(fVar15 * fVar15 + fVar14 * fVar14 + fVar16 * fVar16);
+  if (DAT_18087bb20 < fVar10) {
+    fVar10 = DAT_18080efec / fVar10;
+    fVar14 = fVar14 * fVar10;
+    fVar15 = fVar15 * fVar10;
+    fVar16 = fVar16 * fVar10;
+  }
+  plVar3 = *(longlong **)(this + 8);
+  fVar10 = *(float *)param_3;
+  fVar1 = *(float *)(param_3 + 4);
+  fVar2 = *(float *)(param_3 + 8);
+  lVar4 = plVar3[0x1d];
+  FUN_180486650(lVar4);
+  lVar5 = *(longlong *)(*(longlong *)(lVar4 + 0x20) + 0x40);
+  uVar8 = (ulonglong)(*(uint *)(lVar4 + 0x28) & 0xfff);
+  pfVar7 = (float *)(uVar8 * 0x30 + *(longlong *)(*(longlong *)(lVar4 + 0x20) + 0x30));
+  *pfVar7 = local_res8;
+  pfVar7[1] = fVar11;
+  pfVar7[4] = local_res10;
+  pfVar7[2] = fVar14;
+  pfVar7[3] = fVar10;
+  pfVar7[5] = fVar12;
+  pfVar7[6] = fVar15;
+  pfVar7[7] = fVar1;
+  pfVar7[8] = fVar9;
+  pfVar7[9] = fVar13;
+  pfVar7[10] = fVar16;
+  pfVar7[0xb] = fVar2;
+  *(byte *)(uVar8 + lVar5) = *(byte *)(uVar8 + lVar5) & 0xfd | 0xd;
+                    /* WARNING: Could not recover jumptable at 0x000180130b6f. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*plVar3 + 0x548))(plVar3,CONCAT71((int7)((ulonglong)pfVar7 >> 8),1),3);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: RotateLocal
+ADDRESS: 180130b80
+==================================================
+
+
+/* public: void __cdecl IControlObject::RotateLocal(class vec3 const & __ptr64,float) __ptr64 */
+
+void __thiscall IControlObject::RotateLocal(IControlObject *this,vec3 *param_1,float param_2)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  undefined4 *puVar3;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  undefined4 local_20;
+  undefined4 local_1c;
+  
+                    /* 0x130b80  4928  ?RotateLocal@IControlObject@@QEAAXAEBVvec3@@M@Z */
+  puVar3 = (undefined4 *)FUN_180486aa0(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+  local_44 = puVar3[1];
+  local_48 = *puVar3;
+  local_3c = puVar3[3];
+  local_40 = puVar3[2];
+  local_34 = puVar3[5];
+  local_38 = puVar3[4];
+  local_2c = puVar3[7];
+  local_30 = puVar3[6];
+  local_24 = puVar3[9];
+  local_28 = puVar3[8];
+  local_1c = puVar3[0xb];
+  local_20 = puVar3[10];
+  FUN_180655a30(&local_48,param_2,param_1);
+  plVar1 = *(longlong **)(this + 8);
+  lVar2 = plVar1[0x1d];
+  FUN_180486650(lVar2);
+  puVar3 = (undefined4 *)
+           ((ulonglong)(*(uint *)(lVar2 + 0x28) & 0xfff) * 0x30 +
+           *(longlong *)(*(longlong *)(lVar2 + 0x20) + 0x20));
+  *puVar3 = local_48;
+  puVar3[1] = local_44;
+  puVar3[2] = local_40;
+  puVar3[3] = local_3c;
+  puVar3[4] = local_38;
+  puVar3[5] = local_34;
+  puVar3[6] = local_30;
+  puVar3[7] = local_2c;
+  puVar3[8] = local_28;
+  puVar3[9] = local_24;
+  puVar3[10] = local_20;
+  puVar3[0xb] = local_1c;
+                    /* WARNING: Could not recover jumptable at 0x000180130cfd. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*plVar1 + 0x548))(plVar1,CONCAT71((int7)((ulonglong)puVar3 >> 8),1),3);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetCollFlags
+ADDRESS: 180130d10
+==================================================
+
+
+/* public: unsigned int __cdecl IControlObject::GetCollFlags(void)const __ptr64 */
+
+uint __thiscall IControlObject::GetCollFlags(IControlObject *this)
+
+{
+                    /* 0x130d10  2510  ?GetCollFlags@IControlObject@@QEBAIXZ */
+  return *(uint *)(*(longlong *)(this + 8) + 0x270);
+}
+
+
+
+
+==================================================
+FUNCTION: SetCollFlags
+ADDRESS: 180130d20
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetCollFlags(unsigned int) __ptr64 */
+
+void __thiscall IControlObject::SetCollFlags(IControlObject *this,uint param_1)
+
+{
+                    /* 0x130d20  5141  ?SetCollFlags@IControlObject@@QEAAXI@Z */
+  *(uint *)(*(longlong *)(this + 8) + 0x270) = *(uint *)(*(longlong *)(this + 8) + 0x270) | param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ClearCollFlags
+ADDRESS: 180130d30
+==================================================
+
+
+/* public: void __cdecl IControlObject::ClearCollFlags(unsigned int) __ptr64 */
+
+void __thiscall IControlObject::ClearCollFlags(IControlObject *this,uint param_1)
+
+{
+                    /* 0x130d30  1686  ?ClearCollFlags@IControlObject@@QEAAXI@Z */
+  *(uint *)(*(longlong *)(this + 8) + 0x270) = *(uint *)(*(longlong *)(this + 8) + 0x270) & ~param_1
+  ;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetFlag
+ADDRESS: 180130d40
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetFlag(enum COFlags::TYPE) __ptr64 */
+
+void __thiscall IControlObject::SetFlag(IControlObject *this,TYPE param_1)
+
+{
+  int iVar1;
+  longlong lVar2;
+  
+                    /* 0x130d40  5351  ?SetFlag@IControlObject@@QEAAXW4TYPE@COFlags@@@Z */
+  lVar2 = *(longlong *)(this + 8);
+  iVar1 = FUN_180017b70();
+  if ((iVar1 == 1) || (iVar1 == 0)) {
+    lVar2 = lVar2 + 0x2a0;
+  }
+  else {
+    lVar2 = lVar2 + 0x2e0;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000180130d91. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x500))
+            (*(longlong **)(this + 8),*(TYPE *)(lVar2 + 0x38) | param_1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: ClearFlag
+ADDRESS: 180130da0
+==================================================
+
+
+/* public: void __cdecl IControlObject::ClearFlag(enum COFlags::TYPE) __ptr64 */
+
+void __thiscall IControlObject::ClearFlag(IControlObject *this,TYPE param_1)
+
+{
+  longlong *plVar1;
+  int iVar2;
+  longlong *plVar3;
+  
+                    /* 0x130da0  1690  ?ClearFlag@IControlObject@@QEAAXW4TYPE@COFlags@@@Z */
+  plVar1 = *(longlong **)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (plVar3 = plVar1 + 0x5c, iVar2 == 0)) {
+    plVar3 = plVar1 + 0x54;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000180130de3. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*plVar1 + 0x500))(plVar1,*(uint *)(plVar3 + 7) & ~param_1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetFlags
+ADDRESS: 180130df0
+==================================================
+
+
+/* public: enum COFlags::TYPE __cdecl IControlObject::GetFlags(void)const __ptr64 */
+
+TYPE __thiscall IControlObject::GetFlags(IControlObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  
+                    /* 0x130df0  2792  ?GetFlags@IControlObject@@QEBA?AW4TYPE@COFlags@@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (iVar2 == 0)) {
+    return *(TYPE *)(lVar1 + 0x2d8);
+  }
+  return *(TYPE *)(lVar1 + 0x318);
+}
+
+
+
+
+==================================================
+FUNCTION: IsFlagSet
+ADDRESS: 180130e20
+==================================================
+
+
+/* public: bool __cdecl IControlObject::IsFlagSet(enum COFlags::TYPE)const __ptr64 */
+
+bool __thiscall IControlObject::IsFlagSet(IControlObject *this,TYPE param_1)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong lVar3;
+  
+                    /* 0x130e20  3747  ?IsFlagSet@IControlObject@@QEBA_NW4TYPE@COFlags@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (lVar3 = lVar1 + 0x2e0, iVar2 == 0)) {
+    lVar3 = lVar1 + 0x2a0;
+  }
+  return (*(TYPE *)(lVar3 + 0x38) & param_1) != 0;
+}
+
+
+
+
+==================================================
+FUNCTION: IsFlagCleared
+ADDRESS: 180130e60
+==================================================
+
+
+/* public: bool __cdecl IControlObject::IsFlagCleared(enum COFlags::TYPE)const __ptr64 */
+
+bool __thiscall IControlObject::IsFlagCleared(IControlObject *this,TYPE param_1)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong lVar3;
+  
+                    /* 0x130e60  3737  ?IsFlagCleared@IControlObject@@QEBA_NW4TYPE@COFlags@@@Z */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (lVar3 = lVar1 + 0x2e0, iVar2 == 0)) {
+    lVar3 = lVar1 + 0x2a0;
+  }
+  return (*(uint *)(lVar3 + 0x38) & ~param_1) == 0;
+}
+
+
+
+
+==================================================
+FUNCTION: SetCollType
+ADDRESS: 180130ea0
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetCollType(unsigned int) __ptr64 */
+
+void __thiscall IControlObject::SetCollType(IControlObject *this,uint param_1)
+
+{
+                    /* 0x130ea0  5142  ?SetCollType@IControlObject@@QEAAXI@Z */
+                    /* WARNING: Could not recover jumptable at 0x000180130ea7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x688))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetCollType
+ADDRESS: 180130eb0
+==================================================
+
+
+/* public: unsigned int __cdecl IControlObject::GetCollType(void)const __ptr64 */
+
+uint __thiscall IControlObject::GetCollType(IControlObject *this)
+
+{
+                    /* 0x130eb0  2511  ?GetCollType@IControlObject@@QEBAIXZ */
+  return *(uint *)(*(longlong *)(this + 8) + 0x270) & 0xf;
+}
+
+
+
+
+==================================================
+FUNCTION: ReplaceCollFlags
+ADDRESS: 180130ec0
+==================================================
+
+
+/* public: void __cdecl IControlObject::ReplaceCollFlags(unsigned int) __ptr64 */
+
+void __thiscall IControlObject::ReplaceCollFlags(IControlObject *this,uint param_1)
+
+{
+  uint *puVar1;
+  longlong lVar2;
+  
+                    /* 0x130ec0  4867  ?ReplaceCollFlags@IControlObject@@QEAAXI@Z */
+  lVar2 = *(longlong *)(this + 8);
+  puVar1 = (uint *)(lVar2 + 0x270);
+  *puVar1 = *puVar1 & 0xfff00fff;
+  puVar1 = (uint *)(lVar2 + 0x270);
+  *puVar1 = *puVar1 | param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetHierarchyParent
+ADDRESS: 180130ee0
+==================================================
+
+
+/* public: class IControlObject * __ptr64 __cdecl IControlObject::GetHierarchyParent(void)const
+   __ptr64 */
+
+IControlObject * __thiscall IControlObject::GetHierarchyParent(IControlObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong *plVar3;
+  
+                    /* 0x130ee0  2836  ?GetHierarchyParent@IControlObject@@QEBAPEAV1@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (plVar3 = (longlong *)(lVar1 + 0x2e0), iVar2 == 0)) {
+    plVar3 = (longlong *)(lVar1 + 0x2a0);
+  }
+  if (*plVar3 == 0) {
+    return (IControlObject *)0x0;
+  }
+  return *(IControlObject **)(*plVar3 + 0xa0);
+}
+
+
+
+
+==================================================
+FUNCTION: GetHierarchyChild
+ADDRESS: 180130f30
+==================================================
+
+
+/* public: class IControlObject * __ptr64 __cdecl IControlObject::GetHierarchyChild(void)const
+   __ptr64 */
+
+IControlObject * __thiscall IControlObject::GetHierarchyChild(IControlObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong lVar3;
+  
+                    /* 0x130f30  2834  ?GetHierarchyChild@IControlObject@@QEBAPEAV1@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (lVar3 = lVar1 + 0x2e0, iVar2 == 0)) {
+    lVar3 = lVar1 + 0x2a0;
+  }
+  if (*(longlong *)(lVar3 + 8) == 0) {
+    return (IControlObject *)0x0;
+  }
+  return *(IControlObject **)(*(longlong *)(lVar3 + 8) + 0xa0);
+}
+
+
+
+
+==================================================
+FUNCTION: GetHierarchyPrev
+ADDRESS: 180130f80
+==================================================
+
+
+/* public: class IControlObject * __ptr64 __cdecl IControlObject::GetHierarchyPrev(void)const
+   __ptr64 */
+
+IControlObject * __thiscall IControlObject::GetHierarchyPrev(IControlObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong lVar3;
+  
+                    /* 0x130f80  2837  ?GetHierarchyPrev@IControlObject@@QEBAPEAV1@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (lVar3 = lVar1 + 0x2e0, iVar2 == 0)) {
+    lVar3 = lVar1 + 0x2a0;
+  }
+  if (*(longlong *)(lVar3 + 0x10) == 0) {
+    return (IControlObject *)0x0;
+  }
+  return *(IControlObject **)(*(longlong *)(lVar3 + 0x10) + 0xa0);
+}
+
+
+
+
+==================================================
+FUNCTION: GetHierarchyNext
+ADDRESS: 180130fd0
+==================================================
+
+
+/* public: class IControlObject * __ptr64 __cdecl IControlObject::GetHierarchyNext(void)const
+   __ptr64 */
+
+IControlObject * __thiscall IControlObject::GetHierarchyNext(IControlObject *this)
+
+{
+  longlong lVar1;
+  int iVar2;
+  longlong lVar3;
+  
+                    /* 0x130fd0  2835  ?GetHierarchyNext@IControlObject@@QEBAPEAV1@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  iVar2 = FUN_180017b70();
+  if ((iVar2 == 1) || (lVar3 = lVar1 + 0x2e0, iVar2 == 0)) {
+    lVar3 = lVar1 + 0x2a0;
+  }
+  if (*(longlong *)(lVar3 + 0x18) == 0) {
+    return (IControlObject *)0x0;
+  }
+  return *(IControlObject **)(*(longlong *)(lVar3 + 0x18) + 0xa0);
+}
+
+
+
+
+==================================================
+FUNCTION: AttachChild
+ADDRESS: 180131020
+==================================================
+
+
+/* public: void __cdecl IControlObject::AttachChild(class IControlObject * __ptr64,bool) __ptr64 */
+
+void __thiscall
+IControlObject::AttachChild(IControlObject *this,IControlObject *param_1,bool param_2)
+
+{
+                    /* 0x131020  1458  ?AttachChild@IControlObject@@QEAAXPEAV1@_N@Z */
+  if (param_1 != (IControlObject *)0x0) {
+    (**(code **)(**(longlong **)(this + 8) + 0x560))
+              (*(longlong **)(this + 8),*(undefined8 *)(param_1 + 8));
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DetachChild
+ADDRESS: 180131040
+==================================================
+
+
+/* public: void __cdecl IControlObject::DetachChild(class IControlObject * __ptr64,bool) __ptr64 */
+
+void __thiscall
+IControlObject::DetachChild(IControlObject *this,IControlObject *param_1,bool param_2)
+
+{
+                    /* 0x131040  1949  ?DetachChild@IControlObject@@QEAAXPEAV1@_N@Z */
+  if (param_1 != (IControlObject *)0x0) {
+    (**(code **)(**(longlong **)(this + 8) + 0x570))
+              (*(longlong **)(this + 8),*(undefined8 *)(param_1 + 8));
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: AttachWave
+ADDRESS: 180131060
+==================================================
+
+
+/* public: int __cdecl IControlObject::AttachWave(class ttl::string_base<char> const &
+   __ptr64,bool,float,float,class vec3 const & __ptr64,unsigned int) __ptr64 */
+
+int __thiscall
+IControlObject::AttachWave
+          (IControlObject *this,string_base<char> *param_1,bool param_2,float param_3,float param_4,
+          vec3 *param_5,uint param_6)
+
+{
+  int iVar1;
+  undefined1 *puVar2;
+  undefined **local_28 [2];
+  longlong *local_18;
+  
+                    /* 0x131060  1465
+                       ?AttachWave@IControlObject@@QEAAHAEBV?$string_base@D@ttl@@_NMMAEBVvec3@@I@Z
+                        */
+  puVar2 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar2 = *(undefined1 **)param_1;
+  }
+  FUN_18012bf40(*(longlong *)(this + 8),local_28,puVar2,
+                *(undefined8 *)(*(longlong *)(this + 8) + 0xe8),param_2,param_3,param_4,param_5,
+                param_6);
+  if (local_18 == (longlong *)0x0) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = (**(code **)(*local_18 + 0x10))();
+  }
+  local_18 = (longlong *)0x0;
+  local_28[0] = &CSoundMutex::_vftable_;
+  LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180a5a150);
+  return iVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: AttachSound
+ADDRESS: 180131110
+==================================================
+
+
+/* public: int __cdecl IControlObject::AttachSound(class ttl::string_base<char> const &
+   __ptr64,bool,float,float,class vec3 const & __ptr64,float,unsigned int) __ptr64 */
+
+int __thiscall
+IControlObject::AttachSound
+          (IControlObject *this,string_base<char> *param_1,bool param_2,float param_3,float param_4,
+          vec3 *param_5,float param_6,uint param_7)
+
+{
+  int iVar1;
+  undefined1 *puVar2;
+  undefined **local_38 [2];
+  longlong *local_28;
+  
+                    /* 0x131110  1461
+                       ?AttachSound@IControlObject@@QEAAHAEBV?$string_base@D@ttl@@_NMMAEBVvec3@@MI@Z
+                        */
+  puVar2 = &DAT_1807fe9f9;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar2 = *(undefined1 **)param_1;
+  }
+  FUN_18012b950(*(undefined8 *)(this + 8),local_38,puVar2,param_2,param_3,param_4,param_5,param_7);
+  if (local_28 == (longlong *)0x0) {
+    local_28 = (longlong *)0x0;
+    local_38[0] = &CSoundMutex::_vftable_;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180a5a150);
+    return 0;
+  }
+  (**(code **)(*local_28 + 0xa8))(local_28,param_3);
+  (**(code **)(*local_28 + 0xb8))(local_28,param_6);
+  iVar1 = (**(code **)(*local_28 + 0x10))();
+  local_28 = (longlong *)0x0;
+  local_38[0] = &CSoundMutex::_vftable_;
+  LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180a5a150);
+  return iVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: AttachSound
+ADDRESS: 180131210
+==================================================
+
+
+/* public: int __cdecl IControlObject::AttachSound(struct SSoundParameters & __ptr64,class vec3
+   const & __ptr64) __ptr64 */
+
+int __thiscall
+IControlObject::AttachSound(IControlObject *this,SSoundParameters *param_1,vec3 *param_2)
+
+{
+  int iVar1;
+  undefined **local_28 [2];
+  longlong *local_18;
+  
+                    /* 0x131210  1460
+                       ?AttachSound@IControlObject@@QEAAHAEAUSSoundParameters@@AEBVvec3@@@Z */
+  FUN_18012b4f0(*(undefined8 *)(this + 8),local_28,param_1,param_2);
+  if (local_18 == (longlong *)0x0) {
+    local_18 = (longlong *)0x0;
+    local_28[0] = &CSoundMutex::_vftable_;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180a5a150);
+    return 0;
+  }
+  iVar1 = (**(code **)(*local_18 + 0x10))();
+  local_18 = (longlong *)0x0;
+  local_28[0] = &CSoundMutex::_vftable_;
+  LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180a5a150);
+  return iVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: DetachSound
+ADDRESS: 1801312a0
+==================================================
+
+
+/* public: void __cdecl IControlObject::DetachSound(int) __ptr64 */
+
+void __thiscall IControlObject::DetachSound(IControlObject *this,int param_1)
+
+{
+                    /* 0x1312a0  1952  ?DetachSound@IControlObject@@QEAAXH@Z */
+  FUN_18012bc30(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DetachSound
+ADDRESS: 1801312b0
+==================================================
+
+
+/* public: void __cdecl IControlObject::DetachSound(int,float) __ptr64 */
+
+void __thiscall IControlObject::DetachSound(IControlObject *this,int param_1,float param_2)
+
+{
+                    /* 0x1312b0  1953  ?DetachSound@IControlObject@@QEAAXHM@Z */
+  FUN_18012bd00(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DetachWave
+ADDRESS: 1801312c0
+==================================================
+
+
+/* public: void __cdecl IControlObject::DetachWave(int) __ptr64 */
+
+void __thiscall IControlObject::DetachWave(IControlObject *this,int param_1)
+
+{
+                    /* 0x1312c0  1954  ?DetachWave@IControlObject@@QEAAXH@Z */
+  FUN_18012c200(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: DetachAllSounds
+ADDRESS: 1801312d0
+==================================================
+
+
+/* public: void __cdecl IControlObject::DetachAllSounds(void) __ptr64 */
+
+void __thiscall IControlObject::DetachAllSounds(IControlObject *this)
+
+{
+                    /* 0x1312d0  1948  ?DetachAllSounds@IControlObject@@QEAAXXZ */
+  FUN_18012c2d0(*(undefined8 *)(this + 8),1);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: StartSound
+ADDRESS: 1801312e0
+==================================================
+
+
+/* public: bool __cdecl IControlObject::StartSound(int) __ptr64 */
+
+bool __thiscall IControlObject::StartSound(IControlObject *this,int param_1)
+
+{
+  undefined **local_28 [2];
+  longlong *local_18;
+  
+                    /* 0x1312e0  5865  ?StartSound@IControlObject@@QEAA_NH@Z */
+  (**(code **)(*DAT_180a4df98 + 0x58))(DAT_180a4df98,local_28,param_1);
+  if (local_18 == (longlong *)0x0) {
+    local_28[0] = &CSoundMutex::_vftable_;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180a5a150);
+    return false;
+  }
+  (**(code **)(*local_18 + 0x40))(local_18,1,0,0);
+  local_18 = (longlong *)0x0;
+  local_28[0] = &CSoundMutex::_vftable_;
+  LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180a5a150);
+  return true;
+}
+
+
+
+
+==================================================
+FUNCTION: GetSoundDuration
+ADDRESS: 180131360
+==================================================
+
+
+/* public: float __cdecl IControlObject::GetSoundDuration(int)const __ptr64 */
+
+float __thiscall IControlObject::GetSoundDuration(IControlObject *this,int param_1)
+
+{
+  float fVar1;
+  undefined **local_38 [2];
+  longlong *local_28;
+  
+                    /* 0x131360  3371  ?GetSoundDuration@IControlObject@@QEBAMH@Z */
+  (**(code **)(*DAT_180a4df98 + 0x58))(DAT_180a4df98,local_38,param_1);
+  if (local_28 == (longlong *)0x0) {
+    local_38[0] = &CSoundMutex::_vftable_;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180a5a150);
+    return DAT_1808dab44;
+  }
+  fVar1 = (float)(**(code **)(*local_28 + 0xf0))();
+  local_38[0] = &CSoundMutex::_vftable_;
+  local_28 = (longlong *)0x0;
+  LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180a5a150);
+  return fVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetSoundTranslation
+ADDRESS: 1801313f0
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetSoundTranslation(int,class vec3 const & __ptr64) __ptr64
+    */
+
+void __thiscall IControlObject::SetSoundTranslation(IControlObject *this,int param_1,vec3 *param_2)
+
+{
+                    /* 0x1313f0  5621  ?SetSoundTranslation@IControlObject@@QEAAXHAEBVvec3@@@Z */
+  FUN_18012bdb0(*(undefined8 *)(this + 8));
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: RaytestFromMeToTarget
+ADDRESS: 180131400
+==================================================
+
+
+/* public: bool __cdecl IControlObject::RaytestFromMeToTarget(class IControlObject const *
+   __ptr64,class vec3 const * __ptr64,class vec3 const * __ptr64,unsigned char) __ptr64 */
+
+bool __thiscall
+IControlObject::RaytestFromMeToTarget
+          (IControlObject *this,IControlObject *param_1,vec3 *param_2,vec3 *param_3,uchar param_4)
+
+{
+  undefined1 uVar1;
+  longlong lVar2;
+  float local_28;
+  float local_24;
+  float local_20;
+  float local_18;
+  float local_14;
+  float local_10;
+  
+                    /* 0x131400  4611
+                       ?RaytestFromMeToTarget@IControlObject@@QEAA_NPEBV1@PEBVvec3@@1E@Z */
+  if ((param_1 == (IControlObject *)0x0) || (*(longlong *)(*(longlong *)(this + 8) + 0x48) == 0)) {
+    uVar1 = 0;
+  }
+  else {
+    lVar2 = FUN_180486bf0(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+    local_10 = *(float *)(lVar2 + 0x2c);
+    local_14 = *(float *)(lVar2 + 0x1c);
+    local_18 = *(float *)(lVar2 + 0xc);
+    if (param_2 != (vec3 *)0x0) {
+      local_18 = local_18 + *(float *)param_2;
+      local_14 = local_14 + *(float *)(param_2 + 4);
+      local_10 = local_10 + *(float *)(param_2 + 8);
+    }
+    lVar2 = FUN_180486bf0(*(undefined8 *)(*(longlong *)(param_1 + 8) + 0xe8));
+    local_28 = *(float *)(lVar2 + 0xc);
+    local_24 = *(float *)(lVar2 + 0x1c);
+    local_20 = *(float *)(lVar2 + 0x2c);
+    if (param_3 != (vec3 *)0x0) {
+      local_28 = local_28 + *(float *)param_3;
+      local_24 = local_24 + *(float *)(param_3 + 4);
+      local_20 = local_20 + *(float *)(param_3 + 8);
+    }
+    uVar1 = FUN_18029d6f0(*(undefined8 *)(*(longlong *)(this + 8) + 0x48),&local_18,&local_28,
+                          *(longlong *)(this + 8),*(undefined8 *)(param_1 + 8),param_4);
+  }
+  return (bool)uVar1;
+}
+
+
+
+
+==================================================
+FUNCTION: RaytestToTarget
+ADDRESS: 180131520
+==================================================
+
+
+/* public: bool __cdecl IControlObject::RaytestToTarget(class IControlObject const * __ptr64,class
+   vec3 const & __ptr64,class vec3 const & __ptr64,unsigned char) __ptr64 */
+
+bool __thiscall
+IControlObject::RaytestToTarget
+          (IControlObject *this,IControlObject *param_1,vec3 *param_2,vec3 *param_3,uchar param_4)
+
+{
+  longlong lVar1;
+  undefined1 uVar2;
+  
+                    /* 0x131520  4613  ?RaytestToTarget@IControlObject@@QEAA_NPEBV1@AEBVvec3@@1E@Z
+                        */
+  if ((param_1 == (IControlObject *)0x0) ||
+     (lVar1 = *(longlong *)(this + 8), *(longlong *)(lVar1 + 0x48) == 0)) {
+    return false;
+  }
+  uVar2 = FUN_18029d6f0(*(undefined8 *)(lVar1 + 0x48),param_2,param_3,lVar1,
+                        *(undefined8 *)(param_1 + 8),param_4);
+  return (bool)uVar2;
+}
+
+
+
+
+==================================================
+FUNCTION: MatrixChangedFromGame
+ADDRESS: 180131570
+==================================================
+
+
+/* public: void __cdecl IControlObject::MatrixChangedFromGame(void) __ptr64 */
+
+void __thiscall IControlObject::MatrixChangedFromGame(IControlObject *this)
+
+{
+  longlong *plVar1;
+  
+                    /* 0x131570  4043  ?MatrixChangedFromGame@IControlObject@@QEAAXXZ */
+  plVar1 = *(longlong **)(DAT_180a4fa38 + 0x3a8);
+  if (plVar1 != (longlong *)0x0) {
+    (**(code **)(*plVar1 + 0x270))(plVar1,*(undefined8 *)(this + 8));
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: LockedTransformationsChangedEditor
+ADDRESS: 1801315a0
+==================================================
+
+
+/* public: void __cdecl IControlObject::LockedTransformationsChangedEditor(void) __ptr64 */
+
+void __thiscall IControlObject::LockedTransformationsChangedEditor(IControlObject *this)
+
+{
+                    /* 0x1315a0  4018  ?LockedTransformationsChangedEditor@IControlObject@@QEAAXXZ
+                        */
+  if ((*(longlong **)(DAT_180a4fa38 + 0x3a8) != (longlong *)0x0) && (*(longlong *)(this + 8) != 0))
+  {
+    (**(code **)(**(longlong **)(DAT_180a4fa38 + 0x3a8) + 0x280))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetVisMeshEditor
+ADDRESS: 1801315e0
+==================================================
+
+
+/* public: virtual void __cdecl IControlObject::SetVisMeshEditor(char const * __ptr64,char const *
+   __ptr64,int,__int64,__int64) __ptr64 */
+
+void __thiscall
+IControlObject::SetVisMeshEditor
+          (IControlObject *this,char *param_1,char *param_2,int param_3,__int64 param_4,
+          __int64 param_5)
+
+{
+  longlong *plVar1;
+  
+                    /* 0x1315e0  5771  ?SetVisMeshEditor@IControlObject@@UEAAXPEBD0H_J1@Z */
+  if ((*(longlong *)(this + 8) != 0) &&
+     (plVar1 = *(longlong **)(*(longlong *)(this + 8) + 8), plVar1 != (longlong *)0x0)) {
+    (**(code **)(*plVar1 + 0x268))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetVisMeshMatrixEditor
+ADDRESS: 180131620
+==================================================
+
+
+/* public: virtual void __cdecl IControlObject::SetVisMeshMatrixEditor(class mtx34 const & __ptr64)
+   __ptr64 */
+
+void __thiscall IControlObject::SetVisMeshMatrixEditor(IControlObject *this,mtx34 *param_1)
+
+{
+  longlong *plVar1;
+  
+                    /* 0x131620  5773  ?SetVisMeshMatrixEditor@IControlObject@@UEAAXAEBVmtx34@@@Z */
+  if ((*(longlong *)(this + 8) != 0) &&
+     (plVar1 = *(longlong **)(*(longlong *)(this + 8) + 8), plVar1 != (longlong *)0x0)) {
+    (**(code **)(*plVar1 + 0x280))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetVisMeshEditorColor
+ADDRESS: 180131650
+==================================================
+
+
+/* public: virtual void __cdecl IControlObject::SetVisMeshEditorColor(int,class vec4 const &
+   __ptr64) __ptr64 */
+
+void __thiscall
+IControlObject::SetVisMeshEditorColor(IControlObject *this,int param_1,vec4 *param_2)
+
+{
+  longlong *plVar1;
+  
+                    /* 0x131650  5772  ?SetVisMeshEditorColor@IControlObject@@UEAAXHAEBVvec4@@@Z */
+  if ((*(longlong *)(this + 8) != 0) &&
+     (plVar1 = *(longlong **)(*(longlong *)(this + 8) + 8), plVar1 != (longlong *)0x0)) {
+    plVar1 = (longlong *)(**(code **)(*plVar1 + 0x278))();
+    if (plVar1 != (longlong *)0x0) {
+      (**(code **)(*plVar1 + 0xc0))(plVar1,param_1,param_2);
+    }
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetVisMeshEditor
+ADDRESS: 1801316a0
+==================================================
+
+
+/* public: virtual void __cdecl IControlObject::GetVisMeshEditor(class ttl::string_base<char> &
+   __ptr64,class ttl::string_base<char> & __ptr64)const __ptr64 */
+
+void __thiscall
+IControlObject::GetVisMeshEditor
+          (IControlObject *this,string_base<char> *param_1,string_base<char> *param_2)
+
+{
+  longlong *plVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined1 *puVar4;
+  
+                    /* 0x1316a0  3548
+                       ?GetVisMeshEditor@IControlObject@@UEBAXAEAV?$string_base@D@ttl@@0@Z */
+  if ((*(longlong *)(this + 8) != 0) &&
+     (plVar1 = *(longlong **)(*(longlong *)(this + 8) + 8), plVar1 != (longlong *)0x0)) {
+    lVar2 = (**(code **)(*plVar1 + 0x278))();
+    if (lVar2 != 0) {
+      uVar3 = (**(code **)(**(longlong **)(lVar2 + 0x38) + 0x48))();
+      FUN_1800018a0(param_1,uVar3);
+      puVar4 = &DAT_1807fe9f9;
+      if (*(undefined1 **)(lVar2 + 0x1f0) != (undefined1 *)0x0) {
+        puVar4 = *(undefined1 **)(lVar2 + 0x1f0);
+      }
+      FUN_1800018a0(param_2,puVar4);
+      return;
+    }
+  }
+  *(undefined4 *)(param_1 + 8) = 0;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    **(undefined1 **)param_1 = 0;
+  }
+  *(undefined4 *)(param_2 + 8) = 0;
+  if (*(undefined1 **)param_2 != (undefined1 *)0x0) {
+    **(undefined1 **)param_2 = 0;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetVisMeshEditorColor
+ADDRESS: 180131750
+==================================================
+
+
+/* public: virtual class vec4 __cdecl IControlObject::GetVisMeshEditorColor(int)const __ptr64 */
+
+undefined4 * __thiscall IControlObject::GetVisMeshEditorColor(IControlObject *this,int param_1)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  longlong *plVar3;
+  undefined4 *puVar4;
+  undefined4 in_register_00000014;
+  undefined4 *puVar5;
+  undefined4 in_R8D;
+  
+                    /* 0x131750  3549  ?GetVisMeshEditorColor@IControlObject@@UEBA?AVvec4@@H@Z */
+  puVar5 = (undefined4 *)CONCAT44(in_register_00000014,param_1);
+  if ((*(longlong *)(this + 8) != 0) &&
+     (plVar3 = *(longlong **)(*(longlong *)(this + 8) + 8), plVar3 != (longlong *)0x0)) {
+    plVar3 = (longlong *)(**(code **)(*plVar3 + 0x278))();
+    if (plVar3 != (longlong *)0x0) {
+      puVar4 = (undefined4 *)(**(code **)(*plVar3 + 0xd0))(plVar3,in_R8D);
+      *puVar5 = *puVar4;
+      puVar5[1] = puVar4[1];
+      uVar1 = puVar4[2];
+      puVar5[3] = puVar4[3];
+      puVar5[2] = uVar1;
+      return puVar5;
+    }
+  }
+  uVar1 = DAT_180a521d4;
+  *puVar5 = DAT_180a521d0;
+  uVar2 = DAT_180a521d8;
+  puVar5[1] = uVar1;
+  uVar1 = DAT_180a521dc;
+  puVar5[2] = uVar2;
+  puVar5[3] = uVar1;
+  return puVar5;
+}
+
+
+
+
+==================================================
+FUNCTION: ReleaseVisMeshEditor
+ADDRESS: 180131800
+==================================================
+
+
+/* public: virtual void __cdecl IControlObject::ReleaseVisMeshEditor(void) __ptr64 */
+
+void __thiscall IControlObject::ReleaseVisMeshEditor(IControlObject *this)
+
+{
+  longlong *plVar1;
+  
+                    /* 0x131800  4716  ?ReleaseVisMeshEditor@IControlObject@@UEAAXXZ */
+  if ((*(longlong *)(this + 8) != 0) &&
+     (plVar1 = *(longlong **)(*(longlong *)(this + 8) + 8), plVar1 != (longlong *)0x0)) {
+    (**(code **)(*plVar1 + 0x270))();
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: EnableVisMeshEditor
+ADDRESS: 180131830
+==================================================
+
+
+/* public: virtual void __cdecl IControlObject::EnableVisMeshEditor(bool) __ptr64 */
+
+void __thiscall IControlObject::EnableVisMeshEditor(IControlObject *this,bool param_1)
+
+{
+  longlong lVar1;
+  
+                    /* 0x131830  2070  ?EnableVisMeshEditor@IControlObject@@UEAAX_N@Z */
+  if ((*(longlong *)(this + 8) != 0) &&
+     (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 8), lVar1 != 0)) {
+    if (param_1) {
+      *(uint *)(lVar1 + 0xb0) = *(uint *)(lVar1 + 0xb0) | 0x80000000;
+      return;
+    }
+    *(uint *)(lVar1 + 0xb0) = *(uint *)(lVar1 + 0xb0) & 0x7fffffff;
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: IsEnabledVisMeshEditor
+ADDRESS: 180131860
+==================================================
+
+
+/* public: virtual bool __cdecl IControlObject::IsEnabledVisMeshEditor(void)const __ptr64 */
+
+bool __thiscall IControlObject::IsEnabledVisMeshEditor(IControlObject *this)
+
+{
+  longlong lVar1;
+  
+                    /* 0x131860  3720  ?IsEnabledVisMeshEditor@IControlObject@@UEBA_NXZ */
+  if ((*(longlong *)(this + 8) == 0) ||
+     (lVar1 = *(longlong *)(*(longlong *)(this + 8) + 8), lVar1 == 0)) {
+    return false;
+  }
+  return (*(uint *)(lVar1 + 0xb0) & 0x80000000) == 0x80000000;
+}
+
+
+
+
+==================================================
+FUNCTION: TakeDamage
+ADDRESS: 180131890
+==================================================
+
+
+/* public: virtual void __cdecl IControlObject::TakeDamage(struct SDamageInfo const & __ptr64)
+   __ptr64 */
+
+void __thiscall IControlObject::TakeDamage(IControlObject *this,SDamageInfo *param_1)
+
+{
+  longlong lVar1;
+  undefined8 *puVar2;
+  undefined8 uVar3;
+  
+                    /* 0x131890  5907  ?TakeDamage@IControlObject@@UEAAXAEBUSDamageInfo@@@Z */
+  if (((*(ulonglong *)(*(longlong *)(this + 8) + 0x40) & 0x200000000) == 0) &&
+     ((*(ulonglong *)(*(longlong *)(this + 8) + 0x40) & 0x100000000) == 0)) {
+    puVar2 = (undefined8 *)(**(code **)(*(longlong *)param_1 + 8))();
+    if (*(int *)((longlong)puVar2 + 0x3c) == 8) {
+      *(undefined4 *)((longlong)puVar2 + 0x3c) = 7;
+    }
+    lVar1 = DAT_180a4fa30;
+    if (*(longlong *)(this + 8) == 0) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = *(undefined8 *)(*(longlong *)(this + 8) + 0xa0);
+    }
+    puVar2[2] = uVar3;
+    if (*(int *)(*(longlong *)(lVar1 + 8) + 0xd8) != 1) {
+      (**(code **)(**(longlong **)(*(longlong *)(this + 8) + 0xa0) + 0x88))
+                (*(longlong **)(*(longlong *)(this + 8) + 0xa0),puVar2);
+    }
+    if ((*(longlong *)(*(longlong *)(this + 8) + 0x48) != 0) &&
+       (lVar1 = *(longlong *)(*(longlong *)(*(longlong *)(this + 8) + 0x48) + 0x770), lVar1 != 0)) {
+      FUN_180327750(lVar1,puVar2);
+    }
+    (**(code **)*puVar2)(puVar2,1);
+  }
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: VectorLocalToWorld
+ADDRESS: 180131990
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::VectorLocalToWorld(class vec3 const & __ptr64)const
+   __ptr64 */
+
+vec3 * __thiscall IControlObject::VectorLocalToWorld(IControlObject *this,vec3 *param_1)
+
+{
+                    /* 0x131990  6228  ?VectorLocalToWorld@IControlObject@@QEBA?AVvec3@@AEBV2@@Z */
+  FUN_18012fda0(*(undefined8 *)(this + 8));
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: VectorWorldToLocal
+ADDRESS: 1801319b0
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::VectorWorldToLocal(class vec3 const & __ptr64)const
+   __ptr64 */
+
+vec3 * __thiscall IControlObject::VectorWorldToLocal(IControlObject *this,vec3 *param_1)
+
+{
+                    /* 0x1319b0  6234  ?VectorWorldToLocal@IControlObject@@QEBA?AVvec3@@AEBV2@@Z */
+  FUN_18012fce0(*(undefined8 *)(this + 8));
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: PointLocalToWorld
+ADDRESS: 1801319d0
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::PointLocalToWorld(class vec3 const & __ptr64)const
+   __ptr64 */
+
+vec3 * __thiscall IControlObject::PointLocalToWorld(IControlObject *this,vec3 *param_1)
+
+{
+                    /* 0x1319d0  4551  ?PointLocalToWorld@IControlObject@@QEBA?AVvec3@@AEBV2@@Z */
+  FUN_18012ff20(*(undefined8 *)(this + 8));
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: PointWorldToLocal
+ADDRESS: 1801319f0
+==================================================
+
+
+/* public: class vec3 __cdecl IControlObject::PointWorldToLocal(class vec3 const & __ptr64)const
+   __ptr64 */
+
+vec3 * __thiscall IControlObject::PointWorldToLocal(IControlObject *this,vec3 *param_1)
+
+{
+                    /* 0x1319f0  4561  ?PointWorldToLocal@IControlObject@@QEBA?AVvec3@@AEBV2@@Z */
+  FUN_18012fe50(*(undefined8 *)(this + 8));
+  return param_1;
+}
+
+
+
+
+==================================================
+FUNCTION: SetUnImportanceFactor
+ADDRESS: 180131a10
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetUnImportanceFactor(float,float) __ptr64 */
+
+void __thiscall
+IControlObject::SetUnImportanceFactor(IControlObject *this,float param_1,float param_2)
+
+{
+  longlong lVar1;
+  
+                    /* 0x131a10  5706  ?SetUnImportanceFactor@IControlObject@@QEAAXMM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  *(float *)(lVar1 + 0x34c) = param_1;
+  *(float *)(lVar1 + 0x350) = param_2;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetUnImportanceFactor
+ADDRESS: 180131a30
+==================================================
+
+
+/* public: struct ttl::pair<float,float> __cdecl IControlObject::GetUnImportanceFactor(void)const
+   __ptr64 */
+
+void __thiscall IControlObject::GetUnImportanceFactor(IControlObject *this)
+
+{
+  longlong lVar1;
+  undefined4 *in_RDX;
+  
+                    /* 0x131a30  3509
+                       ?GetUnImportanceFactor@IControlObject@@QEBA?AU?$pair@MM@ttl@@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  *in_RDX = *(undefined4 *)(lVar1 + 0x34c);
+  in_RDX[1] = *(undefined4 *)(lVar1 + 0x350);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetUnImportanceThreshold
+ADDRESS: 180131a50
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetUnImportanceThreshold(float,float) __ptr64 */
+
+void __thiscall
+IControlObject::SetUnImportanceThreshold(IControlObject *this,float param_1,float param_2)
+
+{
+  longlong lVar1;
+  
+                    /* 0x131a50  5707  ?SetUnImportanceThreshold@IControlObject@@QEAAXMM@Z */
+  lVar1 = *(longlong *)(this + 8);
+  *(float *)(lVar1 + 0x354) = param_1;
+  *(float *)(lVar1 + 0x358) = param_2;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetUnImportanceThreshold
+ADDRESS: 180131a70
+==================================================
+
+
+/* public: struct ttl::pair<float,float> __cdecl IControlObject::GetUnImportanceThreshold(void)const
+   __ptr64 */
+
+void __thiscall IControlObject::GetUnImportanceThreshold(IControlObject *this)
+
+{
+  longlong lVar1;
+  undefined4 *in_RDX;
+  
+                    /* 0x131a70  3510
+                       ?GetUnImportanceThreshold@IControlObject@@QEBA?AU?$pair@MM@ttl@@XZ */
+  lVar1 = *(longlong *)(this + 8);
+  *in_RDX = *(undefined4 *)(lVar1 + 0x354);
+  in_RDX[1] = *(undefined4 *)(lVar1 + 0x358);
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: SetObjectSize
+ADDRESS: 180131a90
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetObjectSize(float) __ptr64 */
+
+void __thiscall IControlObject::SetObjectSize(IControlObject *this,float param_1)
+
+{
+                    /* 0x131a90  5499  ?SetObjectSize@IControlObject@@QEAAXM@Z */
+  *(float *)(*(longlong *)(this + 8) + 0x35c) = param_1;
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetObjectSize
+ADDRESS: 180131aa0
+==================================================
+
+
+/* public: float __cdecl IControlObject::GetObjectSize(void)const __ptr64 */
+
+float __thiscall IControlObject::GetObjectSize(IControlObject *this)
+
+{
+                    /* 0x131aa0  3114  ?GetObjectSize@IControlObject@@QEBAMXZ */
+  return *(float *)(*(longlong *)(this + 8) + 0x35c);
+}
+
+
+
+
+==================================================
+FUNCTION: GetCurrentObjectSize
+ADDRESS: 180131ab0
+==================================================
+
+
+/* public: float __cdecl IControlObject::GetCurrentObjectSize(void)const __ptr64 */
+
+float __thiscall IControlObject::GetCurrentObjectSize(IControlObject *this)
+
+{
+  float *pfVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  
+                    /* 0x131ab0  2591  ?GetCurrentObjectSize@IControlObject@@QEBAMXZ */
+  pfVar1 = (float *)(**(code **)(**(longlong **)(this + 8) + 0x690))();
+  fVar4 = pfVar1[3] - *pfVar1;
+  fVar5 = pfVar1[4] - pfVar1[1];
+  fVar3 = pfVar1[5] - pfVar1[2];
+  pfVar1 = (float *)FUN_180486bf0(*(undefined8 *)(*(longlong *)(this + 8) + 0xe8));
+  fVar2 = fVar5 * pfVar1[5] + fVar4 * pfVar1[4] + fVar3 * pfVar1[6];
+  fVar6 = fVar5 * pfVar1[1] + fVar4 * *pfVar1 + fVar3 * pfVar1[2];
+  fVar3 = fVar5 * pfVar1[9] + fVar4 * pfVar1[8] + fVar3 * pfVar1[10];
+  return SQRT(fVar2 * fVar2 + fVar6 * fVar6 + fVar3 * fVar3);
+}
+
+
+
+
+==================================================
+FUNCTION: GetObjectsAABB
+ADDRESS: 180131b90
+==================================================
+
+
+/* public: bool __cdecl IControlObject::GetObjectsAABB(class ttl::vector<class IControlObject *
+   __ptr64> const & __ptr64,class vec3 * __ptr64,class vec3 * __ptr64)const __ptr64 */
+
+bool __thiscall
+IControlObject::GetObjectsAABB
+          (IControlObject *this,vector<IControlObject*___ptr64> *param_1,vec3 *param_2,vec3 *param_3
+          )
+
+{
+  uint uVar1;
+  bool bVar2;
+  float *pfVar3;
+  longlong lVar4;
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_84;
+  
+                    /* 0x131b90  3117
+                       ?GetObjectsAABB@IControlObject@@QEBA_NAEBV?$vector@PEAVIControlObject@@@ttl@@PEAVvec3@@1@Z
+                        */
+  uVar1 = *(uint *)(param_1 + 8);
+  if ((((int)uVar1 < 1) || (param_2 == (vec3 *)0x0)) || (param_3 == (vec3 *)0x0)) {
+    return false;
+  }
+  lVar4 = 0;
+  bVar2 = true;
+  if ((ulonglong)uVar1 != 0) {
+    do {
+      if (*(longlong *)(*(longlong *)(*(longlong *)param_1 + lVar4 * 8) + 8) != 0) {
+        if (bVar2) {
+          bVar2 = false;
+          pfVar3 = (float *)FUN_180128360();
+          local_98 = *pfVar3;
+          local_94 = pfVar3[1];
+          local_90 = pfVar3[2];
+          local_8c = pfVar3[3];
+          local_88 = pfVar3[4];
+          local_84 = pfVar3[5];
+        }
+        else {
+          pfVar3 = (float *)FUN_180128360();
+          if (*pfVar3 < local_98) {
+            local_98 = *pfVar3;
+          }
+          if (local_8c < pfVar3[3]) {
+            local_8c = pfVar3[3];
+          }
+          if (pfVar3[1] < local_94) {
+            local_94 = pfVar3[1];
+          }
+          if (local_88 < pfVar3[4]) {
+            local_88 = pfVar3[4];
+          }
+          if (pfVar3[2] < local_90) {
+            local_90 = pfVar3[2];
+          }
+          if (local_84 < pfVar3[5]) {
+            local_84 = pfVar3[5];
+          }
+        }
+      }
+      lVar4 = lVar4 + 1;
+    } while (lVar4 < (longlong)(ulonglong)uVar1);
+    if (!bVar2) {
+      *(float *)param_2 = local_98;
+      *(float *)(param_2 + 4) = local_94;
+      *(float *)(param_2 + 8) = local_90;
+      *(float *)param_3 = local_8c;
+      *(float *)(param_3 + 4) = local_88;
+      *(float *)(param_3 + 8) = local_84;
+      return true;
+    }
+  }
+  return false;
+}
+
+
+
+
+==================================================
+FUNCTION: SetExtents
+ADDRESS: 180131d70
+==================================================
+
+
+/* public: void __cdecl IControlObject::SetExtents(class extents const & __ptr64) __ptr64 */
+
+void __thiscall IControlObject::SetExtents(IControlObject *this,extents *param_1)
+
+{
+                    /* 0x131d70  5284  ?SetExtents@IControlObject@@QEAAXAEBVextents@@@Z
+                       0x131d70  5285  ?SetExtentsLocal@IModelObject@@QEAAXAEBVextents@@@Z */
+                    /* WARNING: Could not recover jumptable at 0x000180131d77. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x698))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: RecalcExtents
+ADDRESS: 180131d80
+==================================================
+
+
+/* public: void __cdecl IControlObject::RecalcExtents(void) __ptr64 */
+
+void __thiscall IControlObject::RecalcExtents(IControlObject *this)
+
+{
+                    /* 0x131d80  4621  ?RecalcExtents@IControlObject@@QEAAXXZ */
+                    /* WARNING: Could not recover jumptable at 0x000180131d87. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(longlong **)(this + 8) + 0x6a0))();
+  return;
+}
+
+
+
+
+==================================================
+FUNCTION: GetExtentsLocal
+ADDRESS: 180131d90
+==================================================
+
+
+/* public: class extents const & __ptr64 __cdecl IControlObject::GetExtentsLocal(void)const __ptr64
+    */
+
+extents * __thiscall IControlObject::GetExtentsLocal(IControlObject *this)
+
+{
+  extents *peVar1;
+  
+                    /* 0x131d90  2725  ?GetExtentsLocal@IControlObject@@QEBAAEBVextents@@XZ */
+                    /* WARNING: Could not recover jumptable at 0x000180131d97. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  peVar1 = (extents *)(**(code **)(**(longlong **)(this + 8) + 0x690))();
+  return peVar1;
+}
+
+
+
