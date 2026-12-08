@@ -6,6 +6,7 @@ namespace DIMOD
     bool InitializeDamageHook();
     bool InitializeStaminaHook();
     bool InitializeFlashlightHook();
+    bool InitializeSpawnerQueryMonitor();
     void ShutdownHooks();
 
     void SetGodModeEnabled(bool enabled);
