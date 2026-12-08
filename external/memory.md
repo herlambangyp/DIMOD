@@ -1166,3 +1166,65 @@ Fungsi yang dapat dipastikan relevan dari isi pseudocode:
 Prioritas berpindah dari investigasi registry constructor/allocator ke eksperimen enumerasi object manager menggunakan base RTTI. Jangan mengulang investigasi writer `DAT_18127B388` atau dump besar seluruh xref global.
 
 Target eksperimen berikutnya adalah membuktikan apakah query base RTTI menghasilkan pointer ke instance dengan primary vtable `0x180CC22B8`. Jika berhasil, lanjutkan ke uji satu kali pemanggilan spawn virtual `+0x590`. Jika tidak ada instance, pivot ke mekanisme enumerasi level/object manager lain, bukan mengulang pencarian query khusus yang sama.
+
+
+---
+
+# 18. ADDENDUM PROGRES — 8 DESEMBER 2026 (Base RTTI query caller investigation)
+
+Berdasarkan hasil laporan DIMOD_BaseRttiQuery_Callers.txt dari Ghidra.
+
+## 18.1 Hasil xref ke FUN_180059410
+
+Laporan menemukan empat referensi DATA ke alamat fungsi FUN_180059410:
+
+| Lokasi referensi | Jenis |
+|---|---|
+| 0x18132FE6C | DATA |
+| 0x1811CBA10 | DATA |
+| 0x1811CB9F8 | DATA |
+| 0x180CC6CB8 | DATA |
+
+Tidak ada direct CALL reference dan script melaporkan TOTAL UNIQUE CALLER FUNCTIONS: 0.
+
+Interpretasi yang benar: fungsi ini direferensikan sebagai data/function pointer. Hasil ini tidak membuktikan bahwa fungsi tidak pernah dipanggil; pemanggilan bisa terjadi secara tidak langsung melalui vtable, callback, atau tabel pointer. Pemilik empat lokasi data dan mekanisme pemanggilannya belum diketahui.
+
+Alamat 0x180CC6CB8 berada di area data/vtable yang perlu diperiksa lebih lanjut. Belum boleh disimpulkan bahwa itu vtable spawner atau bahwa fungsi tersebut dipanggil rutin.
+
+## 18.2 Referensi base RTTI
+
+Base RTTI 0x18127F630 memiliki 21 referensi yang dilaporkan. Referensi relevan meliputi:
+- FUN_180BE19A0: inisialisasi RTTI AISpawnBoxDirectional.
+- FUN_180059410: memberikan base RTTI ke manager query virtual +0x90.
+- FUN_1800500D0, FUN_1800501C0, FUN_18004AAE0, dan FUN_18004FFE0: memakai alamat base RTTI, tetapi laporan ini belum membuktikan bahwa semuanya melakukan manager query yang sama.
+- Beberapa referensi berada di alamat yang belum didefinisikan sebagai fungsi oleh Ghidra.
+
+RTTI spesifik spawner 0x18127FC00 memiliki lima referensi, termasuk initializer FUN_180BE19A0, getter FUN_180052080, serta dua alamat yang belum didefinisikan sebagai fungsi. Tidak ada bukti baru tentang query manager yang menggunakan RTTI spesifik spawner.
+
+## 18.3 Koreksi keputusan teknis
+
+Rencana sebelumnya untuk langsung meng-hook FUN_180059410 atau menganggapnya sebagai jalur query yang rutin dipanggil belum memiliki dasar yang cukup. Tidak ditemukan direct caller, dan empat referensi data belum diidentifikasi pemiliknya.
+
+Jangan implementasikan hook runtime ke FUN_180059410 dulu.
+
+Langkah investigasi berikutnya adalah menginspeksi empat lokasi data yang menunjuk ke fungsi tersebut, terutama:
+1. Mengidentifikasi struktur/section dan data owner dari 0x18132FE6C, 0x1811CBA10, 0x1811CB9F8, dan 0x180CC6CB8.
+2. Membaca rentang data di sekitar setiap lokasi dan mengidentifikasi apakah lokasi tersebut merupakan entri vtable, callback table, atau metadata function pointer.
+3. Mencari xref ke alamat slot/lokasi tersebut, bukan hanya xref ke target fungsi.
+4. Jika salah satunya adalah vtable slot, identifikasi class/vtable pemiliknya dan cari cara engine memanggil slot itu.
+5. Periksa fungsi FUN_180059410 dan call site yang mungkin tidak langsung hanya setelah struktur pemilik pointer diketahui.
+
+Hasil ini tidak membatalkan kemungkinan query base RTTI. Ia hanya menunjukkan bahwa jalur pemanggilan FUN_180059410 belum ditemukan. Strategi enumerasi base RTTI tetap hipotesis yang belum diuji runtime.
+
+## 18.4 Status terbaru
+
+| Area | Status |
+|---|---|
+| Base RTTI 0x18127F630 | Teridentifikasi |
+| Query manager +0x90 di FUN_180059410 | Call expression dan argumen teridentifikasi |
+| Direct caller FUN_180059410 | Tidak ditemukan |
+| Empat referensi DATA ke FUN_180059410 | Ditemukan; pemilik data belum diidentifikasi |
+| Apakah salah satu referensi merupakan vtable/callback | Belum terbukti |
+| Query base RTTI mengembalikan instance spawner hidup | Belum diuji |
+| Hook runtime ke FUN_180059410 | Ditunda sampai mekanisme indirect call dipahami |
+| Spawn zombie pertama melalui DIMOD | Belum berhasil |
