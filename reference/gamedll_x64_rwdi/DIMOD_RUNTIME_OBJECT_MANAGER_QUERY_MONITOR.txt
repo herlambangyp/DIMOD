@@ -142,3 +142,54 @@ RTTI xrefs identify these functions for follow-up decompilation:
 These functions are xref-derived candidates only. Their role must be established from their pseudocode before calling any of them a spawn entry point.
 
 Next: create a focused read-only Ghidra export for these functions plus `FUN_180826D60` and `FUN_1803655B0`. Avoid broad vtable scanning and do not invoke internal functions from DIMOD.
+
+
+## 12. Focused spawner creation report review — 8 December 2026
+
+Reviewed `DIMOD_FOCUSED_SPAWNER_CREATION_REPORT.txt`.
+
+### ItemSpawner and DroppedItem relationship
+
+DroppedItem RTTI (`0x1812A5090`) registers two distinct replicated creator pointers:
+- `m_SpawnerCreator` at offset `0x240`, typed as ItemSpawner RTTI (`0x1812A56B0`), registered by `FUN_18035A7B0`.
+- `m_Creator` at offset `0x360`, typed as ActorDI RTTI (`0x1812DFE50`), registered by `FUN_18035A6A0`.
+
+This confirms separate item-spawner and actor-creator references on DroppedItem. It does not show that ItemSpawner creates zombies.
+
+`FUN_1809538F0`, `FUN_180931320`, and `FUN_180959900` query Object Manager for DroppedItem and compare virtual method `+0x3F0` with the creator being processed before calling `FUN_180354780`. These are creator-associated DroppedItem cleanup paths, not zombie creation paths.
+
+### ItemSpawner and DirtyItemSpawner
+
+ItemSpawner RTTI initializer `FUN_1803728E0` registers item-oriented fields including ID, visibility, automatic mode, spawn-on-damage, count bounds, upgrade level, item color, required level, respawn interval/range, taken state, count, and static object ID.
+
+RTTI registers `DelayedCreateCollectable` to callback `LAB_180372C80` via `FUN_180BF49E0`. That callback was not decompiled in this report and is a high-priority target for the next read-only export.
+
+DirtyItemSpawner registers `m_Type` (item-definition name), `m_State`, and `m_Thief`. `FUN_180BF4200` registers subclass `DirtyItemProxySpawner`, whose RTTI constructor/callback is `FUN_180A5BEB0`. `FUN_180BF4410` registers method `SetTaken` to callback `LAB_18034BD60`. The inspected DirtyItemSpawner helper functions only build RTTI field metadata; they are not spawn implementations.
+
+### CollectableObject creation
+
+`FUN_180373D10` calls `IGSObject::CreateObject()` with CollectableObject RTTI (`0x1812BD200`), configures collectable ID, mesh `blueprint_a.msh`, skin `default_hl`, copies the caller object's position, then calls `InitObject()` and `ActivateOnModule()`. This is a confirmed collectable creation path, not a zombie path.
+
+### ObjectsSpawner subclasses
+
+RTTI initializers identify:
+- HeavyObjectsSpawner: `FUN_180C09A10`, parent ObjectsSpawner, size `0x330`, constructor `FUN_180621A90`.
+- StationaryCannonSpawner: `FUN_180C08B00`, parent ObjectsSpawner, size `0x2B0`, constructor/callback `FUN_180A5BEB0`.
+- ObjectsSpawner: RTTI `0x1812C8D40`, size `0x270`, constructor/callback `FUN_180A5BEB0`.
+
+The runtime implementations `FUN_180A5BEB0`, `FUN_180621A90`, `LAB_180372C80`, and `LAB_18034BD60` were not decompiled in the report.
+
+### Zombie-spawn status and next static targets
+
+The strongest supported zombie path remains AISpawnBoxDirectional: `FUN_18004B530` selects/validates spawn points and calls virtual slot `+0x590`; the adapter routes to `FUN_18004C000`, which selects an RTTI object and invokes `IGSObject::ReplCreateObject()`. Its packed argument carries spawn-point index in the high byte and zombie slot/index in the low byte.
+
+No evidence in this report shows that ItemSpawner, DirtyItemSpawner, ObjectsSpawner, or CollectableObject can create zombies.
+
+Next read-only Ghidra export targets:
+1. `LAB_180372C80` — ItemSpawner::DelayedCreateCollectable callback.
+2. `FUN_180A5BEB0` — shared callback/constructor referenced by ObjectsSpawner and DirtyItemProxySpawner.
+3. `FUN_180621A90` — HeavyObjectsSpawner constructor.
+4. `LAB_18034BD60` — DirtyItemSpawner::SetTaken callback.
+5. Direct callees of these targets, prioritizing CreateObject/ReplCreateObject, Object Manager queries, and object activation.
+
+Do not perform broad vtable scans or call internal functions from DIMOD yet.
