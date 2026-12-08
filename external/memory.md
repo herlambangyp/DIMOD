@@ -2050,3 +2050,26 @@ Urutan dataflow yang terlihat pada dekompilasi:
 ## 33.4 Target Ghidra selanjutnya
 
 Buat export read-only terarah untuk menelusuri implementasi virtual +0x1730 dan +0x1738: cari vtable/kelas yang memasang target slot tersebut, semua xref ke target implementasi, dan caller lain yang memakai slot sama. Ekspor dekompilasi fungsi implementasi serta helper yang mengalokasikan/mengisi output array. Prioritaskan identifikasi layout output, count/capacity, ownership dan release path. Output ke Desktop. Jangan patch bytes atau memanggil fungsi game.
+
+
+# 34. GHIRDA SCRIPT COMPILATION FIX — 8 DESEMBER 2026
+
+## 34.1 Error FindObjectManagerVirtualImplementations.java
+
+Script pertama gagal dikompilasi dengan error:
+- `cannot find symbol: class GhidraScript`
+- `currentProgram`, `monitor`, `println()`, dan `toAddr()` tidak dikenali.
+- `@Override` tidak cocok karena superclass tidak dikenali.
+- Ghidra kemudian melaporkan public class tidak ditemukan.
+
+## 34.2 Penyebab dan perbaikan
+
+Penyebab utama adalah import superclass GhidraScript tertinggal. Tambahkan import berikut pada bagian import script:
+
+```java
+import ghidra.app.script.GhidraScript;
+```
+
+Method/field `currentProgram`, `monitor`, `println()`, dan `toAddr()` diwariskan dari `GhidraScript`; error-error tersebut merupakan efek berantai dari superclass yang gagal dikenali, bukan API yang harus diganti.
+
+Untuk script Ghidra Java berikutnya, pastikan `import ghidra.app.script.GhidraScript;` selalu disertakan ketika class extends GhidraScript. Setelah memperbaiki import, jalankan ulang dan evaluasi error kompilasi baru jika masih ada.
