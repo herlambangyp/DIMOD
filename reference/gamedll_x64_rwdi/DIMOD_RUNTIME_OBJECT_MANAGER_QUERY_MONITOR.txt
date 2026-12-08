@@ -30,3 +30,20 @@ IMPORTANT LIMITATIONS
 - The hook assumes the query function returns void because the inspected call sites ignore its return value.
 - The runtime test must confirm the game remains stable and that the hook logs expected query traffic.
 - No zombie spawn is attempted by this implementation.
+
+
+## 7. Hasil pengujian gameplay awal — 8 Desember 2026
+
+Pengguna menjalankan game sampai gameplay aktif selama sekitar 3–5 menit, membunuh beberapa zombie, dan menggunakan kendaraan. Log yang dihasilkan menunjukkan:
+- Monitor menemukan Object Manager dan berhasil memasang hook pada virtual query `+0x90`.
+- Fungsi query benar-benar dipanggil.
+- Satu-satunya query yang tercatat oleh versi monitor saat itu adalah `SpawnPoint`, dengan `count=0`.
+- Tidak ada query `AISpawnBoxDirectional-base` yang tercatat.
+
+**Interpretasi yang tepat:** ini bukan bukti bahwa gameplay tidak menjalankan sistem spawner. Versi monitor sebelumnya secara eksplisit membuang semua query dengan RTTI selain dua alamat yang sudah diketahui (`AISpawnBoxDirectional` base dan `SpawnPoint`). Karena itu, log lama tidak dapat menunjukkan tipe query lain yang mungkin dipakai sistem spawner.
+
+### Perubahan instrumentasi
+
+Versi berikutnya memperluas pencatatan agar merekam hingga 512 panggilan pertama ke fungsi query Object Manager, termasuk RTTI yang belum dikenal. Untuk RTTI yang belum dikenal, monitor hanya mencatat alamat RTTI, level, flags, pointer hasil, dan count metadata; monitor **tidak** menelusuri isi array. Pemeriksaan entri tetap dibatasi pada tipe yang layout-nya sudah diteliti.
+
+Pengujian gameplay sebelumnya dianggap sudah cukup dan tidak perlu diulang dengan build lama.
