@@ -1881,3 +1881,77 @@ Buat laporan terarah untuk:
 6. Mencatat caller yang benar-benar memanggil adapter, tanpa menganggap referensi DATA sebagai caller runtime.
 
 Prioritasnya adalah memetakan konfigurasi AI dan adapter, bukan mengulang analisis registry constructor/allocator yang telah dicatat.
+
+
+# 31. REVIEW DIMOD_AISPAWN_CONFIG_PATH_REPORT.txt — 8 DESEMBER 2026
+
+Sumber:
+`reference/gamedll_x64_rwdi/DIMOD_AISPAWN_CONFIG_PATH_REPORT.txt`
+
+## 31.1 Vtable AISpawnBoxDirectional berhasil dipetakan
+
+Primary vtable `0x180CC22B8`:
+
+| Slot | Target | Hasil |
+|---|---|---|
+| `+0x538` | `FUN_18001B4A0` | Mengembalikan byte dari `this + 0x1C0` |
+| `+0x540` | `FUN_18001C350` | Menghasilkan nama konfigurasi untuk AI slot |
+| `+0x590` | `FUN_180054860` | Adapter spawn menuju `FUN_18004C000` |
+
+Ghidra awalnya tidak mengenali `FUN_180054860` sebagai Function. Script terbaru berhasil melakukan disassembly dan membuat function boundary.
+
+## 31.2 Virtual +0x538
+
+`FUN_18001B4A0(param_1)` hanya mengembalikan byte dari `param_1 + 0x1C0`. Factory `FUN_18004C000` memanggil slot ini sebagai salah satu pemeriksaan kondisi spawner sebelum melanjutkan spawn.
+
+## 31.3 Virtual +0x540 — konfigurasi AI per slot
+
+`FUN_18001C350(param_1, param_2, param_3)`:
+- Mengambil level melalui virtual `+0x370`.
+- Jika kondisi level tidak terpenuhi, mengosongkan hasil.
+- Jika daftar internal spawner belum memiliki entri, memanggil `FUN_18001B4B0(param_1, param_3)`.
+- Mengambil entri terakhir dari array internal pada `param_1[0x39]`, dengan jumlah pada `param_1[0x3A]`.
+- Menyalin string konfigurasi dan metadata DWORD ke output.
+- Menghapus entri yang dikembalikan dari array internal.
+
+Ini menunjukkan `+0x540` merupakan getter/pengambil konfigurasi nama AI berdasarkan slot, dengan mekanisme cache/list internal. Struktur dan asal konfigurasi belum sepenuhnya dipahami.
+
+## 31.4 Adapter +0x590 terkonfirmasi
+
+`FUN_180054860` membaca spawn-point record berdasarkan high byte packed parameter, menyimpan DWORD dari record tersebut pada offset decimal 700 (`0x2BC`) spawner, lalu memanggil AI factory.
+
+## 31.5 Factory menghubungkan konfigurasi ke RTTI
+
+`FUN_18004C000`:
+1. Memanggil virtual `+0x538` untuk memeriksa state.
+2. Memanggil virtual `+0x540` menggunakan low byte `param_4` untuk mengambil nama konfigurasi.
+3. Menggabungkan string konfigurasi dengan prefix/data global `DAT_18127D5B8`.
+4. Mengakses map melalui `FUN_180030DE0` dan mencari key string.
+5. Mengambil pointer `CRTTI*` dari entry map yang cocok.
+6. Memanggil `IGSObject::ReplCreateObject()` dengan RTTI, slot replication, count, dan nama gabungan.
+
+Initializer `FUN_180BE0340` mengisi `DAT_18127D5B8` dengan string `"Character"`. Jadi prefix map key yang dipakai factory berasal dari string tersebut; key final dibentuk dengan menggabungkan hasil virtual +0x540.
+
+## 31.6 Target investigasi berikutnya
+
+Prioritas berikutnya adalah `FUN_18001B4B0`, karena fungsi ini membangun daftar konfigurasi yang dikonsumsi oleh virtual +0x540.
+
+Buat script Ghidra read-only yang mendekompilasi dan mengekspor:
+- `FUN_18001B4B0`
+- `FUN_18001B920`
+- `FUN_18001BE50`
+- `FUN_18001CCB0`
+- `FUN_180009F78D0`
+- `FUN_180009C50`
+- `FUN_180018320`
+- `FUN_180037270`
+- `FUN_18005E400`
+- `FUN_180030DE0`
+- `FUN_180030EF0`
+- `FUN_180049460`
+- `FUN_1800342C0`
+- `FUN_18004FD30`
+
+Ekspor xrefs dan caller/callee langsung yang relevan untuk memahami sumber konfigurasi nama AI, pembentukan daftar per spawn slot, struktur map `Character`, dan hubungan key konfigurasi dengan `CRTTI*`.
+
+Output report ke Desktop. Jangan memanggil fungsi game dari DIMOD. Jangan mengulang pencarian registry constructor/allocator yang belum terkait dengan jalur konfigurasi ini.
