@@ -2412,3 +2412,27 @@ Untuk uji ini, arsip harus memuat path `data/dlc/ai/spawners/arena_a_simpleprogr
 - **Langkah pengguna yang diperlukan:** buat Data3.pak dari folder `data` pada kandidat test dan uji Arena A. Laporkan apakah game memuat normal dan apakah infected muncul.
 
 Tetap tidak melakukan Ghidra/native reverse engineering kecuali pengguna secara eksplisit mengubah instruksi.
+
+
+# 40. PERSIAPAN ARSIP DATA3.PAK DAN PETUNJUK AKSES ARENA A — 8 DESEMBER 2026
+
+## 40.1 Cara masuk ke Arena A
+- Arena A bukan opsi New Game atau Load Game di menu utama.
+- Pemain memuat campaign/save biasa, lalu menggunakan papan Fast Travel di lokasi mana pun setelah fitur Fast Travel terbuka (panduan komunitas menyebut mulai Chapter 2) dan memilih Arena Lobby.
+- Di Arena Lobby, pilih pintu Arena A. Arena A adalah salah satu dari empat arena Bloodbath Arena.
+- Referensi eksternal: Steam Community guide menyebut Arena Lobby dapat dicapai dari Fast Travel setelah Chapter 2; TrueAchievements juga menyebut fast travel ke Arena Lobby lalu masuk Arena A.
+
+## 40.2 Arsip uji dibuat dan diverifikasi
+- Dibuat arsip Data3.pak dari kandidat mods/arena_single_spawn_test/data/dlc/ai/spawners/arena_a_simpleprogram.scr.
+- Isi ZIP diverifikasi: hanya data/dlc/ai/spawners/arena_a_simpleprogram.scr pada root arsip; testzip() mengembalikan None (arsip sehat).
+- Arsip berisi satu deklarasi Spawn("JungleVillageInfected", 1.0, 0.0) dalam Program("DIMOD_Test"), lalu BeginLevel(-2), Pause(5), dan RunProgram("DIMOD_Test", 1).
+- Nilai float pada directive Spawn belum diketahui sepenuhnya; satu deklarasi tidak menjamin hasil tepat satu AI. Ini uji apakah override script arena dibaca dan program spawn berjalan.
+
+## 40.3 Tindakan pengguna untuk pengujian pertama
+1. Backup/rename Data3.pak lama bila ada.
+2. Salin arsip hasil build ke folder DI game (folder yang sama dengan Data0.pak).
+3. Load save campaign biasa. Dari Fast Travel pilih Arena Lobby (Fast Travel tersedia setelah Chapter 2), kemudian masuk Arena A.
+4. Tunggu setidaknya 5 detik setelah sequence arena mulai dan amati apakah infected muncul.
+5. Laporkan apakah game berhasil masuk arena, apakah ada error/crash, dan apakah infected muncul (serta jumlahnya). Untuk menonaktifkan uji, hapus Data3.pak atau pulihkan backup.
+
+Status: arsip siap, belum diuji in-game. Tidak ada Ghidra/native reverse engineering yang dilakukan.
