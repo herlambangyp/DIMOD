@@ -1827,7 +1827,7 @@ Run a focused script to disassemble the region beginning at `0x180054860`, inspe
 
 The execution report confirms the automatic AISpawnBoxDirectional path reaches virtual slot `+0x590` and the factory `FUN_18004C000`. Ghidra did not define the expected adapter entry at `0x180054860`, although a direct call to the factory exists at `0x18005487D`.
 
-The next read-only export is `ExportAISpawnBoxAdapter.java`. It must inspect/disassemble the exact code window `0x180054840–0x1800548A0`, report the containing function at both `0x180054860` and `0x18005487D`, inspect the primary vtable slot at `0x180CC22B8 + 0x590`, and decompile the adapter's containing function if Ghidra can establish it. Output goes to the Desktop. No game code is invoked and no program bytes are patched.
+The read-only Ghidra script `ExportAISpawnBoxAdapter.java` has now been provided in chat. It inspects/disassembles `0x180054840–0x1800548A0`, reports the containing function at `0x180054860` and `0x18005487D`, reads primary vtable slot `0x180CC22B8 + 0x590` and adjacent slots, and exports references to the adapter/callsite/slot. Output goes to the Desktop. No game code is invoked and no program bytes are patched.
 
 Do not call the adapter or factory from DIMOD until the adapter's actual instructions, ABI, null handling, and created-object lifecycle are verified.
 
