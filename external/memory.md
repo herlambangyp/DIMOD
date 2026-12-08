@@ -2094,3 +2094,35 @@ Jangan ulangi scan luas atau dekompilasi massal dengan kriteria yang sama.
 Fokus pada asal-usul global `DAT_18127B388`: cari xref bertipe WRITE/READ_WRITE, instruksi yang menginisialisasi atau mengisi global, dan constructor/initializer yang menetapkan pointer objek. Setelah jalur penetapan objek ditemukan, telusuri pointer vtable dari objek tersebut dan baru periksa slot `+0x1730` serta `+0x1738`.
 
 Tetap gunakan bukti xref dan alur inisialisasi; jangan menyimpulkan vtable hanya dari pasangan pointer executable.
+
+
+# 36. REVIEW DIMOD_OBJECT_MANAGER_INITIALIZER.txt — 8 DESEMBER 2026
+
+Sumber:
+`reference/gamedll_x64_rwdi/DIMOD_OBJECT_MANAGER_INITIALIZER.txt`
+
+## 36.1 Hasil yang terkonfirmasi
+
+- Global target adalah `DAT_18127B388` pada alamat `0x18127B388`.
+- Nilai statis global di file adalah `0x0`, konsisten dengan global pointer yang belum memiliki nilai pada image statis.
+- Laporan menemukan ribuan referensi ke global (nomor referensi setidaknya mencapai #4.900 pada bagian yang diperiksa).
+- Sampel referensi yang diperiksa merupakan instruksi READ seperti `MOV RCX, qword ptr [0x18127B388]`; semuanya ditandai `WRITE CANDIDATE: false`.
+- Belum ada bukti dari laporan ini tentang instruksi yang menulis langsung ke global atau constructor yang menginisialisasinya.
+- Karena itu, laporan belum mengidentifikasi initializer. Banyaknya READ hanya mengonfirmasi bahwa global dipakai luas sebagai pointer Object Manager; itu tidak mengungkap asal pointer.
+
+## 36.2 Evaluasi metode
+
+Laporan berbasis xref belum cukup untuk menyimpulkan tidak ada write. Akses tulis bisa terlewat oleh klasifikasi reference Ghidra, atau alamat global dapat diteruskan melalui LEA ke fungsi lain yang melakukan assignment secara tidak langsung.
+
+Jangan menganggap salah satu fungsi READ sebagai initializer. Jangan melakukan dekompilasi massal atas ribuan pemanggil.
+
+## 36.3 Aksi Ghidra berikutnya
+
+Gunakan script read-only `FindObjectManagerGlobalWritePaths.java` yang:
+1. Memeriksa P-code seluruh instruksi untuk operasi STORE yang alamat konstannya tepat `0x18127B388`.
+2. Memeriksa semua xref ke global dan memisahkan reference WRITE/READ_WRITE dari READ.
+3. Mengidentifikasi instruksi LEA yang mengambil alamat global (bukan isi pointer), lalu mengekspor konteks instruksi dan CALL terdekat untuk menemukan fungsi yang mungkin menerima alamat global sebagai output.
+4. Menampilkan ringkasan jumlah READ, WRITE, direct P-code STORE, dan address-escape candidate.
+5. Menulis laporan ke Desktop tanpa mengubah byte/program listing.
+
+Jika tidak ditemukan direct STORE maupun LEA/address-escape, investigasi berikutnya harus beralih ke relocation/data initializer dan fungsi startup/registration yang mungkin mengisi global melalui helper, bukan mengulang pemindaian xref READ.
