@@ -2126,3 +2126,123 @@ Gunakan script read-only `FindObjectManagerGlobalWritePaths.java` yang:
 5. Menulis laporan ke Desktop tanpa mengubah byte/program listing.
 
 Jika tidak ditemukan direct STORE maupun LEA/address-escape, investigasi berikutnya harus beralih ke relocation/data initializer dan fungsi startup/registration yang mungkin mengisi global melalui helper, bukan mengulang pemindaian xref READ.
+
+
+# 37. PIVOT KE DATA.PAK — REVIEW CRAWLER DATA0.PAK — 8 DESEMBER 2026
+
+**Perubahan prioritas berdasarkan keputusan pengguna:** seluruh reverse engineering native/Ghidra untuk zombie spawner dihentikan sementara. Jangan melanjutkan pencarian global, vtable, assembly, fungsi DLL, atau script Ghidra. Fokus pada jalur modding normal melalui Data.pak, script, preset, dan konfigurasi game. Reverse engineering native hanya boleh dipertimbangkan kembali jika pengguna secara eksplisit meminta.
+
+## 37.1 Lokasi referensi dan tata letak dokumentasi
+
+- Memory/progress utama berada di `reference/memory.md`.
+- Crawler arsip Data0.pak berada di `reference/data0.pak_crawler.txt`.
+- Ke depannya, laporan hasil pemeriksaan Data.pak, catatan dokumentasi, dan data referensi proyek harus disimpan di folder `reference/`, bukan `external/`.
+- Catatan Ghidra lama tetap menjadi arsip historis; jangan dianggap sebagai instruksi untuk meneruskan investigasi aktif.
+
+## 37.2 Temuan langsung dari crawler Data0.pak
+
+Crawler berisi 3.272 baris dan memperlihatkan beberapa jalur file yang sangat relevan:
+
+### A. Preset objek spawner
+
+Di direktori `data/presets/` terdapat:
+- `aideadbodyspawnboxauto.pre`
+- `aispawnbox.pre`
+- `aispawnboxarena.pre`
+- `aispawnboxcompound.pre`
+- `aispawnboxdensity.pre`
+- `aispawnboxdirectional.pre`
+- `aispawnboxnumber.pre`
+- `aispawnboxwaves.pre`
+- `aispawnbox_pre.def`
+
+Ini merupakan petunjuk data paling langsung untuk mempelajari konfigurasi/jenis objek spawner yang memang disediakan game. Isi file belum diperiksa; jangan menyimpulkan field atau perilakunya hanya dari nama file.
+
+### B. Quest dan invoke scripts
+
+Di `data/quests/` terdapat pasangan file quest XML dan script invoke per area, misalnya:
+- `act1a/act1a_main_quest.xml`, `act1a/act1a_side_quest.xml`, `act1a/act1a_invoke.scr`
+- `act2a/act2amain_quest.xml`, `act2a/act2aside_quest.xml`, `act2a_invoke.scr`
+- `act3a/act3a_main_quest.xml`, `act3a/act3a_side_quest.xml`, `act3a_invoke.scr`
+- Area lain: `act3b`, `act3c`, `act4a`, `act4b`, `buildinginterior`, `cityhalla`, `cityhallb`, `hotel`, `intro`, `market`, `parkinglot`, `policestation`, `rwhite`, `rwhite_city`, `rwhite_jungle`, `sewers`, `testenemy`, `testmapbalance`, dan `testmapdi`.
+
+File-file tersebut adalah kandidat untuk menemukan bagaimana game memicu event/encounter dan menghubungkannya ke objek level. Isi aktualnya belum diperiksa.
+
+### C. Preset editor untuk membuat zombie
+
+Di `data/wizard/templates/` terdapat template:
+- `stamp_zombie_01/stamp_zombie_01.scr`
+- `stamp_zombie_01_burn/stamp_zombie_01_burn.scr`
+- `stamp_zombie_01_poison/stamp_zombie_01_poison.scr`
+- `stamp_zombie_03/stamp_zombie_03.scr`
+
+Crawler juga mencantumkan template `stamp_melee_enemy_01`, `stamp_melee_enemy_02`, serta template musuh lain. Nama dan lokasi ini menunjukkan adanya template editor untuk menempatkan zombie, tetapi belum membuktikan template tersebut dapat dipanggil saat gameplay berlangsung. Periksa isi script sebelum membuat klaim.
+
+### D. Input dan event
+
+File terkait input/event yang terlihat pada root `data/`:
+- `handleinputs.def`
+- `inputactions.def`
+- `inputenums.def`
+- `inputs.scr`
+- `inputs_menu.scr`
+- `gameevents.def`
+- `animeventdata.scr`
+
+File-file ini layak diperiksa untuk mengetahui apakah ada mekanisme input atau event yang dapat digunakan oleh script mod. Belum ada bukti bahwa modder dapat menambahkan hotkey gameplay hanya melalui file tersebut.
+
+### E. AI zombie
+
+Di `data/ai/zombie/`:
+- `vessel_data.scr`
+- `vessel_data_preset_0.scr`
+- `vessel_data_preset_1.scr`
+- `vessel_data_preset_custom_0.scr` sampai `vessel_data_preset_custom_16.scr`
+- `vessel_goals.def`
+- `vessel_sound_types.def`
+- `vessel_timing_events.def`
+
+Ini relevan untuk konfigurasi dan perilaku zombie, tetapi bukan bukti langsung tentang fungsi spawn.
+
+### F. DLC arena spawner scripts
+
+Di `data/dlc/ai/spawners/` terdapat:
+- `arenasimpleprogram.scr`
+- `arena_a_simpleprogram.scr`
+- `arena_b_simpleprogram.scr`
+- `arena_c_simpleprogram.scr`
+- `arena_d_simpleprogram.scr`
+
+Ini kandidat script yang menarik untuk mempelajari logika spawner yang digunakan dalam mode arena. Belum diperiksa isi atau hubungannya dengan sistem spawn utama.
+
+## 37.3 Kesimpulan yang didukung crawler
+
+Crawler menunjukkan Data0.pak memiliki:
+- Definisi preset untuk beberapa tipe AISpawnBox.
+- Quest XML dan invoke scripts.
+- Template editor untuk menempatkan beberapa jenis zombie.
+- File konfigurasi AI zombie.
+- File input/event.
+- Script spawner khusus arena.
+
+Ini cukup untuk membenarkan investigasi Data.pak secara terarah. Namun crawler hanya menunjukkan keberadaan dan lokasi file, bukan isi, sintaks, API yang tersedia, atau kemampuan memanggil spawn secara manual saat gameplay.
+
+## 37.4 Langkah berikutnya — inspeksi file teks, bukan binary
+
+Minta pengguna mengekstrak hanya file kandidat berikut dari Data0.pak (jaga struktur folder) atau mengunggah file-file tersebut:
+1. `data/presets/aispawnbox*.pre` dan `aispawnbox_pre.def`.
+2. `data/dlc/ai/spawners/*.scr`.
+3. `data/wizard/templates/stamp_zombie_01*/stamp_zombie_*.scr` serta `stamp_zombie_03/stamp_zombie_03.scr`.
+4. Satu quest XML dan invoke script yang memuat encounter/spawn, setelah kandidat ditemukan melalui pencarian teks.
+5. `data/handleinputs.def`, `data/inputactions.def`, `data/inputenums.def`, `data/inputs.scr`, dan `data/gameevents.def` hanya jika perlu menguji pemicu input/event.
+
+Analisis isi script/config dengan pencarian teks dan perbandingan file. Prioritaskan memahami format preset dan script spawner yang sudah ada, lalu temukan contoh yang memicu spawn. Jangan meminta pengguna membuka Ghidra atau menganalisis assembly.
+
+## 37.5 Sasaran uji pertama
+
+Sebelum membuat manual hotkey spawner, buat satu mod Data3.pak kecil yang mengubah parameter dari spawner quest/arena yang sudah ada dan menguji apakah override bekerja. Setelah mekanisme preset/quest dipahami, baru evaluasi apakah sistem script mendukung pemicu gameplay yang dapat dipakai ulang.
+
+Pisahkan status berikut:
+- **Terbukti:** file/folder ada di Data0.pak berdasarkan crawler.
+- **Belum diperiksa:** isi file, sintaks, referensi silang, dan fungsi spesifik.
+- **Belum terbukti:** spawn manual arbitrary dari hotkey saat gameplay.
