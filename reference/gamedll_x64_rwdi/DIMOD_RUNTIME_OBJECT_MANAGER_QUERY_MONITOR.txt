@@ -47,3 +47,15 @@ Pengguna menjalankan game sampai gameplay aktif selama sekitar 3–5 menit, memb
 Versi berikutnya memperluas pencatatan agar merekam hingga 512 panggilan pertama ke fungsi query Object Manager, termasuk RTTI yang belum dikenal. Untuk RTTI yang belum dikenal, monitor hanya mencatat alamat RTTI, level, flags, pointer hasil, dan count metadata; monitor **tidak** menelusuri isi array. Pemeriksaan entri tetap dibatasi pada tipe yang layout-nya sudah diteliti.
 
 Pengujian gameplay sebelumnya dianggap sudah cukup dan tidak perlu diulang dengan build lama.
+
+## 8. Runtime query inventory and RTTI candidates — 8 December 2026
+
+A 2–3 minute gameplay test, including killing several zombies, produced 38 logged Object Manager query calls. The hook remained installed and the game continued running.
+
+Largest notable counts include query #10 (RTTI `0x7FF89E534DB0`, count 247), #14 (`0x7FF89E503350`, count 242), #1 (`0x7FF89E4FEA70`, count 151), #4 (`0x7FF89E4BE6B0`, count 122), and #29 (`0x7FF89E4BD5D0`, count 876). Query #28 has a null RTTI with count 8500 and must not be treated as a class candidate. Query #38 points to `0x7FF8B282AD30`, outside the GameDLL runtime address range inferred from the known SpawnPoint RTTI.
+
+Using the known SpawnPoint pair (runtime address `0x7FF89E4C03C0`, GameDLL RVA `0x12803C0`), the runtime GameDLL base is inferred as `0x7FF89D240000`. The 22 unique non-null RTTI addresses inside that module were converted to candidate RVAs and are recorded in `external/memory.md` section 23. The RVAs are candidates only; none is yet identified as a zombie or spawner class.
+
+Added `ghidra_scripts/ExportLiveObjectManagerRTTI.java` (commit `51cb573a2cf101376e327107fc20916110f947fd`). It inspects symbols, defined data, containing functions, xrefs, bytes and qwords at all 22 candidate RVAs, then writes `DIMOD_LIVE_RTTI_REPORT.txt` to the Desktop (home-directory fallback). The script is read-only.
+
+Unknown query result arrays are still not traversed. Query #28 (null RTTI) and #38 (outside GameDLL) remain excluded from GameDLL RTTI resolution.
