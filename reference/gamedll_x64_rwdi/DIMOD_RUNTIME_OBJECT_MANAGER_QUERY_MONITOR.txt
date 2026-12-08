@@ -236,4 +236,4 @@ Ghidra did not resolve `0x180054860` as a Function, despite the factory xref rep
 
 The `DIMOD_AISPAWNBOX_EXECUTION_REPORT.txt` review confirms `FUN_18004B530` reaches virtual slot `+0x590`, while the factory `FUN_18004C000` is referenced by a direct call at `0x18005487D`. The expected adapter entry `0x180054860` was not recognized as a Function in Ghidra.
 
-A narrow read-only script is being prepared to disassemble `0x180054840–0x1800548A0`, inspect the containing function at the adapter entry and callsite, and read the vtable pointer at `0x180CC22B8 + 0x590`. No adapter/factory invocation from DIMOD is authorized until the code boundary and ABI are established.
+The read-only Ghidra script `ExportAISpawnBoxAdapter.java` has been provided in chat. It disassembles `0x180054840–0x1800548A0`, inspects the containing function at the adapter entry and callsite, reads the vtable pointer at `0x180CC22B8 + 0x590` and adjacent slots, and exports references to the slot. No adapter/factory invocation from DIMOD is authorized until the code boundary and ABI are established.
