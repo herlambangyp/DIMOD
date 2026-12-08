@@ -1,0 +1,84 @@
+DIMOD SPAWNER MANAGER QUERY ANALYSIS
+Game DLL: gamedll_x64_rwdi.dll
+Image base: 0x180000000
+Branch: feature/zombie-spawner
+Source: DIMOD_SPAWNER_MANAGER_QUERY.txt
+Source blob: a45aa1b397dacc791db1c8c115824536c4e71a70
+
+1. CONFIRMED QUERY CALL PATTERN
+
+The report contains four decompiled functions.
+
+FUN_180059410 calls:
+  manager = DAT_18127B388
+  query method = *(manager vtable + 0x90)
+  output = &plStack_b8
+  level = IGSObject::GetLevel(param_1)
+  RTTI = &DAT_18127F630
+  flags = in_stack_... & 0xffffffffffffff00
+
+FUN_1800545D0, FUN_18004BE60, and FUN_18004F5B0 use the same manager vtable slot +0x90, but query SpawnPoint RTTI DAT_1812803C0 with flags 0.
+
+This confirms the manager query call shape at the call sites:
+  Query(manager, output, level, RTTI, flags)
+
+2. QUERY OUTPUT LAYOUT EVIDENCE
+
+The decompiler shows adjacent locals:
+  longlong* resultData;
+  ulonglong packedMetadata;
+
+The loops use:
+  resultData != resultData + (packedMetadata & 0xffffffff)
+and iterate resultData one pointer at a time.
+
+The returned array is released with free(resultData).
+
+Therefore, observed layout is consistent with a 16-byte output descriptor:
+  offset +0x00: pointer to array of 64-bit entries
+  offset +0x08: packed metadata, low 32 bits = element count
+
+The upper 32 bits of packedMetadata are not identified. Do not assume they are capacity without further evidence.
+
+3. ENTRY POINTER ADJUSTMENT
+
+The callers convert each returned entry into an object/control pointer using:
+  object = entry - 0x10
+with null preserved as null.
+
+This adjustment is explicit in FUN_180059410, FUN_1800545D0, FUN_18004BE60, and FUN_18004F5B0.
+
+4. SPAWNER ENUMERATION HYPOTHESIS
+
+FUN_180059410 queries using base RTTI 0x18127F630, identified elsewhere as the base RTTI passed to AISpawnBoxDirectional RTTI registration.
+
+This provides a plausible route to enumerate objects in the AISpawnBoxDirectional inheritance family:
+  query base RTTI 0x18127F630
+  convert each returned entry by -0x10
+  inspect the primary vtable at object base
+  retain objects whose vtable equals 0x180CC22B8
+
+The vtable filter and the actual runtime presence of matching instances have NOT yet been tested.
+
+5. SAFETY / ABI LIMITATIONS
+
+The output descriptor layout is strongly suggested by the decompiler's adjacent locals and low-32-bit count use, but its formal C++ type is not proven.
+The manager query function implementation and exact ABI have not been independently identified.
+FUN_180059410 itself has no proven runtime call path; do not hook or invoke it directly.
+Do not invoke the query method from DIMOD yet based only on this report.
+
+6. RECOMMENDED NEXT EXPERIMENT
+
+Use runtime instrumentation to observe the manager's +0x90 query method when the game itself calls it, preferably on known SpawnPoint queries. Capture the RTTI argument, output pointer, low-32-bit count, returned entries, and candidate object vtables while preserving the original call and allowing the game caller to free its own result buffer.
+
+Only after the live call ABI and output descriptor are validated should DIMOD attempt a separate base-RTTI query for 0x18127F630 and filter by primary vtable 0x180CC22B8.
+
+STATUS
+- Manager global: 0x18127B388 (identified)
+- Query vtable slot: +0x90 (confirmed at multiple call sites)
+- Base RTTI query caller: FUN_180059410 (confirmed statically)
+- Output data pointer + low-32-bit count: confirmed by caller code
+- Entry -0x10 adjustment: confirmed by caller code
+- Runtime query ABI: not yet validated
+- Live AISpawnBoxDirectional instances: not yet enumerated
+- Zombie spawn through DIMOD: not yet achieved
