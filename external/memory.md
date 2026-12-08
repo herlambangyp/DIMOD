@@ -1591,3 +1591,20 @@ Semua kandidat di atas masih perlu dicocokkan dengan struktur RTTI/symbol di Ghi
 Ditambahkan `ghidra_scripts/ExportLiveObjectManagerRTTI.java` (commit `51cb573a2cf101376e327107fc20916110f947fd`). Script memeriksa 22 RVA kandidat GameDLL, mencetak symbol/data/function/xrefs serta byte dan qword di sekitarnya, lalu menyimpan `DIMOD_LIVE_RTTI_REPORT.txt` ke Desktop (fallback ke home directory). Script hanya membaca database Ghidra; tidak memodifikasi program atau game.
 
 **Kehati-hatian:** hasil query dengan RTTI tak dikenal tetap tidak diiterasi oleh hook runtime. Count/metadata dicatat saja. Query #28 dan #38 ditandai khusus karena RTTI null atau alamat di luar GameDLL.
+
+
+## 24. RTTI initializer resolution — ActorDI candidate — 8 Desember 2026
+
+Laporan `DIMOD_RTTI_INITIALIZERS.txt` berhasil dihasilkan dan diperiksa. Dari 22 RTTI runtime kandidat, sebagian besar teridentifikasi sebagai kelas lingkungan/gameplay umum (DoorDI, FakeAITarget, MoveMovingMarker, AINode, SpawnPoint, CarDI, VehicleDI, ActorDI, dan lain-lain).
+
+**Kandidat paling relevan untuk investigasi aktor adalah `ActorDI`:**
+- RTTI: `0x1812DFE50` (RVA `0x12DFE50`), runtime query #27.
+- Runtime query count: 95.
+- Constructor yang dicantumkan RTTI: `FUN_180824670`.
+- Parent RTTI: `0x1812E0EA0`.
+- Object size: `0x6E0`.
+- Vtable: `0x180F142E0`.
+
+Ini belum membuktikan bahwa 95 objek adalah zombie; ActorDI hanya kandidat kelas aktor yang nyata-nyata muncul dalam query selama gameplay. Kandidat lain yang sudah dikenali termasuk SpawnPoint (query #17, count 0 pada sesi tersebut), DoorDI, CarDI, VehicleDI, dan kelas marker/area.
+
+Langkah analisis berikutnya: ekspor vtable ActorDI, xrefs RTTI/vtable, dan dekompilasi constructor serta fungsi pemanggil Object Manager query yang merujuk ActorDI. Jangan lakukan spawn langsung sebelum ABI/ownership objek dipahami.
