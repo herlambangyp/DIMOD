@@ -57,3 +57,32 @@ Provide either:
 - extracted relevant files/directories once their paths are identified.
 
 Do not ask the user to analyze assembly or pseudocode. All investigation should be performed by the assistant from archive listings, text scripts, mod files, and documentation.
+
+
+## Direct inspection — quest XML and arena test candidate (8 December 2026)
+
+### Quest object definitions
+`data/quests/_underlay/quests_object_defs.xml` defines a QuestObject named `Spawner` with classes `AISpawnBoxNumber`, `AIDeadBodySpawnBoxNumber`, and `AIDeadBodySpawnBoxAuto`.
+
+### Quest XML evidence
+The Act 1A quest XML references pre-existing level objects such as `Bungalow1_zombies_001` through `Bungalow1_zombies_006`. They are referenced inside `<Spawner>` elements in `type="kill"` phases. This is evidence that quest phases can wait for/track named spawner objects already placed in a level. It is not evidence that the quest XML creates a new spawner or assigns arbitrary spawn coordinates.
+
+The TestEnemy quest XML only contains a commented example of a `kill` command referencing `AISpawnBoxNumber Zombie_surv`. Invoke scripts inspected contain `QuestStage(...)` listings and no demonstrated direct spawn function.
+
+### Arena A-D
+The four files `arena_a_simpleprogram.scr`, `arena_b_simpleprogram.scr`, `arena_c_simpleprogram.scr`, and `arena_d_simpleprogram.scr` share the same arena DSL structure, including `Spawn(s,f,f)`, `Place(s)`, `DelayBtwSpawns(f)`, `Condition(s,f)`, and `RunProgram(s,i)`. Arena identifiers map to `arena_a` through `arena_d` in `campaign_arena.scr`.
+
+### Test candidate
+A minimal diagnostic override was added at `mods/arena_single_spawn_test/data/dlc/ai/spawners/arena_a_simpleprogram.scr`. It contains one Spawn directive:
+```
+Spawn("JungleVillageInfected", 1.0, 0.0)
+```
+and launches one program sequence after a short pause. The meaning of the float arguments is not established; actual AI count must be measured in-game. The candidate is only for Arena A script override validation, not the final campaign/free-roam hotkey feature.
+
+### Packaging reference
+Overkiller's guide documents creating Data3.pak as a ZIP archive containing the `data/` root and placing it in the game's `DI` folder. Draco Agariz's guide likewise documents Data3.pak overrides preserving the original relative file path:
+- https://steamcommunity.com/sharedfiles/filedetails/?id=3479649672
+- https://steamcommunity.com/sharedfiles/filedetails/?id=3558891961
+
+### Current next action
+User must package the candidate's `data/` directory as Data3.pak and test Arena A. Report whether the game loads and whether an infected spawns. This is required to validate the script override path. Do not resume native reverse engineering without explicit user authorization.
