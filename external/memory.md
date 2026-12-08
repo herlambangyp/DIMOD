@@ -1512,3 +1512,29 @@ Baris yang dicari:
 
 Jika game crash, jangan jalankan ulang dengan DLL ini; kirim log terakhir dan jelaskan kapan crash terjadi.
 
+
+
+# 23. ADDENDUM — HASIL PENGUJIAN QUERY MONITOR DAN PERLUASAN LOGGING (8 DESEMBER 2026)
+
+Pengguna telah menguji build monitor dalam gameplay aktif selama sekitar 3–5 menit. Selama pengujian, pengguna membunuh beberapa zombie dan menggunakan kendaraan.
+
+Log yang diterima menunjukkan:
+- Object Manager ditemukan.
+- Hook pada fungsi virtual query `+0x90` berhasil dipasang.
+- Fungsi query dipanggil setidaknya satu kali.
+- Hanya satu query `SpawnPoint` tercatat, dengan `count=0`.
+- Tidak ada query `AISpawnBoxDirectional-base` yang tercatat.
+
+**Koreksi interpretasi:** monitor versi sebelumnya hanya mencatat dua alamat RTTI yang sudah diketahui. Semua query dengan RTTI lain langsung diabaikan. Karena itu, log tersebut tidak membuktikan bahwa sistem spawner tidak melakukan query; jenis query lain belum terlihat.
+
+## 23.1 Perubahan kode monitor
+
+`src/hooks.cpp` diperbarui:
+- Mencatat hingga 512 panggilan pertama ke fungsi query Object Manager, termasuk RTTI yang belum dikenal.
+- Setiap catatan mencakup urutan global, tipe (`AISpawnBoxDirectional-base`, `SpawnPoint`, atau `Other`), alamat RTTI, level, flags, pointer hasil, count, dan metadata-high.
+- Untuk RTTI yang belum dikenal, monitor hanya membaca descriptor hasil dan metadata count. Isi array tidak ditelusuri karena layout hasil untuk tipe tersebut belum dikonfirmasi.
+- Pemeriksaan entri/vtable tetap dilakukan hanya untuk dua tipe yang layout-nya sudah menjadi target investigasi.
+
+Pengujian gameplay 3–5 menit yang sudah dilakukan cukup untuk versi monitor lama. Tidak perlu mengulang pengujian menggunakan build lama.
+
+**Build baru diperlukan** untuk menguji pencatatan semua tipe RTTI.
