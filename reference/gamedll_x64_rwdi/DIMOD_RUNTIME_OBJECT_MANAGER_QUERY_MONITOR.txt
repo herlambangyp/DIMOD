@@ -74,3 +74,41 @@ The Ghidra initializer report resolved the 22 runtime RTTI candidates to named c
 This does not establish that all 95 objects are zombies. It establishes only that ActorDI instances were returned by an Object Manager query during the gameplay capture. Other resolved candidates include SpawnPoint, DoorDI, FakeAITarget, CarDI, VehicleDI, and marker/area classes.
 
 Next static investigation: export ActorDI vtable entries and xrefs to its RTTI/vtable, then decompile its constructor and query call sites. Do not attempt object creation/spawning until object ownership and the relevant ABI are established.
+
+
+## 10. ActorDI report review and world-object spawner classes — 8 December 2026
+
+The Ghidra report `DIMOD_ACTORDI_REPORT.txt` was reviewed.
+
+### ActorDI vtable address correction
+
+ActorDI RTTI initializer `FUN_180C233F0` sets its vtable to absolute address `0x180F142E0`. With image base `0x180000000`, the correct RVA is `0x00F142E0`. The prior report/script used RVA `0x10F142E0`, producing invalid absolute address `0x190F142E0`; the vtable export was therefore empty. Future scripts must use RVA `0x00F142E0`.
+
+### ActorDI evidence
+
+- RTTI: `0x1812DFE50`, class name `ActorDI`.
+- Parent: `0x1812E0EA0` (`TriggerObjectDI`).
+- Constructor: `FUN_180824670`.
+- Size: `0x6E0`.
+- Absolute vtable: `0x180F142E0`.
+
+The ActorDI RTTI constructor registers fields such as `m_Buyer`, `m_Listener`, `m_RepItems`, `m_HeroCharacterType`, `m_DialogSpeakerName`, and `m_ForceNoCollision`. This supports ActorDI being a general gameplay actor/object type, not an exclusively zombie-specific class.
+
+Function `FUN_180837E70` queries nearby objects with ActorDI RTTI through `ILevel::FindObjectsInRadius`. One branch prepares the string `"zombie"` and calls `FUN_180359FF0`. This links ActorDI to zombie-related search/filter logic, but does not identify the function as a spawner.
+
+### Separate world-object classes found in the same report
+
+The report contains distinct RTTI initializers, all with parent RTTI `0x1812E0EA0` (`TriggerObjectDI`):
+- `ItemSpawner`: RTTI `0x1812A56B0`, constructor `FUN_1803728E0`, size `0x360`, vtable `0x180D97670`.
+- `DirtyItemSpawner`: RTTI `0x1812A4E60`, constructor `FUN_18034BC10`, size `0x2C0`, vtable `0x180D91AA8`.
+- `DroppedItem`: RTTI `0x1812A5090`, constructor `FUN_18034D080`, size `0x520`, vtable `0x180D931E0`.
+- `CollectableObject`: RTTI `0x1812BD200`, constructor `FUN_1805A2A50`, size `0x280`, vtable `0x180E4DE88`.
+- `ObjectsSpawner`: RTTI `0x1812C8D40`, callback `FUN_180A5BEB0`, size `0x270`; its initializer does not explicitly assign a vtable in the decompilation.
+- `VehicleDI`: RTTI `0x1812EB170`, constructor `FUN_180953B90`, size `0x760`, vtable `0x180F6F4B0`.
+- `CarDI`: RTTI `0x1812EA220`, constructor `FUN_18091D770`, size `0xC60`, vtable `0x180F66C28`.
+
+These are separate object classes. Their existence does not prove that they use the same factory or automatic-spawn routine as `AISpawnBoxDirectional`. The supported hypothesis is that the game has category-specific object/spawner classes which may share lower-level engine infrastructure.
+
+### Next static investigation
+
+Generate a corrected ActorDI vtable export using RVA `0x00F142E0`, and inspect RTTI, constructors, vtables, xrefs and relevant callers for `ItemSpawner`, `DirtyItemSpawner`, `DroppedItem`, `CollectableObject`, and `ObjectsSpawner`. Compare their creation paths with the known `AISpawnBoxDirectional` path. Do not invoke any internal factory from DIMOD until the ABI and object lifecycle are established.
