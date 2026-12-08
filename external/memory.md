@@ -1287,3 +1287,78 @@ Buat script Ghidra terarah untuk:
 6. Menyimpan laporan ringkas ke Desktop.
 
 Prioritas proyek tetap menemukan instance spawner hidup atau jalur object manager yang valid, kemudian menguji spawn pertama melalui adapter virtual `+0x590`. Jangan mengimplementasikan hook ke `FUN_180059410` sebelum call path dan ABI terbukti.
+
+
+---
+
+# 20. ADDENDUM PROGRES — 8 DESEMBER 2026 (Klasifikasi target 0x180BDDxxx)
+
+Berdasarkan laporan:
+- `reference/gamedll_x64_rwdi/DIMOD_BDD_TARGET_CLASSIFICATION.txt`
+
+## 20.1 Target 0x180BDDxxx adalah indirect-jump thunks
+
+Script memeriksa 89 pointer dari rentang `0x180CC6B38–0x180CC6E38` yang menunjuk ke rentang `0x180BDD000–0x180BDE000`.
+
+Seluruh target yang diperiksa:
+- Berada di memory block `.text`.
+- Tidak dikenali sebagai entry point fungsi oleh Ghidra.
+- Memiliki instruksi pada alamat target berbentuk `JMP qword ptr [alamat]`.
+- Byte awalnya `FF 25 disp32`, yaitu indirect near jump melalui alamat memori relatif RIP.
+
+Contoh:
+```asm
+180BDD26E: JMP qword ptr [0x180C7B5E8]
+180BDD274: JMP qword ptr [0x180C7B5E0]
+180BDD27A: JMP qword ptr [0x180C7B5D8]
+```
+
+Setiap stub berjarak 6 byte dan meneruskan eksekusi melalui slot pointer pada area sekitar `0x180C7Bxxx`. Ini konsisten dengan bentuk import/jump thunk, bukan implementasi method spawner biasa.
+
+**Koreksi:** pola jarak enam byte yang sebelumnya belum terklasifikasi kini terjelaskan sebagai deretan indirect-jump thunks. Jangan menganggap alamat `0x180BDDxxx` sebagai fungsi implementasi atau method kelas spawner.
+
+## 20.2 Referensi target tersebar di banyak lokasi data
+
+Jumlah referensi ke target thunk yang dilaporkan berkisar ratusan hingga lebih dari seribu untuk tiap alamat. Banyak referensi berada di lokasi-lokasi data berbeda di dalam `.rdata`. Hal ini menunjukkan target thunk dipakai oleh banyak entri pointer/data, tetapi laporan ini belum mengidentifikasi struktur pemilik masing-masing entri.
+
+## 20.3 Scan pointer ke rentang 0x180CC6B38–0x180CC6E38
+
+Script memindai seluruh block readable non-executable:
+- Headers
+- .rdata
+- .data
+- .pdata
+- .tls
+- .rsrc
+- .reloc
+
+Hasil:
+- SCANNED BLOCKS: 7
+- TOTAL TABLE POINTER HITS: 0
+
+Artinya, scan qword sederhana tidak menemukan pointer yang menunjuk ke rentang tersebut dari block non-executable. Ini bukan bukti bahwa rentang tersebut bukan tabel atau tidak digunakan: referensi kode langsung, relocations, atau bentuk referensi lain tidak dicakup oleh pemeriksaan pointer qword tersebut.
+
+## 20.4 Status khusus FUN_180059410
+
+Referensi DATA ke `FUN_180059410` tetap berjumlah empat:
+- `0x18132FE6C`
+- `0x1811CBA10`
+- `0x1811CB9F8`
+- `0x180CC6CB8`
+
+Klasifikasi tiga lokasi pertama tetap sebagaimana bagian 19: metadata `.pdata`/unwind, bukan bukti slot function pointer biasa.
+
+`0x180CC6CB8` tetap merupakan pointer data yang menunjuk ke `FUN_180059410`. Alamat tersebut berada di dalam rentang data yang diperiksa, tetapi laporan ini tidak membuktikan identitas class owner atau bahwa struktur keseluruhan adalah vtable. Tidak ada xref yang menunjuk ke slot `0x180CC6CB8` itu sendiri.
+
+## 20.5 Status dan tindakan investigasi berikutnya
+
+| Area | Status |
+|---|---|
+| Target 0x180BDDxxx | Terklasifikasi sebagai indirect-jump thunks |
+| Entri data yang menunjuk ke thunk | Banyak; pemilik struktur belum diidentifikasi |
+| Rentang 0x180CC6B38–0x180CC6E38 | Struktur data berisi campuran pointer; jenis/owner belum terbukti |
+| Qword pointer dari block non-executable ke rentang tersebut | Tidak ditemukan oleh scan |
+| Pointer 0x180CC6CB8 ke FUN_180059410 | Terkonfirmasi; owner dan mekanisme pemanggilan belum diketahui |
+| FUN_180059410 sebagai virtual method aktif | Belum terbukti |
+
+Tindakan berikutnya: klasifikasikan **lokasi-lokasi referensi ke thunk** sebagai kelompok pointer table. Script Ghidra perlu mengumpulkan alamat source untuk setiap target thunk, mengelompokkan source yang berdekatan dalam rentang data, lalu menampilkan isi qword di sekitar setiap kelompok dan mengidentifikasi fungsi yang menulis/mengambil alamat awal kelompok tersebut. Fokus khusus pada kelompok yang mencakup slot `0x180CC6CB8` dan pointer ke `FUN_180059410`. Jangan kembali mendisassemble stub `0x180BDDxxx`; jenis instruksinya sudah teridentifikasi.
