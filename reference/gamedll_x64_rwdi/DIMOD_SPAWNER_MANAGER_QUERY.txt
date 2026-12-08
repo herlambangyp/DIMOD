@@ -1,0 +1,421 @@
+DIMOD SPAWNER MANAGER QUERY REPORT
+Program: gamedll_x64_rwdi.dll
+Image Base: 180000000
+
+KNOWN ADDRESSES
+Object Manager Global: 0x18127B388
+AISpawnBoxDirectional Base RTTI: 0x18127F630
+AISpawnBoxDirectional VTable: 0x180CC22B8
+
+==================================================
+TARGET: 0x180059410
+Name: FUN_180059410
+Entry: 180059410
+Signature: undefined FUN_180059410(void)
+
+DECOMPILED CODE:
+
+void FUN_180059410(IGSObject *param_1)
+
+{
+  char cVar1;
+  ILevel *pIVar2;
+  undefined8 uVar3;
+  longlong *plVar4;
+  longlong lVar5;
+  ulonglong in_stack_ffffffffffffff18;
+  longlong *plStack_b8;
+  ulonglong uStack_b0;
+  undefined4 uStack_a8;
+  undefined4 uStack_a0;
+  float fStack_9c;
+  undefined4 uStack_98;
+  undefined4 uStack_90;
+  float fStack_8c;
+  undefined4 uStack_88;
+  undefined4 uStack_80;
+  float fStack_7c;
+  undefined4 uStack_78;
+  undefined4 uStack_68;
+  undefined4 uStack_64;
+  undefined4 uStack_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined8 uStack_50;
+  undefined4 uStack_48;
+  undefined8 uStack_38;
+  undefined4 uStack_30;
+  
+  uStack_a8 = 0x33;
+  plStack_b8 = (longlong *)0x0;
+  uStack_b0 = 0;
+  pIVar2 = IGSObject::GetLevel(param_1);
+  (**(code **)(*DAT_18127b388 + 0x90))
+            (DAT_18127b388,&plStack_b8,pIVar2,&DAT_18127f630,
+             in_stack_ffffffffffffff18 & 0xffffffffffffff00);
+  plVar4 = plStack_b8;
+  if (plStack_b8 != plStack_b8 + (uStack_b0 & 0xffffffff)) {
+    do {
+      lVar5 = *plVar4 + -0x10;
+      if (*plVar4 == 0) {
+        lVar5 = 0;
+      }
+      uVar3 = IControlObject::GetWorldPosition((IControlObject *)(param_1 + -0x10));
+      cVar1 = FUN_180019130(lVar5,uVar3);
+    } while ((cVar1 == '\0') &&
+            (plVar4 = plVar4 + 1, plVar4 != plStack_b8 + (uStack_b0 & 0xffffffff)));
+  }
+  uStack_50 = 0;
+  uStack_48 = 0xffffffff;
+  uStack_38 = 0;
+  uStack_30 = 0;
+  uStack_68 = DAT_181241e10;
+  uStack_64 = DAT_181241e14;
+  uStack_60 = DAT_181241e18;
+  uStack_5c = DAT_181241e10;
+  uStack_58 = DAT_181241e14;
+  uStack_54 = DAT_181241e18;
+  IControlObject::GetWorldPosition((IControlObject *)(param_1 + -0x10));
+  fStack_9c = fStack_8c + DAT_180ca527c;
+  fStack_7c = fStack_8c - DAT_180ca527c;
+  uStack_a0 = uStack_90;
+  uStack_98 = uStack_88;
+  uStack_80 = uStack_90;
+  uStack_78 = uStack_88;
+  IGSObject::Raytrace(param_1,'7',(SCollision *)&uStack_68,(vec3 *)&uStack_a0,(vec3 *)&uStack_80,7,
+                      (IControlObject *)0x0,0,0x100,0);
+  uStack_b0 = uStack_b0 & 0xffffffff00000000;
+  free(plStack_b8);
+  return;
+}
+
+
+
+==================================================
+TARGET: 0x1800545D0
+Name: FUN_1800545d0
+Entry: 1800545d0
+Signature: undefined FUN_1800545d0(void)
+
+DECOMPILED CODE:
+
+void FUN_1800545d0(IControlObject *param_1)
+
+{
+  undefined8 *puVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  undefined8 uVar4;
+  char cVar5;
+  ILevel *pIVar6;
+  undefined8 *puVar7;
+  undefined8 *_Memory;
+  void *pvVar8;
+  uint uVar9;
+  longlong *plVar10;
+  IControlObject *this;
+  ulonglong uVar11;
+  uint uVar12;
+  undefined1 auStack_68 [16];
+  vec3 avStack_58 [8];
+  undefined4 uStack_50;
+  longlong *plStack_48;
+  ulonglong uStack_40;
+  undefined4 uStack_38;
+  
+  _Memory = (undefined8 *)0x0;
+  uVar9 = 0;
+  plStack_48 = (longlong *)0x0;
+  uStack_40 = 0;
+  uVar12 = 0;
+  uStack_38 = 0x33;
+  pIVar6 = IGSObject::GetLevel((IGSObject *)(param_1 + 0x10));
+  (**(code **)(*DAT_18127b388 + 0x90))(DAT_18127b388,&plStack_48,pIVar6,&DAT_1812803c0,0);
+  plVar10 = plStack_48;
+  if (plStack_48 != plStack_48 + (uStack_40 & 0xffffffff)) {
+    do {
+      if (*plVar10 == 0) {
+        this = (IControlObject *)0x0;
+      }
+      else {
+        this = (IControlObject *)(*plVar10 + -0x10);
+      }
+      IControlObject::GetWorldPosition(this);
+      cVar5 = FUN_180019130(param_1,auStack_68);
+      if (cVar5 != '\0') {
+        IControlObject::PointWorldToLocal(param_1,avStack_58);
+        puVar7 = malloc(0x28);
+        if (puVar7 == (undefined8 *)0x0) {
+          puVar7 = (undefined8 *)0x0;
+        }
+        else {
+          *puVar7 = this;
+          *(undefined4 *)(puVar7 + 1) = 0xc1f00000;
+          *(undefined1 *)((longlong)puVar7 + 0xc) = 0;
+          *(undefined4 *)(puVar7 + 2) = 0x7f7fffff;
+          *(undefined4 *)((longlong)puVar7 + 0x14) = 0;
+          *(undefined4 *)(puVar7 + 4) = uStack_50;
+          puVar7[3] = 0x7f7fffff;
+        }
+        uVar2 = uVar9 + 1;
+        if (uVar12 < uVar2) {
+          uVar12 = (uVar12 * 10 >> 3) + 0x10 & 0xfffffff0;
+          if (uVar12 < uVar2) {
+            uVar12 = uVar2;
+          }
+          _Memory = realloc(_Memory,(ulonglong)(uVar12 * 8));
+        }
+        if (_Memory + uVar9 != (undefined8 *)0x0) {
+          _Memory[uVar9] = puVar7;
+        }
+        uVar9 = uVar2;
+      }
+      plVar10 = plVar10 + 1;
+    } while (plVar10 != plStack_48 + (uStack_40 & 0xffffffff));
+  }
+  uVar11 = (ulonglong)uVar9;
+  FUN_180054920(_Memory,_Memory + uVar11,FUN_18013aaf0);
+  if (uVar9 != 0) {
+    puVar7 = _Memory;
+    do {
+      uVar4 = *puVar7;
+      uVar9 = *(int *)(param_1 + 0x228) + 1;
+      if (*(uint *)(param_1 + 0x22c) < uVar9) {
+        uVar12 = (*(uint *)(param_1 + 0x22c) * 10 >> 3) + 0x10 & 0xfffffff0;
+        if (uVar12 < uVar9) {
+          uVar12 = uVar9;
+        }
+        *(uint *)(param_1 + 0x22c) = uVar12;
+        pvVar8 = realloc(*(void **)(param_1 + 0x220),(ulonglong)(uVar12 << 3));
+        *(void **)(param_1 + 0x220) = pvVar8;
+      }
+      puVar1 = (undefined8 *)
+               (*(longlong *)(param_1 + 0x220) + (ulonglong)*(uint *)(param_1 + 0x228) * 8);
+      if (puVar1 != (undefined8 *)0x0) {
+        *puVar1 = uVar4;
+      }
+      *(int *)(param_1 + 0x228) = *(int *)(param_1 + 0x228) + 1;
+      puVar7 = puVar7 + 1;
+      uVar11 = uVar11 - 1;
+    } while (uVar11 != 0);
+  }
+  if (*(int *)(param_1 + 0x228) != 0) {
+    uVar3 = *(undefined4 *)(**(longlong **)(param_1 + 0x220) + 0x20);
+    *(undefined4 *)(param_1 + 0x2b8) = uVar3;
+    *(undefined4 *)(param_1 + 700) = uVar3;
+  }
+  uStack_40 = uStack_40 & 0xffffffff00000000;
+  free(plStack_48);
+  free(_Memory);
+  return;
+}
+
+
+
+==================================================
+TARGET: 0x18004BE60
+Name: FUN_18004be60
+Entry: 18004be60
+Signature: undefined FUN_18004be60(void)
+
+DECOMPILED CODE:
+
+void FUN_18004be60(longlong param_1)
+
+{
+  undefined8 *puVar1;
+  char cVar2;
+  uint uVar3;
+  ILevel *pIVar4;
+  undefined8 *puVar5;
+  void *pvVar6;
+  uint uVar7;
+  longlong *plVar8;
+  IControlObject *this;
+  undefined1 auStack_38 [16];
+  longlong *plStack_28;
+  ulonglong uStack_20;
+  undefined4 uStack_18;
+  
+  plStack_28 = (longlong *)0x0;
+  uStack_20 = 0;
+  uStack_18 = 0x33;
+  pIVar4 = IGSObject::GetLevel((IGSObject *)(param_1 + 0x10));
+  (**(code **)(*DAT_18127b388 + 0x90))(DAT_18127b388,&plStack_28,pIVar4,&DAT_1812803c0,0);
+  plVar8 = plStack_28;
+  if (plStack_28 != plStack_28 + (uStack_20 & 0xffffffff)) {
+    do {
+      if (*plVar8 == 0) {
+        this = (IControlObject *)0x0;
+      }
+      else {
+        this = (IControlObject *)(*plVar8 + -0x10);
+      }
+      IControlObject::GetWorldPosition(this);
+      cVar2 = FUN_180019130(param_1,auStack_38);
+      if (cVar2 != '\0') {
+        puVar5 = malloc(0x20);
+        if (puVar5 == (undefined8 *)0x0) {
+          puVar5 = (undefined8 *)0x0;
+        }
+        else {
+          *puVar5 = this;
+          *(undefined4 *)(puVar5 + 1) = 0xc1f00000;
+          *(undefined1 *)((longlong)puVar5 + 0xc) = 0;
+          *(undefined4 *)(puVar5 + 2) = 0x7f7fffff;
+          *(undefined4 *)((longlong)puVar5 + 0x14) = 0;
+          puVar5[3] = 0x7f7fffff;
+        }
+        uVar7 = *(int *)(param_1 + 0x228) + 1;
+        if (*(uint *)(param_1 + 0x22c) < uVar7) {
+          uVar3 = (*(uint *)(param_1 + 0x22c) * 10 >> 3) + 0x10 & 0xfffffff0;
+          if (uVar3 < uVar7) {
+            uVar3 = uVar7;
+          }
+          *(uint *)(param_1 + 0x22c) = uVar3;
+          pvVar6 = realloc(*(void **)(param_1 + 0x220),(ulonglong)(uVar3 << 3));
+          *(void **)(param_1 + 0x220) = pvVar6;
+        }
+        puVar1 = (undefined8 *)
+                 (*(longlong *)(param_1 + 0x220) + (ulonglong)*(uint *)(param_1 + 0x228) * 8);
+        if (puVar1 != (undefined8 *)0x0) {
+          *puVar1 = puVar5;
+        }
+        *(int *)(param_1 + 0x228) = *(int *)(param_1 + 0x228) + 1;
+      }
+      plVar8 = plVar8 + 1;
+    } while (plVar8 != plStack_28 + (uStack_20 & 0xffffffff));
+  }
+  uStack_20 = uStack_20 & 0xffffffff00000000;
+  free(plStack_28);
+  return;
+}
+
+
+
+==================================================
+TARGET: 0x18004F5B0
+Name: FUN_18004f5b0
+Entry: 18004f5b0
+Signature: undefined FUN_18004f5b0(void)
+
+DECOMPILED CODE:
+
+void FUN_18004f5b0(IGSObject *param_1)
+
+{
+  char cVar1;
+  bool bVar2;
+  bool bVar3;
+  int iVar4;
+  ILevel *pIVar5;
+  longlong *plVar6;
+  char *pcVar7;
+  char *pcVar8;
+  char *pcVar9;
+  IControlObject *this;
+  ulonglong uVar10;
+  longlong lVar11;
+  char *pcVar12;
+  bool bVar13;
+  char *pcStackX_8;
+  void *pvStack_58;
+  longlong *plStack_48;
+  ulonglong uStack_40;
+  undefined4 uStack_38;
+  
+  FUN_18001c4c0();
+  uStack_38 = 0x33;
+  plStack_48 = (longlong *)0x0;
+  uStack_40 = 0;
+  pIVar5 = IGSObject::GetLevel(param_1);
+  (**(code **)(*DAT_18127b388 + 0x90))(DAT_18127b388,&plStack_48,pIVar5,&DAT_1812803c0,0);
+  plVar6 = plStack_48;
+  if (plStack_48 != plStack_48 + (uStack_40 & 0xffffffff)) {
+    do {
+      this = (IControlObject *)(*plVar6 + -0x10);
+      if (*plVar6 == 0) {
+        this = (IControlObject *)0x0;
+      }
+      IControlObject::GetWorldPosition(this);
+      plVar6 = plVar6 + 1;
+    } while (plVar6 != plStack_48 + (uStack_40 & 0xffffffff));
+  }
+  plVar6 = (longlong *)IGSObject::GetPresetsData(param_1);
+  pcVar8 = "";
+  if ((char *)*plVar6 != (char *)0x0) {
+    pcVar8 = (char *)*plVar6;
+  }
+  uVar10 = 0xffffffffffffffff;
+  pcVar7 = pcVar8;
+  do {
+    if (uVar10 == 0) break;
+    uVar10 = uVar10 - 1;
+    cVar1 = *pcVar7;
+    pcVar7 = pcVar7 + 1;
+  } while (cVar1 != '\0');
+  pcVar7 = malloc(~uVar10);
+  strcpy_s(pcVar7,~uVar10,pcVar8);
+  free(pvStack_58);
+  bVar2 = true;
+  pcVar8 = strtok_s(pcVar7,";",&pcStackX_8);
+  bVar3 = false;
+  do {
+    if (pcVar8 == (char *)0x0) {
+      operator_delete__(pcVar7);
+      uStack_40 = uStack_40 & 0xffffffff00000000;
+      free(plStack_48);
+      return;
+    }
+    if (bVar2) {
+      lVar11 = 10;
+      bVar13 = false;
+      pcVar12 = pcVar8;
+      pcVar9 = "AI Preset";
+      do {
+        if (lVar11 == 0) break;
+        lVar11 = lVar11 + -1;
+        bVar13 = *pcVar12 == *pcVar9;
+        pcVar12 = pcVar12 + 1;
+        pcVar9 = pcVar9 + 1;
+      } while (bVar13);
+      if (!bVar13) goto LAB_18004f6ff;
+      bVar13 = true;
+    }
+    else {
+LAB_18004f6ff:
+      bVar13 = false;
+      if (bVar3) {
+        pIVar5 = IGSObject::GetLevel(param_1);
+        if (pIVar5 != (ILevel *)0x0) {
+          pIVar5 = IGSObject::GetLevel(param_1);
+          pcVar9 = ILevel::GetLevelName(pIVar5);
+          iVar4 = _strnicmp(pcVar9,"mp_",3);
+          pcVar12 = "MP";
+          if (iVar4 != 0) {
+            pcVar12 = pcVar9;
+          }
+          uVar10 = 0xffffffffffffffff;
+          pcVar9 = pcVar12;
+          do {
+            if (uVar10 == 0) break;
+            uVar10 = uVar10 - 1;
+            cVar1 = *pcVar9;
+            pcVar9 = pcVar9 + 1;
+          } while (cVar1 != '\0');
+          _strnicmp(pcVar8,pcVar12,~uVar10 - 1);
+        }
+        bVar13 = false;
+      }
+    }
+    bVar2 = !bVar2;
+    pcVar8 = strtok_s((char *)0x0,";",&pcStackX_8);
+    bVar3 = bVar13;
+  } while( true );
+}
+
+
+
+==================================================
+END OF REPORT
