@@ -1608,3 +1608,61 @@ Laporan `DIMOD_RTTI_INITIALIZERS.txt` berhasil dihasilkan dan diperiksa. Dari 22
 Ini belum membuktikan bahwa 95 objek adalah zombie; ActorDI hanya kandidat kelas aktor yang nyata-nyata muncul dalam query selama gameplay. Kandidat lain yang sudah dikenali termasuk SpawnPoint (query #17, count 0 pada sesi tersebut), DoorDI, CarDI, VehicleDI, dan kelas marker/area.
 
 Langkah analisis berikutnya: ekspor vtable ActorDI, xrefs RTTI/vtable, dan dekompilasi constructor serta fungsi pemanggil Object Manager query yang merujuk ActorDI. Jangan lakukan spawn langsung sebelum ABI/ownership objek dipahami.
+
+
+# 25. ADDENDUM PROGRES — ActorDI REPORT DAN SISTEM SPAWNER OBJEK DUNIA (8 DESEMBER 2026)
+
+Laporan Ghidra `reference/gamedll_x64_rwdi/DIMOD_ACTORDI_REPORT.txt` telah dibaca.
+
+## 25.1 Koreksi alamat vtable ActorDI
+
+Initializer `FUN_180c233f0` secara eksplisit menetapkan vtable ActorDI ke alamat absolut `0x180F142E0`. Dengan image base `0x180000000`, RVA yang benar adalah:
+
+- Absolute: `0x180F142E0`
+- RVA: `0x00F142E0`
+
+Header laporan/script sebelumnya menulis `0x190F142E0`, akibat kesalahan RVA `0x10F142E0`. Karena alamat itu berada di luar mapped GameDLL, ekspor vtable sebelumnya kosong. Jangan gunakan nilai lama. Script lanjutan harus memakai `VTABLE_RVA = 0x00F142E0`.
+
+## 25.2 Bukti ActorDI merupakan kelas aktor gameplay
+
+Initializer ActorDI:
+- RTTI `0x1812DFE50`, nama `ActorDI`.
+- Parent RTTI `0x1812E0EA0`, yaitu `TriggerObjectDI`.
+- Constructor/RTTI initializer `FUN_180824670`.
+- Ukuran `0x6E0`.
+- Vtable absolut `0x180F142E0`.
+
+Constructor RTTI `FUN_180824670` mendaftarkan banyak field ActorDI, termasuk `m_Buyer`, `m_Listener`, `m_RepItems`, `m_HeroCharacterType`, `m_DialogSpeakerName`, dan `m_ForceNoCollision`. Ini menunjukkan ActorDI adalah tipe aktor/objek gameplay yang cukup umum; tidak membuktikan bahwa semua instance-nya adalah zombie.
+
+Salah satu fungsi yang merujuk ActorDI, `FUN_180837E70`, menggunakan `ILevel::FindObjectsInRadius(..., ActorDI RTTI, ...)`. Pada salah satu cabang ia membentuk string `"zombie"` dan memanggil `FUN_180359FF0` untuk pencarian/filter terkait. Ini bukti bahwa ActorDI dipakai pada logika yang berhubungan dengan zombie, tetapi bukan bukti bahwa ActorDI sendiri adalah class zombie eksklusif atau fungsi tersebut adalah spawner.
+
+## 25.3 Bukti adanya keluarga spawner objek non-zombie
+
+Laporan yang sama memuat initializer RTTI berikut, semuanya ber-parent `TriggerObjectDI` (`0x1812E0EA0`):
+- `ItemSpawner`: RTTI `0x1812A56B0`, constructor `FUN_1803728E0`, size `0x360`, vtable `0x180D97670`.
+- `DirtyItemSpawner`: RTTI `0x1812A4E60`, constructor `FUN_18034BC10`, size `0x2C0`, vtable `0x180D91AA8`.
+- `DroppedItem`: RTTI `0x1812A5090`, constructor `FUN_18034D080`, size `0x520`, vtable `0x180D931E0`.
+- `CollectableObject`: RTTI `0x1812BD200`, constructor `FUN_1805A2A50`, size `0x280`, vtable `0x180E4DE88`.
+- `ObjectsSpawner`: RTTI `0x1812C8D40`, constructor/callback `FUN_180A5BEB0`, size `0x270`; initializer `FUN_180C09D60` tidak menetapkan vtable secara eksplisit di pseudocode.
+- `VehicleDI`: RTTI `0x1812EB170`, constructor `FUN_180953B90`, size `0x760`, vtable `0x180F6F4B0`.
+- `CarDI`: RTTI `0x1812EA220`, constructor `FUN_18091D770`, size `0xC60`, vtable `0x180F66C28`.
+
+Ini mengonfirmasi adanya class terpisah untuk item, dropped item, collectable, object spawner, dan kendaraan. Belum terbukti bahwa semuanya memakai jalur factory atau routine automatic spawn milik `AISpawnBoxDirectional`. Hipotesis yang lebih tepat saat ini: game memiliki beberapa sistem pembuatan/spawning sesuai kategori objek, dengan kemungkinan berbagi infrastruktur object manager/RTTI.
+
+## 25.4 Fungsi ActorDI yang relevan
+
+`FUN_180837E70` memanggil `ILevel::FindObjectsInRadius` dengan RTTI ActorDI. Pada cabang tertentu, fungsi menyiapkan nama kategori `"zombie"`, mengambil nilai dari virtual method `+0x1E8`, lalu memanggil `FUN_180359FF0`. Fungsi ini tampak melakukan pencarian aktor/zombie di sekitar objek, bukan membuat aktor. Jangan menggunakannya sebagai spawn entry point.
+
+## 25.5 Arah investigasi yang diperbarui
+
+Jangan lagi memperlakukan istilah `Zombie Spawner` sebagai bukti bahwa semua spawner hanya menangani zombie. Pertahankan target fitur DIMOD tetap spawn zombie, tetapi petakan class spawner secara terpisah.
+
+Script Ghidra berikutnya harus:
+1. Memperbaiki vtable ActorDI ke RVA `0x00F142E0`.
+2. Mengekspor vtable dan fungsi virtual ActorDI dengan alamat yang benar.
+3. Memeriksa RTTI, constructor, vtable, dan xrefs untuk `ItemSpawner`, `DirtyItemSpawner`, `DroppedItem`, `CollectableObject`, dan `ObjectsSpawner`.
+4. Mengdecompile constructor dan fungsi-fungsi yang secara langsung merujuk RTTI masing-masing, serta fungsi virtual yang terlihat relevan.
+5. Membandingkan apakah keluarga spawner item memakai pola `ReplCreateObject`, object manager query, atau factory terpisah.
+6. Tidak memanggil fungsi internal apa pun dari DIMOD pada tahap ini.
+
+Kesimpulan yang boleh dipakai: sistem objek dunia Dead Island memiliki class khusus untuk beberapa kategori non-zombie. Kesimpulan bahwa semua kategori memakai satu mekanisme spawn yang sama belum didukung bukti.
