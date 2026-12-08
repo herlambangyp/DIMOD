@@ -112,3 +112,33 @@ These are separate object classes. Their existence does not prove that they use 
 ### Next static investigation
 
 Generate a corrected ActorDI vtable export using RVA `0x00F142E0`, and inspect RTTI, constructors, vtables, xrefs and relevant callers for `ItemSpawner`, `DirtyItemSpawner`, `DroppedItem`, `CollectableObject`, and `ObjectsSpawner`. Compare their creation paths with the known `AISpawnBoxDirectional` path. Do not invoke any internal factory from DIMOD until the ABI and object lifecycle are established.
+
+
+## 11. World-object report review — 8 December 2026
+
+The Ghidra report `DIMOD_WORLD_OBJECT_SPAWNER_REPORT.txt` was reviewed.
+
+### Confirmed DroppedItem creation paths
+
+RTTI `DroppedItem` is `0x1812A5090`. Two functions directly call `IGSObject::ReplCreateObject()` with this RTTI:
+
+- `FUN_180826D60`: creates a DroppedItem from the context at `param_1 + 5`, passes `param_4` and `param_5` to the replication/create call, applies a transform based on `param_3` or the caller object's basis/orientation, copies configuration data from `param_2`, calls `FUN_18034E120`, initializes the object with the level, and configures mass translation/physics.
+- `FUN_1803655B0`: creates a DroppedItem from `param_2`; it chooses `CreateObject` when `param_6` or `param_7` is negative and otherwise uses `ReplCreateObject`. It sets a transform from three vectors, applies configuration through `FUN_18034E120`, sets a flag under a condition, initializes the object, and sets a property on the model/control object.
+
+These are confirmed DroppedItem creation paths. The current evidence does not establish whether they are used for zombie spawning; do not conflate DroppedItem with ActorDI.
+
+### Vtable export limitation
+
+`ExportWorldObjectSpawnerFamilies.java` read 80 qwords from each supplied vtable address. The report shows that, for some classes, entries after the initial virtual-function area are actually RTTI field-name strings (for example `m_ShopName`, `m_BuyPrice`, and related metadata), not function pointers. Since the exact table boundaries have not been established, later entries must not be treated as virtual methods or used to infer ABI/slot indices.
+
+### Target functions for the next focused export
+
+RTTI xrefs identify these functions for follow-up decompilation:
+
+- ItemSpawner (`0x1812A56B0`): `FUN_180376830`, `FUN_1803764B0`, `FUN_1803765A0`, `FUN_180376730`, `FUN_180BF4BB0`, `FUN_18035A7B0`, and `FUN_18083C8D0`.
+- DirtyItemSpawner (`0x1812A4E60`): includes `FUN_18034CB50`, `FUN_18034CC40`, and `FUN_18034CD40`.
+- ObjectsSpawner (`0x1812C8D40`): includes `FUN_1806217C0`, `FUN_180C09A10`, `FUN_180C08B00`, and `FUN_18032C530`.
+
+These functions are xref-derived candidates only. Their role must be established from their pseudocode before calling any of them a spawn entry point.
+
+Next: create a focused read-only Ghidra export for these functions plus `FUN_180826D60` and `FUN_1803655B0`. Avoid broad vtable scanning and do not invoke internal functions from DIMOD.
