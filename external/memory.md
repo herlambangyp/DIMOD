@@ -1228,3 +1228,62 @@ Hasil ini tidak membatalkan kemungkinan query base RTTI. Ia hanya menunjukkan ba
 | Query base RTTI mengembalikan instance spawner hidup | Belum diuji |
 | Hook runtime ke FUN_180059410 | Ditunda sampai mekanisme indirect call dipahami |
 | Spawn zombie pertama melalui DIMOD | Belum berhasil |
+
+
+---
+
+# 19. ADDENDUM PROGRES — 8 DESEMBER 2026 (Pemilik pointer FUN_180059410)
+
+Berdasarkan laporan Ghidra:
+- `DIMOD_SPAWNER_VTABLE_OWNER_REPORT.txt`
+
+## 19.1 Empat referensi DATA sebelumnya telah diklasifikasikan
+
+Referensi ke `FUN_180059410`:
+
+| Lokasi | Klasifikasi dari laporan |
+|---|---|
+| `0x18132FE6C` | Berada di `.pdata`, di dalam `_IMAGE_RUNTIME_FUNCTION_ENTRY`; bukan slot function pointer biasa |
+| `0x1811CBA10` | Berada di `.rdata`, di dalam `UNWIND_INFO`; qword yang terbaca bukan bukti pointer table |
+| `0x1811CB9F8` | Berada di `.rdata`, di dalam `UNWIND_INFO`; qword yang terbaca bukan bukti pointer table |
+| `0x180CC6CB8` | Data 8 byte di `.rdata`, nilainya benar-benar menunjuk ke `FUN_180059410` |
+
+Dengan demikian, hanya `0x180CC6CB8` yang tersisa sebagai lokasi function pointer valid dari empat kandidat awal.
+
+## 19.2 Struktur sekitar 0x180CC6CB8 belum teridentifikasi
+
+Rentang yang diperiksa adalah `0x180CC6B38–0x180CC6E38`.
+
+Sebagian besar entri menunjuk ke alamat berurutan di rentang `0x180BDD26E–0x180BDD496`, umumnya dengan selisih 6 byte. Beberapa entri menunjuk ke fungsi Ghidra yang telah dikenali, misalnya:
+- `0x180CC6C98 -> FUN_180A5BEB0`
+- `0x180CC6CB8 -> FUN_180059410`
+- `0x180CC6D10 -> FUN_180812D60`
+- `0x180CC6D20 -> FUN_180A03110`
+- `0x180CC6D30 -> FUN_180A1BD90`
+- `0x180CC6D48 -> FUN_180A1BFE0`
+- `0x180CC6DC0 -> FUN_18002D410`
+- `0x180CC6DC8 -> FUN_180628940`
+
+Tidak ditemukan referensi yang menunjuk ke slot `0x180CC6CB8` itu sendiri. Tidak ditemukan pula kandidat awal tabel melalui metode pemeriksaan xref slot yang dipakai script.
+
+**Kesimpulan:** `0x180CC6CB8` adalah pointer ke `FUN_180059410`, tetapi struktur besar di sekitarnya belum terbukti sebagai vtable. Pola alamat berurutan yang bukan fungsi terdefinisi membuat klasifikasi sebagai vtable biasa tidak aman. Bisa jadi Ghidra belum mendefinisikan target-target tersebut sebagai fungsi atau tabel tersebut merupakan struktur pointer lain. Belum ada class owner yang dapat ditetapkan.
+
+## 19.3 Koreksi status investigasi
+
+- Tiga referensi yang berada dalam metadata unwind dikeluarkan dari kandidat pemilik function pointer.
+- `FUN_180059410` belum terbukti merupakan virtual method yang dipanggil pada runtime.
+- Tidak ada dasar untuk meng-hook atau memanggil `FUN_180059410` secara langsung.
+- Strategi query base RTTI melalui manager `+0x90` tetap hipotesis statis yang belum diuji runtime.
+- Jangan kembali mengulang dump empat lokasi yang sama.
+
+## 19.4 Tindakan investigasi selanjutnya
+
+Buat script Ghidra terarah untuk:
+1. Memeriksa memory block dan tipe isi untuk setiap target `0x180BDDxxx` yang ditunjuk oleh rentang tabel.
+2. Memastikan apakah target-target tersebut berada di `.text`, `.rdata`, atau block lain.
+3. Disassemble target-target tersebut dan cari apakah alamat-alamat berjarak 6 byte merupakan awal instruksi, tengah instruksi, thunk, atau label di dalam fungsi yang lebih besar.
+4. Memeriksa batas dan pola rentang tabel lebih luas hanya setelah jenis target dipahami.
+5. Menelusuri semua referensi ke nilai target `FUN_180059410` dan mencari data structure owner melalui referensi ke awal/sekitar tabel, bukan menganggap slot itu pasti vtable.
+6. Menyimpan laporan ringkas ke Desktop.
+
+Prioritas proyek tetap menemukan instance spawner hidup atau jalur object manager yang valid, kemudian menguji spawn pertama melalui adapter virtual `+0x590`. Jangan mengimplementasikan hook ke `FUN_180059410` sebelum call path dan ABI terbukti.
