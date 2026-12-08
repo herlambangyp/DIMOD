@@ -1,0 +1,46 @@
+DIMOD AISPAWN CONFIGURATION PATH — ANALYSIS NOTES
+Date: 8 December 2026
+Source: DIMOD_AISPAWN_CONFIG_PATH_REPORT.txt
+Branch: feature/zombie-spawner
+
+CONFIRMED FINDINGS
+
+1. AISpawnBoxDirectional primary vtable:
+   +0x538 -> FUN_18001B4A0: returns byte at this+0x1C0.
+   +0x540 -> FUN_18001C350: obtains a per-slot AI configuration string.
+   +0x590 -> FUN_180054860: spawn adapter.
+
+2. FUN_18001C350:
+   - Obtains level via virtual +0x370.
+   - If its internal list at object offsets represented by param_1[0x39]/param_1[0x3A] is empty, calls FUN_18001B4B0.
+   - Copies the last cached entry's string and DWORD metadata to output, then removes that entry.
+   - This makes FUN_18001B4B0 the next priority: it populates the configuration list consumed by +0x540.
+
+3. FUN_180054860:
+   - Uses param_4 >> 8 as spawn-point record index.
+   - Reads a DWORD from the selected record at +0x20 and stores it at spawner offset +0x2BC.
+   - Calls FUN_18004C000.
+
+4. FUN_18004C000:
+   - Checks virtual +0x538.
+   - Calls virtual +0x540 with param_4 & 0xFF to obtain the configuration name.
+   - Combines the name with DAT_18127D5B8.
+   - Looks up the resulting key through the map accessed by FUN_180030DE0.
+   - Obtains CRTTI* from the matching map entry.
+   - Calls IGSObject::ReplCreateObject().
+
+5. FUN_180BE0340 initializes DAT_18127D5B8 to the string "Character". The final key is formed by combining this prefix with the per-slot configuration string.
+
+NEXT Ghidra EXPORT
+
+Run ExportAISpawnConfigInternals.java. It should decompile the configuration-list builder and its helpers:
+FUN_18001B4B0, FUN_18001B920, FUN_18001BE50, FUN_18001CCB0,
+FUN_180009F78D0, FUN_180009C50, FUN_180018320, FUN_180037270,
+FUN_18005E400, FUN_180030DE0, FUN_180030EF0, FUN_180049460,
+FUN_1800342C0, FUN_18004FD30.
+
+It must also export direct call targets and xrefs for those functions. Output is intended for the Desktop.
+
+SAFETY / SCOPE
+
+This is static, read-only Ghidra analysis. Do not call these game functions from DIMOD yet. The current evidence identifies the configuration-to-CRTTI lookup path but does not establish a safe external invocation ABI or the spawner-instance lifecycle.
