@@ -113,3 +113,36 @@ Create a focused export that:
 5. Separates DATA/RTTI references from executable callsites.
 
 Output to Desktop. Read-only only. Do not patch bytes or invoke game functions.
+
+
+============================================================
+7. REVIEW CONFIG MANAGER REPORT — RTTI IDENTIFICATION
+============================================================
+
+Source:
+reference/gamedll_x64_rwdi/DIMOD_AISPAWN_CONFIG_MANAGER_REPORT.txt
+
+7.1 RTTI classes and inheritance confirmed from CRTTI constructors
+
+- FUN_180BF1600 registers CRTTI name "HumanAI" at DAT_18129FAE0, with base DAT_18127CE00 and size 0x1220.
+- FUN_180C35840 registers CRTTI name "ZombieAI" at DAT_1812EF0C0, with base DAT_18129FAE0 (HumanAI) and size 0x1410.
+- FUN_180BF2AD0 registers CRTTI name "InfectedAI" at DAT_1812A18F0, with base DAT_1812EF0C0 (ZombieAI) and size 0x1420.
+
+Inheritance from base to derived is therefore HumanAI -> ZombieAI -> InfectedAI. This resolves the three RTTI globals previously listed as semantically unknown.
+
+7.2 Exact virtual callsites found in FUN_18001B920
+
+- 0x18001BB29: CALL qword ptr [RAX + 0x1730].
+- 0x18001BC64: CALL qword ptr [RAX + 0x1738].
+
+The decompilation shows the +0x1730 call receives a class/configuration name, level/context, and an output list. Its returned names/records are compared against the current candidate. When a match is found, the candidate is removed from the current list and +0x1738 is called with the same class/configuration name, level/context, the matched candidate, and a second output list. The returned records are copied back into the candidate list.
+
+The category test order is InfectedAI, HumanAI, ZombieAI. FUN_180037130 tests a candidate against each RTTI-specific registry/configuration list. The matching category is converted by FUN_18005E400 using selector values 3, 0, or 1. The corresponding map entry is resolved through FUN_180030DE0; its object virtual +0x8 supplies the name passed to Object Manager +0x1730/+0x1738.
+
+7.3 Remaining unknowns and safety boundary
+
+The RTTI names and inheritance are confirmed. The exact native signatures, semantic meaning of every argument, concrete virtual implementations, output-list layout, allocation ownership, and release path for +0x1730/+0x1738 remain unverified. These slots are configuration enumeration/expansion operations, not the live SpawnPoint query at +0x90. Do not invoke them externally from DIMOD.
+
+7.4 Next static investigation
+
+Locate the Object Manager vtable(s) and resolve the actual function targets installed at byte offsets +0x1730 and +0x1738. Export their decompilation, xrefs, callers, and any helper functions that allocate/populate/free the returned arrays. Establish output element layout and ownership before considering any runtime integration. Read-only Ghidra analysis only; Desktop output; no byte patches and no game-function invocation.
