@@ -1698,3 +1698,75 @@ Laporan saat ini belum mendekompilasi seluruh fungsi-fungsi tersebut secara tera
 ## 26.4 Arah kerja
 
 Buat ekspor Ghidra terarah untuk dekompilasi fungsi-fungsi xref di atas dan fungsi `FUN_180826D60` / `FUN_1803655B0`. Jangan membaca 80 slot vtable. Tujuan langsungnya adalah mengidentifikasi fungsi pemilih konfigurasi/objek dan membuktikan jalur pembuatan item, bukan memanggil fungsi internal dari DIMOD.
+
+
+# 27. ADDENDUM PROGRES — FOCUSED SPAWNER CREATION REPORT (8 DESEMBER 2026)
+
+Laporan Ghidra `reference/gamedll_x64_rwdi/DIMOD_FOCUSED_SPAWNER_CREATION_REPORT.txt` telah dibaca secara penuh. Laporan berisi xref RTTI dan dekompilasi terarah untuk ItemSpawner, DirtyItemSpawner, DroppedItem, CollectableObject, ObjectsSpawner, serta jalur AISpawnBoxDirectional.
+
+## 27.1 Hubungan ItemSpawner dan DroppedItem terkonfirmasi melalui metadata creator
+
+RTTI `DroppedItem` (`0x1812A5090`) mendaftarkan dua field pointer replikasi yang berbeda:
+- `m_SpawnerCreator`, offset `0x240`, bertipe RTTI `ItemSpawner` (`0x1812A56B0`), dibuat oleh `FUN_18035A7B0`.
+- `m_Creator`, offset `0x360`, bertipe RTTI `ActorDI` (`0x1812DFE50`), dibuat oleh `FUN_18035A6A0`.
+
+Ini membuktikan bahwa DroppedItem dapat menyimpan identitas spawner item dan actor creator secara terpisah. Ini tidak membuktikan bahwa ItemSpawner menciptakan zombie; konteksnya tetap sistem item/drop.
+
+Fungsi `FUN_1809538F0`, `FUN_180931320`, dan `FUN_180959900` melakukan query Object Manager dengan RTTI DroppedItem, lalu memeriksa virtual method `+0x3F0` terhadap pointer creator yang sedang diproses sebelum memanggil `FUN_180354780`. Ini adalah jalur pencarian/pembersihan DroppedItem terkait creator, bukan jalur pembuatan zombie.
+
+## 27.2 ItemSpawner: metadata dan callback, belum ada bukti jalur zombie
+
+Initializer `FUN_1803728E0` mendaftarkan field ItemSpawner seperti:
+- `ID` (combo/callback),
+- `m_IsVisibleOnStart`,
+- `m_Automat`,
+- `m_SpawnOnDamage`,
+- `m_ConditionMin/Max`,
+- `m_CountMin/Max`,
+- `m_UpgradeLevel`,
+- `m_ItemColor`,
+- `m_ItemReqLevel`,
+- `m_RespawnInterval`,
+- `m_RespawnRangeAfterTake`,
+- `m_IsTaken`, `m_Count`, dan `m_StaticObjectId`.
+
+RTTI juga mendaftarkan method `DelayedCreateCollectable` yang diarahkan ke callback `LAB_180372C80` (terlihat pada `FUN_180BF49E0`). Callback ini belum didekompilasi dalam laporan. Fungsi xref lain yang tampak sebagai pembantu RTTI hanya membangun descriptor field; tidak boleh dianggap sebagai spawn entry point.
+
+## 27.3 DirtyItemSpawner adalah keluarga sistem item
+
+RTTI `DirtyItemSpawner` (`0x1812A4E60`) mendaftarkan field `m_Type` (nama item definition), `m_State`, dan `m_Thief`. `FUN_180BF4200` mendaftarkan subclass `DirtyItemProxySpawner`, parent `DirtyItemSpawner`, dengan constructor/callback `FUN_180A5BEB0`. `FUN_180BF4410` mendaftarkan method `SetTaken` ke callback `LAB_18034BD60`. Fungsi yang diekspor untuk field DirtyItemSpawner adalah pembentuk metadata RTTI, bukan implementasi spawn.
+
+## 27.4 CollectableObject: jalur CreateObject terkonfirmasi
+
+`FUN_180373D10` benar-benar membuat objek RTTI `CollectableObject` (`0x1812BD200`) dengan `IGSObject::CreateObject()`. Fungsi ini mengambil ID collectable, memeriksa daftar filter global, menetapkan properti collectable, mesh `blueprint_a.msh`, skin `default_hl`, menyalin posisi dari objek pemanggil, kemudian memanggil `InitObject()` dan `ActivateOnModule()`.
+
+Ini adalah jalur pembuatan collectable yang nyata, tetapi bukan jalur zombie.
+
+## 27.5 ObjectsSpawner merupakan base untuk spawner objek khusus
+
+RTTI `ObjectsSpawner` (`0x1812C8D40`) memiliki subclass yang ditemukan dari initializer:
+- `HeavyObjectsSpawner` (`FUN_180C09A10`), parent ObjectsSpawner, size `0x330`, RTTI constructor `FUN_180621A90`.
+- `StationaryCannonSpawner` (`FUN_180C08B00`), parent ObjectsSpawner, size `0x2B0`, RTTI constructor/callback `FUN_180A5BEB0`.
+- `ObjectsSpawner` sendiri memiliki size `0x270` dan callback/constructor RTTI `FUN_180A5BEB0`.
+
+Field `m_SpawnerCreator` dan `m_FillItemSpawner` yang ditemukan di keluarga ini adalah metadata pointer/replikasi. Implementasi runtime `FUN_180A5BEB0`, `FUN_180621A90`, serta callback `LAB_180372C80` belum diekspor sebagai fungsi terdekompilasi. Jangan menyimpulkan fungsi-fungsi RTTI initializer sebagai implementasi spawn.
+
+## 27.6 Status jalur zombie
+
+Bukti yang tetap paling kuat untuk spawn zombie adalah jalur AISpawnBoxDirectional:
+- `FUN_18004B530`: automatic spawn/update, memilih spawn point, memeriksa filter/eligibility, lalu memanggil virtual slot `+0x590`.
+- `FUN_18004C000`: factory yang memilih RTTI objek melalui konfigurasi/nama dan memanggil `IGSObject::ReplCreateObject()`; menerima packed parameter yang memuat spawn point index pada high byte dan zombie slot/index pada low byte.
+- Adapter spawn pada slot `+0x590` mengarahkan pemanggilan ke factory tersebut.
+
+Belum ada bukti dari laporan ini bahwa ItemSpawner, DirtyItemSpawner, ObjectsSpawner, atau CollectableObject dapat digunakan untuk membuat zombie. Tidak ada fungsi internal yang boleh dipanggil dari DIMOD sebelum ABI, ownership, dan lifecycle dibuktikan.
+
+## 27.7 Aksi Ghidra selanjutnya
+
+Buat ekspor read-only yang menargetkan implementasi runtime yang belum terdekompilasi:
+1. `LAB_180372C80` — callback `ItemSpawner::DelayedCreateCollectable`.
+2. `FUN_180A5BEB0` — callback/constructor yang direferensikan ObjectsSpawner dan DirtyItemProxySpawner.
+3. `FUN_180621A90` — constructor HeavyObjectsSpawner.
+4. `LAB_18034BD60` — callback `DirtyItemSpawner::SetTaken`.
+5. Fungsi yang dipanggil langsung oleh fungsi-fungsi tersebut, terutama pemanggilan `CreateObject`, `ReplCreateObject`, Object Manager query, dan aktivasi objek.
+
+Jangan lakukan broad vtable scan dan jangan menguji pemanggilan internal dari DIMOD pada tahap ini.
