@@ -1362,3 +1362,99 @@ Klasifikasi tiga lokasi pertama tetap sebagaimana bagian 19: metadata `.pdata`/u
 | FUN_180059410 sebagai virtual method aktif | Belum terbukti |
 
 Tindakan berikutnya: klasifikasikan **lokasi-lokasi referensi ke thunk** sebagai kelompok pointer table. Script Ghidra perlu mengumpulkan alamat source untuk setiap target thunk, mengelompokkan source yang berdekatan dalam rentang data, lalu menampilkan isi qword di sekitar setiap kelompok dan mengidentifikasi fungsi yang menulis/mengambil alamat awal kelompok tersebut. Fokus khusus pada kelompok yang mencakup slot `0x180CC6CB8` dan pointer ke `FUN_180059410`. Jangan kembali mendisassemble stub `0x180BDDxxx`; jenis instruksinya sudah teridentifikasi.
+
+
+---
+
+# 21. ADDENDUM PROGRES — 8 DESEMBER 2026 (Hasil query Object Manager)
+
+Berdasarkan laporan Ghidra:
+- `reference/gamedll_x64_rwdi/DIMOD_SPAWNER_MANAGER_QUERY.txt`
+- Analisis tersimpan di `reference/gamedll_x64_rwdi/DIMOD_SPAWNER_MANAGER_QUERY_ANALYSIS.txt`
+
+## 21.1 Pola pemanggilan query terkonfirmasi
+
+Empat fungsi yang diperiksa memperlihatkan pemanggilan virtual yang sama:
+```cpp
+(**(code **)(*DAT_18127B388 + 0x90))(
+    DAT_18127B388,
+    &result,
+    level,
+    rtti,
+    flags
+);
+```
+
+Fungsi yang diperiksa:
+- `FUN_180059410`: query dengan base RTTI `DAT_18127F630`.
+- `FUN_1800545D0`: query SpawnPoint RTTI `DAT_1812803C0`.
+- `FUN_18004BE60`: query SpawnPoint RTTI `DAT_1812803C0`.
+- `FUN_18004F5B0`: query SpawnPoint RTTI `DAT_1812803C0`.
+
+Ini mengonfirmasi bentuk pemanggilan manager query pada call site: manager, output descriptor, level, RTTI, flags.
+
+## 21.2 Layout hasil query
+
+Decompiler menunjukkan dua local bersebelahan:
+- pointer array `longlong* resultData`
+- metadata `ulonglong packedMetadata`
+
+Loop menggunakan jumlah elemen:
+```cpp
+resultData + (packedMetadata & 0xffffffff)
+```
+
+Array dibebaskan dengan `free(resultData)`.
+
+Layout yang konsisten dengan bukti tersebut adalah descriptor 16 byte:
+- `+0x00`: pointer ke array entry 64-bit.
+- `+0x08`: metadata packed; 32 bit terbawah adalah jumlah elemen.
+
+Arti 32 bit teratas belum diketahui. Jangan menganggapnya capacity tanpa bukti tambahan.
+
+## 21.3 Penyesuaian pointer entry
+
+Keempat caller mengubah entry menjadi pointer object/control dengan pola:
+```cpp
+object = entry - 0x10;
+```
+Jika entry null, hasil tetap null.
+
+Ini merupakan pola eksplisit di pseudocode, bukan asumsi baru.
+
+## 21.4 Jalur enumerasi spawner yang dapat diuji
+
+`FUN_180059410` menggunakan base RTTI `0x18127F630`, yang sudah diidentifikasi sebagai base RTTI pada registrasi `AISpawnBoxDirectional`.
+
+Hipotesis enumerasi:
+1. Query manager menggunakan RTTI base `0x18127F630`.
+2. Iterasi array hasil menggunakan count 32-bit terbawah.
+3. Konversi entry menjadi object base dengan `entry - 0x10`.
+4. Baca primary vtable pada object base.
+5. Filter vtable sama dengan `0x180CC22B8`.
+
+Belum ada pengujian runtime yang membuktikan query tersebut mengembalikan instance spawner hidup.
+
+## 21.5 Batasan dan keputusan keselamatan
+
+- Layout descriptor 16 byte sangat didukung pseudocode, tetapi tipe C++ formal belum terbukti.
+- Implementasi fungsi manager query dan ABI runtime belum diidentifikasi secara independen.
+- `FUN_180059410` belum terbukti memiliki runtime call path; jangan hook atau panggil fungsi itu langsung.
+- Jangan memanggil query manager dari DIMOD sebelum ABI divalidasi.
+
+Eksperimen runtime berikutnya sebaiknya mengamati pemanggilan manager vtable `+0x90` yang dilakukan game sendiri, terutama query SpawnPoint yang sudah diketahui. Instrumentasi harus meneruskan pemanggilan original, mencatat RTTI/output/count/entry/vtable, dan tidak mengambil alih kepemilikan buffer hasil query.
+
+## 21.6 Status terbaru
+
+| Area | Status |
+|---|---|
+| Global Object Manager `0x18127B388` | Teridentifikasi |
+| Query virtual manager `+0x90` | Terkonfirmasi pada beberapa caller |
+| Query base RTTI di `FUN_180059410` | Terkonfirmasi secara statis |
+| Output pointer dan count 32-bit terbawah | Terkonfirmasi dari pola caller |
+| Penyesuaian entry `-0x10` | Terkonfirmasi |
+| ABI query runtime | Belum divalidasi |
+| Enumerasi instance spawner hidup | Belum diuji |
+| Zombie spawn melalui DIMOD | Belum berhasil |
+
+Laporan analisis: `reference/gamedll_x64_rwdi/DIMOD_SPAWNER_MANAGER_QUERY_ANALYSIS.txt`.
