@@ -2246,3 +2246,84 @@ Pisahkan status berikut:
 - **Terbukti:** file/folder ada di Data0.pak berdasarkan crawler.
 - **Belum diperiksa:** isi file, sintaks, referensi silang, dan fungsi spesifik.
 - **Belum terbukti:** spawn manual arbitrary dari hotkey saat gameplay.
+
+
+# 38. INSPEKSI LANGSUNG HASIL EKSTRAK DATA0.PAK DI REPOSITORY — 8 DESEMBER 2026
+
+Sumber: `reference/Data0.pak/` pada branch `feature/zombie-spawner`.
+
+Pengguna mengunggah hasil ekstraksi Data0.pak ke repository. Isi file teks berhasil dibaca langsung melalui GitHub. Ini menggantikan kebutuhan meminta pengguna mengemas ulang file kandidat.
+
+## 38.1 Temuan terkonfirmasi: format preset AISpawnBox
+
+`data/presets/aispawnbox.pre` mendefinisikan `PresetDef("AI Preset")` dan field:
+- `m_AIType` default `zombie`
+- `m_AIPresets`
+- `m_BeforeSpawnSoundStartRange`
+- `m_BeforeSpawnSoundStartRangeMin`
+- `m_MinAIsToMakeSound`
+- `m_SpawnerBeforeSpawnSounds`
+- mengabaikan `m_DirectorAIPreset`
+- memanggil `declare_ai_presets()` dari `AISpawnBox_pre.def`.
+
+`aispawnboxnumber.pre`, `aispawnboxwaves.pre`, dan `aispawnboxdensity.pre` juga menggunakan AI type zombie serta default daftar preset zombie male/female. Ini mengonfirmasi file-file tersebut adalah definisi konfigurasi/preset AISpawnBox, bukan script pemanggil spawn mandiri.
+
+`aispawnbox_pre.def` berisi deklarasi preset bernama untuk beragam boss/infected/zombie dan mengisi field `m_AIPresets` dengan identifier AI yang digunakan game.
+
+## 38.2 Temuan terpenting: script spawner arena
+
+`data/dlc/ai/spawners/arenasimpleprogram.scr` mendeklarasikan DSL/script directives:
+- `Program(s)`
+- `Wave()`
+- `Spawn(f, f)`
+- `Preset(s, f, f)`
+- `Place(s)`
+- `DelayBtwSpawns(f)`
+- `Condition(s, f)`
+- `Pause(f)`
+- `RunProgram(s, i)`
+- `AddLevelPerPlayer(f)`
+- `AddLevelPerSeq(f)`
+
+Contoh isi:
+- `Program("Base")` berisi `Wave()`, `Spawn(4.0, 0.0)`, dua deklarasi `Preset(...)`, `Place("close")`, `DelayBtwSpawns(1)`, dan `Condition("count", 2)`.
+- Program lain menggunakan kondisi count/time, pause, dan beberapa preset.
+- Di akhir file, program dijalankan berurutan dengan `RunProgram("Base", 3)`, `RunProgram("Hard", 1)`, dan `RunProgram("Boss", 1)`.
+
+`arena_a_simpleprogram.scr` menggunakan bentuk lain:
+- `Spawn("JungleVillageVessel", 2.0, 0.0)`
+- `Spawn("JungleVillageInfected", 0.0, 0.5)`
+- `Place("close")`
+- `DelayBtwSpawns(1)`
+- `Condition("time", 10)` atau `Condition("count", 0)`
+- `RunProgram("Normal", 1)` dan `RunProgram("Boss", 1)`.
+
+Ini bukti langsung bahwa script game memiliki DSL untuk mendefinisikan sequence/group/wave spawn AI pada mode arena. Namun belum membuktikan bahwa `Spawn` dapat dipanggil sebagai fungsi bebas dari quest script atau hotkey mod. Directive tersebut tampak menjadi bagian dari program arena yang dijalankan oleh sistem arena.
+
+## 38.3 Wizard stamp zombie bukan runtime spawner
+
+`wizard/templates/stamp_zombie_01/stamp_zombie_01.scr` dan template burn hanya mendefinisikan metadata editor:
+- `Id`
+- `Title`
+- `Description`
+- `Structure()`
+- `Group("Quest Header")`
+- `Property("Start Point")`
+- `Property("Target PXSL")`
+
+Jadi template stamp ini merupakan definisi struktur/template editor, bukan bukti fungsi spawn runtime.
+
+## 38.4 Input dan game event
+
+`inputactions.def` mendefinisikan daftar action ID seperti movement, attack, map, jump, reload, developer menu, dan lainnya. `handleinputs.def` hanya mendefinisikan mode penanganan input (ALL/NONE/REQUIRED_ONLY/WITHOUT_REQUIRED). `gameevents.def` yang diperiksa memuat event seperti bullet time, object carried/thrown, duck, jump, weapon reload, healthex used, dan neutral harmed.
+
+File yang diperiksa belum menunjukkan mekanisme menambahkan hotkey baru yang dapat memanggil script spawn. `inputs.scr` berisi binding action ke perangkat/input, tetapi belum ada bukti hook dari input action ke fungsi script kustom.
+
+## 38.5 Kesimpulan dan langkah berikutnya
+
+- **Terbukti:** Data0.pak berisi script DSL arena dengan operasi `Spawn` dan sequence control.
+- **Terbukti:** preset AISpawnBox mendefinisikan AI type, pilihan AI preset, dan parameter suara spawn.
+- **Terbukti:** wizard zombie stamp adalah metadata template editor.
+- **Belum terbukti:** apakah DSL arena dapat dipakai di luar arena, apakah directive `Spawn` dapat dipanggil dari quest/invoke script, dan apakah mod Data.pak dapat mendaftarkan hotkey yang menjalankan sequence tersebut.
+
+Langkah berikutnya adalah membaca `arena_b_simpleprogram.scr`, `arena_c_simpleprogram.scr`, `arena_d_simpleprogram.scr`, lalu mencari referensi `simpleprogram`, `RunProgram`, dan `Spawn(` di seluruh file quest/invoke/arena yang sudah diekstrak. Tetap data/script-only; jangan melanjutkan Ghidra atau analisis DLL.
