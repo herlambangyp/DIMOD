@@ -2327,3 +2327,88 @@ File yang diperiksa belum menunjukkan mekanisme menambahkan hotkey baru yang dap
 - **Belum terbukti:** apakah DSL arena dapat dipakai di luar arena, apakah directive `Spawn` dapat dipanggil dari quest/invoke script, dan apakah mod Data.pak dapat mendaftarkan hotkey yang menjalankan sequence tersebut.
 
 Langkah berikutnya adalah membaca `arena_b_simpleprogram.scr`, `arena_c_simpleprogram.scr`, `arena_d_simpleprogram.scr`, lalu mencari referensi `simpleprogram`, `RunProgram`, dan `Spawn(` di seluruh file quest/invoke/arena yang sudah diekstrak. Tetap data/script-only; jangan melanjutkan Ghidra atau analisis DLL.
+
+
+# 39. INSPEKSI LANJUTAN QUEST XML DAN UJI ARENA SINGLE-SPAWN — 8 DESEMBER 2026
+
+## 39.1 Arena A/B/C/D memakai DSL yang sama
+
+File yang diperiksa langsung:
+- `data/dlc/ai/spawners/arena_a_simpleprogram.scr`
+- `arena_b_simpleprogram.scr`
+- `arena_c_simpleprogram.scr`
+- `arena_d_simpleprogram.scr`
+
+Keempat file memiliki struktur dan isi yang sama pada bagian yang diperiksa. Signature:
+- `Program(s)`
+- `Group()`
+- `Spawn(s, f, f)`
+- `Place(s)`
+- `DelayBtwSpawns(f)`
+- `Condition(s, f)`
+- `Pause(f)`
+- `RunProgram(s, i)`
+- `AddLevelPerPlayer(f)`
+- `AddLevelPerSeq(f)`
+- `BeginLevel(i)`
+- `AddLoopNbPerSequence(f)`
+
+Identifier spawn yang dipakai file arena termasuk `JungleVillageVessel`, `JungleVillageInfected`, `CityVesselMarket`, `HotelInfectedTourist`, dan `BossZombieCorruptor` / `BossInfectedRamer`.
+
+File `campaign_arena.scr` memetakan Arena A-D ke map `arena_a` sampai `arena_d`.
+
+## 39.2 Quest XML menunjukkan spawner sebagai objek level yang sudah ditempatkan
+
+`data/quests/_underlay/quests_object_defs.xml` mendefinisikan QuestObject bernama `Spawner` yang menerima class:
+- `AISpawnBoxNumber`
+- `AIDeadBodySpawnBoxNumber`
+- `AIDeadBodySpawnBoxAuto`
+
+`data/quests/act1a/act1a_main_quest.xml` memiliki referensi objek level seperti:
+- `Bungalow1_zombies_001` dengan class `AISpawnBoxNumber`
+- `Bungalow1_zombies_002` dengan class `AISpawnBoxNumber`
+- `Bungalow1_zombies_003` dengan class `AIDeadBodySpawnBoxAuto`
+- `Bungalow1_zombies_004` dengan class `AISpawnBoxNumber`
+- `Bungalow1_zombies_005` dengan class `AIDeadBodySpawnBoxAuto`
+- `Bungalow1_zombies_006` dengan class `AISpawnBoxNumber`
+
+Referensi tersebut muncul dalam phase `type="kill"` melalui elemen `<Spawner>`. Artinya quest phase mengacu ke objek spawner yang sudah ada di level; file quest XML yang diperiksa tidak membuat objek spawner baru dan tidak mendefinisikan koordinat spawn baru.
+
+`testenemymain_quest.xml` hanya menyebut `AISpawnBoxNumber` di komentar instruksi `kill`, bukan contoh deklarasi pemanggilan spawn. `act1a_invoke.scr` dan invoke scripts lain yang diperiksa berisi daftar `QuestStage(...)`, bukan API spawn manual.
+
+## 39.3 Kandidat uji Data3.pak dibuat
+
+File kandidat ditambahkan ke repository:
+- `mods/arena_single_spawn_test/data/dlc/ai/spawners/arena_a_simpleprogram.scr`
+- `mods/arena_single_spawn_test/README.md`
+
+Script kandidat menggunakan satu deklarasi:
+```
+Spawn("JungleVillageInfected", 1.0, 0.0)
+```
+di dalam `Program("DIMOD_Test")`, lalu:
+```
+BeginLevel(-2)
+Pause(5)
+RunProgram("DIMOD_Test", 1)
+```
+
+Ini adalah **uji diagnostik** untuk override script arena, bukan implementasi final dan bukan bukti jumlah satu AI. Arti dua argumen float pada `Spawn(s,f,f)` belum didokumentasikan secara pasti. Pengujian in-game diperlukan untuk mengonfirmasi apakah directive berjalan dan berapa AI yang muncul.
+
+## 39.4 Cara membuat Data3.pak
+
+Panduan Overkiller menyatakan Data3.pak dapat dibuat sebagai arsip ZIP melalui 7-Zip dengan struktur root `data/`, kemudian ditempatkan di folder `DI` game. Panduan Draco Agariz juga menyarankan penggunaan Data3.pak sebagai override dengan struktur path yang sama. Sumber:
+- https://steamcommunity.com/sharedfiles/filedetails/?id=3479649672
+- https://steamcommunity.com/sharedfiles/filedetails/?id=3558891961
+
+Untuk uji ini, arsip harus memuat path `data/dlc/ai/spawners/arena_a_simpleprogram.scr` (bukan folder `mods/arena_single_spawn_test` di dalam archive).
+
+## 39.5 Kesimpulan saat ini
+
+- **Terbukti:** arena scripts mempunyai DSL `Spawn` yang dijalankan melalui `RunProgram`.
+- **Terbukti:** quest XML mengacu ke objek spawner yang telah ditempatkan di level.
+- **Belum terbukti:** mengaktifkan spawn arbitrary dari quest/hotkey pada campaign/free-roam.
+- **Belum terbukti:** angka `1.0, 0.0` pada signature `Spawn(s,f,f)` menjamin tepat satu AI.
+- **Langkah pengguna yang diperlukan:** buat Data3.pak dari folder `data` pada kandidat test dan uji Arena A. Laporkan apakah game memuat normal dan apakah infected muncul.
+
+Tetap tidak melakukan Ghidra/native reverse engineering kecuali pengguna secara eksplisit mengubah instruksi.
