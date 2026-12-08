@@ -1666,3 +1666,35 @@ Script Ghidra berikutnya harus:
 6. Tidak memanggil fungsi internal apa pun dari DIMOD pada tahap ini.
 
 Kesimpulan yang boleh dipakai: sistem objek dunia Dead Island memiliki class khusus untuk beberapa kategori non-zombie. Kesimpulan bahwa semua kategori memakai satu mekanisme spawn yang sama belum didukung bukti.
+
+
+# 26. ADDENDUM PROGRES — HASIL WORLD OBJECT SPAWNER REPORT (8 DESEMBER 2026)
+
+Laporan Ghidra `reference/gamedll_x64_rwdi/DIMOD_WORLD_OBJECT_SPAWNER_REPORT.txt` telah dibaca dari branch `feature/zombie-spawner`.
+
+## 26.1 Jalur pembuatan DroppedItem terkonfirmasi
+
+RTTI `DroppedItem` adalah `0x1812A5090`. Dua fungsi berikut secara langsung memanggil `IGSObject::ReplCreateObject()` dengan RTTI tersebut:
+
+- `FUN_180826D60`: membuat DroppedItem dari konteks objek pada `param_1 + 5`, memakai `param_4` dan `param_5` sebagai argumen replication/create, menerapkan transformasi berdasarkan `param_3` atau basis/orientasi objek pemanggil, menyalin struktur konfigurasi dari `param_2`, memanggil `FUN_18034E120`, menginisialisasi objek dengan level, lalu mengatur mass translation dan properti physics.
+- `FUN_1803655B0`: membuat DroppedItem dari `param_2`; memilih `CreateObject` bila `param_6` atau `param_7` bernilai negatif, selain itu memakai `ReplCreateObject`. Fungsi ini menetapkan transformasi dari tiga vektor, mengisi konfigurasi melalui `FUN_18034E120`, mengatur flag tertentu, menginisialisasi objek, dan mengatur properti pada model/control object.
+
+Ini bukti statis bahwa game memiliki jalur pembuatan DroppedItem yang nyata. Namun, belum diketahui apakah salah satu fungsi tersebut dipakai untuk zombie atau hanya loot/item drop. Jangan menyamakan DroppedItem dengan ActorDI.
+
+## 26.2 Catatan kualitas ekspor vtable
+
+Script `ExportWorldObjectSpawnerFamilies.java` membaca 80 qword dari setiap alamat vtable. Pada beberapa kelas, data fungsi virtual yang valid hanya berada di bagian awal tabel; setelah itu laporan jelas menampilkan string RTTI/field seperti `m_ShopName`, `m_BuyPrice`, dan nama field lain sebagai qword. Karena batas tabel belum ditentukan, entri setelah area fungsi yang tervalidasi harus dianggap data, bukan fungsi virtual. Jangan memakai seluruh 80 entri untuk menentukan ABI atau slot virtual.
+
+## 26.3 Referensi yang perlu diperiksa berikutnya
+
+Dari xrefs RTTI yang diekspor:
+
+- `ItemSpawner` (`0x1812A56B0`): fungsi terkait antara lain `FUN_180376830`, `FUN_1803764B0`, `FUN_1803765A0`, `FUN_180376730`, `FUN_180BF4BB0`, `FUN_18035A7B0`, dan `FUN_18083C8D0`.
+- `DirtyItemSpawner` (`0x1812A4E60`): xrefs termasuk `FUN_18034CB50`, `FUN_18034CC40`, `FUN_18034CD40` serta fungsi-fungsi RTTI/constructor terkait.
+- `ObjectsSpawner` (`0x1812C8D40`): xrefs termasuk `FUN_1806217C0`, `FUN_180C09A10`, `FUN_180C08B00`, dan `FUN_18032C530`.
+
+Laporan saat ini belum mendekompilasi seluruh fungsi-fungsi tersebut secara terarah. Mereka menjadi target ekspor berikutnya. Jangan simpulkan fungsi-fungsi ini sebagai entry point spawn sebelum isi pseudocode membuktikannya.
+
+## 26.4 Arah kerja
+
+Buat ekspor Ghidra terarah untuk dekompilasi fungsi-fungsi xref di atas dan fungsi `FUN_180826D60` / `FUN_1803655B0`. Jangan membaca 80 slot vtable. Tujuan langsungnya adalah mengidentifikasi fungsi pemilih konfigurasi/objek dan membuktikan jalur pembuatan item, bukan memanggil fungsi internal dari DIMOD.
