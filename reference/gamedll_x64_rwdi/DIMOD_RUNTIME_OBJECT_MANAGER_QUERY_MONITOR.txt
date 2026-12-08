@@ -59,3 +59,18 @@ Using the known SpawnPoint pair (runtime address `0x7FF89E4C03C0`, GameDLL RVA `
 Added `ghidra_scripts/ExportLiveObjectManagerRTTI.java` (commit `51cb573a2cf101376e327107fc20916110f947fd`). It inspects symbols, defined data, containing functions, xrefs, bytes and qwords at all 22 candidate RVAs, then writes `DIMOD_LIVE_RTTI_REPORT.txt` to the Desktop (home-directory fallback). The script is read-only.
 
 Unknown query result arrays are still not traversed. Query #28 (null RTTI) and #38 (outside GameDLL) remain excluded from GameDLL RTTI resolution.
+
+## 9. RTTI resolution: ActorDI candidate — 8 December 2026
+
+The Ghidra initializer report resolved the 22 runtime RTTI candidates to named classes. The strongest actor-related candidate is:
+- Class: `ActorDI`
+- RTTI: `0x1812DFE50` (GameDLL RVA `0x12DFE50`)
+- Runtime query: #27, count 95
+- Constructor supplied to RTTI: `FUN_180824670`
+- Parent RTTI: `0x1812E0EA0`
+- Object size: `0x6E0`
+- Vtable: `0x180F142E0`
+
+This does not establish that all 95 objects are zombies. It establishes only that ActorDI instances were returned by an Object Manager query during the gameplay capture. Other resolved candidates include SpawnPoint, DoorDI, FakeAITarget, CarDI, VehicleDI, and marker/area classes.
+
+Next static investigation: export ActorDI vtable entries and xrefs to its RTTI/vtable, then decompile its constructor and query call sites. Do not attempt object creation/spawning until object ownership and the relevant ABI are established.
