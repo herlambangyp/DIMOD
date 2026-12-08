@@ -10,7 +10,6 @@ import ghidra.program.model.listing.Function;
 import ghidra.program.model.symbol.Reference;
 import ghidra.program.model.symbol.ReferenceIterator;
 import ghidra.program.model.symbol.Symbol;
-import ghidra.program.model.symbol.SymbolIterator;
 import java.io.File;
 import java.io.PrintWriter;
 import java.util.ArrayList;
@@ -53,10 +52,10 @@ public class ExportLiveObjectManagerRTTI extends GhidraScript {
                function.getName() + " @ " + function.getEntryPoint())
            .append("\n");
 
-        SymbolIterator symbols = currentProgram.getSymbolTable().getSymbols(address);
+        Symbol[] symbols = currentProgram.getSymbolTable().getSymbols(address);
         int symbolCount = 0;
-        while (symbols.hasNext() && symbolCount < 32) {
-            Symbol symbol = symbols.next();
+        for (Symbol symbol : symbols) {
+            if (symbolCount >= 32) break;
             out.append("SYMBOL ").append(symbol.getName())
                .append(" type=").append(symbol.getSymbolType())
                .append(" source=").append(symbol.getSource())
