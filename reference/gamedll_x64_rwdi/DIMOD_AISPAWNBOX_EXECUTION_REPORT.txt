@@ -2318,3 +2318,30 @@ undefined8 FUN_18004b460(longlong param_1,float *param_2,longlong *param_3)
 
 TOTAL FUNCTIONS: 9
 REPORT COMPLETE
+
+
+==================================================
+ANALYSIS ADDENDUM — 2026-12-08
+==================================================
+
+The decompilation of FUN_18004C000 establishes that it is an AI creation factory, not the factory that constructs AISpawnBoxDirectional itself.
+
+Key flow observed:
+- Gets the level from the existing spawner instance.
+- Calls the spawner virtual method at offset +0x540 to obtain a spawn-slot-specific AI configuration name.
+- Combines that name with data rooted at DAT_18127D5B8.
+- Uses FUN_180030DE0 to access/search a configuration map.
+- Retrieves a CRTTI pointer from the matching map entry.
+- Calls IGSObject::ReplCreateObject with that CRTTI and the low-byte spawn slot.
+- Initializes and configures the resulting AI object, including association with the spawner and level.
+
+Important distinction:
+FUN_18004C000 creates the spawned AI object after a valid spawner instance and configuration are already available. This report does not establish how AISpawnBoxDirectional instances are created/loaded into a level.
+
+Unresolved dependencies:
+- Adapter at 0x180054860 was not resolved as a Function by the export script, despite a call reference at 0x18005487D.
+- Implementation of the primary spawner vtable slot +0x540 is not yet identified.
+- FUN_180030DE0 map structure and its callers are not yet understood.
+- Configuration key construction rooted at DAT_18127D5B8 is not yet mapped.
+
+Next Ghidra export should resolve/decompile 0x180054860, read vtable slots +0x538/+0x540/+0x590 from 0x180CC22B8, and decompile the resolved +0x540 implementation and FUN_180030DE0 with its callers/xrefs. Do not attempt direct calls from DIMOD yet.
