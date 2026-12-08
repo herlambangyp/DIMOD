@@ -1,0 +1,144 @@
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Fizyka Vehicle - ustawienia domyslne
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+!include("../Include/ODEPhysicsVehicle.def")
+
+//-------------------------------------------------------------------------------------------------
+PhysicsParams()
+{
+    QuickStepNumIterations(50)    // powinno byc 500 zeby sie nie zsuwal z gorek, ale wtedy jest za kosztowne - FIXIT
+    SetPhysicsSurfaceID(SRF_METAL)
+    SetVelsGate(0.0, 0)    // Converted
+    SetWaterFloat(0.06)
+    SetAutoDisableVels(0.08, 1, 2)    // Converted
+    SetAbsorbers(0.4, 0.4)
+    SetMaxVels(90.0, 30)    // Converted
+    SetMaxWatchingTime(5.1)
+    AllowDepthCompression(1)
+    AllowContinuousCollisions(1, 1)
+    EnablePlatformAutoMounting(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+VehicleParams()
+{
+    Mass(1700)
+
+    MainGeomsMu(0.1) 
+    
+    MassScale([1, 0.5, 1])
+    //MassShift([0, -0.92, -0.1])
+    MassShift([0, -0.92, 0.25])
+
+//    AddMainGeom("coalcar_scarp", "box")
+//    AddMainGeom("coalcarcontainer_scarp", "box")
+    AddMainGeom("oh_box_a", "box")
+    AddMainGeom("oh_box_b", "box")
+	AddMainGeom("oh_box_n", "box")
+	AddMainGeom("oh_box_o", "box")
+	AddMainGeom("oh_box_r", "box")
+//    AddMainGeom("ODEBox1", "box")
+//    AddMainGeom("ODEBox2", "box")
+//    AddMainGeom("ODEBoxGlassFront", "box")
+    AddWheel("front_wheel_left",0.28, 10)    // Converted
+    AddWheel("front_wheel_right",0.28, 10)    // Converted
+    AddWheel("back_wheel_left",0.28, 10)    // Converted
+    AddWheel("back_wheel_right",0.28, 10)    // Converted
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("Terrain")
+{
+    ZeroFlags()
+    Mu(7)                  
+    
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.25) 
+    //SoftCFM(0.00001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("SimpleObjects")
+{
+    ZeroFlags()
+    Mu(7)                  
+    
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.15) 
+    //SoftCFM(0.00001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("NonODEObjects")
+{
+    ZeroFlags()
+    Mu(7)                  
+    
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.15) 
+    //SoftCFM(0.00001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("ODEObjects")
+{
+    ZeroFlags()
+    Mu(0.1)
+    
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.15) 
+    //SoftCFM(0.00001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("Water")
+{
+    ZeroFlags()
+    Mu(10)                  
+    
+    //SetModeFlag("dContactSlip1")
+    //SetModeFlag("dContactSlip2")
+    //Slip1(1)                          
+    //Slip2(1)              
+
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.25) 
+    //SoftCFM(0.0000001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+
+
+//-------------------------------------------------------------------------------------------------
+/* DIDE CollisionSoundsParams()
+{
+    SetFreqMinMax(0.7, 1.2)
+    SetInterval(0.08)
+
+    SetHitMinVolumeLinVel(1.5)    // Converted
+    SetHitMaxVolumeLinVel(7.0)    // Converted
+
+    SetFrictionMinVolumeLinVel(20.0)    // Converted
+    SetFrictionMaxVolumeLinVel(50.0)    // Converted
+    SetFrictionDotThreshold(0.04)
+    
+    HitSoundLightHeavyMassThreshold(20.0)
+
+    HitDefaultSound("", "")
+} */

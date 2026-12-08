@@ -1,0 +1,159 @@
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Fizyka upadajacego ekwipunku
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+!include("../include/ODEPhysics.def")
+
+//-------------------------------------------------------------------------------------------------
+PhysicsParams()
+{
+    SetPhysicsSurfaceID(SRF_METAL)
+    NotCollisionDamageToMeMul(0.2)
+    SetVelsGate(0.0, 0)    // Converted
+    SetWaterFloat(0.06)
+    SetAutoDisableVels(0.08, 0.2, 1)    // Converted
+    SetAbsorbers(0.05, 0.05)
+    SetMaxVels(40.0, 20)    // Converted
+    SetMaxWatchingTime(0.8)
+    SynchroInterpolation(1)
+    AllowDepthCompression(1)
+    MaxLifeTime(12)
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("Terrain")
+{
+    ZeroFlags()
+    Mu(0.3)                  
+    
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.35) 
+    //SoftCFM(0.0000001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("SimpleObjects")
+{
+    ZeroFlags()
+    Mu(0.3)                  
+    
+    //SetModeFlag("dContactSlip1")
+    //SetModeFlag("dContactSlip2")
+    //Slip1(1)                          
+    //Slip2(1)              
+
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.35) 
+    //SoftCFM(0.0000001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("NonODEObjects")
+{
+    ZeroFlags()
+    Mu(0.3)                  
+    
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.25) 
+    //SoftCFM(0.0000001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("ODEObjects")
+{
+    ZeroFlags()
+    Mu(0.3)
+    
+    //SetModeFlag("dContactSlip1")
+    //SetModeFlag("dContactSlip2")
+    //Slip1(1)                          
+    //Slip2(1)              
+
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.25) 
+    //SoftCFM(0.0000001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+ContactParams("Water")
+{
+    ZeroFlags()
+    Mu(10)                  
+    
+    //SetModeFlag("dContactSlip1")
+    //SetModeFlag("dContactSlip2")
+    //Slip1(1)                          
+    //Slip2(1)              
+
+    //SetModeFlag("dContactSoftERP")
+    //SetModeFlag("dContactSoftCFM")
+    //SoftERP(0.25) 
+    //SoftCFM(0.0000001)
+
+    Ignore(0)
+}
+
+//-------------------------------------------------------------------------------------------------
+
+
+//-------------------------------------------------------------------------------------------------
+/* DIDE CollisionSoundsParams()
+{
+    SetFreqMinMax(0.6, 1.5)
+    SetInterval(0.1)
+
+    SetHitMinVolumeLinVel(2.0)    // Converted
+    SetHitMaxVolumeLinVel(7.0)    // Converted
+
+    SetFrictionMinVolumeLinVel(20.0)    // Converted
+    SetFrictionMaxVolumeLinVel(50.0)    // Converted
+    SetFrictionDotThreshold(0.04)
+    
+    HitSoundLightHeavyMassThreshold(30.0)
+
+    HitSound(SRF_UNKNOWN,    "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_WATER,      "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_SNOW,       "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_SAND,       "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_GRAVEL,     "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_GRASS,      "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_GROUND,     "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_MUD,        "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_FLESH,      "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_RUBBER,     "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_WOOD,       "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_PLASTIC,    "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_TARMAC,     "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_GLASS,      "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_ICE,        "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_METAL,      "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+    HitSound(SRF_STONE,      "plank_hit_ground_soft_XX.ogg", "plank_hit_ground_XX.ogg")
+} */
+
+//-------------------------------------------------------------------------------------------------
+/* DIDE CollisionFX()
+{
+    ClearFXs()
+
+    AddHitFX(SRF_WATER,    "hit_water",1.5,  10)    // Converted
+    AddHitFX(SRF_WATER,    "OneWaterRing",1.2,  2)    // Converted
+    AddHitFX(SRF_GRASS,    "hit_ground",1.5,  10)    // Converted
+    AddHitFX(SRF_GROUND,   "hit_ground",1.5,  10)    // Converted
+    AddHitFX(SRF_SAND,     "hit_ground",1.5,  10)    // Converted
+    AddHitFX(SRF_TARMAC,   "hit_ground",1.5,  10)    // Converted
+    AddHitFX(SRF_MUD,      "hit_mud",1.5,  10)    // Converted
+    AddHitFX(SRF_GRAVEL,   "hit_ground",1.5,  10)    // Converted
+} */
+

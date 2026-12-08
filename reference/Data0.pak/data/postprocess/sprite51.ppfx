@@ -1,0 +1,47 @@
+// check dw/postprocess for sprite.ppfx
+sub ppfx()
+{
+	If("i_main_menu_on", "", "", "", "")
+	{
+		IfTechnique("trn0", "")
+		{
+			SetClearColor(0.0, 0.0, 0.0, 0.0); //TEMP CLEAR
+			SetRenderTarget("1_RGBA8_A", "color"); //TEMP CLEAR
+		}
+	}
+
+	Scene("trn0");
+
+	If("i_main_menu_on", "", "", "", "")
+	{
+		IfTechnique("trn2", "")
+		{
+
+			SetRenderTarget("4_L8_A", "");
+				SetBuffer(16, "1_RGBA8_A");
+					Mesh("tri_screen.msh", "copy_hud_glow.mat", "std");
+
+			SetRenderTarget("4_L8_B", "");
+				SetBuffer(16, "4_L8_A");
+					Mesh("tri_screen.msh", "blur_gauss_17_v.mat", "std");
+
+			SetRenderTarget("4_L8_A", "");
+				SetBuffer(16, "4_L8_B");
+					Mesh("tri_screen.msh", "blur_gauss_17_h.mat", "std");
+		}
+	}
+
+    // Render standard UI
+	// ps4 needs to setup RT there is no state caching behavior like @ DX
+	SetRenderTarget("backbuffer", "");
+		SetBuffer(15, "1_RGBA8_SRGB_A");
+		SetBuffer(16, "1_RGBA8_SRGB_A");
+			Scene("std");
+
+			IfTechnique("trn2", "")
+			{
+				SetBuffer(16, "1_RGBA8_A");
+				SetBuffer(17, "4_L8_A");
+			}
+			Scene("trn2");
+}
