@@ -193,3 +193,18 @@ Next read-only Ghidra export targets:
 5. Direct callees of these targets, prioritizing CreateObject/ReplCreateObject, Object Manager queries, and object activation.
 
 Do not perform broad vtable scans or call internal functions from DIMOD yet.
+
+
+## 13. Runtime callback report review — 8 December 2026
+
+Reviewed `DIMOD_SPAWNER_RUNTIME_CALLBACK_REPORT.txt` (Ghidra export, 1,242,688 characters).
+
+- `FUN_180A5BEB0` decompiles to a function containing only `return;`. It is a no-op callback.
+- It has 21,157 references, predominantly data references associated with RTTI registrations/metadata. The first 100 xref-derived functions do not establish a runtime spawn call path; the export cap is not a useful way to inspect these references further.
+- `LAB_180372C80` is registered as `ItemSpawner::DelayedCreateCollectable` by `FUN_180BF49E0`, but is not recognized as a Function and therefore was not decompiled.
+- `FUN_180621A90` is a HeavyObjectsSpawner constructor. Its direct calls show RTTI/field initialization work, not a confirmed zombie factory.
+- `LAB_18034BD60` remains an unresolved callback label.
+
+Conclusion: this report does not identify a zombie creation implementation in ObjectsSpawner/DirtyItemSpawner. Stop following `FUN_180A5BEB0` xrefs. The best-supported zombie path remains AISpawnBoxDirectional (`FUN_18004B530` -> virtual `+0x590` adapter -> `FUN_18004C000` -> `IGSObject::ReplCreateObject()`).
+
+Next read-only export should be narrowly limited to `FUN_18004B530`, `FUN_18004BC40`, `FUN_18004C000`, `FUN_180054860`, `FUN_180054890`, `FUN_1800545D0`, `FUN_180052350`, and `FUN_18004D3C0`, including every xref caller of `FUN_18004C000` and each caller's containing function. Do not invoke internal functions from DIMOD before the factory ABI and object lifecycle are established.
