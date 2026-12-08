@@ -1538,3 +1538,56 @@ Log yang diterima menunjukkan:
 Pengujian gameplay 3–5 menit yang sudah dilakukan cukup untuk versi monitor lama. Tidak perlu mengulang pengujian menggunakan build lama.
 
 **Build baru diperlukan** untuk menguji pencatatan semua tipe RTTI.
+
+## 8. Hasil logging semua query Object Manager — 8 Desember 2026
+
+Pengguna menguji build perluasan logging selama sekitar 2–3 menit dalam gameplay aktif dan membunuh beberapa zombie. Hook tetap terpasang dan game menghasilkan 38 baris query pada log yang dikirim.
+
+### Hasil penting
+
+Query yang tercatat mencakup banyak RTTI selain `SpawnPoint`. Contoh jumlah hasil terbesar:
+- Query #10 — RTTI runtime `0x7FF89E534DB0`, count 247, metadata-high `0x100`.
+- Query #14 — RTTI runtime `0x7FF89E503350`, count 242, metadata-high `0x100`.
+- Query #1 — RTTI runtime `0x7FF89E4FEA70`, count 151, metadata-high `0x100`.
+- Query #4 — RTTI runtime `0x7FF89E4BE6B0`, count 122, metadata-high `0x100`.
+- Query #29 — RTTI runtime `0x7FF89E4BD5D0`, count 876, metadata-high `0x440`.
+- Query #28 memiliki RTTI null, count 8500, metadata-high `0x2930`; jangan perlakukan sebagai RTTI kelas sampai dipahami.
+- Query #38 menunjuk alamat RTTI `0x7FF8B282AD30`, yang berada di luar rentang base `gamedll_x64_rwdi.dll` yang dihitung dari RTTI SpawnPoint; jangan konversi dengan base GameDLL.
+
+### Konversi runtime address ke RVA
+
+Query #17 mengonfirmasi RTTI SpawnPoint `0x7FF89E4C03C0`, yang diketahui berada pada GameDLL RVA `0x12803C0`. Maka base modul runtime untuk log ini adalah `0x7FF89D240000`. Dengan mengurangkan base tersebut, kandidat RVA unik GameDLL adalah:
+
+| Runtime RTTI | GameDLL RVA | Query |
+|---|---:|---:|
+| `0x7FF89E4FEA70` | `0x12BEA70` | #1 |
+| `0x7FF89E4FF680` | `0x12BF680` | #2 |
+| `0x7FF89E4C1480` | `0x1281480` | #3 |
+| `0x7FF89E4BE6B0` | `0x127E6B0` | #4 |
+| `0x7FF89E4F8580` | `0x12B8580` | #5 |
+| `0x7FF89E4F8320` | `0x12B8320` | #6 |
+| `0x7FF89E547490` | `0x1307490` | #7 |
+| `0x7FF89E505B80` | `0x12C5B80` | #8, #22, #25, #31, #34 |
+| `0x7FF89E52A220` | `0x12EA220` | #9 |
+| `0x7FF89E534DB0` | `0x12F4DB0` | #10 |
+| `0x7FF89E544B80` | `0x1304B80` | #11 |
+| `0x7FF89E52B170` | `0x12EB170` | #12, #13 |
+| `0x7FF89E503350` | `0x12C3350` | #14 |
+| `0x7FF89E503160` | `0x12C3160` | #15 |
+| `0x7FF89E4BDCD0` | `0x127DCD0` | #16 |
+| `0x7FF89E4C03C0` | `0x12803C0` | #17 — SpawnPoint yang sudah dikenal |
+| `0x7FF89E4E8190` | `0x12A8190` | #18, #21, #24, #26, #30, #33, #35 |
+| `0x7FF89E4CB810` | `0x128B810` | #19 |
+| `0x7FF89E4FC640` | `0x12BC640` | #20 |
+| `0x7FF89E51FE50` | `0x12DFE50` | #27 |
+| `0x7FF89E4BD5D0` | `0x127D5D0` | #29 |
+| `0x7FF89E534FA0` | `0x12F4FA0` | #23, #32 |
+| `0x7FF89E4FD200` | `0x12BD200` | #37 |
+
+Semua kandidat di atas masih perlu dicocokkan dengan struktur RTTI/symbol di Ghidra; alamat dan jumlah objek saja belum mengidentifikasi kelas sebagai zombie atau spawner.
+
+### Script Ghidra
+
+Ditambahkan `ghidra_scripts/ExportLiveObjectManagerRTTI.java` (commit `51cb573a2cf101376e327107fc20916110f947fd`). Script memeriksa 22 RVA kandidat GameDLL, mencetak symbol/data/function/xrefs serta byte dan qword di sekitarnya, lalu menyimpan `DIMOD_LIVE_RTTI_REPORT.txt` ke Desktop (fallback ke home directory). Script hanya membaca database Ghidra; tidak memodifikasi program atau game.
+
+**Kehati-hatian:** hasil query dengan RTTI tak dikenal tetap tidak diiterasi oleh hook runtime. Count/metadata dicatat saja. Query #28 dan #38 ditandai khusus karena RTTI null atau alamat di luar GameDLL.
