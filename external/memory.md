@@ -1955,3 +1955,58 @@ Buat script Ghidra read-only yang mendekompilasi dan mengekspor:
 Ekspor xrefs dan caller/callee langsung yang relevan untuk memahami sumber konfigurasi nama AI, pembentukan daftar per spawn slot, struktur map `Character`, dan hubungan key konfigurasi dengan `CRTTI*`.
 
 Output report ke Desktop. Jangan memanggil fungsi game dari DIMOD. Jangan mengulang pencarian registry constructor/allocator yang belum terkait dengan jalur konfigurasi ini.
+
+
+## 32. REVIEW DIMOD_AISPAWN_CONFIG_SOURCE_REPORT.txt — 8 DESEMBER 2026
+
+Sumber:
+`reference/gamedll_x64_rwdi/DIMOD_AISPAWN_CONFIG_SOURCE_REPORT.txt`
+
+Catatan analisis lengkap:
+`reference/gamedll_x64_rwdi/DIMOD_AISPAWN_CONFIG_SOURCE_ANALYSIS_NOTES.txt`
+
+### 32.1 Pipeline konfigurasi virtual +0x540
+
+- `FUN_18001C350` adalah implementasi vtable AISpawnBoxDirectional +0x540. Jika daftar internal kosong, ia memanggil `FUN_18001B4B0`, mengambil entri terakhir dari list pada `+0x1C8`, mengembalikan string beserta metadata DWORD, lalu menghapus entri tersebut.
+- `FUN_18001B4B0` membangun list konfigurasi dari data level melalui virtual `+0x370`. Ia memanggil `FUN_1809F78D0` untuk memproses/memisahkan string berdasarkan delimiter `;`, menggunakan namespace global `DAT_18127D5B8` ("Character"), memanggil `FUN_18001B920` untuk filter/ekspansi, lalu `FUN_18001BE50` untuk seleksi berbobot berdasarkan data level.
+- Hasil akhir disimpan pada list spawner mulai `+0x1C8`, count `+0x1D0`, capacity `+0x1D4`.
+- Koreksi: target helper yang benar adalah `FUN_1809F78D0` (bukan `FUN_180009F78D0`). Fungsi ini merupakan helper pemrosesan delimiter/list, bukan factory atau registry.
+
+### 32.2 Object Manager virtual +0x1730 dan +0x1738
+
+- `FUN_18001B920` memeriksa kandidat konfigurasi terhadap tiga RTTI global: `DAT_1812A18F0`, `DAT_18129FAE0`, dan `DAT_1812EF0C0`.
+- Untuk kategori yang cocok, `FUN_18005E400` menghasilkan lookup key. Fungsi mencari entry pada map global dari `FUN_180030DE0`, mengambil object konfigurasi/kelas dari pointer RTTI, lalu memanggil virtual `+0x8` untuk memperoleh nama.
+- Fungsi kemudian memanggil Object Manager global `DAT_18127B388` melalui virtual `+0x1730` untuk memperoleh daftar nama/record, membandingkannya dengan kandidat, lalu memanggil virtual `+0x1738` saat ditemukan kecocokan untuk memperoleh record tambahan yang dimasukkan kembali ke daftar kandidat.
+- Ini adalah operasi enumerasi/ekspansi konfigurasi. Ini berbeda dari query Object Manager `+0x90` yang digunakan untuk mencari live SpawnPoint berdasarkan RTTI. ABI, ownership, dan semantik detail +0x1730/+0x1738 belum terbukti.
+
+### 32.3 Seleksi berbobot
+
+- `FUN_18001BE50` mengelompokkan kandidat memakai data level pada `level + 0xA18`, helper `FUN_180037270`, `FUN_1800370B0`, `FUN_18001DB90`, `FUN_18001C6D0`, dan `FUN_180600550`.
+- Fungsi memilih konfigurasi berdasarkan weight/eligibility dan menulis string beserta float metadata ke list spawner yang sama. Ini bukan fungsi pembuatan object.
+
+### 32.4 Jalur CreateObject lain
+
+- `FUN_18001A710` juga memproses konfigurasi level dan namespace Character, kemudian menyelesaikan key ke CRTTI melalui map `FUN_180030DE0` dan memanggil `IGSObject::CreateObject`.
+- `FUN_180048150` memanggil `FUN_18001A710`, memproses record tambahan, lalu membuat object lain melalui `IGSObject::CreateObject`, menginisialisasikannya pada level, dan mengatur owner pointer pada offset `+0x830`.
+- Kedua fungsi tersebut adalah jalur CreateObject berbasis konfigurasi. Belum ada bukti bahwa keduanya merupakan jalur replicated zombie spawn. Jangan samakan dengan `FUN_18004C000`, yang secara eksplisit menggunakan `IGSObject::ReplCreateObject` pada jalur AISpawnBoxDirectional.
+
+### 32.5 Kesimpulan dan batas bukti
+
+Jalur utama zombie spawn tetap:
+`FUN_18004B530 -> virtual +0x590 -> FUN_180054860 -> FUN_18004C000 -> IGSObject::ReplCreateObject`.
+
+Sumber konfigurasi untuk virtual +0x540 sekarang dipetakan lebih jauh:
+`FUN_18001C350 -> FUN_18001B4B0 -> FUN_18001B920 -> Object Manager virtual +0x1730/+0x1738 -> FUN_18001BE50 -> list spawner +0x1C8`.
+
+Tiga RTTI global dan implementasi/ABI virtual +0x1730/+0x1738 masih belum teridentifikasi. Belum aman memanggil fungsi internal tersebut dari DIMOD.
+
+### 32.6 Aksi Ghidra berikutnya
+
+Buat export read-only terarah untuk:
+1. Scan instruksi CALL indirect dengan displacement vtable +0x1730 dan +0x1738, lalu decompile fungsi pemanggil.
+2. Ekspor semua xref ke `DAT_1812A18F0`, `DAT_18129FAE0`, dan `DAT_1812EF0C0`, termasuk dekompilasi containing function.
+3. Ekspor xrefs/callers `FUN_18005E400`, `FUN_180037130`, `FUN_180037270`, dan `FUN_1800370B0`.
+4. Identifikasi nama semantik tiga RTTI melalui metadata/class registration.
+5. Pisahkan referensi DATA/RTTI dari callsite executable.
+
+Output ke Desktop. Jangan patch bytes dan jangan memanggil fungsi game.
