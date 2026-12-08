@@ -193,8 +193,7 @@ namespace DIMOD
     static ObjectManagerQueryFn originalObjectManagerQuery = nullptr;
     static void* objectManagerQueryTarget = nullptr;
     static std::atomic<bool> spawnerQueryMonitorStarted{ false };
-    static std::atomic<unsigned int> baseRttiQueryCount{ 0 };
-    static std::atomic<unsigned int> spawnPointQueryCount{ 0 };
+    static std::atomic<unsigned int> objectManagerQueryCount{ 0 };
 
     static bool SafeReadUInt64(uintptr_t address, uint64_t& value)
     {
@@ -265,19 +264,13 @@ namespace DIMOD
         const bool isBaseQuery = requestedRtti == baseRtti;
         const bool isSpawnPointQuery = requestedRtti == spawnPointRtti;
 
-        if (!isBaseQuery && !isSpawnPointQuery)
-            return;
+        // Record all calls to this Object Manager query function, not only
+        // the two RTTI types known from static analysis. Keep logging bounded.
+        const unsigned int sequence =
+            objectManagerQueryCount.fetch_add(1, std::memory_order_relaxed) + 1;
 
-        const unsigned int sequence = isBaseQuery
-            ? baseRttiQueryCount.fetch_add(1, std::memory_order_relaxed) + 1
-            : spawnPointQueryCount.fetch_add(1, std::memory_order_relaxed) + 1;
-
-        // Keep the diagnostic log bounded. Base RTTI queries receive priority.
-        if ((isBaseQuery && sequence > 256) ||
-            (isSpawnPointQuery && sequence > 32))
-        {
+        if (sequence > 512)
             return;
-        }
 
         const uintptr_t descriptorAddress =
             reinterpret_cast<uintptr_t>(result);
@@ -301,7 +294,8 @@ namespace DIMOD
             line,
             "ObjectManager query #%u | type=%s | manager-result=%p | level=%p | RTTI=%p | flags=0x%llX | entries=%p | count=%u | metadata-high=0x%08X",
             sequence,
-            isBaseQuery ? "AISpawnBoxDirectional-base" : "SpawnPoint",
+            isBaseQuery ? "AISpawnBoxDirectional-base" :
+                (isSpawnPointQuery ? "SpawnPoint" : "Other"),
             result,
             level,
             rtti,
@@ -311,6 +305,11 @@ namespace DIMOD
             static_cast<unsigned int>(packedMetadata >> 32)
         );
         Log(line);
+
+        // Unknown RTTI queries are logged for discovery only. Their result
+        // entries are not inspected until their type/layout is established.
+        if (!isBaseQuery && !isSpawnPointQuery)
+            return;
 
         if (count == 0)
             return;
