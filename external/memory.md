@@ -1084,3 +1084,85 @@ Buat script Ghidra terarah untuk:
 6. Tidak menganggap `FUN_1809F4430` sebagai constructor sampai pola pemanggilan dan lifecycle object terbukti.
 
 Jangan memanggil factory langsung dari DIMOD. Target tetap menemukan jalur lifecycle engine yang menghasilkan instance spawner valid, lalu melakukan spawn zombie pertama secara terkendali.
+
+
+---
+
+# 17. ADDENDUM PROGRES — 8 DESEMBER 2026 (Query kelas induk untuk menemukan spawner aktif)
+
+Berdasarkan laporan:
+- `reference/gamedll_x64_rwdi/DIMOD_LiveSpawnerQuery_Investigation.txt`
+
+## 17.1 Temuan utama: query manager dapat menggunakan RTTI kelas induk
+
+Inisialisasi RTTI `FUN_180BE19A0` untuk `AISpawnBoxDirectional` secara eksplisit memberikan:
+- RTTI class: `DAT_18127FC00` (`0x18127FC00`)
+- Base RTTI: `DAT_18127F630` (`0x18127F630`)
+- Ukuran: `0x2C0`
+- Primary vtable instance: `0x180CC22B8` (ditetapkan constructor `FUN_1800520A0`)
+
+Laporan menemukan fungsi `FUN_180059410` yang memanggil manager global `DAT_18127B388` melalui virtual method `+0x90`, dengan argumen RTTI `&DAT_18127F630` dan level dari `IGSObject::GetLevel(param_1)`.
+
+Pola query tersebut secara struktural sama dengan query spawn point yang digunakan `FUN_1800545D0`, tetapi filter class-nya adalah base RTTI `DAT_18127F630`.
+
+Pseudocode call site:
+```cpp
+pIVar2 = IGSObject::GetLevel(param_1);
+(**(code **)(*DAT_18127b388 + 0x90))(
+    DAT_18127b388,
+    &plStack_b8,
+    pIVar2,
+    &DAT_18127f630,
+    flags
+);
+```
+
+Ini memberi jalur kandidat untuk meminta object manager mengembalikan objek-objek dari kelas induk yang juga mencakup `AISpawnBoxDirectional`. Namun belum diuji saat runtime dan belum dibuktikan apakah query tersebut mengembalikan seluruh instance turunan yang diinginkan pada level aktif.
+
+## 17.2 RTTI query khusus AISpawnBoxDirectional tidak ditemukan
+
+Dari fungsi query manager yang berhasil diekspor dalam laporan:
+- Tidak ditemukan call site yang menggunakan RTTI spesifik `0x18127FC00`.
+- Referensi ke RTTI spesifik tersebut pada laporan hanya berada pada inisialisasi RTTI `FUN_180BE19A0` (DATA/WRITE).
+- Query menggunakan RTTI base `0x18127F630` ditemukan di `FUN_180059410`.
+
+Ketiadaan query spesifik bukan bukti bahwa tidak ada objek spawner di level. Ini hanya menunjukkan bahwa call site query khusus tersebut tidak ditemukan pada hasil statis yang dikumpulkan.
+
+## 17.3 Kandidat mekanisme enumerasi runtime
+
+Arah eksperimen yang dipilih:
+1. Gunakan object manager global `DAT_18127B388`.
+2. Panggil virtual query `+0x90` menggunakan level aktif dan RTTI base `DAT_18127F630`.
+3. Iterasi pointer hasil query dengan memperhatikan pola pointer hasil yang disesuaikan `-0x10` pada kode game.
+4. Saring kandidat berdasarkan primary vtable `0x180CC22B8`.
+5. Jika ditemukan instance valid, evaluasi pemanggilan virtual spawn method pada offset `+0x590` dengan encoded parameter yang sudah dipetakan sebelumnya.
+
+Ini adalah rencana eksperimen, bukan implementasi runtime yang sudah berhasil. Jangan menganggap instance aktif telah ditemukan.
+
+## 17.4 Catatan kualitas script
+
+Script `FindLiveSpawnerQuery.java` menghasilkan 144 fungsi kandidat dan 1.928 fungsi yang difilter. Heuristik pencarian teks `+0x90` dapat menghasilkan false positive, sehingga jumlah 144 bukan jumlah query manager yang tervalidasi.
+
+Fungsi yang dapat dipastikan relevan dari isi pseudocode:
+- `FUN_180059410`: query menggunakan base RTTI `DAT_18127F630`.
+- `FUN_1800545D0`: query spawn point dengan RTTI `DAT_1812803C0`.
+- `FUN_18004BE60`: query spawn point dengan RTTI `DAT_1812803C0`.
+- `FUN_18004F5B0`: query spawn point dengan RTTI `DAT_1812803C0`.
+
+## 17.5 Status terbaru
+
+| Area | Status |
+|---|---|
+| Base RTTI AISpawnBoxDirectional | Teridentifikasi: `0x18127F630` |
+| Query manager `+0x90` dengan base RTTI | Call site ditemukan di `FUN_180059410` |
+| Query khusus RTTI spawner | Tidak ditemukan pada call site laporan |
+| Enumerasi instance spawner dari base RTTI | Belum diuji saat runtime |
+| Penyaringan berdasarkan primary vtable spawner | Strategi ditetapkan, belum diimplementasikan |
+| Pemanggilan spawn virtual `+0x590` dari instance hasil query | Belum diuji |
+| Zombie spawn pertama melalui DIMOD | Belum berhasil |
+
+## 17.6 Keputusan arah kerja
+
+Prioritas berpindah dari investigasi registry constructor/allocator ke eksperimen enumerasi object manager menggunakan base RTTI. Jangan mengulang investigasi writer `DAT_18127B388` atau dump besar seluruh xref global.
+
+Target eksperimen berikutnya adalah membuktikan apakah query base RTTI menghasilkan pointer ke instance dengan primary vtable `0x180CC22B8`. Jika berhasil, lanjutkan ke uji satu kali pemanggilan spawn virtual `+0x590`. Jika tidak ada instance, pivot ke mekanisme enumerasi level/object manager lain, bukan mengulang pencarian query khusus yang sama.
