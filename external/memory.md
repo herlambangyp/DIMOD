@@ -2073,3 +2073,24 @@ import ghidra.app.script.GhidraScript;
 Method/field `currentProgram`, `monitor`, `println()`, dan `toAddr()` diwariskan dari `GhidraScript`; error-error tersebut merupakan efek berantai dari superclass yang gagal dikenali, bukan API yang harus diganti.
 
 Untuk script Ghidra Java berikutnya, pastikan `import ghidra.app.script.GhidraScript;` selalu disertakan ketika class extends GhidraScript. Setelah memperbaiki import, jalankan ulang dan evaluasi error kompilasi baru jika masih ada.
+
+
+# 35. REVIEW DIMOD_OBJECT_MANAGER_VTABLE_SCAN.txt — 8 DESEMBER 2026
+
+## 35.1 Hasil scan
+
+File `reference/gamedll_x64_rwdi/DIMOD_OBJECT_MANAGER_VTABLE_SCAN.txt` berhasil dibuat dari `gamedll_x64_rwdi.dll`.
+
+Bagian pertama mengekspor xrefs ke global `DAT_18127B388` beserta dekompilasi fungsi-fungsi pemanggil. Bagian kedua menemukan 200 kandidat pasangan pointer executable pada offset relatif `+0x1730` dan `+0x1738`, lalu berhenti pada batas kandidat.
+
+## 35.2 Evaluasi kualitas kandidat
+
+Hasil kandidat belum membuktikan vtable Object Manager. Banyak kandidat berdekatan dengan jarak 8 byte dan targetnya merupakan fungsi inisialisasi RTTI/metadata, misalnya `FUN_180be6920`, `FUN_180be69d0`, dan `FUN_180be6a80`. Ini menunjukkan pemindaian pasangan pointer berdasarkan dua offset saja menghasilkan false positive. Kandidat tersebut tidak boleh dianggap implementasi slot Object Manager.
+
+Jangan ulangi scan luas atau dekompilasi massal dengan kriteria yang sama.
+
+## 35.3 Arah investigasi berikutnya
+
+Fokus pada asal-usul global `DAT_18127B388`: cari xref bertipe WRITE/READ_WRITE, instruksi yang menginisialisasi atau mengisi global, dan constructor/initializer yang menetapkan pointer objek. Setelah jalur penetapan objek ditemukan, telusuri pointer vtable dari objek tersebut dan baru periksa slot `+0x1730` serta `+0x1738`.
+
+Tetap gunakan bukti xref dan alur inisialisasi; jangan menyimpulkan vtable hanya dari pasangan pointer executable.
