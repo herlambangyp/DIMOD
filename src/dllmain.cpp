@@ -43,6 +43,11 @@ namespace DIMOD
             {
                 Log("WARNING: DirectX 11 discovery failed.");
             }
+
+            if (!InitializeSpawnerQueryMonitor())
+            {
+                Log("WARNING: Spawner query monitor could not be started.");
+            }
         }     
 
         bool previousF1State = false;
