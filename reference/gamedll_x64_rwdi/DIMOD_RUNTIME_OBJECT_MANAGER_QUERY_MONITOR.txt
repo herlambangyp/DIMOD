@@ -208,3 +208,25 @@ Reviewed `DIMOD_SPAWNER_RUNTIME_CALLBACK_REPORT.txt` (Ghidra export, 1,242,688 c
 Conclusion: this report does not identify a zombie creation implementation in ObjectsSpawner/DirtyItemSpawner. Stop following `FUN_180A5BEB0` xrefs. The best-supported zombie path remains AISpawnBoxDirectional (`FUN_18004B530` -> virtual `+0x590` adapter -> `FUN_18004C000` -> `IGSObject::ReplCreateObject()`).
 
 Next read-only export should be narrowly limited to `FUN_18004B530`, `FUN_18004BC40`, `FUN_18004C000`, `FUN_180054860`, `FUN_180054890`, `FUN_1800545D0`, `FUN_180052350`, and `FUN_18004D3C0`, including every xref caller of `FUN_18004C000` and each caller's containing function. Do not invoke internal functions from DIMOD before the factory ABI and object lifecycle are established.
+
+## 14. AISpawnBoxDirectional execution report review — 8 December 2026
+
+Reviewed the complete `DIMOD_AISPAWNBOX_EXECUTION_REPORT.txt` (2,321 lines).
+
+The report confirms the live static spawn sequence:
+
+1. `FUN_18004B530` performs automatic spawn/update and invokes virtual slots `+0x5A8`, `+0x5C0`, `+0x380`, and finally `+0x590`.
+2. `FUN_18004BC40` selects a spawn-point index from the prepared point list.
+3. The call argument to slot `+0x590` is `(spawnPointIndex << 8) | zombieSlotIndex`.
+4. `FUN_18004C000` resolves an object RTTI from spawner configuration, calls `IGSObject::ReplCreateObject()`, associates the new object with the spawner, initializes it, and configures its transform/position and other state.
+5. `FUN_1800545D0` populates the point list by querying Object Manager for SpawnPoint RTTI, spatially filtering and sorting the results.
+
+Additional function roles:
+- `FUN_180054890` updates an individual spawn-point record.
+- `FUN_180052350` calls `FUN_180054500` and `FUN_18004CD20`.
+- `FUN_18004D3C0` performs proximity/spatial eligibility checks.
+- `FUN_1800524A0` builds debug/status text for AISpawnBoxDirectional; it is not the creation routine.
+
+### Unresolved adapter at 0x180054860
+
+Ghidra did not resolve `0x180054860` as a Function, despite the factory xref report identifying a direct call to `FUN_18004C000` at `0x18005487D`. This address region is the expected virtual `+0x590` adapter. A focused disassembly/function-boundary export is required to recover its body and calling convention. Do not call it from DIMOD until ABI and lifecycle are verified.
