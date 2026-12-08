@@ -1,0 +1,81 @@
+DIMOD BDD TARGET CLASSIFICATION — ANALYSIS SUMMARY
+Date: 2026-12-08
+Binary: gamedll_x64_rwdi.dll
+Branch: feature/zombie-spawner
+Source report: DIMOD_BDD_TARGET_CLASSIFICATION.txt
+
+1. TARGET CLASSIFICATION
+
+The Ghidra script found 89 qword entries in the data range
+0x180CC6B38–0x180CC6E38 whose values point into 0x180BDD000–0x180BDE000.
+
+All inspected targets:
+- reside in executable .text;
+- are not recognized as function entry points by Ghidra;
+- begin with FF 25 disp32;
+- decode as: JMP qword ptr [RIP-relative memory address].
+
+Examples:
+  0x180BDD26E: JMP qword ptr [0x180C7B5E8]
+  0x180BDD274: JMP qword ptr [0x180C7B5E0]
+  0x180BDD27A: JMP qword ptr [0x180C7B5D8]
+
+The targets are six bytes apart. This pattern is consistent with indirect-jump/import thunks, not ordinary class method implementations. The 0xBDD targets must not be treated as spawner methods or function bodies.
+
+2. REFERENCES TO THUNKS
+
+The target thunks have large numbers of DATA references (hundreds to more than one thousand, depending on the target). The references originate from many different data locations in .rdata.
+
+This establishes widespread pointer/data usage of the thunks, but does not identify the owning structures or classes. The source addresses must be grouped into contiguous data regions to determine whether they belong to vtables, callback arrays, or other pointer tables.
+
+3. SCAN FOR POINTERS TO THE 0xCC6 RANGE
+
+The script scanned all readable, non-executable blocks:
+- Headers
+- .rdata
+- .data
+- .pdata
+- .tls
+- .rsrc
+- .reloc
+
+Result:
+  SCANNED BLOCKS: 7
+  TOTAL TABLE POINTER HITS: 0
+
+No aligned qword pointer into 0x180CC6B38–0x180CC6E38 was found by this scan. This does not prove that the range is unused or not a table; direct code references, relocations, or non-qword reference forms are outside this check.
+
+4. FUN_180059410
+
+Four DATA references remain:
+  0x18132FE6C
+  0x1811CBA10
+  0x1811CB9F8
+  0x180CC6CB8
+
+The first three were previously classified as .pdata/unwind metadata, not ordinary function-pointer slots.
+
+0x180CC6CB8 is still confirmed as a data pointer to FUN_180059410. Its owning class/structure and runtime invocation mechanism remain unknown. The report does not prove that the surrounding region is a vtable or that FUN_180059410 is actively called as a virtual method.
+
+5. NEXT CONCRETE INVESTIGATION
+
+Do not spend more time disassembling 0x180BDDxxx; their thunk pattern is now established.
+
+Create a Ghidra script that:
+- gathers source addresses referencing each thunk target;
+- groups nearby source addresses into contiguous pointer/data regions;
+- dumps qwords around each region;
+- identifies regions containing 0x180CC6CB8 or pointers to FUN_180059410;
+- records code references to the start/interior of each candidate region;
+- reports function owners and nearby instructions for code references.
+
+Goal: identify the data structure/class owner of the pointer to FUN_180059410 and determine whether the surrounding pointer region is a vtable or another dispatch structure.
+
+6. CURRENT STATUS
+
+- 0x180BDDxxx: indirect-jump thunks, confirmed.
+- 0x180CC6CB8 -> FUN_180059410: confirmed pointer; owner unknown.
+- 0x180CC6B38–0x180CC6E38: data region with mixed pointer values; structure type not proven.
+- Live AISpawnBoxDirectional enumeration: not tested.
+- Spawn virtual adapter +0x590: not tested from DIMOD.
+- First zombie spawn: not achieved.
