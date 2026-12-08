@@ -1,0 +1,115 @@
+DIMOD AISPAWN CONFIG SOURCE ANALYSIS NOTES
+Date: 8 December 2026
+Source:
+reference/gamedll_x64_rwdi/DIMOD_AISPAWN_CONFIG_SOURCE_REPORT.txt
+Program: gamedll_x64_rwdi.dll
+Image base: 0x180000000
+Analysis type: static Ghidra decompilation review; no binary modifications.
+
+============================================================
+1. CONFIRMED SOURCE CONFIGURATION PIPELINE
+============================================================
+
+FUN_18001C350 (AISpawnBoxDirectional vtable +0x540)
+- Obtains the level through virtual +0x370.
+- If the spawner's internal list count at this +0x3A is zero, it calls FUN_18001B4B0.
+- Returns the last string entry from the internal list at +0x1C8 (pointer/count/capacity layout) and removes that entry.
+- Returns the associated DWORD metadata with the string.
+- This confirms +0x540 consumes a queue/list prepared on demand; it does not itself discover or create a zombie.
+
+FUN_18001B4B0 (configuration list builder)
+- Obtains the level through virtual +0x370 and checks the level state at +8.
+- Calls FUN_1809F78D0 to split/process a level-provided string/list using the delimiter ";".
+- Uses global DAT_18127D5B8 (initialized elsewhere to "Character") when preparing the Character configuration namespace.
+- Calls FUN_18001B920 to filter/expand the candidate configuration list.
+- Calls FUN_18001BE50 to apply additional level-dependent weighted/group filtering.
+- If the spawner list is empty, copies selected string entries and metadata into the spawner's list beginning at +0x1C8; count/capacity fields are +0x1D0/+0x1D4.
+- FUN_18001CCB0 is used to choose entries from candidate sets; it is not an object-creation function.
+
+FUN_1809F78D0
+- Is a generic delimiter/list processing helper, not a Character registry or object factory.
+- In this path it is called with ";" and the level-derived data.
+- It builds a sequence of start/length ranges and copies the corresponding strings into the output list.
+
+============================================================
+2. OBJECT-MANAGER CONFIGURATION FILTER
+============================================================
+
+FUN_18001B920
+- Iterates the candidate strings supplied by FUN_18001B4B0.
+- Tests each candidate against three RTTI/type globals:
+  DAT_1812A18F0, DAT_18129FAE0, DAT_1812EF0C0.
+- For matching categories, FUN_18005E400 converts a category selector (3, 0, or 1) into a lookup key.
+- Looks up the corresponding entry in the global map returned by FUN_180030DE0 and obtains a class/configuration object from the entry's RTTI pointer.
+- Calls that object's virtual +0x8 to obtain a name string.
+- Calls the Object Manager at DAT_18127B388 through virtual slot +0x1730, passing the name, level/context, and an output list.
+- Compares the returned names against the current candidate configuration name.
+- When a match is found, removes the candidate and calls Object Manager virtual +0x1738 with the name, level/context, and matched candidate string. The returned records are copied back into the candidate list.
+- Therefore +0x1730 and +0x1738 are configuration enumeration/expansion operations used by the Character configuration filter. Their exact native signatures and ownership rules are not yet established.
+
+Important distinction:
+- This is a manager-driven configuration filtering/expansion stage.
+- It is not the same as the Object Manager +0x90 RTTI query used to enumerate live SpawnPoint objects.
+- Do not treat +0x1730/+0x1738 as the live-object query or invoke them from DIMOD yet.
+
+============================================================
+3. LEVEL-DEPENDENT WEIGHTING
+============================================================
+
+FUN_18001BE50
+- Reads level data through the level structure at +0xA18.
+- Groups candidate entries using FUN_18001DB90 and FUN_18001C6D0.
+- Uses FUN_180037270 to extract a numeric/category value from each candidate record.
+- Uses FUN_1800370B0 with the level data and supplied parameter to calculate eligibility/weight.
+- Uses FUN_180600550 and a weighted-selection table to choose entries.
+- Writes selected configuration strings and associated float metadata into the same spawner list at +0x1C8, with count/capacity at +0x1D0/+0x1D4.
+- This is a weighted configuration-selection stage, not object creation.
+
+============================================================
+4. RELATED CONFIGURATION/OBJECT-CREATION PATHS
+============================================================
+
+FUN_18001A710
+- Repeats the level-string splitting and Character namespace filtering path.
+- Calls FUN_18001B920.
+- Iterates the resulting level-derived records, constructs a "Character;<record>"-style lookup key, resolves a CRTTI from the map returned by FUN_180030DE0, and calls IGSObject::CreateObject.
+- Initializes the created object with the level and stores an owner/spawner-related pointer at object offset +0x830.
+- This is a separate CreateObject-based configuration path; it is not the confirmed replicated zombie spawn factory FUN_18004C000.
+
+FUN_180048150
+- Calls FUN_18001A710 first.
+- Then processes additional internal records and again resolves Character-prefixed configuration keys through FUN_180030DE0.
+- Calls IGSObject::CreateObject for resolved RTTI entries, initializes each object on the level, sets the owner pointer at +0x830, and invokes object virtual methods +0x578 and +0x660.
+- The function also processes material/record data and nested entries. Its exact owning class and runtime role are not proven by this report alone.
+- Do not assume that these CreateObject calls are zombie spawns; they are not the ReplCreateObject path established in FUN_18004C000.
+
+FUN_180030DE0
+- Initializes and returns the global ordered map at DAT_1813204D8.
+- This map is used to resolve configuration keys to entries containing CRTTI pointers.
+- The report does not establish a safe external API for reading or modifying this map.
+
+============================================================
+5. UPDATED CONCLUSIONS
+============================================================
+
+- The confirmed AISpawnBoxDirectional path remains:
+  FUN_18004B530 -> virtual +0x590 -> FUN_180054860 -> FUN_18004C000 -> IGSObject::ReplCreateObject.
+- The configuration source for virtual +0x540 is now substantially better understood:
+  FUN_18001C350 -> FUN_18001B4B0 -> FUN_18001B920 -> Object Manager virtual +0x1730/+0x1738 -> FUN_18001BE50 -> spawner list at +0x1C8.
+- The three RTTI globals used by FUN_18001B920 still need semantic identification.
+- The concrete implementations/ABI/ownership behavior of Object Manager virtual slots +0x1730 and +0x1738 are not yet known.
+- FUN_18001A710/FUN_180048150 are related configuration-driven CreateObject paths, but are not proven to be the automatic zombie replication path.
+- Do not call any of these internal functions from DIMOD. No external ABI, thread-safety, ownership, or lifecycle contract has been proven.
+
+============================================================
+6. NEXT READ-ONLY GHIDRA INVESTIGATION
+============================================================
+
+Create a focused export that:
+1. Scans defined instructions for indirect CALL sites using vtable displacements +0x1730 and +0x1738, then decompiles the containing functions.
+2. Enumerates every xref to DAT_1812A18F0, DAT_18129FAE0, and DAT_1812EF0C0; resolves each containing function and exports its decompilation where available.
+3. Exports references and callers for FUN_18005E400, FUN_180037130, FUN_180037270, and FUN_1800370B0.
+4. Inspects the vtable/class metadata associated with the three RTTI globals so their actual semantic names can be established.
+5. Separates DATA/RTTI references from executable callsites.
+
+Output to Desktop. Read-only only. Do not patch bytes or invoke game functions.
