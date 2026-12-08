@@ -1821,3 +1821,12 @@ Reviewed the complete 2,321-line `DIMOD_AISPAWNBOX_EXECUTION_REPORT.txt` generat
 ### Next concrete Ghidra action
 
 Run a focused script to disassemble the region beginning at `0x180054860`, inspect the instructions around `0x18005487D`, attempt to establish a function boundary at the adapter entry, and export the resulting listing/decompilation to the Desktop. Do not invoke the adapter or factory from DIMOD until the adapter ABI, null handling, and object lifecycle are verified.
+
+
+## 30. Adapter inspection script prepared — 8 December 2026
+
+The execution report confirms the automatic AISpawnBoxDirectional path reaches virtual slot `+0x590` and the factory `FUN_18004C000`. Ghidra did not define the expected adapter entry at `0x180054860`, although a direct call to the factory exists at `0x18005487D`.
+
+The next read-only export is `ExportAISpawnBoxAdapter.java`. It must inspect/disassemble the exact code window `0x180054840–0x1800548A0`, report the containing function at both `0x180054860` and `0x18005487D`, inspect the primary vtable slot at `0x180CC22B8 + 0x590`, and decompile the adapter's containing function if Ghidra can establish it. Output goes to the Desktop. No game code is invoked and no program bytes are patched.
+
+Do not call the adapter or factory from DIMOD until the adapter's actual instructions, ABI, null handling, and created-object lifecycle are verified.
