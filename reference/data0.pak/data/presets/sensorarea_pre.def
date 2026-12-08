@@ -1,0 +1,58 @@
+sub shape_presets(string color = "1 1 1", string alpha = "1")
+{
+    PresetDef("Shape")
+    {
+        Description("");
+    
+        AddField("EditorMeshName",      "SensorBox.msh");
+        AddField("EditorRenderType",    "_MESH");
+        AddField("EditorMeshColor",     color);
+        AddField("EditorMeshAlpha",     alpha);
+        AddField("m_Type",              "Box");
+        AddField("m_MeshOrigin",        "0 0 0");
+        AddField("m_MeshSpanHalf",      "0.50 0.50 0.50"); // CM2M
+        
+        Preset("Box");
+        Preset("BoxA")
+        {
+            SetField("EditorMeshName",      "SensorBoxA.msh");
+            SetField("m_MeshOrigin",        "0 0.50 0"); // CM2M
+        }
+        Preset("Sphere")
+        {
+            SetField("EditorMeshName",      "SensorSphere.msh");
+            SetField("m_Type",              "Sphere");
+        }
+        Preset("Cylinder")
+        {
+            SetField("EditorMeshName",      "SensorCylinder.msh");
+            SetField("m_Type",              "CylinderY");
+        }
+        Preset("CylinderA")
+        {
+            SetField("EditorMeshName",      "SensorCylinderA.msh");
+            SetField("m_Type",              "CylinderY");
+            SetField("m_MeshOrigin",        "0 0.50 0"); // CM2M
+        }
+    }
+}
+
+sub check_interval_presets()
+{    
+    PresetDef("Check interval")
+    {
+        Description("");
+    
+        AddField("m_CheckInterval",  "0.3");
+        
+        Preset("Default");
+        Preset("Frequent")
+        {
+            SetField("m_CheckInterval",  "0.1");
+        }
+        Preset("Rarely")
+        {
+            SetField("m_CheckInterval",  "1.0");
+        }
+    }
+}

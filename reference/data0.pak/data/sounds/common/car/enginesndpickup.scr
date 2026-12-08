@@ -1,0 +1,142 @@
+// defines set of XFaders for engine
+!EngineSound(s)
+
+// path to the place with sounds
+!Path(s)
+
+//fGain, fXFade, fMax
+!XFaderLoadLow(f, f, f)
+
+//fGain, fMin, fXFade
+!XFaderLoadHigh(f, f, f)
+
+//fBaseRPM, sWave, fGain, fXFadeLeft, fMax
+!XFaderLeft(f, s, f, f, f)
+
+//fBaseRPM, sWave, fGain, fMin, fXFadeLeft, fXFadeRight, fMax
+!XFader0(f, s, f, f, f, f, f)
+
+//fBaseRPM, sWave, fGain, fMin, fXFadeLeft, fXFadeRight, fMax
+!XFader1(f, s, f, f, f, f, f)
+
+//fBaseRPM, sWave, fGain, fMin, fXFadeRight
+!XFaderRight(f, s, f, f, f)
+
+// Crossfader for low rpm
+!XFaderLoRPM()
+
+// Crossfader for high rpm
+!XFaderHiRPM()    
+
+!XFaderTurbo(s, f, f, f, f, f)
+!XFaderHiss(s, f, f, f)
+
+!XFaderWhineLoadLowInside(f, f, f)
+!XFaderWhineLoadHighInside(f, f, f)
+!XFaderWhineLoadLowOutside(f, f, f)
+!XFaderWhineLoadHighOutside(f, f, f)
+
+// audibility range of car engine sound
+!EngineSoundRange(f,f)
+
+// sound of gear shifting when inside car view
+!GearShiftUpInsideSound(s)
+// sound of gear shifting when inside car view
+!GearShiftDownInsideSound(s)
+
+// turbo blow off sounds
+!TurboPopOff(f)
+// min, med, max pressure sound, fDistMin, fDistMax
+!TurboPopOffSound(s, s, s, f, f)
+
+!BackfireRumbleSoundNoFX(s, f, f)
+!BackfireRumbleSoundFX(s, f, f)
+
+// engine rpm will be scaled to match this max rpm
+!MaxRPM(f)
+
+// Modifier of engine sound. It sets characteristic of sound depending on displacement of the engine.
+// Params: min displacement, max displacement, lower xfader gain, higher xfader gain, rpm sound modifier
+// If displacement of an engine is between min and max displacement - mathematically <min, max), param will be applayed // to this engine
+!XFaderEngineModifier(f, f, f, f, f)
+
+!XFaderWhineModifier(f, f, f)
+
+EngineSound("pickup")
+{
+    Path("Data/Sounds/Common/Car/pickup/")
+    EngineSoundRange(8.0, 10000.0)    // Converted
+
+    /*XFaderLoRPM()
+    {
+        XFaderLoadLow(1.0, 0.54, 0.93)
+        {
+            XFaderLeft(999.0, "crs_01_low_off.wav", 0.88, 1848.0, 2393.0)
+            XFader0(3999.0, "crs_01_med_off.wav", 1.0, 1303.0, 1848.0, 5224.0, 6132.0)
+            XFaderRight(5996.0, "crs_01_high_off.wav", 1.0, 4316.0, 5224.0)
+        }
+        XFaderLoadHigh(1.0, 0.11, 0.54)
+        {
+            XFaderLeft(1999.0, "crs_01_low_on.wav", 0.88, 1848.0, 2393.0)
+            XFader0(3999.0, "crs_01_med_on.wav", 1.0, 1303.0, 1848.0, 5224.0, 6132.0)
+            XFaderRight(4998.0, "crs_01_high_on.wav", 1.0, 4316.0, 5224.0)
+        }
+    }
+
+    XFaderHiRPM()
+    {
+        XFaderLoadLow(1.0, 0.48, 0.79)
+        {
+            XFaderLeft(999.0, "crs_02_low_off.wav", 1.0, 2318.0, 3291.0)
+            XFader0(3400.0, "crs_02_med_off.wav", 1.0, 1346.0, 2318.0, 6111.0, 7115.0)
+            XFaderRight(5996.0, "crs_02_high_off.wav", 1.0, 5107.0, 6111.0)
+        }
+        XFaderLoadHigh(1.0, 0.17, 0.48)
+        {
+            XFaderLeft(953.0, "crs_02_low_on.wav", 1.0, 2318.0, 3291.0)
+            XFader0(2998.0, "crs_02_med_on.wav", 1.0, 1346.0, 2318.0, 6111.0, 7115.0)
+            XFaderRight(5996.0, "crs_02_high_on.wav", 1.0, 5107.0, 6111.0)
+        }
+    }*/
+
+    XFaderLoRPM()
+    {
+        XFaderLoadLow(1.0, 0.67, 0.8)
+        {
+            XFaderLeft(999.0, "v8_pickup_idle_loop.wav", 1.0, 1453.0, 1752.0)
+            XFader0(1999.0, "v8_pickup_offlow_loop.wav", 1.0, 1154.0, 1453.0, 2906.0, 3184.0)
+            XFader1(3999.0, "v8_pickup_offmid_loop.wav", 1.0, 2628.0, 2906.0, 4220.0, 4615.0)
+            XFaderRight(6996.0, "v8_pickup_offhigh_loop.wav", 1.0, 3825.0, 4220.0)
+        }
+        XFaderLoadHigh(1.0, 0.54, 0.67)
+        {
+            XFaderLeft(1999.0, "v8_pickup_onlow_loop.wav", 1.0, 1453.0, 1752.0)
+            XFader0(1999.0, "v8_pickup_onlow_loop.wav", 1.0, 1154.0, 1453.0, 2906.0, 3184.0)
+            XFader1(3999.0, "v8_pickup_onmid_loop.wav", 1.0, 2628.0, 2906.0, 4220.0, 4615.0)
+            XFaderRight(6996.0, "v8_pickup_onhigh_loop.wav", 1.0, 3825.0, 4220.0)
+        }
+    }
+    /*XFaderHiRPM()
+    {
+        XFaderLoadLow(1.0, 0.67, 0.75)
+        {
+            XFader0(5600.0, "quad_offlow.wav", 1.0, 2970, 3707, 5598, 6004)
+            XFader1(7720.0, "quad_offmid.wav", 1.0, 5214.0, 5598.0, 7750.0, 7714.0)
+            XFaderRight(10456.0, "quad_offhigh.wav", 1.0, 6987.0, 7350.0)
+        }
+        XFaderLoadHigh(1.0, 0.59, 0.66)
+        {
+            XFader0(4718.0, "quad_onlow.wav", 1.0, 2970, 3707, 5598, 6004)
+            XFader1(6378.0, "quad_onmid.wav", 1.0, 5214.0, 5598.0, 7350.0, 7714.0)
+            XFaderRight(10756.0, "quad_onhigh.wav", 1.0, 6987.0, 7350.0)
+        }
+    }*/
+
+    //XFaderEngineModifier(0,    1100,  0.9,  0.9,  1.15)
+    //XFaderEngineModifier(1100, 1300,  0.9,  0.95, 1.1)
+    //XFaderEngineModifier(1300, 1600,  0.9,  1.0,  1.0)
+    //XFaderEngineModifier(1600, 2000,  0.95, 1.0,  0.9)
+    //XFaderEngineModifier(2000, 2400,  1.0,  1.0,  0.8)
+    //XFaderEngineModifier(2400, 10000, 1.0,  1.0,  0.7)
+}
+

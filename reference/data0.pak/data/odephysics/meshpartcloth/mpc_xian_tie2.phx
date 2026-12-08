@@ -1,0 +1,89 @@
+///////////////////////////////////////////////////////////////////////////////////////////////////
+!include("MeshPartCloth.def")
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+MeshPartCloth()
+{
+//----------------------------------------------
+// bones
+//----------------------------------------------
+    BonesGridSize(1, 4)
+
+    $XDIST(f, 0.02)   // Converted
+    $YDIST(f, -0.9)
+
+    Bone(0, 0, "bone_l_tie02", 1, XDIST, YDIST)
+    Bone(0, 1, "bone_l_tie03", 0, XDIST, YDIST)
+    Bone(0, 2, "bone_l_tie04", 0, XDIST, YDIST)
+    Bone(0, 3, "",             0, XDIST, YDIST)
+
+    UseFlatNormalCalculations(1)
+
+//----------------------------------------------
+// collisions 
+//----------------------------------------------
+
+    CollisionSlide(1)
+    CollisionBounce(0)
+    CollisionSpeedMod(1)
+    
+    CollisionShapesMoveInfluence(1)
+    
+    CollisionSegmentDivision(100)
+    CollisionNormalAngleThreshold(100)
+    
+    NodeCollisionSphereRadius(0.3)    // Converted
+    ExternalCollisionAffectMul(0)
+    
+    $SPRING_CF(f, 0)
+    
+    CollisionMinDistance(0, 1, "bip01 spine2", [0.0,0.0,0.4],0.52, SPRING_CF)    // Converted
+    CollisionMinDistance(0, 2, "bip01 spine2", [0.0,0.0,0.4],0.53, SPRING_CF)    // Converted
+    CollisionMinDistance(0, 3, "bip01 spine2", [0.0,0.0,0.4],0.56, SPRING_CF)    // Converted
+
+    CollisionMaxDistance(0, 1, "bip01 spine2", [0.0,0.5,-0.15],0.52, SPRING_CF)    // Converted
+    CollisionMaxDistance(0, 2, "bip01 spine2", [0.0,0.5,-0.15],0.525, SPRING_CF)    // Converted
+    CollisionMaxDistance(0, 3, "bip01 spine2", [0.0,0.5,-0.15],0.545, SPRING_CF)    // Converted
+
+    CollisionMaxDistance(0, 1, "bip01 spine2", [0.0,-0.5,-0.15],0.52, SPRING_CF)    // Converted
+    CollisionMaxDistance(0, 2, "bip01 spine2", [0.0,-0.5,-0.15],0.525, SPRING_CF)    // Converted
+    CollisionMaxDistance(0, 3, "bip01 spine2", [0.0,-0.5,-0.15],0.545, SPRING_CF)    // Converted
+
+    CollisionMaxDistance(0, 3, "bip01 spine1", [-0.1, 0.0, -0.16], 0.1, SPRING_CF)    // Converted
+
+//----------------------------------------------
+// spring params 
+//----------------------------------------------
+
+    Viscous(1)
+    AirFriction(1)
+
+    StructuralStiffness(8000, 2000)
+    ShearStiffness(0, 0)
+    FlexionStiffness(0, 0)
+
+    HorizontSpringRatio(0.2)
+    
+    CheckLengthsStepsPerSec(0)
+
+//----------------------------------------------
+// physical params 
+//----------------------------------------------
+    
+    Mass(1)
+    GravityMul(1)
+    WindInfluence(1)
+
+//----------------------------------------------
+// other params
+//----------------------------------------------
+
+    EnableAPBOut(1)
+
+    SynchroWithPhysics(0)
+    
+    ObjectMoveMul(1)
+    AnimationMoveMul(0.85)
+}
+
+

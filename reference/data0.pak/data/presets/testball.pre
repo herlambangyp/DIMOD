@@ -1,0 +1,68 @@
+sub main()
+{
+    PresetDef("Shape")
+    {
+        Description("");
+    
+        AddField("MeshName", "ODESphere.MSH");
+        AddField("m_VolumeType", "SPHERE");
+        AddField("m_RollingFriction", "1.0f");    // Converted
+
+        Preset("Sphere")
+        {
+        }
+
+        Preset("Box")
+        {
+            SetField("MeshName", "ODEBox.MSH");
+            SetField("m_VolumeType", "BOX");
+            SetField("m_RollingFriction", "0.0f");    // Converted
+        }
+
+        Preset("Cylinder")
+        {
+            SetField("MeshName", "ODECylinder.MSH");
+            SetField("m_VolumeType", "CYLINDER");
+            SetField("m_RollingFriction", "0.5f");    // Converted
+        }
+    }  
+    
+    PresetDef("Skin")
+    {
+        Description("");
+    
+        AddField("SkinName", "Default");
+        
+        Preset("Default");
+        Preset("Dummy") { SetField("SkinName", "Dummy"); }
+    }
+    
+    PresetDef("Size")
+    {
+        Description("");
+    
+        AddField("m_Size", "0.0f");    // Converted
+        
+        Preset("Default");
+        Preset("VerySmall") { SetField("m_Size", "0.0005f"); }    // Converted
+        Preset("Small")     { SetField("m_Size", "0.1f"); }    // Converted
+        Preset("Medium")    { SetField("m_Size", "0.15f"); }    // Converted
+        Preset("Big")       { SetField("m_Size", "0.2f"); }    // Converted
+        Preset("VeryBig")   { SetField("m_Size", "0.25f"); }    // Converted
+    }
+    
+    PresetDef("Mass")
+    {
+        Description("");
+    
+        AddField("m_Mass", "0.0f");
+        
+        Preset("Default");
+        Preset("VeryLight") { SetField("m_Mass", "0.050f"); } // CM2M
+        Preset("Light")     { SetField("m_Mass", "0.100f"); } // CM2M
+        Preset("Medium")    { SetField("m_Mass", "0.150f"); } // CM2M
+        Preset("Heavy")     { SetField("m_Mass", "0.200f"); } // CM2M
+        Preset("VeryHeavy") { SetField("m_Mass", "0.250f"); } // CM2M
+    }
+
+}
