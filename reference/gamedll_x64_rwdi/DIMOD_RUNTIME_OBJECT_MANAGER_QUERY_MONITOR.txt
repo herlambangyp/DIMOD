@@ -1,0 +1,32 @@
+DIMOD RUNTIME OBJECT MANAGER QUERY MONITOR
+Branch: feature/zombie-spawner
+Date: 2026-12-08
+
+IMPLEMENTATION
+- Added a read-only MinHook monitor for the Object Manager virtual query at manager vtable +0x90.
+- The manager pointer is resolved at runtime from gamedll_x64_rwdi.dll + RVA 0x127B388.
+- The query target is read from manager vtable +0x90 and validated as executable before hooking.
+- The monitor runs on its own worker thread and waits up to 120 seconds for the manager to become available.
+- The hook forwards every invocation to the original function first.
+- It then inspects only queries whose RTTI equals:
+  * game DLL + 0x127F630 (AISpawnBoxDirectional base RTTI)
+  * game DLL + 0x12803C0 (SpawnPoint RTTI)
+- The output is interpreted as a 16-byte descriptor:
+  * +0x00: pointer to 64-bit entries
+  * +0x08: packed metadata, low 32 bits = count
+- It inspects at most 64 entries per query, rejects counts above 4096, and logs the object candidate at entry - 0x10 plus its vtable.
+- A candidate is reported as AISpawnBoxDirectional only when its vtable equals game DLL + 0xCC22B8.
+- The monitor does not call the manager query itself, does not alter result data, does not retain result pointers, and does not free the game's result buffer.
+
+FILES
+- src/hooks.cpp
+- src/hooks.h
+- src/dllmain.cpp
+
+IMPORTANT LIMITATIONS
+- This is diagnostic instrumentation, not the final spawn feature.
+- The query ABI is inferred from the decompiled callers and must be validated in a live game session.
+- The 16-byte result descriptor and low-32-bit count are inferred from caller stack locals.
+- The hook assumes the query function returns void because the inspected call sites ignore its return value.
+- The runtime test must confirm the game remains stable and that the hook logs expected query traffic.
+- No zombie spawn is attempted by this implementation.
