@@ -2010,3 +2010,43 @@ Buat export read-only terarah untuk:
 5. Pisahkan referensi DATA/RTTI dari callsite executable.
 
 Output ke Desktop. Jangan patch bytes dan jangan memanggil fungsi game.
+
+
+# 33. REVIEW DIMOD_AISPAWN_CONFIG_MANAGER_REPORT.txt — 8 DESEMBER 2026
+
+Sumber: `reference/gamedll_x64_rwdi/DIMOD_AISPAWN_CONFIG_MANAGER_REPORT.txt`
+
+## 33.1 Tiga RTTI kategori AI berhasil diidentifikasi
+
+Laporan Ghidra memuat constructor/registrasi CRTTI berikut:
+- `FUN_180BF1600` membuat RTTI `HumanAI` pada `DAT_18129FAE0`, base `DAT_18127CE00`, ukuran `0x1220`.
+- `FUN_180C35840` membuat RTTI `ZombieAI` pada `DAT_1812EF0C0`, base `DAT_18129FAE0` (`HumanAI`), ukuran `0x1410`.
+- `FUN_180BF2AD0` membuat RTTI `InfectedAI` pada `DAT_1812A18F0`, base `DAT_1812EF0C0` (`ZombieAI`), ukuran `0x1420`.
+
+Dengan demikian inheritance yang terkonfirmasi: `HumanAI -> ZombieAI -> InfectedAI` (dibaca dari base ke derived). Tiga alamat tersebut bukan lagi kategori yang belum diketahui.
+
+## 33.2 Pemanggilan Object Manager +0x1730/+0x1738 terkonfirmasi
+
+Scan instruksi menemukan dua callsite executable di `FUN_18001B920`:
+- `0x18001BB29`: `CALL qword ptr [RAX + 0x1730]`.
+- `0x18001BC64`: `CALL qword ptr [RAX + 0x1738]`.
+
+Urutan dataflow yang terlihat pada dekompilasi:
+1. Kandidat diuji terhadap RTTI `InfectedAI`, `HumanAI`, dan `ZombieAI` melalui `FUN_180037130`.
+2. Kategori cocok dipetakan menjadi selector `3`, `0`, atau `1` dan diterjemahkan oleh `FUN_18005E400` menjadi lookup key.
+3. Entry ditemukan pada map `FUN_180030DE0`; pointer objek konfigurasi/kelas diambil dan virtual `+0x8` dipanggil untuk memperoleh nama.
+4. Object Manager global `DAT_18127B388` virtual `+0x1730` dipanggil dengan nama, context/level, dan output list.
+5. Hasil dibandingkan dengan kandidat konfigurasi. Jika cocok, kandidat dikeluarkan dari list dan virtual `+0x1738` dipanggil dengan nama, context/level, kandidat yang cocok, serta output list kedua.
+6. Record hasil +0x1738 disalin kembali ke daftar kandidat.
+
+## 33.3 Batas bukti
+
+- Identitas RTTI dan inheritance telah dikonfirmasi dari constructor CRTTI, bukan sekadar nama simbol.
+- +0x1730 dan +0x1738 terbukti dipakai untuk enumerasi/ekspansi konfigurasi di filter Character/AI.
+- Signature C++ native yang tepat, arti setiap argumen secara penuh, aturan ownership/free untuk buffer hasil, dan implementasi target virtual masih belum diketahui.
+- Jangan memanggil slot +0x1730/+0x1738 dari DIMOD. Jangan menganggapnya sebagai query live SpawnPoint (+0x90).
+- Jalur spawn otomatis tetap `FUN_18004B530 -> virtual +0x590 -> FUN_180054860 -> FUN_18004C000 -> IGSObject::ReplCreateObject`.
+
+## 33.4 Target Ghidra selanjutnya
+
+Buat export read-only terarah untuk menelusuri implementasi virtual +0x1730 dan +0x1738: cari vtable/kelas yang memasang target slot tersebut, semua xref ke target implementasi, dan caller lain yang memakai slot sama. Ekspor dekompilasi fungsi implementasi serta helper yang mengalokasikan/mengisi output array. Prioritaskan identifikasi layout output, count/capacity, ownership dan release path. Output ke Desktop. Jangan patch bytes atau memanggil fungsi game.
