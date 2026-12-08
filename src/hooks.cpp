@@ -170,6 +170,386 @@ namespace DIMOD
         }
     }
 
+
+
+    // --------------------------------------------------
+    // Object Manager query monitor (read-only instrumentation)
+    // --------------------------------------------------
+
+    struct ObjectManagerQueryResult
+    {
+        uintptr_t* entries;
+        uint64_t packedMetadata;
+    };
+
+    using ObjectManagerQueryFn = void(__fastcall*)(
+        void* manager,
+        ObjectManagerQueryResult* result,
+        void* level,
+        const void* rtti,
+        uint64_t flags
+    );
+
+    static ObjectManagerQueryFn originalObjectManagerQuery = nullptr;
+    static void* objectManagerQueryTarget = nullptr;
+    static std::atomic<bool> spawnerQueryMonitorStarted{ false };
+    static std::atomic<unsigned int> baseRttiQueryCount{ 0 };
+    static std::atomic<unsigned int> spawnPointQueryCount{ 0 };
+
+    static bool SafeReadUInt64(uintptr_t address, uint64_t& value)
+    {
+        if (!IsReadableAddress(address, sizeof(uint64_t)))
+            return false;
+
+        __try
+        {
+            value = *reinterpret_cast<uint64_t*>(address);
+            return true;
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            return false;
+        }
+    }
+
+    static bool IsExecutableAddress(uintptr_t address)
+    {
+        if (!IsReadableAddress(address, 1))
+            return false;
+
+        MEMORY_BASIC_INFORMATION info{};
+        if (VirtualQuery(
+            reinterpret_cast<const void*>(address),
+            &info,
+            sizeof(info)
+        ) != sizeof(info))
+        {
+            return false;
+        }
+
+        const DWORD protection = info.Protect & 0xff;
+        return protection == PAGE_EXECUTE ||
+            protection == PAGE_EXECUTE_READ ||
+            protection == PAGE_EXECUTE_READWRITE ||
+            protection == PAGE_EXECUTE_WRITECOPY;
+    }
+
+    static void TraceObjectManagerQuery(
+        ObjectManagerQueryResult* result,
+        void* level,
+        const void* rtti,
+        uint64_t flags)
+    {
+        if (!result)
+            return;
+
+        HMODULE gameDll = GetModuleHandleW(L"gamedll_x64_rwdi.dll");
+        if (!gameDll)
+            return;
+
+        const uintptr_t moduleBase =
+            reinterpret_cast<uintptr_t>(gameDll);
+
+        const uintptr_t baseRtti =
+            moduleBase + 0x127F630;
+
+        const uintptr_t spawnPointRtti =
+            moduleBase + 0x12803C0;
+
+        const uintptr_t spawnerVtable =
+            moduleBase + 0xCC22B8;
+
+        const uintptr_t requestedRtti =
+            reinterpret_cast<uintptr_t>(rtti);
+
+        const bool isBaseQuery = requestedRtti == baseRtti;
+        const bool isSpawnPointQuery = requestedRtti == spawnPointRtti;
+
+        if (!isBaseQuery && !isSpawnPointQuery)
+            return;
+
+        const unsigned int sequence = isBaseQuery
+            ? baseRttiQueryCount.fetch_add(1, std::memory_order_relaxed) + 1
+            : spawnPointQueryCount.fetch_add(1, std::memory_order_relaxed) + 1;
+
+        // Keep the diagnostic log bounded. Base RTTI queries receive priority.
+        if ((isBaseQuery && sequence > 256) ||
+            (isSpawnPointQuery && sequence > 32))
+        {
+            return;
+        }
+
+        const uintptr_t descriptorAddress =
+            reinterpret_cast<uintptr_t>(result);
+
+        void* entriesPointer = SafeReadPointer(descriptorAddress);
+        uint64_t packedMetadata = 0;
+
+        if (!SafeReadUInt64(
+            descriptorAddress + sizeof(uintptr_t),
+            packedMetadata))
+        {
+            Log("Spawner monitor: query result metadata unreadable.");
+            return;
+        }
+
+        const uint32_t count =
+            static_cast<uint32_t>(packedMetadata & 0xffffffffULL);
+
+        char line[512]{};
+        sprintf_s(
+            line,
+            "ObjectManager query #%u | type=%s | manager-result=%p | level=%p | RTTI=%p | flags=0x%llX | entries=%p | count=%u | metadata-high=0x%08X",
+            sequence,
+            isBaseQuery ? "AISpawnBoxDirectional-base" : "SpawnPoint",
+            result,
+            level,
+            rtti,
+            static_cast<unsigned long long>(flags),
+            entriesPointer,
+            count,
+            static_cast<unsigned int>(packedMetadata >> 32)
+        );
+        Log(line);
+
+        if (count == 0)
+            return;
+
+        if (!entriesPointer || count > 4096)
+        {
+            Log("Spawner monitor: result count/pointer rejected; no entries inspected.");
+            return;
+        }
+
+        const uintptr_t entriesAddress =
+            reinterpret_cast<uintptr_t>(entriesPointer);
+
+        unsigned int matchingSpawners = 0;
+        const uint32_t inspectCount = count < 64 ? count : 64;
+
+        for (uint32_t i = 0; i < inspectCount; ++i)
+        {
+            void* entryPointer = SafeReadPointer(
+                entriesAddress + static_cast<uintptr_t>(i) * sizeof(uintptr_t)
+            );
+
+            const uintptr_t entry =
+                reinterpret_cast<uintptr_t>(entryPointer);
+
+            if (entry == 0 || entry < 0x10)
+            {
+                if (i < 8)
+                {
+                    sprintf_s(
+                        line,
+                        "  result[%u] = null/invalid (%p)",
+                        i,
+                        entryPointer
+                    );
+                    Log(line);
+                }
+                continue;
+            }
+
+            const uintptr_t objectAddress = entry - 0x10;
+            void* vtable = SafeReadPointer(objectAddress);
+            const uintptr_t vtableAddress =
+                reinterpret_cast<uintptr_t>(vtable);
+
+            if (vtableAddress == spawnerVtable)
+            {
+                ++matchingSpawners;
+                sprintf_s(
+                    line,
+                    "  *** AISpawnBoxDirectional MATCH *** result[%u] entry=%p object=%p vtable=%p",
+                    i,
+                    entryPointer,
+                    reinterpret_cast<void*>(objectAddress),
+                    vtable
+                );
+                Log(line);
+            }
+            else if (i < 8)
+            {
+                sprintf_s(
+                    line,
+                    "  result[%u] entry=%p object=%p vtable=%p",
+                    i,
+                    entryPointer,
+                    reinterpret_cast<void*>(objectAddress),
+                    vtable
+                );
+                Log(line);
+            }
+        }
+
+        if (count > inspectCount)
+        {
+            sprintf_s(
+                line,
+                "  Additional entries omitted: %u",
+                count - inspectCount
+            );
+            Log(line);
+        }
+
+        sprintf_s(
+            line,
+            "  Spawner vtable matches in inspected entries: %u",
+            matchingSpawners
+        );
+        Log(line);
+    }
+
+    static void __fastcall HookedObjectManagerQuery(
+        void* manager,
+        ObjectManagerQueryResult* result,
+        void* level,
+        const void* rtti,
+        uint64_t flags)
+    {
+        // Preserve the game's original query and let the caller retain
+        // responsibility for freeing the returned array.
+        originalObjectManagerQuery(
+            manager,
+            result,
+            level,
+            rtti,
+            flags
+        );
+
+        TraceObjectManagerQuery(
+            result,
+            level,
+            rtti,
+            flags
+        );
+    }
+
+    static DWORD WINAPI SpawnerQueryMonitorThread(LPVOID)
+    {
+        Log("Spawner query monitor: waiting for Object Manager.");
+
+        for (unsigned int attempt = 0; attempt < 1200; ++attempt)
+        {
+            HMODULE gameDll =
+                GetModuleHandleW(L"gamedll_x64_rwdi.dll");
+
+            if (gameDll)
+            {
+                const uintptr_t moduleBase =
+                    reinterpret_cast<uintptr_t>(gameDll);
+
+                void* manager = SafeReadPointer(
+                    moduleBase + 0x127B388
+                );
+
+                if (manager)
+                {
+                    void* managerVtable = SafeReadPointer(
+                        reinterpret_cast<uintptr_t>(manager)
+                    );
+
+                    if (managerVtable)
+                    {
+                        void* queryTarget = SafeReadPointer(
+                            reinterpret_cast<uintptr_t>(managerVtable) + 0x90
+                        );
+
+                        const uintptr_t targetAddress =
+                            reinterpret_cast<uintptr_t>(queryTarget);
+
+                        if (queryTarget && IsExecutableAddress(targetAddress))
+                        {
+                            char line[256]{};
+                            sprintf_s(
+                                line,
+                                "Spawner query monitor: manager=%p vtable=%p query(+0x90)=%p",
+                                manager,
+                                managerVtable,
+                                queryTarget
+                            );
+                            Log(line);
+
+                            MH_STATUS status = MH_CreateHook(
+                                queryTarget,
+                                &HookedObjectManagerQuery,
+                                reinterpret_cast<void**>(
+                                    &originalObjectManagerQuery
+                                )
+                            );
+
+                            if (status != MH_OK)
+                            {
+                                Log(
+                                    "ERROR: Object Manager query hook creation failed. Status: " +
+                                    std::to_string(static_cast<int>(status))
+                                );
+                                return 0;
+                            }
+
+                            objectManagerQueryTarget = queryTarget;
+
+                            status = MH_EnableHook(queryTarget);
+                            if (status != MH_OK)
+                            {
+                                Log(
+                                    "ERROR: Object Manager query hook enabling failed. Status: " +
+                                    std::to_string(static_cast<int>(status))
+                                );
+                                MH_RemoveHook(queryTarget);
+                                objectManagerQueryTarget = nullptr;
+                                originalObjectManagerQuery = nullptr;
+                                return 0;
+                            }
+
+                            Log("Spawner query monitor installed. Original query calls will be forwarded.");
+                            return 0;
+                        }
+                    }
+                }
+            }
+
+            Sleep(100);
+        }
+
+        Log("WARNING: Spawner query monitor timed out; Object Manager was not ready.");
+        return 0;
+    }
+
+    bool InitializeSpawnerQueryMonitor()
+    {
+        bool expected = false;
+        if (!spawnerQueryMonitorStarted.compare_exchange_strong(
+            expected,
+            true,
+            std::memory_order_relaxed))
+        {
+            Log("Spawner query monitor was already started.");
+            return true;
+        }
+
+        HANDLE thread = CreateThread(
+            nullptr,
+            0,
+            SpawnerQueryMonitorThread,
+            nullptr,
+            0,
+            nullptr
+        );
+
+        if (!thread)
+        {
+            spawnerQueryMonitorStarted.store(false, std::memory_order_relaxed);
+            Log("ERROR: Failed to create spawner query monitor thread.");
+            return false;
+        }
+
+        CloseHandle(thread);
+        Log("Spawner query monitor thread created.");
+        return true;
+    }
+
     static void TraceResolverFailure(unsigned int stage, const char* message)
     {
         unsigned int expected = 0;
