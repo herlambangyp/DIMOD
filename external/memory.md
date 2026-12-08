@@ -1458,3 +1458,57 @@ Eksperimen runtime berikutnya sebaiknya mengamati pemanggilan manager vtable `+0
 | Zombie spawn melalui DIMOD | Belum berhasil |
 
 Laporan analisis: `reference/gamedll_x64_rwdi/DIMOD_SPAWNER_MANAGER_QUERY_ANALYSIS.txt`.
+
+
+---
+
+# 22. ADDENDUM PROGRES — 8 DESEMBER 2026 (Implementasi runtime query monitor DIMOD)
+
+Implementasi awal runtime diagnostic untuk Object Manager query telah ditambahkan ke branch `feature/zombie-spawner`.
+
+## 22.1 File yang diubah
+
+- `src/hooks.cpp`
+- `src/hooks.h`
+- `src/dllmain.cpp`
+
+Laporan implementasi:
+- `reference/gamedll_x64_rwdi/DIMOD_RUNTIME_OBJECT_MANAGER_QUERY_MONITOR.txt`
+
+## 22.2 Perilaku implementasi
+
+- Membaca pointer Object Manager dari `gamedll_x64_rwdi.dll + 0x127B388`.
+- Membaca target fungsi dari virtual slot `manager vtable + 0x90`.
+- Memastikan target berada pada memory page executable.
+- Memasang MinHook pada target tersebut.
+- Worker thread menunggu Object Manager hingga 120 detik tanpa memblokir runtime/menu utama.
+- Hook selalu meneruskan pemanggilan ke original function terlebih dahulu.
+- Setelah original selesai, hook hanya menginspeksi query dengan RTTI:
+  - `gameDll + 0x127F630` (base RTTI AISpawnBoxDirectional).
+  - `gameDll + 0x12803C0` (SpawnPoint RTTI).
+- Descriptor hasil query dibaca sebagai pointer array di `+0x00` dan metadata di `+0x08`; count diambil dari 32 bit terbawah.
+- Maksimal 64 entry per query diperiksa; count di atas 4096 ditolak.
+- Setiap entry non-null dikonversi menjadi kandidat object melalui `entry - 0x10`.
+- Vtable kandidat dibandingkan dengan `gameDll + 0xCC22B8`.
+- Tidak ada pemanggilan query buatan, spawn, perubahan isi buffer, penyimpanan pointer hasil, atau pembebasan buffer oleh DIMOD.
+
+## 22.3 Batasan yang harus diuji
+
+Implementasi ini adalah instrumentation diagnostik, belum fitur spawn final.
+ABI query, signature return void, descriptor 16 byte, dan interpretasi count masih perlu divalidasi pada runtime.
+Tidak ada zombie yang akan di-spawn pada tahap ini.
+
+## 22.4 Instruksi pengujian
+
+Build DIMOD seperti biasa dan jalankan game. Masuk ke level gameplay, lalu bermain beberapa menit agar sistem level/spawner dan SpawnPoint menjalankan query normal. Tutup game dan kirim file `DIMOD.log`.
+
+Baris yang dicari:
+- `Spawner query monitor: manager=...`
+- `Spawner query monitor installed`
+- `ObjectManager query #...`
+- `AISpawnBoxDirectional MATCH`
+- `Spawner query monitor timed out`
+- `Object Manager query hook ... failed`
+
+Jika game crash, jangan jalankan ulang dengan DLL ini; kirim log terakhir dan jelaskan kapan crash terjadi.
+
