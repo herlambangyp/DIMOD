@@ -1830,3 +1830,54 @@ The execution report confirms the automatic AISpawnBoxDirectional path reaches v
 The next read-only export is `ExportAISpawnBoxAdapter.java`. It must inspect/disassemble the exact code window `0x180054840–0x1800548A0`, report the containing function at both `0x180054860` and `0x18005487D`, inspect the primary vtable slot at `0x180CC22B8 + 0x590`, and decompile the adapter's containing function if Ghidra can establish it. Output goes to the Desktop. No game code is invoked and no program bytes are patched.
 
 Do not call the adapter or factory from DIMOD until the adapter's actual instructions, ABI, null handling, and created-object lifecycle are verified.
+
+
+---
+
+# 29. HASIL ANALISIS DIMOD_AISPAWNBOX_EXECUTION_REPORT — 8 DESEMBER 2026
+
+Sumber:
+`reference/gamedll_x64_rwdi/DIMOD_AISPAWNBOX_EXECUTION_REPORT.txt`
+
+## 29.1 Factory `FUN_18004C000` adalah AI factory, bukan spawner-instance factory
+
+Dekompilasi menunjukkan fungsi ini menerima:
+- `param_1`: instance spawner (pointer disesuaikan dengan subobject layout).
+- `param_2`: data posisi/transform yang diteruskan oleh adapter.
+- `param_3`: data orientasi/transform tambahan.
+- `param_4`: packed spawn parameter.
+
+Fungsi memperoleh level melalui `IGSObject::GetLevel`, lalu:
+1. Memanggil virtual `+0x540` pada spawner untuk menghasilkan nama konfigurasi berdasarkan low byte `param_4`.
+2. Menggabungkan nama tersebut dengan prefix/data `DAT_18127D5B8`.
+3. Memakai `FUN_180030DE0` untuk mengakses struktur map konfigurasi.
+4. Mencari key nama konfigurasi dan mengambil pointer `CRTTI` dari entri yang cocok.
+5. Memanggil `IGSObject::ReplCreateObject(this, pCRTTI, slot, count, false, name)`.
+6. Mengatur hubungan AI dengan spawner, menginisialisasi object pada level, dan menerapkan posisi/arah serta state tambahan.
+
+**Kesimpulan:** `FUN_18004C000` membuat objek AI berdasarkan konfigurasi/CRTTI. Ini bukan fungsi yang membuat instance `AISpawnBoxDirectional`.
+
+## 29.2 Factory memiliki dependency penting yang belum dipetakan
+
+- Virtual slot `+0x540` pada spawner: menghasilkan nama konfigurasi AI untuk slot spawn.
+- `FUN_180030DE0`: menyediakan struktur map yang dicari berdasarkan nama konfigurasi.
+- `IGSObject::ReplCreateObject`: membuat AI menggunakan RTTI hasil lookup.
+- Adapter target `0x180054860` tidak berhasil dikenali sebagai Function oleh script export, meskipun referensi call dari `0x18005487D` ditemukan.
+
+## 29.3 Batas bukti
+
+Laporan tidak membuktikan jalur pembuatan instance AISpawnBoxDirectional dari level atau loader. Ia memetakan jalur pembuatan AI setelah instance spawner sudah ada.
+
+Belum aman memanggil `FUN_18004C000` langsung dari DIMOD karena masih memerlukan instance spawner valid, konfigurasi AI yang terdaftar, level, spawn point, serta state internal engine.
+
+## 29.4 Target investigasi Ghidra berikutnya
+
+Buat laporan terarah untuk:
+1. Memastikan function boundary dan dekompilasi adapter `0x180054860`.
+2. Membaca pointer primary vtable `0x180CC22B8` pada slot `+0x538`, `+0x540`, dan `+0x590`.
+3. Mengidentifikasi implementasi virtual `+0x540` yang menghasilkan nama konfigurasi.
+4. Menganalisis `FUN_180030DE0` dan referensi/callernya untuk memahami map konfigurasi nama AI ke RTTI.
+5. Mencari referensi ke `DAT_18127D5B8` dan jalur pembentukan key konfigurasi.
+6. Mencatat caller yang benar-benar memanggil adapter, tanpa menganggap referensi DATA sebagai caller runtime.
+
+Prioritasnya adalah memetakan konfigurasi AI dan adapter, bukan mengulang analisis registry constructor/allocator yang telah dicatat.
