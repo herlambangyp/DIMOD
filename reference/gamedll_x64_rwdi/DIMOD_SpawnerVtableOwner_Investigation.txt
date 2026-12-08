@@ -1,0 +1,57 @@
+# DIMOD SPAWNER VTABLE OWNER INVESTIGATION
+
+**Program:** gamedll_x64_rwdi.dll  
+**Target function:** 0x180059410  
+**Target slot:** 0x180CC6CB8  
+**Date:** 8 December 2026
+
+## Summary
+
+Four DATA references to FUN_180059410 were previously reported:
+
+| Location | Classification |
+|---|---|
+| 0x18132FE6C | .pdata, inside _IMAGE_RUNTIME_FUNCTION_ENTRY |
+| 0x1811CBA10 | .rdata, inside UNWIND_INFO |
+| 0x1811CB9F8 | .rdata, inside UNWIND_INFO |
+| 0x180CC6CB8 | .rdata, 8-byte data pointer to FUN_180059410 |
+
+Only 0x180CC6CB8 is a valid function-pointer location among these four candidates.
+
+## Surrounding data
+
+The inspected range was 0x180CC6B38 through 0x180CC6E38. Most qwords point to addresses in 0x180BDD26E–0x180BDD496, commonly spaced 6 bytes apart. Several entries point to recognized functions:
+
+| Slot | Value |
+|---|---|
+| 0x180CC6C98 | FUN_180A5BEB0 |
+| 0x180CC6CB8 | FUN_180059410 |
+| 0x180CC6D10 | FUN_180812D60 |
+| 0x180CC6D20 | FUN_180A03110 |
+| 0x180CC6D30 | FUN_180A1BD90 |
+| 0x180CC6D48 | FUN_180A1BFE0 |
+| 0x180CC6DC0 | FUN_18002D410 |
+| 0x180CC6DC8 | FUN_180628940 |
+
+No references to the slot address 0x180CC6CB8 itself were found by the script. No table start was identified using the slot-reference scan.
+
+## Conclusions
+
+- The three unwind metadata locations are not evidence of a function-pointer owner table.
+- 0x180CC6CB8 contains a pointer to FUN_180059410.
+- The larger surrounding structure is not proven to be a vtable.
+- The repeated 6-byte-spaced targets are not classified; Ghidra may not have defined them as functions, or the table may have a different purpose.
+- No class owner has been identified.
+- FUN_180059410 has not been proven to be invoked at runtime through a virtual call.
+- Do not hook or directly call FUN_180059410 based on this evidence.
+
+## Next Ghidra investigation
+
+Create a targeted script that:
+1. Determines the memory block and contents for targets in the 0x180BDDxxx range.
+2. Disassembles the targets and determines whether they are instruction starts, instruction interiors, thunks, or labels inside larger functions.
+3. Identifies the actual table boundaries only after classifying the targets.
+4. Searches references to the target function and surrounding table region without assuming it is a vtable.
+5. Writes a concise report to Desktop.
+
+The project objective remains finding a live spawner instance or a valid object-manager path, then testing the spawner virtual adapter at +0x590. Do not implement a hook for FUN_180059410 until its call path and ABI are established.
